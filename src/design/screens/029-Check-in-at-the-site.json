@@ -1,0 +1,614 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     144,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Site visit · L-0421"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     85.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "Leads › L-0421 ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     99.8,
+     45.6,
+     46.1,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Site visit"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     67.9,
+     362,
+     43.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     23,
+     74.9,
+     18,
+     18
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     29,
+     77.4,
+     6,
+     13
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "face": "Mono",
+    "value": "1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     48,
+     74.9,
+     114,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Check in — at the site."
+   },
+   {
+    "kind": "text",
+    "box": [
+     162,
+     74.9,
+     169,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Inside the 200 m radius, or give a"
+   },
+   {
+    "kind": "text",
+    "box": [
+     48,
+     89.5,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "reason."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     116.2,
+     362,
+     43.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     23,
+     123.2,
+     18,
+     18
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     29,
+     125.7,
+     6,
+     13
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "face": "Mono",
+    "value": "2"
+   },
+   {
+    "kind": "text",
+    "box": [
+     48,
+     123.2,
+     148,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Check out — from anywhere."
+   },
+   {
+    "kind": "text",
+    "box": [
+     196,
+     123.2,
+     165,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Site, road or next customer — no"
+   },
+   {
+    "kind": "text",
+    "box": [
+     48,
+     137.9,
+     189,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "radius, no reason. The place is saved."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     167.6,
+     362,
+     187.3
+    ],
+    "style": {
+     "backgroundColor": "#eef1ea",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     15,
+     168.6,
+     360,
+     185.3
+    ],
+    "icon": 40
+   },
+   {
+    "kind": "box",
+    "box": [
+     21,
+     333.9,
+     141.9,
+     15
+    ],
+    "style": {
+     "backgroundColor": "rgba(255, 255, 255, 0.92)",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     335.9,
+     129.9,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "● Site pin · 200 m radius ● You"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     362.9,
+     362,
+     119.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     372.9,
+     66,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Coordinates"
+   },
+   {
+    "kind": "text",
+    "box": [
+     254,
+     371.9,
+     112,
+     15
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "17.0575, 79.2688"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     395.6,
+     52,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Accuracy"
+   },
+   {
+    "kind": "text",
+    "box": [
+     236,
+     395.6,
+     130,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "±12 m (GPS + network)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     418.2,
+     45,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Address"
+   },
+   {
+    "kind": "text",
+    "box": [
+     163,
+     418.2,
+     203,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "NH-565 bypass, near Nalgonda ring"
+   },
+   {
+    "kind": "text",
+    "box": [
+     340,
+     434.9,
+     26,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "road"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     457.6,
+     71,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "From site pin"
+   },
+   {
+    "kind": "text",
+    "box": [
+     292,
+     457.6,
+     74,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "38 m · on site"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     491.3,
+     230,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Mockup only — simulate the phone's location"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     509.5,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     15,
+     510.5,
+     120,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderBottomLeftRadius": 8,
+     "borderTopLeftRadius": 8
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     510.5,
+     120,
+     27.9
+    ],
+    "label": "At the site",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     47,
+     516.5,
+     56,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "At the site"
+   },
+   {
+    "kind": "action",
+    "box": [
+     135,
+     510.5,
+     120,
+     27.9
+    ],
+    "label": "Off site",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     175.5,
+     516.5,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Off site"
+   },
+   {
+    "kind": "action",
+    "box": [
+     255,
+     510.5,
+     120,
+     27.9
+    ],
+    "label": "Blocked",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     293.5,
+     516.5,
+     43,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Blocked"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     549.4,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     549.4,
+     362,
+     37
+    ],
+    "label": "Check in",
+    "key": "m-btn"
+   },
+   {
+    "kind": "text",
+    "box": [
+     169,
+     560.4,
+     52,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Check in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     85,
+     593.4,
+     220,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Time is taken from the server, not the phone."
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 606.4,
+ "sheetTop": 820,
+ "tab": null
+}

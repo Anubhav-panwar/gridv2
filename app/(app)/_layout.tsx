@@ -1,0 +1,164 @@
+import React, { useMemo } from 'react';
+import { Redirect, Tabs } from 'expo-router';
+import { StyleSheet, Text, View, type ColorValue } from 'react-native';
+import { Feather } from '@expo/vector-icons';
+import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
+import { V101TabBar } from '../../src/components/v101/V101TabBar';
+import { useAuthStore } from '../../src/auth/store';
+import { usePreviewStore } from '../../src/mocks/preview-store';
+import { Colors, FontFamily } from '../../src/components/theme';
+import { PreviewBanner } from '../../src/components/PreviewBanner';
+import { LiveToday } from '../../src/components/LiveToday';
+import { UnavailableScreen } from '../../src/components/UnavailableScreen';
+import { ActivityIndicator } from 'react-native';
+
+function makeTabLabel(label: string) {
+  return ({ color, focused }: { color: ColorValue; focused: boolean }) => (
+    <Text
+      numberOfLines={1}
+      allowFontScaling={false}
+      style={[styles.tabLabel, { color: color as string }, focused && styles.tabLabelActive]}
+    >
+      {label}
+    </Text>
+  );
+}
+
+export default function AppLayout() {
+  const { user, isLoading } = useAuthStore();
+  const isPreview = usePreviewStore(s => s.isPreview);
+  const insets = useSafeAreaInsets();
+
+  const childInsets = useMemo(
+    () => (__DEV__ && isPreview ? { ...insets, top: 0 } : insets),
+    [insets, isPreview],
+  );
+
+  if (!isLoading && !user) {
+    return <Redirect href="/(auth)/login" />;
+  }
+
+  if (isLoading) return <ActivityIndicator style={{ flex: 1 }} color={Colors.primary} />;
+  const bottomPad = Math.max(insets.bottom, 6);
+
+  return (
+    <View style={{ flex: 1, backgroundColor: Colors.background }}>
+      {__DEV__ && <PreviewBanner />}
+      <SafeAreaInsetsContext.Provider value={childInsets}>
+        <Tabs
+          backBehavior="history"
+          tabBar={tabProps => <V101TabBar {...tabProps} bottomPad={bottomPad} />}
+          screenLayout={({ route, children }) => {
+            if (__DEV__ && isPreview) return <>{children}</>;
+            if (route.name === 'today') return <LiveToday />;
+            if (['index', 'more', 'notifications', 'search', 'profile', 'masters', 'leads', 'tasks', 'task-detail'].includes(route.name)) return <>{children}</>;
+            return <UnavailableScreen route={route.name} />;
+          }}
+          screenOptions={{
+            headerShown: false,
+            tabBarShowLabel: true,
+            tabBarStyle: [styles.tabBar, { height: 54 + bottomPad, paddingBottom: bottomPad }],
+            tabBarItemStyle: styles.tabItemStyle,
+            tabBarActiveTintColor: Colors.primary,
+            tabBarInactiveTintColor: '#66756D',
+          }}
+        >
+        <Tabs.Screen
+          name="today"
+          options={{
+            title: 'Today',
+            tabBarAccessibilityLabel: 'Today',
+            tabBarIcon: ({ color }) => <Feather name="home" size={18} color={color as string} />,
+            tabBarLabel: makeTabLabel('Today'),
+          }}
+        />
+        <Tabs.Screen
+          name="tasks"
+          options={{
+            title: 'Tasks',
+            tabBarAccessibilityLabel: 'Tasks',
+            tabBarIcon: ({ color }) => <Feather name="check-square" size={18} color={color as string} />,
+            tabBarLabel: makeTabLabel('Tasks'),
+          }}
+        />
+        <Tabs.Screen
+          name="leads"
+          options={{
+            title: 'Leads',
+            tabBarAccessibilityLabel: 'Leads',
+            tabBarIcon: ({ color }) => <Feather name="trending-up" size={18} color={color as string} />,
+            tabBarLabel: makeTabLabel('Leads'),
+          }}
+        />
+        <Tabs.Screen
+          name="vendors"
+          options={{
+            title: 'Vendors',
+            tabBarAccessibilityLabel: 'Vendors',
+            tabBarIcon: ({ color }) => <Feather name="truck" size={18} color={color as string} />,
+            tabBarLabel: makeTabLabel('Vendors'),
+          }}
+        />
+        <Tabs.Screen
+          name="more"
+          options={{
+            title: 'More',
+            tabBarAccessibilityLabel: 'More',
+            tabBarIcon: ({ color }) => <Feather name="grid" size={18} color={color as string} />,
+            tabBarLabel: makeTabLabel('More'),
+          }}
+        />
+
+        {/* Secondary routes kept inside Tabs without href:null so Expo Router v58 does not redirect away from them */}
+        <Tabs.Screen name="index" />
+        <Tabs.Screen name="followups" />
+        <Tabs.Screen name="checkins" />
+        <Tabs.Screen name="notifications" />
+        <Tabs.Screen name="search" />
+        <Tabs.Screen name="task-detail" />
+        <Tabs.Screen name="dashboard" />
+        <Tabs.Screen name="reports" />
+        <Tabs.Screen name="people" />
+        <Tabs.Screen name="profile" />
+        <Tabs.Screen name="leaves" />
+        <Tabs.Screen name="announcements" />
+        <Tabs.Screen name="timings" />
+        <Tabs.Screen name="inventory" />
+        <Tabs.Screen name="items" />
+        <Tabs.Screen name="proposal" />
+        <Tabs.Screen name="drafts" />
+        <Tabs.Screen name="sync" />
+        <Tabs.Screen name="priority" />
+        <Tabs.Screen name="masters" />
+        <Tabs.Screen name="permissions" />
+        <Tabs.Screen name="trash" />
+        <Tabs.Screen name="help" />
+        </Tabs>
+      </SafeAreaInsetsContext.Provider>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  tabBar: {
+    backgroundColor: Colors.tabBar,
+    borderTopColor: '#E7EAE9',
+    borderTopWidth: 1,
+    paddingTop: 5,
+    elevation: 0,
+    shadowOpacity: 0,
+  },
+  tabItemStyle: {
+    flex: 1,
+    paddingVertical: 2,
+  },
+  tabLabel: {
+    fontFamily: FontFamily.semibold,
+    fontSize: 10.5,
+    marginTop: 2,
+    textAlign: 'center',
+  },
+  tabLabelActive: {
+    fontFamily: FontFamily.bold,
+  },
+});

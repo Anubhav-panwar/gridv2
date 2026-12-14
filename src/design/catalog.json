@@ -1,0 +1,1138 @@
+[
+ {
+  "title": "Today · member",
+  "group": "Leads grid"
+ },
+ {
+  "title": "Today · admin",
+  "group": "Leads grid"
+ },
+ {
+  "title": "Notifications",
+  "group": "Leads grid"
+ },
+ {
+  "title": "Global search",
+  "group": "Leads grid"
+ },
+ {
+  "title": "Leads list",
+  "group": "Leads grid"
+ },
+ {
+  "title": "State & sales engineer (sheet)",
+  "group": "Leads grid"
+ },
+ {
+  "title": "Filtered · Odisha · Bijay Nayak",
+  "group": "Leads grid"
+ },
+ {
+  "title": "Filter & sort (sheet)",
+  "group": "Leads grid"
+ },
+ {
+  "title": "More (profile & settings)",
+  "group": "Leads grid"
+ },
+ {
+  "title": "New lead · lead type",
+  "group": "Lead form"
+ },
+ {
+  "title": "New lead · Retail Business",
+  "group": "Lead form"
+ },
+ {
+  "title": "New lead · SAAS / TEaaS",
+  "group": "Lead form"
+ },
+ {
+  "title": "New lead · 1 of 3",
+  "group": "Lead form"
+ },
+ {
+  "title": "New lead · 1 of 3 · contact",
+  "group": "Lead form"
+ },
+ {
+  "title": "Site location (map)",
+  "group": "Lead form"
+ },
+ {
+  "title": "Plant type picker (sheet)",
+  "group": "Lead form"
+ },
+ {
+  "title": "New lead · Other plant type",
+  "group": "Lead form"
+ },
+ {
+  "title": "New lead · 2 of 3",
+  "group": "Lead form"
+ },
+ {
+  "title": "New lead · 2 of 3 · consumption",
+  "group": "Lead form"
+ },
+ {
+  "title": "Equipment picker (sheet)",
+  "group": "Lead form"
+ },
+ {
+  "title": "Fuel picker (sheet)",
+  "group": "Lead form"
+ },
+ {
+  "title": "New lead · Other fuel",
+  "group": "Lead form"
+ },
+ {
+  "title": "New lead · 3 of 3",
+  "group": "Lead form"
+ },
+ {
+  "title": "Saved · score & estimate",
+  "group": "Lead form"
+ },
+ {
+  "title": "Offline draft (queued)",
+  "group": "Lead form"
+ },
+ {
+  "title": "Lead page",
+  "group": "Lead page"
+ },
+ {
+  "title": "Lead page · scrolled",
+  "group": "Lead page"
+ },
+ {
+  "title": "Lead page · score, notes",
+  "group": "Lead page"
+ },
+ {
+  "title": "Update stage (sheet)",
+  "group": "Lead page"
+ },
+ {
+  "title": "Check in · at the site",
+  "group": "Lead page"
+ },
+ {
+  "title": "Check in · away from the site",
+  "group": "Lead page"
+ },
+ {
+  "title": "Checked in · log the visit",
+  "group": "Lead page"
+ },
+ {
+  "title": "Log the visit · required fields",
+  "group": "Lead page"
+ },
+ {
+  "title": "Check out · from anywhere",
+  "group": "Lead page"
+ },
+ {
+  "title": "Visit log & timeline",
+  "group": "Lead page"
+ },
+ {
+  "title": "Log activity · call / meeting / email",
+  "group": "Lead page"
+ },
+ {
+  "title": "Estimate & score detail",
+  "group": "Lead page"
+ },
+ {
+  "title": "Share estimate",
+  "group": "Lead page"
+ },
+ {
+  "title": "Vendors · items & quotes",
+  "group": "Vendors"
+ },
+ {
+  "title": "Compare dropdown open",
+  "group": "Vendors"
+ },
+ {
+  "title": "Vendors · filters & actions (sheet)",
+  "group": "Vendors"
+ },
+ {
+  "title": "Vendors · by vendor",
+  "group": "Vendors"
+ },
+ {
+  "title": "New vendor · 1 of 4",
+  "group": "Vendor form"
+ },
+ {
+  "title": "New vendor · 2 of 4",
+  "group": "Vendor form"
+ },
+ {
+  "title": "New vendor · 3 of 4",
+  "group": "Vendor form"
+ },
+ {
+  "title": "New vendor · 4 of 4",
+  "group": "Vendor form"
+ },
+ {
+  "title": "New vendor · documents & access",
+  "group": "Vendor form"
+ },
+ {
+  "title": "Category picker (sheet)",
+  "group": "Vendor form"
+ },
+ {
+  "title": "Add quotation",
+  "group": "Vendor form"
+ },
+ {
+  "title": "Item picker (sheet)",
+  "group": "Vendor form"
+ },
+ {
+  "title": "Scan quotation",
+  "group": "Vendor form"
+ },
+ {
+  "title": "Vendor page",
+  "group": "Vendor page"
+ },
+ {
+  "title": "Vendor page · contacts & terms",
+  "group": "Vendor page"
+ },
+ {
+  "title": "Vendor page · items & approvals",
+  "group": "Vendor page"
+ },
+ {
+  "title": "Vendor page · performance, bank, POs, notes",
+  "group": "Vendor page"
+ },
+ {
+  "title": "Items master",
+  "group": "Items"
+ },
+ {
+  "title": "Items · category list",
+  "group": "Items"
+ },
+ {
+  "title": "Price comparison · side by side",
+  "group": "Price comparison"
+ },
+ {
+  "title": "Price comparison · item & add quote",
+  "group": "Price comparison"
+ },
+ {
+  "title": "Comparative statement",
+  "group": "Price comparison"
+ },
+ {
+  "title": "Comparative statement · totals",
+  "group": "Price comparison"
+ },
+ {
+  "title": "Priority parameters (read-only)",
+  "group": "Priority parameters"
+ },
+ {
+  "title": "Priority parameters · price basis",
+  "group": "Priority parameters"
+ },
+ {
+  "title": "Priority parameters · fuel table",
+  "group": "Priority parameters"
+ },
+ {
+  "title": "Permissions",
+  "group": "Priority parameters"
+ },
+ {
+  "title": "Reports · overview",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Reports · filters (sheet)",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Reports · Odisha",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Reports · pipeline",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Reports · where leads come from",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Reports · savings & impact",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Reports · field activity",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Reports · when visits happen · table view",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Reports · vendors & procurement",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Reports · export",
+  "group": "Reports & analytics"
+ },
+ {
+  "title": "Masters (read-only)",
+  "group": "Masters"
+ },
+ {
+  "title": "Masters · plant types → equipment",
+  "group": "Masters"
+ },
+ {
+  "title": "Masters · more plant types",
+  "group": "Masters"
+ },
+ {
+  "title": "Masters · equipment master",
+  "group": "Masters"
+ },
+ {
+  "title": "Masters · fuel master",
+  "group": "Masters"
+ },
+ {
+  "title": "Masters · plant type → equipment",
+  "group": "Masters"
+ },
+ {
+  "title": "Sync & offline",
+  "group": "Masters"
+ },
+ {
+  "title": "Android 14 · Pixel / Samsung",
+  "group": "Android · iOS"
+ },
+ {
+  "title": "iOS 17 · iPhone",
+  "group": "Android · iOS"
+ },
+ {
+  "title": "Android · check-in",
+  "group": "Android · iOS"
+ },
+ {
+  "title": "iOS · check-in",
+  "group": "Android · iOS"
+ },
+ {
+  "title": "Proposal builder",
+  "group": "Proposal builder"
+ },
+ {
+  "title": "Location setup · one time",
+  "group": "Field Activity"
+ },
+ {
+  "title": "Today · on duty",
+  "group": "Field Activity"
+ },
+ {
+  "title": "End of day · summary",
+  "group": "Field Activity"
+ },
+ {
+  "title": "My day · route & times",
+  "group": "Field Activity"
+ },
+ {
+  "title": "Field Activity · Live map",
+  "group": "Field Activity"
+ },
+ {
+  "title": "Field Activity · Check-ins",
+  "group": "Field Activity"
+ },
+ {
+  "title": "Field Activity · Report",
+  "group": "Field Activity"
+ },
+ {
+  "title": "Field Activity · Performance",
+  "group": "Field Activity"
+ },
+ {
+  "title": "One person’s day",
+  "group": "Field Activity"
+ },
+ {
+  "title": "Tasks · filter chips  ·  Dhiraj · Manager",
+  "group": "Task filters"
+ },
+ {
+  "title": "Filter sheet · all four filters  ·  Dhiraj · Manager",
+  "group": "Task filters"
+ },
+ {
+  "title": "Filtered · overdue, urgent + high  ·  Dhiraj · Manager",
+  "group": "Task filters"
+ },
+ {
+  "title": "Member · my tasks, 30+ days old  ·  Sneha Verma · Member",
+  "group": "Task filters"
+ },
+ {
+  "title": "Task page · Remind  ·  Dhiraj · Manager",
+  "group": "Reminders & comments"
+ },
+ {
+  "title": "Reminder sheet · who, channel, when  ·  Dhiraj · Manager",
+  "group": "Reminders & comments"
+ },
+ {
+  "title": "Comment box · mentions, files, voice, reactions  ·  Dhiraj · Manager",
+  "group": "Reminders & comments"
+ },
+ {
+  "title": "What the member gets  ·  Sneha Verma · Member",
+  "group": "Reminders & comments"
+ },
+ {
+  "title": "Follow-ups · overdue  ·  Dhiraj · Manager",
+  "group": "Lead follow-ups"
+ },
+ {
+  "title": "Lead reminder · every day until logged  ·  Dhiraj · Manager",
+  "group": "Lead follow-ups"
+ },
+ {
+  "title": "Lead page · reminders and comments  ·  Dhiraj · Manager",
+  "group": "Lead follow-ups"
+ },
+ {
+  "title": "Member · rejected, can appeal  ·  Sneha Verma · Member",
+  "group": "Leave appeals"
+ },
+ {
+  "title": "Leave page · Appeal this decision  ·  Sneha Verma · Member",
+  "group": "Leave appeals"
+ },
+ {
+  "title": "Appeal form  ·  Sneha Verma · Member",
+  "group": "Leave appeals"
+ },
+ {
+  "title": "Manager · appeal waiting  ·  Dhiraj · Manager",
+  "group": "Leave appeals"
+ },
+ {
+  "title": "Re-approve or keep rejected  ·  Dhiraj · Manager",
+  "group": "Leave appeals"
+ },
+ {
+  "title": "Announcements · admin  ·  Rajender Reddy · Admin",
+  "group": "Announcements"
+ },
+ {
+  "title": "Compose · audience, channels, preview  ·  Rajender Reddy · Admin",
+  "group": "Announcements"
+ },
+ {
+  "title": "Delivery · read and acknowledged  ·  Rajender Reddy · Admin",
+  "group": "Announcements"
+ },
+ {
+  "title": "Announcements feed · acknowledge  ·  Sneha Verma · Member",
+  "group": "Announcements"
+ },
+ {
+  "title": "How it arrives · lock screen  ·  Sneha Verma · Member",
+  "group": "Announcements"
+ },
+ {
+  "title": "How it arrives · WhatsApp  ·  Sneha Verma · Member",
+  "group": "Announcements"
+ },
+ {
+  "title": "Reporting timings · each person  ·  Rajender Reddy · Admin",
+  "group": "Reporting timings"
+ },
+ {
+  "title": "Edit one person  ·  Rajender Reddy · Admin",
+  "group": "Reporting timings"
+ },
+ {
+  "title": "Select several people  ·  Rajender Reddy · Admin",
+  "group": "Reporting timings"
+ },
+ {
+  "title": "Set timing for several  ·  Rajender Reddy · Admin",
+  "group": "Reporting timings"
+ },
+ {
+  "title": "My reporting time  ·  Sneha Verma · Member",
+  "group": "Reporting timings"
+ },
+ {
+  "title": "Dashboard · last 6 full months  ·  Dhiraj · Manager",
+  "group": "Dashboard"
+ },
+ {
+  "title": "Dashboard · last week  ·  Rajender Reddy · Admin",
+  "group": "Dashboard"
+ },
+ {
+  "title": "Dashboard · today  ·  Rajender Reddy · Admin",
+  "group": "Dashboard"
+ },
+ {
+  "title": "My numbers  ·  Sneha Verma · Member",
+  "group": "Dashboard"
+ },
+ {
+  "title": "People · today  ·  Rajender Reddy · Admin",
+  "group": "People"
+ },
+ {
+  "title": "People · directory  ·  Rajender Reddy · Admin",
+  "group": "People"
+ },
+ {
+  "title": "Profile · call, WhatsApp, email  ·  Rajender Reddy · Admin",
+  "group": "People"
+ },
+ {
+  "title": "My profile  ·  Sneha Verma · Member",
+  "group": "People"
+ },
+ {
+  "title": "Apply leave  ·  Sneha Verma · Member",
+  "group": "People"
+ },
+ {
+  "title": "Stock · by warehouse  ·  Dhiraj · Manager",
+  "group": "Inventory"
+ },
+ {
+  "title": "Deliveries · approve and dispatch  ·  Dhiraj · Manager",
+  "group": "Inventory"
+ },
+ {
+  "title": "At site · proof of delivery  ·  Ravi Kumar · Member",
+  "group": "Inventory"
+ },
+ {
+  "title": "Request material  ·  Sneha Verma · Member",
+  "group": "Inventory"
+ },
+ {
+  "title": "Proposal · 2 of 6",
+  "group": "Proposal builder"
+ },
+ {
+  "title": "Proposal · 3 of 6",
+  "group": "Proposal builder"
+ },
+ {
+  "title": "Proposal · 4 of 6",
+  "group": "Proposal builder"
+ },
+ {
+  "title": "Proposal · 5 of 6",
+  "group": "Proposal builder"
+ },
+ {
+  "title": "Proposal · 6 of 6",
+  "group": "Proposal builder"
+ },
+ {
+  "title": "Today · By the hour",
+  "group": "Leads grid"
+ },
+ {
+  "title": "Leads list · Retail",
+  "group": "Leads grid"
+ },
+ {
+  "title": "Leads list · TEaaS",
+  "group": "Leads grid"
+ },
+ {
+  "title": "Tasks · This Week",
+  "group": "Task filters"
+ },
+ {
+  "title": "Tasks · In Progress",
+  "group": "Task filters"
+ },
+ {
+  "title": "Tasks · Done",
+  "group": "Task filters"
+ },
+ {
+  "title": "Stock · LB Nagar",
+  "group": "Inventory"
+ },
+ {
+  "title": "Stock · Dulapally",
+  "group": "Inventory"
+ },
+ {
+  "title": "L-0412 · K2 Infragen Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0398 · KNR Constructions Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0522 · Vizag Hot Mix Infra Pvt Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0421 · SLMI Infra Projects Pvt Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0512 · Cuttack Agro Oils Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0507 · Jharsuguda Alu Products Pvt Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0533 · Peenya Forge Works",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0501 · Rourkela Steel Re-Rolling Mills Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0536 · Hubli Textile Processors",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0161 · MRK Castings",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0447 · Deccan Alloys Pvt Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0207 · Venus Polymers",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0198 · Kakatiya Foods",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0214 · Sri Venkateswara Industries",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0519 · Paradip Agro Chemicals Pvt Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0203 · Hyderabad Forgings",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0540 · Nashik Bio Pharma Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0190 · Annapurna Rice Mills",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0526 · Guntur Spices & Foods",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0176 · Bharat Polymers",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0372 · SAPL Industries",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0530 · Nellore Aqua Feeds Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0434 · Vintage Coffee and Beverages Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0296 · Sheela Foam Limited",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0301 · Telangana Foods",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0288 · Unibic Biscuits",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0516 · Utkal Dairy Cooperative",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0435 · Ciro Pharma Pvt Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0433 · Raghava Constructions (India) Pvt Ltd",
+  "group": "Industrial leads"
+ },
+ {
+  "title": "L-0543 · Sunrise Hospitals – central kitchen",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0542 · Annapurna Caterers",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0544 · Hyderabad Food Court Co.",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0466 · City Care Clinic",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0459 · Deccan Pharma canteen",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0458 · Dwarka Tiffins",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0397 · Hotel Krishna Residency",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0452 · Hotel Minerva Grand",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0402 · Karachi Bakery",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0463 · Khadyam Tiffins",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0431 · Krupa Tiffin Centre",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0449 · Maryadha Ramana",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0388 · Nilachal Bakery",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0395 · Sagar Biryani House",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0461 · Sangam Dhaba",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0444 · Sri Balaji Family Dhaba",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0411 · Sri Sai Sweets & Bakery",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0405 · Vasavi Ladies Hostel",
+  "group": "Retail leads"
+ },
+ {
+  "title": "L-0547 · Medchal Pharma Labs Pvt Ltd",
+  "group": "TEaaS leads"
+ },
+ {
+  "title": "L-0545 · Sri Lakshmi Dairy Products Pvt Ltd",
+  "group": "TEaaS leads"
+ },
+ {
+  "title": "L-0550 · Nizam Biscuits Pvt Ltd",
+  "group": "TEaaS leads"
+ },
+ {
+  "title": "L-0546 · Mahaveer Textile Processors",
+  "group": "TEaaS leads"
+ },
+ {
+  "title": "L-0549 · Krishna Galvanisers",
+  "group": "TEaaS leads"
+ },
+ {
+  "title": "L-0548 · Godavari Rice Industries",
+  "group": "TEaaS leads"
+ },
+ {
+  "title": "Dwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder trial",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Hyderabad Forgings",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Sri Balaji Family Dhaba – first cylinder delivery",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Bharat Polymers",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Cuttack Agro Oils Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · KNR Constructions Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Nellore Aqua Feeds Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Site survey – Bharat Polymers, Jeedimetla",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Godavari Rice Industries – call back after the harvest week",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Send revised quote to MRK Castings",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Sangam Dhaba – commercial LPG pitch",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Collect GST certificate from Kakatiya Foods",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Rourkela Steel Re-Rolling Mills Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Nashik Bio Pharma Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Venus Polymers",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Assign an owner · Ciro Pharma Pvt Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Guntur Spices & Foods",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Hubli Textile Processors",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Khadyam Tiffins – collect KYC documents",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Utkal Dairy Cooperative",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Vendor KYC – Shree Gas Equipments",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Renew PESO licence documents",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · SAPL Industries",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Kakatiya Foods",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · SLMI Infra Projects Pvt Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Paradip Agro Chemicals Pvt Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Maryadha Ramana – cylinder bank sizing",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · K2 Infragen Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Deccan Pharma canteen",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Sunrise Hospitals – central kitchen – close the rate contract",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Medchal Pharma Labs Pvt Ltd – follow up on the TEaaS proposal",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Prepare LPG conversion proposal – Deccan Alloys",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Assign an owner · Raghava Constructions (India) Pvt Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Hotel Minerva Grand",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · City Care Clinic",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Jharsuguda Alu Products Pvt Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Peenya Forge Works",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Annapurna Caterers – send the revised price for 47.5 kg",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Nizam Biscuits Pvt Ltd – agree the ₹/1000 kcal tariff",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Hotel Minerva – 47.5 kg cylinder trial follow-up",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Sri Venkateswara Industries",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Assign an owner · Vintage Coffee and Beverages Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Follow up · Vizag Hot Mix Infra Pvt Ltd",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Sri Lakshmi Dairy Products Pvt Ltd – share the site-survey report",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Krishna Galvanisers – first call with the plant manager",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Mahaveer Textile Processors – send TEaaS tariff options",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Hyderabad Food Court Co. – site visit at the Hitec City food court",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Annapurna Rice Mills – burner trial report",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Sri Venkateswara Industries – share site photos with design",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Krupa Tiffin Centre – manifold installation",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Nilachal Bakery",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Sheela Foam Limited",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Call SAPL Industries on 25 June",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Karachi Bakery",
+  "group": "Tasks details"
+ },
+ {
+  "title": "Venus Polymers – energy audit data",
+  "group": "Tasks details"
+ },
+ {
+  "title": "1/2\" Omega M x F T Handle Ball valve",
+  "group": "Inventory details"
+ },
+ {
+  "title": "10 Point VOT Manifold",
+  "group": "Inventory details"
+ },
+ {
+  "title": "2+2 Cyl Manifold with Ambient Air Vaporizer 15Kg/hr with Stand by regulation",
+  "group": "Inventory details"
+ },
+ {
+  "title": "3/8\" Omega Enolgas ball valve M x F",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Class 300 Fire Safe ball Valve,Y Strainer, Sight Glass Indicator for LPG Liquid ",
+  "group": "Inventory details"
+ },
+ {
+  "title": "FM060000-D20 Madas Make, Gas Filter",
+  "group": "Inventory details"
+ },
+ {
+  "title": "GAS MULTI BLOCK",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Glycerin Filled Bourdon Tube Pressure Gauge 0 to 21 Kg/cm2",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Pop Action Type Safety Relief Valve 16 Bar with Isolation Valve",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Pressure Gauge 0 - 400 m Bar",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Pressure Reducing Station from 6 Bar to 30 mBar for flow up to 60 kg/hr",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Regu Right Pressure Reducing Station - 16ERG1EGF15025",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Riello Gas Burner FS20",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Tecflame burner 439Kw",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Vapo Right Heaterless Type LPG Vaporiser 150 Kg/hr",
+  "group": "Inventory details"
+ },
+ {
+  "title": "Rajender Reddy",
+  "group": "People details"
+ },
+ {
+  "title": "Naveen Kumar S",
+  "group": "People details"
+ },
+ {
+  "title": "Dhiraj",
+  "group": "People details"
+ },
+ {
+  "title": "Priya",
+  "group": "People details"
+ },
+ {
+  "title": "Sneha Verma",
+  "group": "People details"
+ },
+ {
+  "title": "Akshay",
+  "group": "People details"
+ },
+ {
+  "title": "Ravi Kumar",
+  "group": "People details"
+ },
+ {
+  "title": "Anil",
+  "group": "People details"
+ },
+ {
+  "title": "Swapnil Rawal",
+  "group": "People details"
+ },
+ {
+  "title": "Ravi Teja",
+  "group": "People details"
+ },
+ {
+  "title": "Bijay Nayak",
+  "group": "People details"
+ },
+ {
+  "title": "Amit Patil",
+  "group": "People details"
+ }
+]

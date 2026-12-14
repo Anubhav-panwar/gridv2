@@ -1,0 +1,1934 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     220.4
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     24.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     24.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     22,
+     60,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "L-0207"
+   },
+   {
+    "kind": "action",
+    "box": [
+     358,
+     23.3,
+     18,
+     18
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     358,
+     23.3,
+     18,
+     18
+    ],
+    "icon": 35
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     53.6,
+     176.4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "spacing": 0.6,
+    "value": "WORKSPACE › LEADS › L-0207"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     70.9,
+     174.9,
+     26
+    ],
+    "size": 22,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Venus Polymers"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     103.2,
+     79.5,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     107.2,
+     61.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Site Survey"
+   },
+   {
+    "kind": "box",
+    "box": [
+     99.5,
+     103.2,
+     66.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1bfc7",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1bfc7",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1bfc7",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1bfc7",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     108.5,
+     107.2,
+     48.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#e30f3b",
+    "spacing": 0.3,
+    "value": "High · 73"
+   },
+   {
+    "kind": "text",
+    "box": [
+     181.3,
+     107.2,
+     79.1,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "spacing": 0.3,
+    "value": "📍 0 check-ins"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     132.4,
+     84.7,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     132.4,
+     84.7,
+     24
+    ],
+    "label": "✓ New\ndone",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     137.4,
+     36.7,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "✓ New"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65.7,
+     138.9,
+     23,
+     11
+    ],
+    "size": 9.2,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "done"
+   },
+   {
+    "kind": "box",
+    "box": [
+     104.7,
+     132.4,
+     116.7,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     104.7,
+     132.4,
+     116.7,
+     24
+    ],
+    "label": "✓ Contacted\ndone",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     114.7,
+     137.4,
+     68.7,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "✓ Contacted"
+   },
+   {
+    "kind": "text",
+    "box": [
+     188.5,
+     138.9,
+     23,
+     11
+    ],
+    "size": 9.2,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "done"
+   },
+   {
+    "kind": "box",
+    "box": [
+     227.5,
+     132.4,
+     109.7,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     227.5,
+     132.4,
+     109.7,
+     24
+    ],
+    "label": "✓ Qualified\ndone",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     237.5,
+     137.4,
+     61.7,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "✓ Qualified"
+   },
+   {
+    "kind": "text",
+    "box": [
+     304.2,
+     138.9,
+     23,
+     11
+    ],
+    "size": 9.2,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "done"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     162.4,
+     130.7,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     162.4,
+     130.7,
+     24
+    ],
+    "label": "✓ Site Survey\n30 Nov",
+    "key": "m-chip on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     167.4,
+     73.7,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "✓ Site Survey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     102.7,
+     168.9,
+     32,
+     11
+    ],
+    "size": 9.2,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "30 Nov"
+   },
+   {
+    "kind": "box",
+    "box": [
+     150.7,
+     162.4,
+     109,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     150.7,
+     162.4,
+     109,
+     24
+    ],
+    "label": "Proposal Sent\n—",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     160.7,
+     167.4,
+     75,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Proposal Sent"
+   },
+   {
+    "kind": "text",
+    "box": [
+     240.7,
+     168.9,
+     9,
+     11
+    ],
+    "size": 9.2,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "—"
+   },
+   {
+    "kind": "box",
+    "box": [
+     265.7,
+     162.4,
+     97,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     265.7,
+     162.4,
+     97,
+     24
+    ],
+    "label": "Negotiation\n—",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     275.7,
+     167.4,
+     63,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Negotiation"
+   },
+   {
+    "kind": "text",
+    "box": [
+     343.7,
+     168.9,
+     9,
+     11
+    ],
+    "size": 9.2,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "—"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     192.4,
+     58,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     192.4,
+     58,
+     24
+    ],
+    "label": "Won\n—",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     197.4,
+     24,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     53,
+     198.9,
+     9,
+     11
+    ],
+    "size": 9.2,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "—"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     236.4,
+     86,
+     51
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     236.4,
+     86,
+     51
+    ],
+    "label": "Call Venu Komuravelli · +91 90000 20421",
+    "key": ""
+   },
+   {
+    "kind": "svg",
+    "box": [
+     48,
+     245.4,
+     18,
+     18
+    ],
+    "icon": 36
+   },
+   {
+    "kind": "text",
+    "box": [
+     47.5,
+     266.4,
+     19,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Call"
+   },
+   {
+    "kind": "box",
+    "box": [
+     106,
+     236.4,
+     86,
+     51
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     106,
+     236.4,
+     86,
+     51
+    ],
+    "label": "WhatsApp +91 90000 20421",
+    "key": "wa"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     140,
+     245.4,
+     18,
+     18
+    ],
+    "icon": 37
+   },
+   {
+    "kind": "text",
+    "box": [
+     123.5,
+     266.4,
+     51,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#1e8e3e",
+    "value": "WhatsApp"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     236.4,
+     86,
+     51
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     236.4,
+     86,
+     51
+    ],
+    "label": "Email Venu Komuravelli (no address on file yet)",
+    "key": ""
+   },
+   {
+    "kind": "svg",
+    "box": [
+     232,
+     245.4,
+     18,
+     18
+    ],
+    "icon": 38
+   },
+   {
+    "kind": "text",
+    "box": [
+     227.5,
+     266.4,
+     27,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Email"
+   },
+   {
+    "kind": "box",
+    "box": [
+     290,
+     236.4,
+     86,
+     51
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     290,
+     236.4,
+     86,
+     51
+    ],
+    "label": "Check in",
+    "key": "on"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     324,
+     245.4,
+     18,
+     18
+    ],
+    "icon": 39
+   },
+   {
+    "kind": "text",
+    "box": [
+     311.5,
+     266.4,
+     43,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Check in"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     293.4,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     293.4,
+     178,
+     36
+    ],
+    "label": "Create task",
+    "key": "m-btn outline sm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     69.5,
+     303.9,
+     67,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Create task"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     293.4,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     293.4,
+     178,
+     36
+    ],
+    "label": "Generate proposal",
+    "key": "m-btn outline sm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     234,
+     303.9,
+     106,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Generate proposal"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     335.4,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     335.4,
+     178,
+     36
+    ],
+    "label": "Download estimate",
+    "key": "m-btn outline sm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     48,
+     345.9,
+     110,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Download estimate"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     335.4,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     335.4,
+     178,
+     36
+    ],
+    "label": "Edit · Trash",
+    "key": "m-btn outline sm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     255,
+     345.9,
+     64,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Edit · Trash"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     379.4,
+     178.5,
+     40.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     383.4,
+     68.6,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "₹3,27,197"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     404.1,
+     77,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "SAVING / MONTH"
+   },
+   {
+    "kind": "box",
+    "box": [
+     197.5,
+     379.4,
+     178.5,
+     40.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     383.4,
+     64.6,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "₹39.26 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     404.1,
+     66.5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "SAVING / YEAR"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     425.3,
+     178.5,
+     40.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     429.3,
+     64,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "7,480 kg"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     450.1,
+     60.7,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "LPG / MONTH"
+   },
+   {
+    "kind": "box",
+    "box": [
+     197.5,
+     425.3,
+     178.5,
+     40.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     429.3,
+     34,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "213 t"
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     450.1,
+     81,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "CO₂ AVOIDED / YR"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     474.3,
+     362,
+     196.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     474.3,
+     362,
+     196.8
+    ],
+    "label": "Contact\nPerson\nImran · Plant Manager\nMobile\n+91 90000 20207\nEmail\n— add\nOffice\nCherlapally, Telangana\nGSTIN\n— ",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     484.3,
+     338,
+     18.1
+    ],
+    "label": "Contact",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     485.3,
+     47,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Contact"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     483.3,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     506.4,
+     38,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Person"
+   },
+   {
+    "kind": "text",
+    "box": [
+     240,
+     506.4,
+     124,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Imran · Plant Manager"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     529,
+     37,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Mobile"
+   },
+   {
+    "kind": "text",
+    "box": [
+     267,
+     529,
+     97,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "+91 90000 20207"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     551.7,
+     29,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Email"
+   },
+   {
+    "kind": "text",
+    "box": [
+     328,
+     551.7,
+     36,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "— add"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     574.4,
+     34,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Office"
+   },
+   {
+    "kind": "text",
+    "box": [
+     235,
+     574.4,
+     129,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Cherlapally, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     597.1,
+     35,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "GSTIN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     328,
+     597.1,
+     36,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "— add"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     619.7,
+     36,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Owner"
+   },
+   {
+    "kind": "text",
+    "box": [
+     322,
+     619.7,
+     42,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Akshay"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     642.4,
+     68,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Lead source"
+   },
+   {
+    "kind": "text",
+    "box": [
+     259,
+     642.4,
+     105,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Tender / award list"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     679.1,
+     362,
+     196.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     679.1,
+     362,
+     196.8
+    ],
+    "label": "Plant & fuel\nEquipment\nThermic fluid heater\nLocation\nCherlapally, Telangana\nFuel\nLight diesel oil (LDO)\nConsum",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     689.1,
+     338,
+     18.1
+    ],
+    "label": "Plant & fuel",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     690.1,
+     67,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Plant & fuel"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     688.1,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     711.2,
+     59,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Equipment"
+   },
+   {
+    "kind": "text",
+    "box": [
+     250,
+     711.2,
+     114,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Thermic fluid heater"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     733.9,
+     48,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Location"
+   },
+   {
+    "kind": "text",
+    "box": [
+     235,
+     733.9,
+     129,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Cherlapally, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     756.5,
+     24,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Fuel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     247,
+     756.5,
+     117,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Light diesel oil (LDO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     779.2,
+     73,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Consumption"
+   },
+   {
+    "kind": "text",
+    "box": [
+     161,
+     779.2,
+     203,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "18 L/hr · 367 L/day · 11,000 L/month"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     801.9,
+     54,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Operating"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     801.9,
+     153,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "20 hrs/day · 30 days/month"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     824.6,
+     83,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LPG at 0.5 kg/L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     245,
+     824.6,
+     119,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "12 kg/hr · 0.6 cyl/day"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     847.2,
+     53,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving / L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     328,
+     847.2,
+     36,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "26.5%"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     885.9,
+     362,
+     154.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     885.9,
+     362,
+     154.8
+    ],
+    "label": "Comments 0 · everyone on the lead sees these\nNo comments yet\n📎 Attach file\nPost comment",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     895.9,
+     338,
+     18.1
+    ],
+    "label": "Comments 0 · everyone on the lead sees these",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     896.9,
+     68,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Comments"
+   },
+   {
+    "kind": "text",
+    "box": [
+     94,
+     898.9,
+     179,
+     13
+    ],
+    "size": 10.4,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "0 · everyone on the lead sees these"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     895,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     919,
+     97,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "No comments yet"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     942.7,
+     338,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     994.7,
+     166,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     994.7,
+     166,
+     36
+    ],
+    "label": "📎 Attach file",
+    "key": "m-btn outline sm v8x v8cat"
+   },
+   {
+    "kind": "text",
+    "box": [
+     71.5,
+     1005,
+     75,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "📎 Attach file"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     994.7,
+     166,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     994.7,
+     166,
+     36
+    ],
+    "label": "Post comment",
+    "key": "m-btn sm v8x v8cpost"
+   },
+   {
+    "kind": "text",
+    "box": [
+     240,
+     1005,
+     82,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#ffffff",
+    "value": "Post comment"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1050.7,
+     362,
+     100.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1050.7,
+     362,
+     100.8
+    ],
+    "label": "Contact history 0 · calls, WhatsApp, email\nNothing logged yet\n+ Log a call, WhatsApp or email",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1060.7,
+     338,
+     18.1
+    ],
+    "label": "Contact history 0 · calls, WhatsApp, email",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1061.7,
+     95,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Contact history"
+   },
+   {
+    "kind": "text",
+    "box": [
+     121,
+     1063.7,
+     134,
+     13
+    ],
+    "size": 10.4,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "0 · calls, WhatsApp, email"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1059.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1083.8,
+     105,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Nothing logged yet"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1105.5,
+     338,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1105.5,
+     338,
+     36
+    ],
+    "label": "+ Log a call, WhatsApp or email",
+    "key": "m-btn outline sm v8x v8clog"
+   },
+   {
+    "kind": "text",
+    "box": [
+     106,
+     1115.8,
+     178,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "+ Log a call, WhatsApp or email"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 1151.5,
+ "sheetTop": 820,
+ "tab": "Leads"
+}

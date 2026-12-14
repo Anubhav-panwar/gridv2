@@ -1,0 +1,749 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "label": "Back",
+    "key": "p-ib back"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     22.5,
+     24.5,
+     15,
+     15
+    ],
+    "icon": 78
+   },
+   {
+    "kind": "text",
+    "box": [
+     54,
+     22,
+     87.3,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Stock card"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "3",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     357.9,
+     25,
+     8.2,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     54,
+     30,
+     16.5
+    ],
+    "label": "Stock",
+    "key": "v7bc 0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     55,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Stock"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     55,
+     4,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "›",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     58,
+     55,
+     56,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Stock card"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     78.5,
+     362,
+     65
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     78.5,
+     362,
+     65
+    ],
+    "label": "Pressure Gauge 0 - 400 m Bar\nVSSPG-400LP · HSN 90262000 · Gauges & instruments › Pressure gauges · per No.",
+    "key": "p-card v10hd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     88.5,
+     178,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Pressure Gauge 0 - 400 m Bar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     105.5,
+     300,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "VSSPG-400LP · HSN 90262000 · Gauges & instruments ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     119.5,
+     135,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Pressure gauges · per No."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     151.5,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     151.5,
+     177,
+     57
+    ],
+    "label": "8\nLB Nagar · 0 reserved",
+    "key": "v9tile"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     160.5,
+     13,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "8"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     185.5,
+     109,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar · 0 reserved"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     151.5,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     199,
+     151.5,
+     177,
+     57
+    ],
+    "label": "4\nDulapally · 0 reserved",
+    "key": "v9tile"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     160.5,
+     14,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "4"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     185.5,
+     110,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dulapally · 0 reserved"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     216.5,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     216.5,
+     177,
+     57
+    ],
+    "label": "0\nIn transit",
+    "key": "v9tile"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     225.5,
+     13,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     250.5,
+     43,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "In transit"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     216.5,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     199,
+     216.5,
+     177,
+     57
+    ],
+    "label": "6\nReorder level · ₹1,740.00 avg",
+    "key": "v9tile"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     225.5,
+     13,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "6"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     250.5,
+     145,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Reorder level · ₹1,740.00 avg"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     286.5,
+     362,
+     11
+    ],
+    "label": "RECENT MOVEMENTS",
+    "key": "p-lbl v11h v11lbl"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     286.5,
+     113.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "RECENT MOVEMENTS"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     282,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     305.5,
+     362,
+     157
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     305.5,
+     362,
+     157
+    ],
+    "label": "Opening stock · OPN-0001\n— · 01 Nov, 10:00\n+8\nOpening stock · OPN-0002\n— · 01 Nov, 11:30\n+5\nAdjustment · ADJ-0",
+    "key": "p-card"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     305.5,
+     362,
+     47
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     305.5,
+     362,
+     47
+    ],
+    "label": "Opening stock · OPN-0001\n— · 01 Nov, 10:00\n+8",
+    "key": "p-li v101doc"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     314.5,
+     152,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Opening stock · OPN-0001"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     330.5,
+     88,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "— · 01 Nov, 10:00"
+   },
+   {
+    "kind": "text",
+    "box": [
+     349,
+     321.5,
+     16,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "+8"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     360.5,
+     362,
+     47
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     360.5,
+     362,
+     47
+    ],
+    "label": "Opening stock · OPN-0002\n— · 01 Nov, 11:30\n+5",
+    "key": "p-li v101doc"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     369.5,
+     154,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Opening stock · OPN-0002"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     385.5,
+     84,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "— · 01 Nov, 11:30"
+   },
+   {
+    "kind": "text",
+    "box": [
+     350,
+     376.5,
+     15,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "+5"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     415.5,
+     362,
+     47
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     415.5,
+     362,
+     47
+    ],
+    "label": "Adjustment · ADJ-0005\n— · 29 Nov, 10:10\n1",
+    "key": "p-li v101doc"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     424.5,
+     137,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Adjustment · ADJ-0005"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     440.5,
+     87,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "— · 29 Nov, 10:10"
+   },
+   {
+    "kind": "text",
+    "box": [
+     360,
+     431.5,
+     5,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "1"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 462.5,
+ "sheetTop": 820,
+ "tab": "More"
+}

@@ -1,0 +1,438 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     161,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 49
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     35.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49.8,
+     45.6,
+     101,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     67.9,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Overview",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     74.9,
+     50,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Overview"
+   },
+   {
+    "kind": "box",
+    "box": [
+     105,
+     68.9,
+     90,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     105,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Pipeline",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     128,
+     74.9,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Pipeline"
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Field",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     74.9,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Field"
+   },
+   {
+    "kind": "action",
+    "box": [
+     285,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Vendors",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     307.5,
+     74.9,
+     45,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Vendors"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     105.8,
+     362,
+     215.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     113.8,
+     78,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     289,
+     114.8,
+     39,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     296,
+     115.8,
+     25,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Chart"
+   },
+   {
+    "kind": "text",
+    "box": [
+     335,
+     115.8,
+     23,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Table"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     113.8,
+     152,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Customer saving by stage"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     129.8,
+     230.4,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Estimated saving on today's fuel bill, ₹ Cr per year"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     24,
+     148.6,
+     342,
+     160.1
+    ],
+    "icon": 52
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     329.1,
+     362,
+     215.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     337.1,
+     78,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     289,
+     338.1,
+     39,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     296,
+     339.1,
+     25,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Chart"
+   },
+   {
+    "kind": "text",
+    "box": [
+     335,
+     339.1,
+     23,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Table"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     337.1,
+     211,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "LPG volume committed by won leads"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     353.1,
+     139,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cumulative, tonnes per month"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     24,
+     372,
+     342,
+     160.1
+    ],
+    "icon": 53
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 544.5,
+ "sheetTop": 820,
+ "tab": "More"
+}

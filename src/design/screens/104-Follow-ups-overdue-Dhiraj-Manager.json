@@ -1,0 +1,1833 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     19,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     22,
+     50.2,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Leads"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "3",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     357.9,
+     25,
+     8.2,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     56,
+     282,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Follow-ups by date. Tap the bell to remind the owner."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     79.9,
+     36,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     79.9,
+     36,
+     26
+    ],
+    "label": "All",
+    "key": "p-chip lfu all"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     85.9,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "All"
+   },
+   {
+    "kind": "box",
+    "box": [
+     56,
+     79.9,
+     84,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     56,
+     79.9,
+     84,
+     26
+    ],
+    "label": "Overdue · 7",
+    "key": "p-chip on lfu over"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     85.9,
+     62,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Overdue · 7"
+   },
+   {
+    "kind": "box",
+    "box": [
+     146,
+     79.9,
+     54,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     146,
+     79.9,
+     54,
+     26
+    ],
+    "label": "Today",
+    "key": "p-chip lfu today"
+   },
+   {
+    "kind": "text",
+    "box": [
+     157,
+     85.9,
+     32,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     206,
+     79.9,
+     77,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     206,
+     79.9,
+     77,
+     26
+    ],
+    "label": "This week",
+    "key": "p-chip lfu week"
+   },
+   {
+    "kind": "text",
+    "box": [
+     217,
+     85.9,
+     55,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "This week"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     115.5,
+     21.8,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#8a8270",
+    "spacing": 0.2,
+    "value": "Sort"
+   },
+   {
+    "kind": "box",
+    "box": [
+     40.8,
+     109.9,
+     71,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#1b5e3f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#1b5e3f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#1b5e3f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#1b5e3f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#1b5e3f"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     40.8,
+     109.9,
+     71,
+     23.2
+    ],
+    "label": "Follow-up",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     47.8,
+     113.9,
+     54,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Follow-up"
+   },
+   {
+    "kind": "box",
+    "box": [
+     115.8,
+     109.9,
+     61,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#1b5e3f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#1b5e3f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#1b5e3f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#1b5e3f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#1b5e3f"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     115.8,
+     109.9,
+     61,
+     23.2
+    ],
+    "label": "Overdue",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122.8,
+     113.9,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Overdue"
+   },
+   {
+    "kind": "box",
+    "box": [
+     180.8,
+     109.9,
+     68,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#1b5e3f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#1b5e3f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#1b5e3f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#1b5e3f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#1b5e3f"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     180.8,
+     109.9,
+     68,
+     23.2
+    ],
+    "label": "Company",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     187.8,
+     113.9,
+     51,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Company"
+   },
+   {
+    "kind": "box",
+    "box": [
+     252.8,
+     109.9,
+     47,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#1b5e3f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#1b5e3f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#1b5e3f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#1b5e3f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#1b5e3f"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     252.8,
+     109.9,
+     47,
+     23.2
+    ],
+    "label": "Stage",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     259.8,
+     113.9,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Stage"
+   },
+   {
+    "kind": "box",
+    "box": [
+     303.8,
+     109.9,
+     51,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#1b5e3f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#1b5e3f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#1b5e3f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#1b5e3f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#1b5e3f"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     303.8,
+     109.9,
+     51,
+     23.2
+    ],
+    "label": "Owner",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     310.8,
+     113.9,
+     34,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     149.1,
+     362,
+     81.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     149.1,
+     362,
+     81.1
+    ],
+    "label": "1. Dwarka Tiffins\nLakdi-ka-pul · Negotiation · LPG cylinders\nFollow-up 28 Nov · 5 d overdue\n1\nSV",
+    "key": "p-tc olead"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     157.1,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     157.1,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb lremq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     163.6,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     159.1,
+     9,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "1."
+   },
+   {
+    "kind": "text",
+    "box": [
+     36,
+     159.1,
+     89,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Dwarka Tiffins"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     177.3,
+     219,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Lakdi-ka-pul · Negotiation · LPG cylinders"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     204.8,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     203.8,
+     160,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "Follow-up 28 Nov · 5 d overdue"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     319,
+     204.8,
+     11,
+     11
+    ],
+    "icon": 73
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     203.8,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     200.3,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     205.3,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     238.3,
+     362,
+     81.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     238.3,
+     362,
+     81.1
+    ],
+    "label": "2. Hyderabad Forgings\nBalanagar · Contacted · Furnace oil (FO)\nFollow-up 29 Nov · 4 d overdue\n1\nA",
+    "key": "p-tc olead"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     246.3,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     246.3,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb lremq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     252.8,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     248.3,
+     12,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "2."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     248.3,
+     121,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Hyderabad Forgings"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     266.4,
+     210,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Balanagar · Contacted · Furnace oil (FO)"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     293.9,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     292.9,
+     161,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "Follow-up 29 Nov · 4 d overdue"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     319,
+     293.9,
+     11,
+     11
+    ],
+    "icon": 74
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     292.9,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#9a6b12",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     289.4,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#a855f7",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     294.4,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     327.4,
+     362,
+     81.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     327.4,
+     362,
+     81.1
+    ],
+    "label": "3. Cuttack Agro Oils Ltd\nCuttack · Proposal Sent · Furnace oil (FO)\nFollow-up 01 Dec · 2 d overdue\n1\nBN",
+    "key": "p-tc olead"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     335.4,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     335.4,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb lremq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     341.9,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     337.4,
+     12,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "3."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     337.4,
+     126,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Cuttack Agro Oils Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     355.6,
+     218,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cuttack · Proposal Sent · Furnace oil (FO)"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     383,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     382,
+     158,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "Follow-up 01 Dec · 2 d overdue"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     319,
+     383,
+     11,
+     11
+    ],
+    "icon": 73
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     382,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     378.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0e7490",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     383.5,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "BN"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     416.5,
+     362,
+     81.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     416.5,
+     362,
+     81.1
+    ],
+    "label": "4. Bharat Polymers\nJeedimetla · Contacted · HSD / diesel\nFollow-up 01 Dec · 2 d overdue\n1\n1\nRK",
+    "key": "p-tc olead"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     424.5,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     424.5,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb lremq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     431,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     426.5,
+     12,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "4."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     426.5,
+     99,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Bharat Polymers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     444.7,
+     194,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Jeedimetla · Contacted · HSD / diesel"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     472.1,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     471.1,
+     158,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "Follow-up 01 Dec · 2 d overdue"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     293,
+     472.1,
+     11,
+     11
+    ],
+    "icon": 73
+   },
+   {
+    "kind": "text",
+    "box": [
+     307,
+     471.1,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     319,
+     472.1,
+     11,
+     11
+    ],
+    "icon": 74
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     471.1,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#9a6b12",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     467.6,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     472.6,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     505.6,
+     362,
+     81.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     505.6,
+     362,
+     81.1
+    ],
+    "label": "5. KNR Constructions Ltd\nHyderabad · Proposal Sent · Light diesel oil (LDO)\nFollow-up 02 Dec · 1 d overdue\n1\nS",
+    "key": "p-tc olead"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     513.6,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     513.6,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb lremq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     520.1,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     515.6,
+     11,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "5."
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     515.6,
+     133,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "KNR Constructions Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     533.8,
+     259,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hyderabad · Proposal Sent · Light diesel oil (LDO)"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     561.3,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     560.3,
+     158,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "Follow-up 02 Dec · 1 d overdue"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     319,
+     561.3,
+     11,
+     11
+    ],
+    "icon": 73
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     560.3,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     556.8,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     561.8,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     594.8,
+     362,
+     81.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     594.8,
+     362,
+     81.1
+    ],
+    "label": "6. Nellore Aqua Feeds Ltd\nNellore · New · HSD / diesel\nFollow-up 02 Dec · 1 d overdue\n1\nNK",
+    "key": "p-tc olead"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     602.8,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     602.8,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb lremq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     609.3,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     604.8,
+     12,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "6."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     604.8,
+     136,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Nellore Aqua Feeds Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     622.9,
+     142,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Nellore · New · HSD / diesel"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     650.4,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     649.4,
+     158,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "Follow-up 02 Dec · 1 d overdue"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     319,
+     650.4,
+     11,
+     11
+    ],
+    "icon": 73
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     649.4,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     645.9,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#6b5bd6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     348.8,
+     650.9,
+     12.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "NK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     683.9,
+     362,
+     81.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     683.9,
+     362,
+     81.1
+    ],
+    "label": "7. Annapurna Rice Mills\nMedchal · Proposal Sent · Indian coal (G-grade)\nFollow-up 02 Dec · 1 d overdue\nA",
+    "key": "p-tc olead"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     691.9,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     691.9,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb lremq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     698.4,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     693.9,
+     10,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "7."
+   },
+   {
+    "kind": "text",
+    "box": [
+     37,
+     693.9,
+     124,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Annapurna Rice Mills"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     712.1,
+     249,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Medchal · Proposal Sent · Indian coal (G-grade)"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     739.5,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     738.5,
+     158,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "Follow-up 02 Dec · 1 d overdue"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     735,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#c2410c",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     740,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 765,
+ "sheetTop": 820,
+ "tab": "Leads"
+}

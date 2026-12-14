@@ -1,0 +1,5140 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     19,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     22,
+     49.2,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Tasks"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "3",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     357.9,
+     25,
+     8.2,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     58,
+     362,
+     31
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     67,
+     13,
+     13
+    ],
+    "icon": 68
+   },
+   {
+    "kind": "field",
+    "box": [
+     44,
+     65,
+     321,
+     17
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "",
+    "hint": "Search tasks or customers",
+    "type": "text",
+    "checked": false,
+    "options": null
+   },
+   {
+    "kind": "box",
+    "box": [
+     14.0,
+     97,
+     65.98,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14.0,
+     97,
+     65.98,
+     26
+    ],
+    "label": "Filters",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     24.08,
+     104,
+     11.0,
+     12
+    ],
+    "icon": 69
+   },
+   {
+    "kind": "text",
+    "box": [
+     39.66,
+     103,
+     46.9,
+     14
+    ],
+    "size": 10.1,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Filters"
+   },
+   {
+    "kind": "box",
+    "box": [
+     85.48,
+     97,
+     73.32,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     85.48,
+     97,
+     73.32,
+     26
+    ],
+    "label": "Date",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     95.56,
+     104,
+     11.0,
+     12
+    ],
+    "icon": 70
+   },
+   {
+    "kind": "text",
+    "box": [
+     111.14,
+     103,
+     26.8,
+     14
+    ],
+    "size": 10.1,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Date"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     138.64,
+     104.5,
+     10.08,
+     11
+    ],
+    "icon": 71
+   },
+   {
+    "kind": "box",
+    "box": [
+     164.3,
+     97,
+     54.99,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     164.3,
+     97,
+     54.99,
+     26
+    ],
+    "label": "Age",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "text",
+    "box": [
+     174.38,
+     103,
+     22,
+     14
+    ],
+    "size": 10.1,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Age"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     199.12,
+     104.5,
+     10.08,
+     11
+    ],
+    "icon": 71
+   },
+   {
+    "kind": "box",
+    "box": [
+     224.78,
+     97,
+     76.07,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     224.78,
+     97,
+     76.07,
+     26
+    ],
+    "label": "Member",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "text",
+    "box": [
+     234.87,
+     103,
+     45,
+     14
+    ],
+    "size": 10.1,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Member"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     280.69,
+     104.5,
+     10.08,
+     11
+    ],
+    "icon": 71
+   },
+   {
+    "kind": "box",
+    "box": [
+     306.35,
+     97,
+     69.65,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     306.35,
+     97,
+     69.65,
+     26
+    ],
+    "label": "Priority",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316.43,
+     103,
+     53.6,
+     14
+    ],
+    "size": 10.1,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Priority"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     355.84,
+     104.5,
+     10.08,
+     11
+    ],
+    "icon": 71
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     131,
+     43,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Showing"
+   },
+   {
+    "kind": "text",
+    "box": [
+     63,
+     131,
+     14,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "55"
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     131,
+     55,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "of 55 tasks"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     152,
+     362,
+     41
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     17,
+     155,
+     89,
+     35
+    ],
+    "label": "To-Do\n23",
+    "key": "fcol todo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     46,
+     160,
+     31,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "To-Do"
+   },
+   {
+    "kind": "text",
+    "box": [
+     55.5,
+     173.1,
+     12,
+     11
+    ],
+    "size": 9.5,
+    "weight": 500,
+    "ink": "#555555",
+    "value": "23",
+    "opacity": 0.8
+   },
+   {
+    "kind": "box",
+    "box": [
+     106,
+     155,
+     89,
+     35
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     106,
+     155,
+     89,
+     35
+    ],
+    "label": "This Week\n24",
+    "key": "on fcol week"
+   },
+   {
+    "kind": "text",
+    "box": [
+     124,
+     160,
+     53,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "This Week"
+   },
+   {
+    "kind": "text",
+    "box": [
+     144.5,
+     173.1,
+     12,
+     11
+    ],
+    "size": 9.5,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "24",
+    "opacity": 0.8
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     155,
+     89,
+     35
+    ],
+    "label": "In Progress\n3",
+    "key": "fcol prog"
+   },
+   {
+    "kind": "text",
+    "box": [
+     210.5,
+     160,
+     58,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "In Progress"
+   },
+   {
+    "kind": "text",
+    "box": [
+     236.5,
+     173.1,
+     6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 500,
+    "ink": "#555555",
+    "value": "3",
+    "opacity": 0.8
+   },
+   {
+    "kind": "action",
+    "box": [
+     284,
+     155,
+     89,
+     35
+    ],
+    "label": "Done\n5",
+    "key": "fcol done"
+   },
+   {
+    "kind": "text",
+    "box": [
+     315.5,
+     160,
+     26,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Done"
+   },
+   {
+    "kind": "text",
+    "box": [
+     325.5,
+     173.1,
+     6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 500,
+    "ink": "#555555",
+    "value": "5",
+    "opacity": 0.8
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     201,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     201,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Kakatiya Foods\nHigh\n0 d old\n03 Dec\nRK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     209,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     209,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     215.5,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     211,
+     152,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Kakatiya Foods"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     234.2,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     236.2,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     234.2,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     236.2,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "0 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     260.7,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     259.7,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "03 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     256.2,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     261.2,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     294.2,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     294.2,
+     362,
+     85.2
+    ],
+    "label": "Follow up · SLMI Infra Projects Pvt Ltd\nHigh\n3 d old\n03 Dec\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     302.2,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     302.2,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     308.7,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     304.2,
+     217,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · SLMI Infra Projects Pvt Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     327.4,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     329.4,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     327.4,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     329.4,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "3 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     353.9,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     352.9,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "03 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     349.4,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     354.4,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     387.4,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     387.4,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Paradip Agro Chemicals Pvt Ltd\nMedium\n3 d old\n03 Dec\nBN",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     395.4,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     395.4,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     401.9,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     397.4,
+     247,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Paradip Agro Chemicals Pvt Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     420.6,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     422.6,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     420.6,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     422.6,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "3 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     447.1,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     446.1,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "03 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     442.6,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0e7490",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     447.6,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "BN"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     480.6,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     480.6,
+     362,
+     85.2
+    ],
+    "label": "Maryadha Ramana – cylinder bank sizing\nMedium\n70 d old\n04 Dec\nNK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     488.6,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     488.6,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     495.1,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     490.6,
+     235,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Maryadha Ramana – cylinder bank sizing"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     513.8,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     515.8,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     513.8,
+     49,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f8e4dd",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     515.8,
+     35,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#b5472b",
+    "value": "70 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     540.3,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     539.3,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "04 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     535.8,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#6b5bd6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     348.8,
+     540.8,
+     12.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "NK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     573.8,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     573.8,
+     362,
+     85.2
+    ],
+    "label": "Follow up · K2 Infragen Ltd\nHigh\n1 d old\n04 Dec\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     581.8,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     581.8,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     588.3,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     583.8,
+     152,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · K2 Infragen Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     606.9,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     608.9,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     606.9,
+     42,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     608.9,
+     28,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     633.4,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     632.4,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "04 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     628.9,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     633.9,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     666.9,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     666.9,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Deccan Pharma canteen\nMedium\n2 d old\n04 Dec\nRK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     674.9,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     674.9,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     681.4,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     676.9,
+     205,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Deccan Pharma canteen"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     700.1,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     702.1,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     700.1,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     702.1,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "2 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     726.6,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     725.6,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "04 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     722.1,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     727.1,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     760.1,
+     362,
+     101.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     760.1,
+     362,
+     101.4
+    ],
+    "label": "Sunrise Hospitals – central kitchen – close the rate contract\nHigh\n2 d old\n04 Dec\nA",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     768.1,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     768.1,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     774.6,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     770.1,
+     288,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Sunrise Hospitals – central kitchen – close the rate"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     786.3,
+     48,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "contract"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     809.5,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     811.5,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     809.5,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     811.5,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "2 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     836,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     835,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "04 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     831.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#a855f7",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     836.5,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     869.5,
+     362,
+     101.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     869.5,
+     362,
+     101.4
+    ],
+    "label": "Medchal Pharma Labs Pvt Ltd – follow up on the TEaaS proposal\nHigh\n6 d old\n04 Dec\nA",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     877.5,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     877.5,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     884,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     879.5,
+     313,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Medchal Pharma Labs Pvt Ltd – follow up on the TEaaS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     895.7,
+     50,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "proposal"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     918.9,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     920.9,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     918.9,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     920.9,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "6 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     945.4,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     944.4,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "04 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     940.9,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#a855f7",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     945.9,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     978.9,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     978.9,
+     362,
+     85.2
+    ],
+    "label": "Prepare LPG conversion proposal – Deccan Alloys\nHigh\n0 d old\n05 Dec\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     986.9,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     986.9,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     993.4,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     988.9,
+     288,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Prepare LPG conversion proposal – Deccan Alloys"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1012.1,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1014.1,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     1012.1,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     1014.1,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "0 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1038.6,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1037.6,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "05 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1034.1,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1039.1,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1072.1,
+     362,
+     101.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1072.1,
+     362,
+     101.4
+    ],
+    "label": "Assign an owner · Raghava Constructions (India) Pvt Ltd\nLow\n0 d old\n05 Dec\nD",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1080.1,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1080.1,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1086.6,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1082.1,
+     302,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Assign an owner · Raghava Constructions (India) Pvt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1098.3,
+     18,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1121.4,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1123.4,
+     19,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#55605a",
+    "value": "Low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     74,
+     1121.4,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     1123.4,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "0 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1147.9,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1146.9,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "05 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1143.4,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     1148.4,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1181.4,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1181.4,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Hotel Minerva Grand\nMedium\n1 d old\n05 Dec\nA",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1189.4,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1189.4,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1195.9,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1191.4,
+     182,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Hotel Minerva Grand"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1214.6,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1216.6,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1214.6,
+     42,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1216.6,
+     28,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1241.1,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1240.1,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "05 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1236.6,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#a855f7",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     1241.6,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1274.6,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1274.6,
+     362,
+     85.2
+    ],
+    "label": "Follow up · City Care Clinic\nMedium\n0 d old\n05 Dec\nRK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1282.6,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1282.6,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1289.1,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1284.6,
+     153,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · City Care Clinic"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1307.8,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1309.8,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1307.8,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1309.8,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "0 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1334.3,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1333.3,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "05 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1329.8,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1334.8,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1367.8,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1367.8,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Jharsuguda Alu Products Pvt Ltd\nHigh\n5 d old\n05 Dec\nBN",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1375.8,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1375.8,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1382.3,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1377.8,
+     253,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Jharsuguda Alu Products Pvt Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1401,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1403,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     1401,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     1403,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "5 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1427.5,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1426.5,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "05 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1423,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0e7490",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1428,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "BN"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1461,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1461,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Peenya Forge Works\nHigh\n0 d old\n05 Dec\nRT",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1469,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1469,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1475.5,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1471,
+     184,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Peenya Forge Works"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1494.2,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1496.2,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     1494.2,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     1496.2,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "0 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1520.7,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1519.7,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "05 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1516.2,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#b45309",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.8,
+     1521.2,
+     10.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RT"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1554.2,
+     362,
+     101.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1554.2,
+     362,
+     101.4
+    ],
+    "label": "Annapurna Caterers – send the revised price for 47.5 kg\nMedium\n5 d old\n05 Dec\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1562.2,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1562.2,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1568.7,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1564.2,
+     304,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Annapurna Caterers – send the revised price for 47.5"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1580.4,
+     15,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "kg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1603.6,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1605.6,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1603.6,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1605.6,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "5 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1630.1,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1629.1,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "05 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1625.6,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1630.6,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1663.6,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1663.6,
+     362,
+     85.2
+    ],
+    "label": "Nizam Biscuits Pvt Ltd – agree the ₹/1000 kcal tariff\nHigh\n1 d old\n05 Dec\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1671.6,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1671.6,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1678.1,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1673.6,
+     298.9,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Nizam Biscuits Pvt Ltd – agree the ₹/1000 kcal tariff"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1696.8,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1698.8,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     1696.8,
+     42,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     1698.8,
+     28,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1723.3,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1722.3,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "05 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1718.8,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1723.8,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1756.8,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1756.8,
+     362,
+     85.2
+    ],
+    "label": "Hotel Minerva – 47.5 kg cylinder trial follow-up\nMedium\n15 d old\n06 Dec\nA",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1764.8,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1764.8,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1771.3,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1766.8,
+     267,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Hotel Minerva – 47.5 kg cylinder trial follow-up"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1789.9,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1791.9,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1789.9,
+     48,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1791.9,
+     34,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "15 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1816.4,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1815.4,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "06 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1811.9,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#a855f7",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     1816.9,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1849.9,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1849.9,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Sri Venkateswara Industries\nMedium\n0 d old\n06 Dec\nA",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1857.9,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1857.9,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1864.4,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1859.9,
+     226,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Sri Venkateswara Industries"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1883.1,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1885.1,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1883.1,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1885.1,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "0 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1909.6,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1908.6,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "06 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1905.1,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#c2410c",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     1910.1,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1943.1,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1943.1,
+     362,
+     85.2
+    ],
+    "label": "Assign an owner · Vintage Coffee and Beverages Ltd\nLow\n0 d old\n06 Dec\nD",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1951.1,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1951.1,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1957.6,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1953.1,
+     306,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Assign an owner · Vintage Coffee and Beverages Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1976.3,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1978.3,
+     19,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#55605a",
+    "value": "Low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     74,
+     1976.3,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     1978.3,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "0 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2002.8,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2001.8,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "06 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1998.3,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     2003.3,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2036.3,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2036.3,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Vizag Hot Mix Infra Pvt Ltd\nHigh\n0 d old\n06 Dec\nNK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     2044.3,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2044.3,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     2050.8,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2046.3,
+     218,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Vizag Hot Mix Infra Pvt Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2069.5,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     2071.5,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     2069.5,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     2071.5,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "0 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2096,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2095,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "06 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     2091.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#6b5bd6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     348.8,
+     2096.5,
+     12.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "NK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2129.5,
+     362,
+     101.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2129.5,
+     362,
+     101.4
+    ],
+    "label": "Sri Lakshmi Dairy Products Pvt Ltd – share the site-survey report\nHigh\n3 d old\n06 Dec\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     2137.5,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2137.5,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     2144,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2139.5,
+     296,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Sri Lakshmi Dairy Products Pvt Ltd – share the site-"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2155.7,
+     78,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "survey report"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2178.9,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     2180.9,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     2178.9,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     2180.9,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "3 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2205.4,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2204.4,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "06 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     2200.9,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     2205.9,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2238.9,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2238.9,
+     362,
+     85.2
+    ],
+    "label": "Krishna Galvanisers – first call with the plant manager\nMedium\n1 d old\n07 Dec\nBN",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     2246.9,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2246.9,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     2253.4,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2248.9,
+     309,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Krishna Galvanisers – first call with the plant manager"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2272.1,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     2274.1,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     2272.1,
+     42,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     2274.1,
+     28,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2298.6,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2297.6,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "07 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     2294.1,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0e7490",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     2299.1,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "BN"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2332.1,
+     362,
+     101.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2332.1,
+     362,
+     101.4
+    ],
+    "label": "Mahaveer Textile Processors – send TEaaS tariff options\nMedium\n2 d old\n08 Dec\nAP",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     2340.1,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2340.1,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     2346.6,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2342.1,
+     281,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Mahaveer Textile Processors – send TEaaS tariff"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2358.3,
+     42,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "options"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2381.4,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     2383.4,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     2381.4,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     2383.4,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "2 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2407.9,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2406.9,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "08 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     2403.4,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#9d174d",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     2408.4,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "AP"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2441.4,
+     362,
+     101.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2441.4,
+     362,
+     101.4
+    ],
+    "label": "Hyderabad Food Court Co. – site visit at the Hitec City food court\nMedium\n1 d old\n09 Dec\nNK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     2449.4,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2449.4,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     2455.9,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2451.4,
+     306,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Hyderabad Food Court Co. – site visit at the Hitec City"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2467.6,
+     59,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "food court"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2490.8,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     2492.8,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     2490.8,
+     42,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     2492.8,
+     28,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2517.3,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2516.3,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "09 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     2512.8,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#6b5bd6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     348.8,
+     2517.8,
+     12.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "NK"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 2542.8,
+ "sheetTop": 820,
+ "tab": "Tasks"
+}

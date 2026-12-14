@@ -1,0 +1,2502 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "label": "Back",
+    "key": "p-ib back"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     22.5,
+     24.5,
+     15,
+     15
+    ],
+    "icon": 78
+   },
+   {
+    "kind": "text",
+    "box": [
+     54,
+     22,
+     39.3,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Task"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "3",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     357.9,
+     25,
+     8.2,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     54,
+     30,
+     16.5
+    ],
+    "label": "Tasks",
+    "key": "v7bc 0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     55,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Tasks"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     55,
+     4,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "›",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     58,
+     55,
+     24,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Task"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     77.5,
+     311.4,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "Annapurna Rice Mills – burner trial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     99.3,
+     55.9,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "report"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     128.2,
+     60,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     129.2,
+     48,
+     13
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "TSK-1851"
+   },
+   {
+    "kind": "box",
+    "box": [
+     79,
+     128.2,
+     57,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f8e4dd",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     97,
+     130.2,
+     32,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#b5472b",
+    "value": "Urgent"
+   },
+   {
+    "kind": "box",
+    "box": [
+     141,
+     128.2,
+     50,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     148,
+     130.2,
+     36,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "23 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     196,
+     130.2,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     129.2,
+     105,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "Due 02 Dec · 1 d late"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     151.2,
+     362,
+     33
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     151.2,
+     362,
+     33
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "In Progress",
+    "hint": null,
+    "type": "select-one",
+    "checked": null,
+    "options": [
+     "To-Do",
+     "This Week",
+     "In Progress",
+     "Done"
+    ]
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     192.2,
+     152,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     192.2,
+     152,
+     39
+    ],
+    "label": "Edit",
+    "key": "p-btn sec v7tedit"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     70.5,
+     205.2,
+     13,
+     13
+    ],
+    "icon": 79
+   },
+   {
+    "kind": "text",
+    "box": [
+     88.5,
+     204.2,
+     21,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Edit"
+   },
+   {
+    "kind": "box",
+    "box": [
+     174,
+     192.2,
+     44,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     174,
+     192.2,
+     44,
+     39
+    ],
+    "label": "Move task to Trash",
+    "key": "p-btn sec v7tdel"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     189.5,
+     205.2,
+     13,
+     13
+    ],
+    "icon": 80
+   },
+   {
+    "kind": "box",
+    "box": [
+     226,
+     192.2,
+     150,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     226,
+     192.2,
+     150,
+     39
+    ],
+    "label": "Remind",
+    "key": "p-btn remopen"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     270.5,
+     205.2,
+     13,
+     13
+    ],
+    "icon": 81
+   },
+   {
+    "kind": "text",
+    "box": [
+     288.5,
+     204.2,
+     43,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Remind"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     239.2,
+     362,
+     108
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     239.2,
+     362,
+     108
+    ],
+    "label": "Assigned to\nAnil\nCreated by\nDhiraj · 10 Nov\nCustomer\nAnnapurna Rice Mills\nDescription\nFlame photos, fuel readi",
+    "key": "p-card"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     249.2,
+     65,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Assigned to"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     249.2,
+     21,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Anil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     269.2,
+     59,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Created by"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     269.2,
+     79,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Dhiraj · 10 Nov"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     289.2,
+     53,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Customer"
+   },
+   {
+    "kind": "action",
+    "box": [
+     122,
+     289.2,
+     119,
+     14
+    ],
+    "label": "Annapurna Rice Mills",
+    "key": "olead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     289.2,
+     119,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Annapurna Rice Mills"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     309.2,
+     63,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Description"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     309.2,
+     205,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Flame photos, fuel readings and dryer"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     323.2,
+     90,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "temperature log."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     355.2,
+     362,
+     112
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     355.2,
+     362,
+     112
+    ],
+    "label": "REMINDERS SENT\nDhiraj → Anil\n02 Dec, 06:30 pm · App · Sent\n“Anil, the Annapurna trial report was due today. Pl",
+    "key": "p-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     365.2,
+     338,
+     11
+    ],
+    "label": "REMINDERS SENT",
+    "key": "v11h"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     26,
+     365.2,
+     11,
+     11
+    ],
+    "icon": 82
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     365.2,
+     92.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "REMINDERS SENT"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     360.7,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     390.2,
+     22,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     31,
+     395.2,
+     12,
+     12
+    ],
+    "icon": 74
+   },
+   {
+    "kind": "text",
+    "box": [
+     55,
+     390.2,
+     31,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Dhiraj"
+   },
+   {
+    "kind": "text",
+    "box": [
+     86,
+     390.2,
+     38,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "→ Anil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     55,
+     406.2,
+     103,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "02 Dec, 06:30 pm ·"
+   },
+   {
+    "kind": "box",
+    "box": [
+     158,
+     407.2,
+     29,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#e4eee9",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     163,
+     408.2,
+     19,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "App"
+   },
+   {
+    "kind": "text",
+    "box": [
+     187,
+     406.2,
+     33,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· Sent"
+   },
+   {
+    "kind": "text",
+    "box": [
+     55,
+     422.2,
+     284,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#444444",
+    "value": "“Anil, the Annapurna trial report was due today. Please"
+   },
+   {
+    "kind": "text",
+    "box": [
+     55,
+     436.2,
+     154,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#444444",
+    "value": "share it first thing tomorrow.”"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     475.2,
+     362,
+     654
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     475.2,
+     362,
+     654
+    ],
+    "label": "COMMENTS 3\nAll\nComments\nUpdates\nA\nAnil\nMEMBER\n01 Dec, 05:20 pm\nTrial done on dryer 2. Flame is stable at 180 °",
+    "key": "p-card    cmts"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     491.2,
+     65,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "COMMENTS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     95,
+     491.2,
+     18,
+     11
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 5.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     491.2,
+     6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#555555",
+    "value": "3"
+   },
+   {
+    "kind": "box",
+    "box": [
+     218,
+     485.2,
+     146,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     218,
+     485.2,
+     146,
+     23
+    ],
+    "label": "All\nComments\nUpdates",
+    "key": "seg sm   filtwrap"
+   },
+   {
+    "kind": "box",
+    "box": [
+     221,
+     488.2,
+     23,
+     17
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     221,
+     488.2,
+     23,
+     17
+    ],
+    "label": "All",
+    "key": "on   filt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     491.2,
+     11,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "All"
+   },
+   {
+    "kind": "action",
+    "box": [
+     246,
+     488.2,
+     63,
+     17
+    ],
+    "label": "Comments",
+    "key": "filt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     252,
+     491.2,
+     51,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Comments"
+   },
+   {
+    "kind": "action",
+    "box": [
+     311,
+     488.2,
+     50,
+     17
+    ],
+    "label": "Updates",
+    "key": "filt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     317,
+     491.2,
+     38,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Updates"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     512.2,
+     338,
+     156
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     522.2,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#c2410c",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     522.2,
+     26,
+     26
+    ],
+    "label": "Anil",
+    "key": "avt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     35.4,
+     529.2,
+     7.2,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     522.2,
+     22,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Anil"
+   },
+   {
+    "kind": "box",
+    "box": [
+     87,
+     523.7,
+     46.3,
+     11
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 5.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     92,
+     524.7,
+     36.3,
+     9
+    ],
+    "size": 7.5,
+    "weight": 800,
+    "ink": "#55605a",
+    "spacing": 0.4,
+    "value": "MEMBER"
+   },
+   {
+    "kind": "text",
+    "box": [
+     138.3,
+     522.2,
+     91,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "01 Dec, 05:20 pm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     540.2,
+     299,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Trial done on dryer 2. Flame is stable at 180 °C; dryer"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     558.2,
+     295,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "reached temperature 12 minutes faster than on coal."
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     583.2,
+     133,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#fbfaf6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     68,
+     588.2,
+     27,
+     14
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     73,
+     590.2,
+     17,
+     10
+    ],
+    "size": 8.5,
+    "weight": 800,
+    "ink": "#ffffff",
+    "spacing": 0.3,
+    "value": "IMG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     102,
+     588.7,
+     83,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "dryer2_flame.jpg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     583.2,
+     142,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#fbfaf6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     207,
+     588.2,
+     28,
+     14
+    ],
+    "style": {
+     "backgroundColor": "#2e7d4f",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     212,
+     590.2,
+     18,
+     10
+    ],
+    "size": 8.5,
+    "weight": 800,
+    "ink": "#ffffff",
+    "spacing": 0.3,
+    "value": "XLS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     242.1,
+     588.7,
+     91,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "fuel_readings.xlsx"
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     615.7,
+     43,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd8cb",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd8cb",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd8cb",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd8cb",
+     "borderRadius": 10.5
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     615.7,
+     43,
+     21
+    ],
+    "label": "Dhiraj, Priya",
+    "key": "rc mine   react"
+   },
+   {
+    "kind": "text",
+    "box": [
+     69,
+     618.7,
+     25,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "🎉 2"
+   },
+   {
+    "kind": "box",
+    "box": [
+     108,
+     615.2,
+     31,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     108,
+     615.2,
+     31,
+     22
+    ],
+    "label": "Add reaction",
+    "key": "rc add   pal"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     117,
+     618.2,
+     13,
+     13
+    ],
+    "icon": 84
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     644.2,
+     45,
+     13
+    ],
+    "label": "Reply",
+    "key": "reply"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     60,
+     644.7,
+     12,
+     12
+    ],
+    "icon": 85
+   },
+   {
+    "kind": "text",
+    "box": [
+     76,
+     644.2,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Reply"
+   },
+   {
+    "kind": "action",
+    "box": [
+     116,
+     644.2,
+     32,
+     13
+    ],
+    "label": "Pin",
+    "key": "pin"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     116,
+     644.7,
+     12,
+     12
+    ],
+    "icon": 86
+   },
+   {
+    "kind": "text",
+    "box": [
+     132,
+     644.2,
+     16,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Pin"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     668.2,
+     338,
+     124
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     678.2,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     678.2,
+     26,
+     26
+    ],
+    "label": "Dhiraj",
+    "key": "avt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     35.4,
+     685.2,
+     7.2,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     678.2,
+     33,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Dhiraj"
+   },
+   {
+    "kind": "box",
+    "box": [
+     98,
+     679.7,
+     53.6,
+     11
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 5.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     680.7,
+     43.6,
+     9
+    ],
+    "size": 7.5,
+    "weight": 800,
+    "ink": "#2a5d8f",
+    "spacing": 0.4,
+    "value": "MANAGER"
+   },
+   {
+    "kind": "text",
+    "box": [
+     156.6,
+     678.2,
+     91,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "01 Dec, 06:02 pm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     696.2,
+     295,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Good. Send the report by tomorrow so we can quote"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     714.2,
+     154,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "before their board meeting."
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     739.2,
+     31,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     739.2,
+     31,
+     22
+    ],
+    "label": "Add reaction",
+    "key": "rc add   pal"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     69,
+     742.2,
+     13,
+     13
+    ],
+    "icon": 84
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     768.2,
+     45,
+     13
+    ],
+    "label": "Reply",
+    "key": "reply"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     60,
+     768.7,
+     12,
+     12
+    ],
+    "icon": 85
+   },
+   {
+    "kind": "text",
+    "box": [
+     76,
+     768.2,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Reply"
+   },
+   {
+    "kind": "action",
+    "box": [
+     116,
+     768.2,
+     32,
+     13
+    ],
+    "label": "Pin",
+    "key": "pin"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     116,
+     768.7,
+     12,
+     12
+    ],
+    "icon": 86
+   },
+   {
+    "kind": "text",
+    "box": [
+     132,
+     768.2,
+     16,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Pin"
+   },
+   {
+    "kind": "action",
+    "box": [
+     159,
+     768.2,
+     36,
+     13
+    ],
+    "label": "Edit",
+    "key": "edit"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     159,
+     768.7,
+     12,
+     12
+    ],
+    "icon": 88
+   },
+   {
+    "kind": "text",
+    "box": [
+     175,
+     768.2,
+     20,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Edit"
+   },
+   {
+    "kind": "action",
+    "box": [
+     206,
+     768.2,
+     49,
+     13
+    ],
+    "label": "Delete",
+    "key": "del"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     206,
+     768.7,
+     12,
+     12
+    ],
+    "icon": 89
+   },
+   {
+    "kind": "text",
+    "box": [
+     222,
+     768.2,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Delete"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     792.2,
+     338,
+     159
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     802.2,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     802.2,
+     26,
+     26
+    ],
+    "label": "Dhiraj",
+    "key": "avt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     35.4,
+     809.2,
+     7.2,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     802.2,
+     304,
+     138
+    ],
+    "style": {
+     "backgroundColor": "#fffaeb",
+     "borderTopWidth": 1,
+     "borderTopColor": "#e8d6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#e8d6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#e8d6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#e8d6a6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     810.2,
+     33,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Dhiraj"
+   },
+   {
+    "kind": "box",
+    "box": [
+     108,
+     811.7,
+     53.6,
+     11
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 5.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     113,
+     812.7,
+     43.6,
+     9
+    ],
+    "size": 7.5,
+    "weight": 800,
+    "ink": "#2a5d8f",
+    "spacing": 0.4,
+    "value": "MANAGER"
+   },
+   {
+    "kind": "box",
+    "box": [
+     166.6,
+     810.2,
+     95.2,
+     14
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     172.6,
+     812.2,
+     10,
+     10
+    ],
+    "icon": 90
+   },
+   {
+    "kind": "text",
+    "box": [
+     186.6,
+     812.2,
+     69.2,
+     10
+    ],
+    "size": 8,
+    "weight": 800,
+    "ink": "#7a5f14",
+    "spacing": 0.4,
+    "value": "INTERNAL NOTE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     829.2,
+     91,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "01 Dec, 06:05 pm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     847.2,
+     250,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Owner is very price-sensitive. Don't commit"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     865.2,
+     223,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "installation dates until the advance is in."
+   },
+   {
+    "kind": "box",
+    "box": [
+     70,
+     890.2,
+     31,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     70,
+     890.2,
+     31,
+     22
+    ],
+    "label": "Add reaction",
+    "key": "rc add   pal"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     79,
+     893.2,
+     13,
+     13
+    ],
+    "icon": 84
+   },
+   {
+    "kind": "action",
+    "box": [
+     70,
+     919.2,
+     45,
+     13
+    ],
+    "label": "Reply",
+    "key": "reply"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     70,
+     919.7,
+     12,
+     12
+    ],
+    "icon": 85
+   },
+   {
+    "kind": "text",
+    "box": [
+     86,
+     919.2,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Reply"
+   },
+   {
+    "kind": "action",
+    "box": [
+     126,
+     919.2,
+     32,
+     13
+    ],
+    "label": "Pin",
+    "key": "pin"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     126,
+     919.7,
+     12,
+     12
+    ],
+    "icon": 86
+   },
+   {
+    "kind": "text",
+    "box": [
+     142,
+     919.2,
+     16,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Pin"
+   },
+   {
+    "kind": "action",
+    "box": [
+     169,
+     919.2,
+     36,
+     13
+    ],
+    "label": "Edit",
+    "key": "edit"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     169,
+     919.7,
+     12,
+     12
+    ],
+    "icon": 88
+   },
+   {
+    "kind": "text",
+    "box": [
+     185,
+     919.2,
+     20,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Edit"
+   },
+   {
+    "kind": "action",
+    "box": [
+     216,
+     919.2,
+     49,
+     13
+    ],
+    "label": "Delete",
+    "key": "del"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     216,
+     919.7,
+     12,
+     12
+    ],
+    "icon": 89
+   },
+   {
+    "kind": "text",
+    "box": [
+     232,
+     919.2,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Delete"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     951.2,
+     338,
+     45
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     30,
+     961.2,
+     24,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     36,
+     967.2,
+     12,
+     12
+    ],
+    "icon": 82
+   },
+   {
+    "kind": "text",
+    "box": [
+     63,
+     966.7,
+     30,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#444444",
+    "value": "Dhiraj"
+   },
+   {
+    "kind": "text",
+    "box": [
+     93,
+     966.7,
+     241,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "sent a reminder to Anil · App · 02 Dec, 06:30 pm"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     26,
+     1004.2,
+     12,
+     12
+    ],
+    "icon": 91
+   },
+   {
+    "kind": "text",
+    "box": [
+     44,
+     1004.2,
+     235,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Seen by Rajender Reddy, Naveen Kumar S, Priya"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1030.2,
+     338,
+     89
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     27,
+     1031.2,
+     336,
+     48
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#000000",
+    "value": "",
+    "hint": "Write a comment… type @ to mention someone",
+    "type": "textarea",
+    "checked": null,
+    "options": null
+   },
+   {
+    "kind": "box",
+    "box": [
+     27,
+     1079.2,
+     336,
+     39
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     33,
+     1086.2,
+     27,
+     26
+    ],
+    "label": "Mention someone",
+    "key": "i   tb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1091.2,
+     13,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#555555",
+    "value": "@"
+   },
+   {
+    "kind": "action",
+    "box": [
+     62,
+     1086.2,
+     27,
+     26
+    ],
+    "label": "Attach file or photo",
+    "key": "i   attach"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     68,
+     1091.7,
+     15,
+     15
+    ],
+    "icon": 92
+   },
+   {
+    "kind": "action",
+    "box": [
+     91,
+     1086.2,
+     27,
+     26
+    ],
+    "label": "Emoji",
+    "key": "i   cpal"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     97,
+     1091.7,
+     15,
+     15
+    ],
+    "icon": 93
+   },
+   {
+    "kind": "action",
+    "box": [
+     120,
+     1086.2,
+     27,
+     26
+    ],
+    "label": "Voice note",
+    "key": "i   voice"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     126,
+     1091.7,
+     15,
+     15
+    ],
+    "icon": 94
+   },
+   {
+    "kind": "action",
+    "box": [
+     176,
+     1089.7,
+     104,
+     19
+    ],
+    "label": "Only managers and admins can see internal notes",
+    "key": "intt"
+   },
+   {
+    "kind": "field",
+    "box": [
+     180,
+     1092.7,
+     13,
+     13
+    ],
+    "size": 13.3,
+    "weight": 400,
+    "ink": "#000000",
+    "value": "on",
+    "hint": "",
+    "type": "checkbox",
+    "checked": false,
+    "options": null
+   },
+   {
+    "kind": "svg",
+    "box": [
+     201,
+     1093.7,
+     11,
+     11
+    ],
+    "icon": 90
+   },
+   {
+    "kind": "text",
+    "box": [
+     217,
+     1093.2,
+     63,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#7a5f14",
+    "value": "Internal note"
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     1085.2,
+     69,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     288,
+     1085.2,
+     69,
+     28
+    ],
+    "label": "Send",
+    "key": "btn pri sm   send"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299,
+     1092.2,
+     28,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Send"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     334,
+     1093.2,
+     12,
+     12
+    ],
+    "icon": 95
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 1129.2,
+ "sheetTop": 820,
+ "tab": "Tasks"
+}

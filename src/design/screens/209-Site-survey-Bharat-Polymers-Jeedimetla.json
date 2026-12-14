@@ -1,0 +1,1511 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "label": "Back",
+    "key": "p-ib back"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     22.5,
+     24.5,
+     15,
+     15
+    ],
+    "icon": 78
+   },
+   {
+    "kind": "text",
+    "box": [
+     54,
+     22,
+     39.3,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Task"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "3",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     357.9,
+     25,
+     8.2,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     54,
+     30,
+     16.5
+    ],
+    "label": "Tasks",
+    "key": "v7bc 0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     55,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Tasks"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     55,
+     4,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "›",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     58,
+     55,
+     24,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Task"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     77.5,
+     279.3,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "Site survey – Bharat Polymers,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     99.3,
+     100.1,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "Jeedimetla"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     128.2,
+     60,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     129.2,
+     48,
+     13
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "TSK-1866"
+   },
+   {
+    "kind": "box",
+    "box": [
+     79,
+     128.2,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     97,
+     130.2,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     131,
+     128.2,
+     48,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     138,
+     130.2,
+     34,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "13 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     184,
+     130.2,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     199,
+     129.2,
+     60,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Due 03 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     151.2,
+     362,
+     33
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     151.2,
+     362,
+     33
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "To-Do",
+    "hint": null,
+    "type": "select-one",
+    "checked": null,
+    "options": [
+     "To-Do",
+     "This Week",
+     "In Progress",
+     "Done"
+    ]
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     192.2,
+     152,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     192.2,
+     152,
+     39
+    ],
+    "label": "Edit",
+    "key": "p-btn sec v7tedit"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     70.5,
+     205.2,
+     13,
+     13
+    ],
+    "icon": 79
+   },
+   {
+    "kind": "text",
+    "box": [
+     88.5,
+     204.2,
+     21,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Edit"
+   },
+   {
+    "kind": "box",
+    "box": [
+     174,
+     192.2,
+     44,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     174,
+     192.2,
+     44,
+     39
+    ],
+    "label": "Move task to Trash",
+    "key": "p-btn sec v7tdel"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     189.5,
+     205.2,
+     13,
+     13
+    ],
+    "icon": 80
+   },
+   {
+    "kind": "box",
+    "box": [
+     226,
+     192.2,
+     150,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     226,
+     192.2,
+     150,
+     39
+    ],
+    "label": "Remind",
+    "key": "p-btn remopen"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     270.5,
+     205.2,
+     13,
+     13
+    ],
+    "icon": 81
+   },
+   {
+    "kind": "text",
+    "box": [
+     288.5,
+     204.2,
+     43,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Remind"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     239.2,
+     362,
+     108
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     239.2,
+     362,
+     108
+    ],
+    "label": "Assigned to\nRavi Kumar\nCreated by\nPriya · 20 Nov\nCustomer\nBharat Polymers\nDescription\nMeasure the boiler house",
+    "key": "p-card"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     249.2,
+     65,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Assigned to"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     249.2,
+     63,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     269.2,
+     59,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Created by"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     269.2,
+     77,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Priya · 20 Nov"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     289.2,
+     53,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Customer"
+   },
+   {
+    "kind": "action",
+    "box": [
+     122,
+     289.2,
+     93,
+     14
+    ],
+    "label": "Bharat Polymers",
+    "key": "olead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     289.2,
+     93,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Bharat Polymers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     309.2,
+     63,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Description"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     309.2,
+     212,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Measure the boiler house and mark the"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     323.2,
+     81,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "bullet location."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     355.2,
+     362,
+     55.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     355.2,
+     362,
+     55.3
+    ],
+    "label": "REMINDERS SENT\nNo reminders sent yet.",
+    "key": "p-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     365.2,
+     338,
+     11
+    ],
+    "label": "REMINDERS SENT",
+    "key": "v11h"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     26,
+     365.2,
+     11,
+     11
+    ],
+    "icon": 82
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     365.2,
+     92.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "REMINDERS SENT"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     360.7,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     384.2,
+     124,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "No reminders sent yet."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     418.4,
+     362,
+     294
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     418.4,
+     362,
+     294
+    ],
+    "label": "COMMENTS 1\nAll\nComments\nUpdates\nP\nPriya\nMANAGER\n02 Dec, 11:20 am\n@Ravi Kumar take the laser meter from the sto",
+    "key": "p-card    cmts"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     434.4,
+     65,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "COMMENTS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     95,
+     434.4,
+     16,
+     11
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 5.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     434.4,
+     4,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#555555",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     218,
+     428.4,
+     146,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     218,
+     428.4,
+     146,
+     23
+    ],
+    "label": "All\nComments\nUpdates",
+    "key": "seg sm   filtwrap"
+   },
+   {
+    "kind": "box",
+    "box": [
+     221,
+     431.4,
+     23,
+     17
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     221,
+     431.4,
+     23,
+     17
+    ],
+    "label": "All",
+    "key": "on   filt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     434.4,
+     11,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "All"
+   },
+   {
+    "kind": "action",
+    "box": [
+     246,
+     431.4,
+     63,
+     17
+    ],
+    "label": "Comments",
+    "key": "filt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     252,
+     434.4,
+     51,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Comments"
+   },
+   {
+    "kind": "action",
+    "box": [
+     311,
+     431.4,
+     50,
+     17
+    ],
+    "label": "Updates",
+    "key": "filt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     317,
+     434.4,
+     38,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Updates"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     455.4,
+     338,
+     124
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     465.4,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     465.4,
+     26,
+     26
+    ],
+    "label": "Priya",
+    "key": "avt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     35.9,
+     472.4,
+     6.2,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "P"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     465.4,
+     29,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Priya"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     466.9,
+     53.6,
+     11
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 5.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     99,
+     467.9,
+     43.6,
+     9
+    ],
+    "size": 7.5,
+    "weight": 800,
+    "ink": "#2a5d8f",
+    "spacing": 0.4,
+    "value": "MANAGER"
+   },
+   {
+    "kind": "text",
+    "box": [
+     152.6,
+     465.4,
+     87,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "02 Dec, 11:20 am"
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     483.4,
+     86,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e4eee9",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     64,
+     483.4,
+     78,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "@Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     146,
+     483.4,
+     215,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "take the laser meter from the store —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     501.4,
+     225,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "they want exact distances for the bullet."
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     526.4,
+     31,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     526.4,
+     31,
+     22
+    ],
+    "label": "Add reaction",
+    "key": "rc add   pal"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     69,
+     529.4,
+     13,
+     13
+    ],
+    "icon": 84
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     555.4,
+     45,
+     13
+    ],
+    "label": "Reply",
+    "key": "reply"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     60,
+     555.9,
+     12,
+     12
+    ],
+    "icon": 85
+   },
+   {
+    "kind": "text",
+    "box": [
+     76,
+     555.4,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Reply"
+   },
+   {
+    "kind": "action",
+    "box": [
+     116,
+     555.4,
+     32,
+     13
+    ],
+    "label": "Pin",
+    "key": "pin"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     116,
+     555.9,
+     12,
+     12
+    ],
+    "icon": 86
+   },
+   {
+    "kind": "text",
+    "box": [
+     132,
+     555.4,
+     16,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Pin"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     26,
+     587.4,
+     12,
+     12
+    ],
+    "icon": 91
+   },
+   {
+    "kind": "text",
+    "box": [
+     44,
+     587.4,
+     238,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Seen by Rajender Reddy, Naveen Kumar S, Dhiraj"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     613.4,
+     338,
+     89
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     27,
+     614.4,
+     336,
+     48
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#000000",
+    "value": "",
+    "hint": "Write a comment… type @ to mention someone",
+    "type": "textarea",
+    "checked": null,
+    "options": null
+   },
+   {
+    "kind": "box",
+    "box": [
+     27,
+     662.4,
+     336,
+     39
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     33,
+     669.4,
+     27,
+     26
+    ],
+    "label": "Mention someone",
+    "key": "i   tb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     674.4,
+     13,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#555555",
+    "value": "@"
+   },
+   {
+    "kind": "action",
+    "box": [
+     62,
+     669.4,
+     27,
+     26
+    ],
+    "label": "Attach file or photo",
+    "key": "i   attach"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     68,
+     674.9,
+     15,
+     15
+    ],
+    "icon": 92
+   },
+   {
+    "kind": "action",
+    "box": [
+     91,
+     669.4,
+     27,
+     26
+    ],
+    "label": "Emoji",
+    "key": "i   cpal"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     97,
+     674.9,
+     15,
+     15
+    ],
+    "icon": 93
+   },
+   {
+    "kind": "action",
+    "box": [
+     120,
+     669.4,
+     27,
+     26
+    ],
+    "label": "Voice note",
+    "key": "i   voice"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     126,
+     674.9,
+     15,
+     15
+    ],
+    "icon": 94
+   },
+   {
+    "kind": "action",
+    "box": [
+     176,
+     672.9,
+     104,
+     19
+    ],
+    "label": "Only managers and admins can see internal notes",
+    "key": "intt"
+   },
+   {
+    "kind": "field",
+    "box": [
+     180,
+     675.9,
+     13,
+     13
+    ],
+    "size": 13.3,
+    "weight": 400,
+    "ink": "#000000",
+    "value": "on",
+    "hint": "",
+    "type": "checkbox",
+    "checked": false,
+    "options": null
+   },
+   {
+    "kind": "svg",
+    "box": [
+     201,
+     676.9,
+     11,
+     11
+    ],
+    "icon": 90
+   },
+   {
+    "kind": "text",
+    "box": [
+     217,
+     676.4,
+     63,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#7a5f14",
+    "value": "Internal note"
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     668.4,
+     69,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     288,
+     668.4,
+     69,
+     28
+    ],
+    "label": "Send",
+    "key": "btn pri sm   send"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299,
+     675.4,
+     28,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Send"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     334,
+     676.4,
+     12,
+     12
+    ],
+    "icon": 95
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 712.4,
+ "sheetTop": 820,
+ "tab": "Tasks"
+}

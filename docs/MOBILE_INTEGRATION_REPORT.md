@@ -1,0 +1,5 @@
+# Mobile integration report
+
+The API client now uses cookie credentials, the backend's CSRF header, nested error responses, multipart-safe headers, cancellation and a timeout. Authentication maps the actual login and current-user envelopes and clears query data on logout/account sign-in. The existing `accessToken` field is a compatibility flag, not a bearer token. An initial Today view uses React Query and `/today` with loading, error, retry, empty and refresh states.
+
+The old workspace derives its business data and operations from local example state. It remains accessible in development preview; normal authenticated use is restricted to the initial Today view to prevent sample data and local-only actions being represented as real server operations. This restriction is temporary and means the requested normal navigation and approved screen design are not yet fully restored. Four endpoint calls are wired. Their backend HTTP behavior was tested against the local database; the mobile integration and physical-device cookie behavior have not been verified end to end. The original visual catalog and assets remain present.

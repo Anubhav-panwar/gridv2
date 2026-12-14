@@ -1,0 +1,1255 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     19,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     22,
+     50.2,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "7",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "7"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     354.3,
+     25,
+     15.5,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     58,
+     362,
+     35
+    ],
+    "style": {
+     "backgroundColor": "#f1efe8",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     17,
+     61,
+     178,
+     29
+    ],
+    "label": "Summary",
+    "key": "v11tv sum"
+   },
+   {
+    "kind": "text",
+    "box": [
+     78,
+     68,
+     56,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Summary"
+   },
+   {
+    "kind": "box",
+    "box": [
+     195,
+     61,
+     178,
+     29
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     61,
+     178,
+     29
+    ],
+    "label": "By the hour",
+    "key": "on v11tv hour"
+   },
+   {
+    "kind": "text",
+    "box": [
+     251.5,
+     68,
+     65,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "By the hour"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     103,
+     50,
+     42
+    ],
+    "label": "MON\n30",
+    "key": "v11day 2026-11-30"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26.9,
+     108,
+     24.1,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "MON"
+   },
+   {
+    "kind": "text",
+    "box": [
+     28,
+     119,
+     22,
+     20
+    ],
+    "size": 17,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "30"
+   },
+   {
+    "kind": "action",
+    "box": [
+     66,
+     103,
+     50,
+     42
+    ],
+    "label": "TUE\n1",
+    "key": "v11day 2026-12-01"
+   },
+   {
+    "kind": "text",
+    "box": [
+     80.9,
+     108,
+     20.1,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "TUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     87.5,
+     119,
+     7,
+     20
+    ],
+    "size": 17,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "1"
+   },
+   {
+    "kind": "action",
+    "box": [
+     118,
+     103,
+     50,
+     42
+    ],
+    "label": "WED\n2",
+    "key": "v11day 2026-12-02"
+   },
+   {
+    "kind": "text",
+    "box": [
+     130.9,
+     108,
+     24.1,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "WED"
+   },
+   {
+    "kind": "text",
+    "box": [
+     138,
+     119,
+     10,
+     20
+    ],
+    "size": 17,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "2"
+   },
+   {
+    "kind": "box",
+    "box": [
+     141,
+     139,
+     4,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     170,
+     103,
+     50,
+     42
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     170,
+     103,
+     50,
+     42
+    ],
+    "label": "THU\n3",
+    "key": "on td v11day 2026-12-03"
+   },
+   {
+    "kind": "text",
+    "box": [
+     184.4,
+     108,
+     21.1,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "spacing": 0.4,
+    "value": "THU"
+   },
+   {
+    "kind": "text",
+    "box": [
+     189.5,
+     119,
+     11,
+     20
+    ],
+    "size": 17,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "box",
+    "box": [
+     193,
+     139,
+     4,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     222,
+     103,
+     50,
+     42
+    ],
+    "label": "FRI\n4",
+    "key": "v11day 2026-12-04"
+   },
+   {
+    "kind": "text",
+    "box": [
+     238.9,
+     108,
+     16.1,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "FRI"
+   },
+   {
+    "kind": "text",
+    "box": [
+     241.5,
+     119,
+     11,
+     20
+    ],
+    "size": 17,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "4"
+   },
+   {
+    "kind": "box",
+    "box": [
+     245,
+     139,
+     4,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     274,
+     103,
+     50,
+     42
+    ],
+    "label": "SAT\n5",
+    "key": "v11day 2026-12-05"
+   },
+   {
+    "kind": "text",
+    "box": [
+     289.4,
+     108,
+     19.1,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "SAT"
+   },
+   {
+    "kind": "text",
+    "box": [
+     294,
+     119,
+     10,
+     20
+    ],
+    "size": 17,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "5"
+   },
+   {
+    "kind": "box",
+    "box": [
+     297,
+     139,
+     4,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     326,
+     103,
+     50,
+     42
+    ],
+    "label": "SUN\n6",
+    "key": "v11day 2026-12-06"
+   },
+   {
+    "kind": "text",
+    "box": [
+     340.4,
+     108,
+     21.1,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "SUN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     345.5,
+     119,
+     11,
+     20
+    ],
+    "size": 17,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "6"
+   },
+   {
+    "kind": "box",
+    "box": [
+     349,
+     139,
+     4,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     155,
+     130,
+     19
+    ],
+    "size": 15,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Thursday, 03 Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     234,
+     159,
+     142,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "1 due · 2 overdue · 3 visits"
+   },
+   {
+    "kind": "text",
+    "box": [
+     22.5,
+     195,
+     43.5,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "face": "Mono",
+    "spacing": 0.2,
+    "value": "Overdue"
+   },
+   {
+    "kind": "box",
+    "box": [
+     72,
+     194,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     92,
+     184,
+     284,
+     50.8
+    ],
+    "style": {
+     "backgroundColor": "#fce4e6",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     92,
+     184,
+     284,
+     50.8
+    ],
+    "label": "Follow-up · Dwarka Tiffins\nOVERDUE\nNegotiation · was due 28 Nov · High priority",
+    "key": "v11c red v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     193,
+     153,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow-up · Dwarka Tiffins"
+   },
+   {
+    "kind": "text",
+    "box": [
+     317.8,
+     195,
+     47.2,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#c4122f",
+    "spacing": 0.5,
+    "value": "OVERDUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     211.6,
+     216,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Negotiation · was due 28 Nov · High priority"
+   },
+   {
+    "kind": "box",
+    "box": [
+     72,
+     253.8,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     92,
+     243.8,
+     284,
+     50.8
+    ],
+    "style": {
+     "backgroundColor": "#fce4e6",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     92,
+     243.8,
+     284,
+     50.8
+    ],
+    "label": "Follow-up · KNR Constructions Ltd\nOVERDUE\nProposal Sent · was due 02 Dec · High priority",
+    "key": "v11c red v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     252.8,
+     197,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow-up · KNR Constructions Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     317.8,
+     254.8,
+     47.2,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#c4122f",
+    "spacing": 0.5,
+    "value": "OVERDUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     271.4,
+     229,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Proposal Sent · was due 02 Dec · High priority"
+   },
+   {
+    "kind": "text",
+    "box": [
+     34.9,
+     314.5,
+     31.1,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "face": "Mono",
+    "spacing": 0.2,
+    "value": "09:40"
+   },
+   {
+    "kind": "box",
+    "box": [
+     72,
+     313.5,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     92,
+     303.5,
+     284,
+     64.9
+    ],
+    "style": {
+     "backgroundColor": "#f1f2ef",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     92,
+     303.5,
+     284,
+     64.9
+    ],
+    "label": "Site visit · Sangam Dhaba\nDONE\nNagole · Contacted · checked in 09:40 am · out 10:32 am · 52 min on site",
+    "key": "v11c done v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     312.5,
+     147,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Site visit · Sangam Dhaba"
+   },
+   {
+    "kind": "text",
+    "box": [
+     337.2,
+     314.5,
+     27.8,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "DONE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     331.1,
+     262,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Nagole · Contacted · checked in 09:40 am · out 10:32"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     345.3,
+     93,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "am · 52 min on site"
+   },
+   {
+    "kind": "text",
+    "box": [
+     34.9,
+     388.5,
+     31.1,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "face": "Mono",
+    "spacing": 0.2,
+    "value": "10:51"
+   },
+   {
+    "kind": "box",
+    "box": [
+     72,
+     387.5,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     92,
+     377.5,
+     284,
+     64.9
+    ],
+    "style": {
+     "backgroundColor": "#f1f2ef",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     92,
+     377.5,
+     284,
+     64.9
+    ],
+    "label": "Site visit · Deccan Alloys Pvt Ltd\nDONE\nCherlapally · Negotiation · checked in 10:51 am · out 12:31 pm · 100 m",
+    "key": "v11c done v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     386.5,
+     185,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Site visit · Deccan Alloys Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     337.2,
+     388.5,
+     27.8,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "DONE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     405.1,
+     254,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cherlapally · Negotiation · checked in 10:51 am · out"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     419.2,
+     125,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "12:31 pm · 100 min on site"
+   },
+   {
+    "kind": "text",
+    "box": [
+     34.9,
+     462.4,
+     31.1,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "face": "Mono",
+    "spacing": 0.2,
+    "value": "13:02"
+   },
+   {
+    "kind": "box",
+    "box": [
+     72,
+     461.4,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     92,
+     451.4,
+     284,
+     97.9
+    ],
+    "style": {
+     "backgroundColor": "#e2efe8",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     92,
+     451.4,
+     284,
+     97.9
+    ],
+    "label": "Site visit · Khadyam Tiffins\nON SITE\nUppal · Qualified · checked in 01:02 pm · inside the 200 m site radius\nLo",
+    "key": "v11c grn v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     460.4,
+     154,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Site visit · Khadyam Tiffins"
+   },
+   {
+    "kind": "text",
+    "box": [
+     325.8,
+     462.4,
+     39.2,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.5,
+    "value": "ON SITE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     479,
+     251,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Uppal · Qualified · checked in 01:02 pm · inside the"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     493.2,
+     87,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "200 m site radius"
+   },
+   {
+    "kind": "box",
+    "box": [
+     103,
+     514.3,
+     67,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     114,
+     520.3,
+     45,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Log visit"
+   },
+   {
+    "kind": "box",
+    "box": [
+     176,
+     514.3,
+     77,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     187,
+     520.3,
+     55,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Check out"
+   },
+   {
+    "kind": "text",
+    "box": [
+     34.9,
+     569.3,
+     31.1,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "face": "Mono",
+    "spacing": 0.2,
+    "value": "Today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     72,
+     568.3,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#9a9f9b",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     92,
+     558.3,
+     284,
+     50.8
+    ],
+    "style": {
+     "backgroundColor": "#f1f2ef",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     92,
+     558.3,
+     284,
+     50.8
+    ],
+    "label": "Follow-up · SLMI Infra Projects Pvt Ltd\nProposal Sent · High priority",
+    "key": "v11c v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     567.3,
+     220,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow-up · SLMI Infra Projects Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     103,
+     585.9,
+     139,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Proposal Sent · High priority"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     619.1,
+     351,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Visits sit at their check-in time. Tasks and follow-ups carry a due date,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     634.3,
+     181,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "not a time, so they sit under “Today”."
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 647.3,
+ "sheetTop": 820,
+ "tab": "Today"
+}

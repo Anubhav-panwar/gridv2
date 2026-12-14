@@ -1,0 +1,678 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     121,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Visits · L-0421"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     85.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "Leads › L-0421 ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     99.8,
+     45.6,
+     30.6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Visits"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     67.9,
+     362,
+     242.7
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     67.9,
+     362,
+     242.7
+    ],
+    "label": "03-Dec-2026 · Sneha Verma\nIn · 38 m · on site\nOut · different place · 2.4 km\nCheck-in\n11:42 · 17.0575, 79.2688",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     77.9,
+     338,
+     18.1
+    ],
+    "label": "03-Dec-2026 · Sneha Verma",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     78.9,
+     172,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "03-Dec-2026 · Sneha Verma"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     76.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     100,
+     110,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     104,
+     92,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "In · 38 m · on site"
+   },
+   {
+    "kind": "box",
+    "box": [
+     142,
+     100,
+     173.5,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     151,
+     104,
+     155.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Out · different place · 2.4 km"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     125.2,
+     49,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Check-in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     125.2,
+     137,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "11:42 · 17.0575, 79.2688"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     147.9,
+     57,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Check-out"
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     147.9,
+     137,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "12:20 · 17.0361, 79.2559"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     170.5,
+     39,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "On site"
+   },
+   {
+    "kind": "text",
+    "box": [
+     327,
+     170.5,
+     37,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "38 min"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     196.2,
+     179,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "Positive — technical agreement"
+   },
+   {
+    "kind": "box",
+    "box": [
+     208,
+     193.2,
+     39,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     217,
+     197.2,
+     21,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Met"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     215.4,
+     199,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Burner spec accepted (TBR FGR 16)."
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     232.1,
+     31,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "Next:"
+   },
+   {
+    "kind": "text",
+    "box": [
+     57,
+     232.1,
+     289,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Send revised commercial with 7-year TESA · due 05-"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     248.8,
+     55,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dec-2026"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     265.5,
+     223,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "📎 nameplate.jpg · gas-bank.jpg · 🎙 0:42"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     285.1,
+     127.5,
+     14
+    ],
+    "label": "Open 17.0575,79.2688 in Google Maps",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     285.1,
+     127.5,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Open in Google Maps ↗"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     318.5,
+     362,
+     156.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     318.5,
+     362,
+     156.6
+    ],
+    "label": "27-Nov-2026 · Sneha Verma\nIn · 21 m · on site\nOut · same place\nCheck-in\n11:20 · 17.0577, 79.2681\nCheck-out\n13:",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     328.5,
+     338,
+     18.1
+    ],
+    "label": "27-Nov-2026 · Sneha Verma",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     329.5,
+     172,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "27-Nov-2026 · Sneha Verma"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     327.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     350.6,
+     108,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     354.6,
+     90,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "In · 21 m · on site"
+   },
+   {
+    "kind": "box",
+    "box": [
+     140,
+     350.6,
+     108,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     149,
+     354.6,
+     90,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.3,
+    "value": "Out · same place"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     375.9,
+     49,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Check-in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     375.9,
+     137,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "11:20 · 17.0577, 79.2681"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     398.5,
+     57,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Check-out"
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     398.5,
+     137,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "13:05 · 17.0576, 79.2683"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     421.2,
+     39,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "On site"
+   },
+   {
+    "kind": "text",
+    "box": [
+     317,
+     421.2,
+     47,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "1 h 45 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     446.9,
+     104,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "Survey completed"
+   },
+   {
+    "kind": "box",
+    "box": [
+     133,
+     443.9,
+     39,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     142,
+     447.9,
+     21,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Met"
+   },
+   {
+    "kind": "text",
+    "box": [
+     172,
+     446.9,
+     153,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "— gas-bank area confirmed"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 475.1,
+ "sheetTop": 820,
+ "tab": "Leads"
+}

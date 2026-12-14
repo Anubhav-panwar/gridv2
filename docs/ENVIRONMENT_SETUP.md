@@ -1,0 +1,5 @@
+# Environment configuration
+
+Backend `.env` is ignored by Git. It was created for development with `DATABASE_URL`, `HOST`, `PORT`, CORS, upload directory, API docs, disabled worker, generated encryption key, and credentials for the isolated local administrator. Do not commit or expose this file. MySQL root with an empty password worked locally. SMTP/provider credentials were not invented. Disabling the worker prevents accidental delivery during setup; queued jobs will not execute.
+
+Mobile `.env` points at the detected Wi-Fi address on port 4000; `.env.example` uses a placeholder. Public Expo variables are shipped to clients and must never contain secrets. The backend does not implement a socket server in the inspected entry point; the pre-existing socket variable is not evidence of real-time support. Native cookie persistence, cleartext HTTP behavior in Expo Go and device networking require device validation. Web keeps the CSRF token in tab-scoped session storage when available; native uses SecureStore.

@@ -1,0 +1,546 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "label": "Back",
+    "key": "p-ib back"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     22.5,
+     24.5,
+     15,
+     15
+    ],
+    "icon": 78
+   },
+   {
+    "kind": "text",
+    "box": [
+     54,
+     22,
+     112.6,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "How it arrives"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "7",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "7"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     354.3,
+     25,
+     15.5,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     54,
+     20,
+     16.5
+    ],
+    "label": "ann",
+    "key": "v7bc 0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     55,
+     20,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "ann"
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     55,
+     4,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "›",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     48,
+     55,
+     73,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "How it arrives"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     78.5,
+     297,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "One announcement, three channels — what Sneha sees."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     102.4,
+     362,
+     29.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     17,
+     105.4,
+     118.7,
+     23.1
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     17,
+     105.4,
+     118.7,
+     23.1
+    ],
+    "label": "Lock screen",
+    "key": "on pv app"
+   },
+   {
+    "kind": "text",
+    "box": [
+     45.8,
+     110.4,
+     61,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Lock screen"
+   },
+   {
+    "kind": "action",
+    "box": [
+     135.7,
+     105.4,
+     118.7,
+     23.1
+    ],
+    "label": "WhatsApp",
+    "key": "pv wa"
+   },
+   {
+    "kind": "text",
+    "box": [
+     167.5,
+     110.4,
+     55,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "WhatsApp"
+   },
+   {
+    "kind": "action",
+    "box": [
+     254.3,
+     105.4,
+     118.7,
+     23.1
+    ],
+    "label": "Email",
+    "key": "pv mail"
+   },
+   {
+    "kind": "text",
+    "box": [
+     300.2,
+     110.4,
+     27,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Email"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     139.6,
+     362,
+     277.3
+    ],
+    "style": {
+     "backgroundColor": "#2b5446",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     152.2,
+     152.6,
+     85.5,
+     54
+    ],
+    "size": 44,
+    "weight": 300,
+    "ink": "#ffffff",
+    "spacing": 0.9,
+    "value": "9:41"
+   },
+   {
+    "kind": "text",
+    "box": [
+     135.5,
+     211.6,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#ffffff",
+    "value": "Thursday, 3 December",
+    "opacity": 0.9
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     239.6,
+     342,
+     93.6
+    ],
+    "style": {
+     "backgroundColor": "rgba(255, 255, 255, 0.93)",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     34,
+     248.2,
+     14.8,
+     12
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.8,
+     248.6,
+     52,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#666666",
+    "value": "GRID · now"
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     263.9,
+     235,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Your reporting time is now set individually"
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     279,
+     298,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "From 01 Dec, everyone has their own reporting time, end"
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     294.3,
+     293,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "time and grace period in Grid — see yours in My Profile."
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     309.7,
+     43,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Sneha…"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     340.1,
+     342,
+     62.8
+    ],
+    "style": {
+     "backgroundColor": "rgba(255, 255, 255, 0.93)",
+     "borderRadius": 13
+    },
+    "opacity": 0.8
+   },
+   {
+    "kind": "image",
+    "box": [
+     34,
+     348.8,
+     14.8,
+     12
+    ],
+    "radius": 0,
+    "opacity": 0.8,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.8,
+     349.1,
+     67,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#666666",
+    "value": "GRID · 2 h ago",
+    "opacity": 0.8
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     364.4,
+     206,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Rajender Reddy sent you a reminder",
+    "opacity": 0.8
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     379.5,
+     285,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Send revised quote to MRK Castings — due tomorrow",
+    "opacity": 0.8
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 416.9,
+ "sheetTop": 820,
+ "tab": "More"
+}

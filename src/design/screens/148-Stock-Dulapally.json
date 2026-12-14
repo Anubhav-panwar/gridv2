@@ -1,0 +1,1452 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     19,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     22,
+     46.2,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Stock"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "3",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     357.9,
+     25,
+     8.2,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     58,
+     116.7,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     58,
+     116.7,
+     28
+    ],
+    "label": "Both",
+    "key": "v101sw"
+   },
+   {
+    "kind": "text",
+    "box": [
+     59.3,
+     65,
+     26,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Both"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.7,
+     58,
+     116.7,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     136.7,
+     58,
+     116.7,
+     28
+    ],
+    "label": "LB Nagar",
+    "key": "v101sw LBN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     168.5,
+     65,
+     53,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "LB Nagar"
+   },
+   {
+    "kind": "box",
+    "box": [
+     259.3,
+     58,
+     116.7,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     259.3,
+     58,
+     116.7,
+     28
+    ],
+    "label": "Dulapally",
+    "key": "on v101sw DLP"
+   },
+   {
+    "kind": "text",
+    "box": [
+     291.7,
+     65,
+     52,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Dulapally"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     104,
+     177,
+     54
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     104,
+     177,
+     54
+    ],
+    "label": "Deliveries · 2 to approve",
+    "key": "p-btn sec v101go"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     26,
+     124.5,
+     13,
+     13
+    ],
+    "icon": 126
+   },
+   {
+    "kind": "text",
+    "box": [
+     68,
+     116,
+     89,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Deliveries · 2 to"
+   },
+   {
+    "kind": "text",
+    "box": [
+     89,
+     131,
+     47,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "approve"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     104,
+     177,
+     54
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     199,
+     104,
+     177,
+     54
+    ],
+    "label": "Request material",
+    "key": "p-btn v101go"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     229,
+     124.5,
+     13,
+     13
+    ],
+    "icon": 110
+   },
+   {
+    "kind": "text",
+    "box": [
+     249,
+     123.5,
+     97,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Request material"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     166,
+     362,
+     33
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     166,
+     362,
+     33
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "",
+    "hint": "Find a serial number — which customer has it?",
+    "type": "text",
+    "checked": false,
+    "options": null
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     205,
+     362,
+     33
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     205,
+     362,
+     33
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "",
+    "hint": "Search 9 stocked items…",
+    "type": "text",
+    "checked": false,
+    "options": null
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     251,
+     362,
+     11
+    ],
+    "label": "ITEMS · 9",
+    "key": "p-lbl v11h v11lbl"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     251,
+     49,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "ITEMS · 9"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     246.5,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     270,
+     362,
+     714.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     270,
+     362,
+     714.2
+    ],
+    "label": "Sort\nItem\nAvailable\nLB Nagar\nDulapally\n10 Point VOT Manifold\nLB Nagar 0 · Dulapally 4\n4 available\n2+2 Cyl Mani",
+    "key": "p-card"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     277.6,
+     21.8,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#8a8270",
+    "spacing": 0.2,
+    "value": "Sort"
+   },
+   {
+    "kind": "box",
+    "box": [
+     41.8,
+     272,
+     46,
+     23.2
+    ],
+    "style": {
+     "backgroundColor": "#1b5e3f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#1b5e3f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#1b5e3f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#1b5e3f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#1b5e3f",
+     "borderRadius": 11.6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     41.8,
+     272,
+     46,
+     23.2
+    ],
+    "label": "Item",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     51.8,
+     276,
+     23,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Item"
+   },
+   {
+    "kind": "box",
+    "box": [
+     92.8,
+     272,
+     70,
+     23.2
+    ],
+    "style": {
+     "backgroundColor": "#1b5e3f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#1b5e3f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#1b5e3f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#1b5e3f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#1b5e3f",
+     "borderRadius": 11.6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     92.8,
+     272,
+     70,
+     23.2
+    ],
+    "label": "Available",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     102.8,
+     276,
+     47,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Available"
+   },
+   {
+    "kind": "box",
+    "box": [
+     167.8,
+     272,
+     70,
+     23.2
+    ],
+    "style": {
+     "backgroundColor": "#1b5e3f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#1b5e3f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#1b5e3f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#1b5e3f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#1b5e3f",
+     "borderRadius": 11.6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     167.8,
+     272,
+     70,
+     23.2
+    ],
+    "label": "LB Nagar",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     177.8,
+     276,
+     47,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "LB Nagar"
+   },
+   {
+    "kind": "box",
+    "box": [
+     242.8,
+     272,
+     72,
+     23.2
+    ],
+    "style": {
+     "backgroundColor": "#1b5e3f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#1b5e3f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#1b5e3f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#1b5e3f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#1b5e3f",
+     "borderRadius": 11.6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     242.8,
+     272,
+     72,
+     23.2
+    ],
+    "label": "Dulapally",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     252.8,
+     276,
+     49,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Dulapally"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     311.2,
+     362,
+     61
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     311.2,
+     362,
+     61
+    ],
+    "label": "10 Point VOT Manifold\nLB Nagar 0 · Dulapally 4\n4 available",
+    "key": "p-li v101item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     320.2,
+     127,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "10 Point VOT Manifold"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     336.2,
+     122,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar 0 · Dulapally 4"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     350.2,
+     55,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "4 available"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     320.2,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     380.2,
+     362,
+     76
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     380.2,
+     362,
+     76
+    ],
+    "label": "2+2 Cyl Manifold with Ambient Air Vaporizer 15Kg/hr with Stand by regulation\nLB Nagar 0 · Dulapally 1 · serial",
+    "key": "p-li v101item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     389.2,
+     300,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "2+2 Cyl Manifold with Ambient Air Vaporizer 15Kg/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     404.2,
+     137,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "with Stand by regulation"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     420.2,
+     180,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar 0 · Dulapally 1 · serial nos."
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     434.2,
+     52,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "1 available"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     389.2,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     464.2,
+     362,
+     61
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     464.2,
+     362,
+     61
+    ],
+    "label": "3/8\" Omega Enolgas ball valve M x F\nLB Nagar 0 · Dulapally 12\n12 available",
+    "key": "p-li v101item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     473.2,
+     208,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "3/8\" Omega Enolgas ball valve M x F"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     489.2,
+     125,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar 0 · Dulapally 12"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     503.2,
+     58,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "12 available"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     473.2,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     533.2,
+     362,
+     61
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     533.2,
+     362,
+     61
+    ],
+    "label": "FM060000-D20 Madas Make, Gas Filter\nLB Nagar 0 · Dulapally 24 · 2 in transit\n24 available",
+    "key": "p-li v101item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     542.2,
+     233,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "FM060000-D20 Madas Make, Gas Filter"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     558.2,
+     189,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar 0 · Dulapally 24 · 2 in transit"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     572.2,
+     61,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "24 available"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     542.2,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     602.2,
+     362,
+     76
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     602.2,
+     362,
+     76
+    ],
+    "label": "Glycerin Filled Bourdon Tube Pressure Gauge 0 to 21 Kg/cm2\nLB Nagar 6 · Dulapally 6\n12 available",
+    "key": "p-li v101item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     611.2,
+     297,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Glycerin Filled Bourdon Tube Pressure Gauge 0 to 21"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     626.2,
+     44,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Kg/cm2"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     642.2,
+     122,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar 6 · Dulapally 6"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     656.2,
+     58,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "12 available"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     611.2,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     686.2,
+     362,
+     76
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     686.2,
+     362,
+     76
+    ],
+    "label": "Pop Action Type Safety Relief Valve 16 Bar with Isolation Valve\nLB Nagar 6 · Dulapally 2 · 2 in transit\n8 avai",
+    "key": "p-li v101item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     695.2,
+     271,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Pop Action Type Safety Relief Valve 16 Bar with"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     710.2,
+     82,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Isolation Valve"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     726.2,
+     182,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar 6 · Dulapally 2 · 2 in transit"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     740.2,
+     55,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "8 available"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     695.2,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     770.2,
+     362,
+     61
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     770.2,
+     362,
+     61
+    ],
+    "label": "Pressure Gauge 0 - 400 m Bar\nLB Nagar 8 · Dulapally 4\n12 available",
+    "key": "p-li v101item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     779.2,
+     175,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Pressure Gauge 0 - 400 m Bar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     795.2,
+     122,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar 8 · Dulapally 4"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     809.2,
+     58,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "12 available"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     779.2,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     839.2,
+     362,
+     76
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     839.2,
+     362,
+     76
+    ],
+    "label": "Pressure Reducing Station from 6 Bar to 30 mBar for flow up to 60 kg/hr\nLB Nagar 2 · Dulapally 1 · serial nos.",
+    "key": "p-li v101item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     848.2,
+     302,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Pressure Reducing Station from 6 Bar to 30 mBar for"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     863.2,
+     108,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "flow up to 60 kg/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     879.2,
+     179,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar 2 · Dulapally 1 · serial nos."
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     893.2,
+     54,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2 available"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     848.2,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     923.2,
+     362,
+     61
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     923.2,
+     362,
+     61
+    ],
+    "label": "Riello Gas Burner FS20\nLB Nagar 2 · Dulapally 2 · serial nos.\n3 available",
+    "key": "p-li v101item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     932.2,
+     131,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Riello Gas Burner FS20"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     948.2,
+     181,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LB Nagar 2 · Dulapally 2 · serial nos."
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     962.2,
+     54,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "3 available"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     932.2,
+     13,
+     13
+    ],
+    "icon": 2
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 984.2,
+ "sheetTop": 820,
+ "tab": "More"
+}

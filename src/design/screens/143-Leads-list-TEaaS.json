@@ -1,0 +1,2701 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "image",
+    "box": [
+     14,
+     10,
+     30,
+     26.6
+    ],
+    "radius": 0,
+    "asset": "45ca678a0ad4.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     13,
+     51,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Leads"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     15.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     15.3,
+     16,
+     16
+    ],
+    "icon": 16
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     52.6,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     53.6,
+     120,
+     27.9
+    ],
+    "label": "Industrial",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     50,
+     59.6,
+     50,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Industrial"
+   },
+   {
+    "kind": "action",
+    "box": [
+     135,
+     53.6,
+     120,
+     27.9
+    ],
+    "label": "Retail",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     180,
+     59.6,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Retail"
+   },
+   {
+    "kind": "box",
+    "box": [
+     255,
+     53.6,
+     120,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     255,
+     53.6,
+     120,
+     27.9
+    ],
+    "label": "TEaaS",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.5,
+     59.6,
+     33,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "TEaaS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     90.6,
+     117.3,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     94.6,
+     10,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "6"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     115.3,
+     57.3,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "OPEN LEADS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     127.5,
+     55,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "6 total · 0 won"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.3,
+     90.6,
+     117.3,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     94.6,
+     10,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     115.3,
+     67.5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "HIGH PRIORITY"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     127.5,
+     95.4,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "score ≥ 70 · 3 medium · 0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     137.5,
+     14,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     258.7,
+     90.6,
+     117.3,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     94.6,
+     6,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     115.3,
+     84,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "FOLLOW-UPS DUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     127.5,
+     74,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "0 overdue · 1 today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     158.5,
+     117.3,
+     63.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     162.5,
+     54,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "97 lakh"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     183.3,
+     98.5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "PIPELINE · HEAT LOAD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     193.4,
+     41,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "KCAL/HR"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     205.6,
+     59,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "steam 10.5 TPH"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.3,
+     158.5,
+     117.3,
+     63.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     162.5,
+     63.6,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "₹2.49 Cr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     183.3,
+     99.9,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "PIPELINE · TEAAS BILL"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     193.4,
+     41,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "/ MONTH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     205.6,
+     101,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "at the tariffs on each lead"
+   },
+   {
+    "kind": "box",
+    "box": [
+     258.7,
+     158.5,
+     117.3,
+     63.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     162.5,
+     59.6,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "₹1.79 Cr",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     183.3,
+     101.7,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "CUSTOMER SAVINGS /"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     193.4,
+     35.1,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "MONTH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     205.6,
+     97,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "open leads with a saving"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     229.6,
+     362,
+     33.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     239.3,
+     14,
+     14
+    ],
+    "icon": 17
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     238.6,
+     293,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "Search company, city, state, contact, phone, notes…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     271,
+     30.7,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "STATE"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     284,
+     178,
+     30
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     284,
+     178,
+     30
+    ],
+    "label": "All states",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     292,
+     49,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "All states"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     171,
+     293,
+     12,
+     12
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "text",
+    "box": [
+     198,
+     271,
+     82.6,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "SALES ENGINEER"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     284,
+     178,
+     30
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     284,
+     178,
+     30
+    ],
+    "label": "All sales engineers",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     292,
+     99,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "All sales engineers"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     355,
+     293,
+     12,
+     12
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     322,
+     68,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     322,
+     68,
+     24
+    ],
+    "label": "My leads",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     327,
+     48,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "My leads"
+   },
+   {
+    "kind": "box",
+    "box": [
+     88,
+     322,
+     125,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     88,
+     322,
+     125,
+     24
+    ],
+    "label": "Follow-ups due\n1",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     98,
+     327,
+     84,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Follow-ups due"
+   },
+   {
+    "kind": "box",
+    "box": [
+     187,
+     327.5,
+     16,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     192,
+     327.5,
+     6,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     219,
+     322,
+     75,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     219,
+     322,
+     75,
+     24
+    ],
+    "label": "Open only",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     229,
+     327,
+     55,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Open only"
+   },
+   {
+    "kind": "action",
+    "box": [
+     300,
+     322,
+     49,
+     24
+    ],
+    "label": "6 of 6",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     309,
+     327,
+     31,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "6 of 6"
+   },
+   {
+    "kind": "action",
+    "box": [
+     16,
+     348,
+     358,
+     16
+    ],
+    "label": "Tap to reverse the order",
+    "key": "v12srt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     349,
+     56,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "Sorted by"
+   },
+   {
+    "kind": "text",
+    "box": [
+     72,
+     349,
+     104,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Score · high to low"
+   },
+   {
+    "kind": "text",
+    "box": [
+     363,
+     348,
+     11,
+     16
+    ],
+    "size": 13,
+    "weight": 500,
+    "ink": "#0f4a3a",
+    "value": "⇅"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     372,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     372,
+     362,
+     165
+    ],
+    "label": "1.Medchal Pharma Labs Pvt Ltd\nPharma & bulk drugs · L-0547\nHigh 85\nMedchal, Telangana\nN. Prasad · GM – Enginee",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     382,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "1."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     380,
+     183,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Medchal Pharma Labs Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     397.6,
+     112,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Pharma & bulk drugs ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     138,
+     396.6,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0547"
+   },
+   {
+    "kind": "box",
+    "box": [
+     302.8,
+     381,
+     61.2,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1bfc7",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1bfc7",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1bfc7",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1bfc7",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     311.8,
+     385,
+     43.2,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#e30f3b",
+    "spacing": 0.3,
+    "value": "High 85"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     414.8,
+     105,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Medchal, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     435,
+     153,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "N. Prasad · GM – Engineering"
+   },
+   {
+    "kind": "box",
+    "box": [
+     276.1,
+     433.8,
+     87.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     284.1,
+     436.8,
+     71.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Proposal Sent"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     455.3,
+     65,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Boiler 3 TPH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     474.2,
+     27,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Heat"
+   },
+   {
+    "kind": "text",
+    "box": [
+     53,
+     474.2,
+     60,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "18 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     300,
+     474.2,
+     64,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "HSD / diesel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     493.1,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     493.1,
+     47.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹93.95 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     112.3,
+     493.1,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     493.1,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 04-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     512.1,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Akshay · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     545,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     545,
+     362,
+     165
+    ],
+    "label": "2.Sri Lakshmi Dairy Products Pvt Ltd\nDairy · L-0545\nHigh 85\nShamshabad, Telangana\nR. Venkat Reddy · Managing D",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     555,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "2."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     553,
+     212,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Sri Lakshmi Dairy Products Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     570.6,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dairy ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     569.6,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0545"
+   },
+   {
+    "kind": "box",
+    "box": [
+     302.8,
+     554,
+     61.2,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1bfc7",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1bfc7",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1bfc7",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1bfc7",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     311.8,
+     558,
+     43.2,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#e30f3b",
+    "spacing": 0.3,
+    "value": "High 85"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     587.8,
+     129,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Shamshabad, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     608,
+     192,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "R. Venkat Reddy · Managing Director"
+   },
+   {
+    "kind": "box",
+    "box": [
+     287.7,
+     606.8,
+     76.3,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     295.7,
+     609.8,
+     60.3,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Site Survey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     628.3,
+     237,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Boiler 2 TPH · Hot water generator 3 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     647.2,
+     27,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Heat"
+   },
+   {
+    "kind": "text",
+    "box": [
+     53,
+     647.2,
+     60,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "15 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     279,
+     647.2,
+     85,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Furnace oil (FO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     666.1,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     666.1,
+     45.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹47.56 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     110.3,
+     666.1,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     666.1,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 06-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     685.1,
+     149,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Sneha Verma · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     718,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     718,
+     362,
+     165
+    ],
+    "label": "3.Nizam Biscuits Pvt Ltd\nBakery & biscuits · L-0550\nHigh 84\nPatancheru, Telangana\nA. Hussain · Director\nNegoti",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     728,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "3."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     726,
+     139,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Nizam Biscuits Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     743.6,
+     96,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Bakery & biscuits ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     742.6,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0550"
+   },
+   {
+    "kind": "box",
+    "box": [
+     302.8,
+     727,
+     61.2,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1bfc7",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1bfc7",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1bfc7",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1bfc7",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     311.8,
+     731,
+     43.2,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#e30f3b",
+    "spacing": 0.3,
+    "value": "High 84"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     760.8,
+     120,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Patancheru, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     781,
+     108,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "A. Hussain · Director"
+   },
+   {
+    "kind": "box",
+    "box": [
+     286.7,
+     779.8,
+     77.3,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     294.7,
+     782.8,
+     61.3,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Negotiation"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     801.3,
+     320,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Thermic fluid heater 6 L kcal/hr · Hot air generator 3 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     820.2,
+     27,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Heat"
+   },
+   {
+    "kind": "text",
+    "box": [
+     53,
+     820.2,
+     55,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "9 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     279,
+     820.2,
+     85,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Furnace oil (FO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     839.1,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     839.1,
+     46.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹20.70 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     111.3,
+     839.1,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     839.1,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 05-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     858.1,
+     149,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Sneha Verma · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     891,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     891,
+     362,
+     165
+    ],
+    "label": "4.Mahaveer Textile Processors\nTextiles, dyeing & processing · L-0546\nMedium 55\nIchalkaranji, Maharashtra\nS. Ja",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     901,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "4."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     899,
+     182,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Mahaveer Textile Processors"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     916.6,
+     155,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Textiles, dyeing & processing ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     181,
+     915.6,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0546"
+   },
+   {
+    "kind": "box",
+    "box": [
+     284.2,
+     900,
+     79.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#e8d6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#e8d6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#e8d6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#e8d6a6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     293.2,
+     904,
+     61.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "spacing": 0.3,
+    "value": "Medium 55"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     933.8,
+     132,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Ichalkaranji, Maharashtra"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     954,
+     82,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "S. Jain · Partner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     300.3,
+     952.8,
+     63.7,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     308.3,
+     955.8,
+     47.7,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Qualified"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     974.3,
+     242,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Boiler 4 TPH · Thermic fluid heater 10 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     993.2,
+     27,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Heat"
+   },
+   {
+    "kind": "text",
+    "box": [
+     53,
+     993.2,
+     62,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "34 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     252,
+     993.2,
+     112,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Indian coal (G-grade)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1012.1,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     1012.1,
+     39.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹3.73 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     104.3,
+     1012.1,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     1012.1,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 08-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1031.1,
+     143,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Amit Patil · Maharashtra"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1064,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1064,
+     362,
+     165
+    ],
+    "label": "5.Krishna Galvanisers\nHot-dip galvanizing · L-0549\nMedium 53\nJharsuguda, Odisha\nP. Mohanty · Plant Manager\nNew",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1074,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "5."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1072,
+     123,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Krishna Galvanisers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1089.6,
+     106,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hot-dip galvanizing ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     132,
+     1088.6,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0549"
+   },
+   {
+    "kind": "box",
+    "box": [
+     284.2,
+     1073,
+     79.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#e8d6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#e8d6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#e8d6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#e8d6a6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     293.2,
+     1077,
+     61.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "spacing": 0.3,
+    "value": "Medium 53"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1106.8,
+     106,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Jharsuguda, Odisha"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1127,
+     145,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "P. Mohanty · Plant Manager"
+   },
+   {
+    "kind": "box",
+    "box": [
+     324.1,
+     1125.8,
+     39.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     332.1,
+     1128.8,
+     23.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "New"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1147.3,
+     163,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hot water generator 4 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1166.2,
+     27,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Heat"
+   },
+   {
+    "kind": "text",
+    "box": [
+     53,
+     1166.2,
+     55,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "4 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     254,
+     1166.2,
+     110,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Light diesel oil (LDO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1185.1,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     1185.1,
+     43.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹17.02 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     108.3,
+     1185.1,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     271,
+     1185.1,
+     93,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 07-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1204.1,
+     123,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Bijay Nayak · Odisha"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1237,
+     362,
+     180.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1237,
+     362,
+     180.2
+    ],
+    "label": "6.Godavari Rice Industries\nAgro processing (rice, spices, tea, seeds) · L-0548\nMedium 47\nKakinada, Andhra Prad",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1247,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "6."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1245,
+     152,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Godavari Rice Industries"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1262.6,
+     216,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Agro processing (rice, spices, tea, seeds) ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     242,
+     1261.6,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1276.8,
+     24,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "0548"
+   },
+   {
+    "kind": "box",
+    "box": [
+     285.2,
+     1246,
+     78.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#e8d6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#e8d6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#e8d6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#e8d6a6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     294.2,
+     1250,
+     60.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "spacing": 0.3,
+    "value": "Medium 47"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1295,
+     139,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Kakinada, Andhra Pradesh"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1315.3,
+     132,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "K. Subba Rao · Proprietor"
+   },
+   {
+    "kind": "box",
+    "box": [
+     294.3,
+     1314,
+     69.7,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     302.3,
+     1317,
+     53.7,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Contacted"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1335.5,
+     228,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Boiler 1.5 TPH · Hot air generator 8 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1354.4,
+     27,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Heat"
+   },
+   {
+    "kind": "text",
+    "box": [
+     53,
+     1354.4,
+     59,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "17 L kcal/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     313,
+     1354.4,
+     51,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Rice husk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1373.4,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     1373.4,
+     35.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹7.71 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     100.3,
+     1373.4,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     284,
+     1373.4,
+     80,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#7a5f14",
+    "value": "today · 03-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1392.3,
+     197,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Naveen Kumar S · Andhra Pradesh"
+   }
+  ],
+  "overlay": [
+   {
+    "kind": "box",
+    "box": [
+     322,
+     706,
+     52,
+     52
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 26
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     322,
+     706,
+     52,
+     52
+    ],
+    "label": "New lead",
+    "key": "mfab"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     337,
+     721,
+     22,
+     22
+    ],
+    "icon": 19
+   }
+  ],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 1417.2,
+ "sheetTop": 820,
+ "tab": "Leads"
+}

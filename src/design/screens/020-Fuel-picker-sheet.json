@@ -1,0 +1,1196 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     77,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "New lead"
+   },
+   {
+    "kind": "action",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "label": "Save draft",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Save draft"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     48.6,
+     118,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     136,
+     48.6,
+     118,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d6a63a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     258,
+     48.6,
+     118,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     63.6,
+     70.9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "STEP 2 OF 3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     80.9,
+     62.6,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Fuel &"
+   },
+   {
+    "kind": "text",
+    "box": [
+     76.6,
+     80.9,
+     129.8,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "consumption"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     114.9,
+     60,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Current fuel"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     133.1,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     133.1,
+     362,
+     34
+    ],
+    "label": "Choose the fuel used today",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     142.6,
+     154,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "Choose the fuel used today"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     143.1,
+     14,
+     14
+    ],
+    "icon": 18
+   }
+  ],
+  "overlay": [],
+  "sheet": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     180.4,
+     390,
+     639.6
+    ],
+    "style": {
+     "boxShadow": "0 -10px 30px rgba(31,36,33,.14)",
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderTopRightRadius": 22,
+     "borderTopLeftRadius": 22
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     177,
+     189.4,
+     36,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d9e2dc",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     203.4,
+     98,
+     20
+    ],
+    "size": 17,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Current fuel"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     230,
+     362,
+     33.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     239.7,
+     14,
+     14
+    ],
+    "icon": 17
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     239,
+     124,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "Type to search fuels…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     272.4,
+     60.6,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "LIQUID · 11"
+   },
+   {
+    "kind": "text",
+    "box": [
+     76.6,
+     272.4,
+     88,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "per litre · estimate"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     288.9,
+     362,
+     29.7
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     288.9,
+     362,
+     29.7
+    ],
+    "label": "Furnace oil (FO)\nL",
+    "key": "m-opt on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     295.9,
+     90,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Furnace oil (FO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     366,
+     297,
+     6,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "L"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     318.6,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     318.6,
+     362,
+     29.7
+    ],
+    "label": "LSHS (low-sulphur heavy stock)\nL",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     325.6,
+     174,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "LSHS (low-sulphur heavy stock)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     366,
+     326.7,
+     6,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "L"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     348.3,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     348.3,
+     362,
+     29.7
+    ],
+    "label": "Light diesel oil (LDO)\nL",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     355.3,
+     115,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Light diesel oil (LDO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     366,
+     356.4,
+     6,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "L"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     378,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     378,
+     362,
+     29.7
+    ],
+    "label": "HSD / diesel\nL",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     385,
+     67,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "HSD / diesel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     366,
+     386,
+     6,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "L"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     407.6,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     407.6,
+     362,
+     29.7
+    ],
+    "label": "SKO / kerosene\nL",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     414.6,
+     85,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "SKO / kerosene"
+   },
+   {
+    "kind": "text",
+    "box": [
+     366,
+     415.7,
+     6,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "L"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     437.3,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     437.3,
+     362,
+     29.7
+    ],
+    "label": "… 6 more",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     444.3,
+     51,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "… 6 more"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     476,
+     58.8,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "SOLID · 15"
+   },
+   {
+    "kind": "text",
+    "box": [
+     74.8,
+     476,
+     81,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "per kg · estimate"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     492.5,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     492.5,
+     362,
+     29.7
+    ],
+    "label": "Indian coal (G-grade)\nkg",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     499.5,
+     115,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Indian coal (G-grade)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     361,
+     500.5,
+     11,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     522.1,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     522.1,
+     362,
+     29.7
+    ],
+    "label": "Imported coal\nkg",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     529.1,
+     75,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Imported coal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     361,
+     530.2,
+     11,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     551.8,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     551.8,
+     362,
+     29.7
+    ],
+    "label": "Lignite\nkg",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     558.8,
+     38,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Lignite"
+   },
+   {
+    "kind": "text",
+    "box": [
+     361,
+     559.9,
+     11,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     581.5,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     581.5,
+     362,
+     29.7
+    ],
+    "label": "… 12 more",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     588.5,
+     56,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "… 12 more"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     620.2,
+     91.8,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "ELECTRICITY · 1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     107.8,
+     620.2,
+     91,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "per kWh · estimate"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     636.7,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     636.7,
+     362,
+     29.7
+    ],
+    "label": "Electricity (resistance / induction heating)\nkWh",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     643.7,
+     229,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Electricity (resistance / induction heating)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     351,
+     644.7,
+     21,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kWh"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     675.3,
+     74.6,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "GASEOUS · 5"
+   },
+   {
+    "kind": "text",
+    "box": [
+     90.6,
+     675.3,
+     56,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "record only"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     691.8,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     691.8,
+     362,
+     29.7
+    ],
+    "label": "LPG (cylinder / bulk)\nkg",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     698.8,
+     111,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "LPG (cylinder / bulk)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     361,
+     699.9,
+     11,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     721.5,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     721.5,
+     362,
+     29.7
+    ],
+    "label": "PNG / natural gas\nSCM",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     728.5,
+     94,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "PNG / natural gas"
+   },
+   {
+    "kind": "text",
+    "box": [
+     350,
+     729.6,
+     22,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "SCM"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     751.2,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     751.2,
+     362,
+     29.7
+    ],
+    "label": "CNG (cascade)\nkg",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     758.2,
+     83,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "CNG (cascade)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     361,
+     759.3,
+     11,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     780.8,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     780.8,
+     362,
+     29.7
+    ],
+    "label": "… 2 more",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     787.8,
+     51,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "… 2 more"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     819.5,
+     39,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "OTHER"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     836,
+     362,
+     28.7
+    ],
+    "label": "Other / to confirm — type the fuel\nno estimate until priced",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     843,
+     184,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Other / to confirm — type the fuel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     262,
+     844.1,
+     110,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no estimate until priced"
+   }
+  ],
+  "footer": []
+ },
+ "height": 167.1,
+ "sheetTop": 180.4,
+ "tab": null
+}

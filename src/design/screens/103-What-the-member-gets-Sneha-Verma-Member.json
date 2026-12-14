@@ -1,0 +1,781 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     42
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     16,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     19,
+     105.8,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Notifications"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     50,
+     348,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Reminders, leave decisions and announcements for Sneha Verma."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     73.9,
+     362,
+     77.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     73.9,
+     362,
+     77.4
+    ],
+    "label": "Dhiraj sent you a reminder\nDwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder trial — Hi Sneha, the Dwarka Tiffins ",
+    "key": "p-li ngo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     82.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#fbf3dd",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     91.9,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     82.9,
+     152,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Dhiraj sent you a reminder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     98.9,
+     275,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder trial — Hi"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     113.6,
+     262,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sneha, the Dwarka Tiffins trial is overdue since 28…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     129.3,
+     149,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "30 Nov, 10:00 am · App, Email"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     159.3,
+     362,
+     92.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     159.3,
+     362,
+     92.1
+    ],
+    "label": "Rajender sent you a reminder\nSend revised quote to MRK Castings — Hi Sneha, the revised quote for MRK Castings",
+    "key": "p-li ngo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     168.3,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#fbf3dd",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     177.3,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     168.3,
+     170,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Rajender sent you a reminder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     184.3,
+     263,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Send revised quote to MRK Castings — Hi Sneha, the"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     199,
+     291,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "revised quote for MRK Castings is due tomorrow (04 Dec)."
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     213.7,
+     9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     229.4,
+     166,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Today, 06:10 pm · App, WhatsApp"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     259.4,
+     362,
+     62.7
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     259.4,
+     362,
+     62.7
+    ],
+    "label": "Dhiraj rejected your leave\nCasual Leave · 12 Dec\n02 Dec, 10:15 am",
+    "key": "p-li ngo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     268.4,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#f9e3e0",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     277.4,
+     14,
+     14
+    ],
+    "icon": 4
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     268.4,
+     148,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Dhiraj rejected your leave"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     284.4,
+     110,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Casual Leave · 12 Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     300.1,
+     84,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "02 Dec, 10:15 am"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     330.1,
+     362,
+     62.7
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     330.1,
+     362,
+     62.7
+    ],
+    "label": "Dhiraj approved your leave\nCasual Leave · 05 Oct\n04 Oct, 08:20 pm",
+    "key": "p-li ngo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     339.1,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e2f1e8",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     348.1,
+     14,
+     14
+    ],
+    "icon": 5
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     339.1,
+     157,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Dhiraj approved your leave"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     355.1,
+     110,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Casual Leave · 05 Oct"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     370.8,
+     88,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "04 Oct, 08:20 pm"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     400.8,
+     362,
+     92.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     400.8,
+     362,
+     92.4
+    ],
+    "label": "Announcement · Office closed on 25 Dec – Christmas\nThe head office and both branches will be closed on Friday,",
+    "key": "p-li ngo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     409.8,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e6efea",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     418.8,
+     14,
+     14
+    ],
+    "icon": 3
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     409.8,
+     244,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Announcement · Office closed on 25 Dec –"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     424.8,
+     60,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Christmas"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     440.8,
+     296,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "The head office and both branches will be closed on Friday,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     455.4,
+     254,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "25 Dec. Emergency cylinder deliveries continue a…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     471.1,
+     147,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "01 Dec, 10:00 am · App, Email"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     501.1,
+     362,
+     92.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     501.1,
+     362,
+     92.4
+    ],
+    "label": "Announcement · Your reporting time is now set individually\nFrom 01 Dec, everyone has their own reporting time,",
+    "key": "p-li ngo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     510.1,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e6efea",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     519.1,
+     14,
+     14
+    ],
+    "icon": 3
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     510.1,
+     270,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Announcement · Your reporting time is now set"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     525.1,
+     66,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "individually"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     541.1,
+     279,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "From 01 Dec, everyone has their own reporting time, end"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     555.8,
+     271,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "time and grace period in Grid — see yours in My Prof…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     571.5,
+     208,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "30 Nov, 06:00 pm · App, Email, WhatsApp"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     601.5,
+     362,
+     92.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     601.5,
+     362,
+     92.4
+    ],
+    "label": "Announcement · PESO checklist before every manifold handover\nBefore handing over any LPG manifold or vaporiser",
+    "key": "p-li ngo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     610.5,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e6efea",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     619.5,
+     14,
+     14
+    ],
+    "icon": 3
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     610.5,
+     262,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Announcement · PESO checklist before every"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     625.5,
+     109,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "manifold handover"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     641.5,
+     254,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Before handing over any LPG manifold or vaporiser"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     656.2,
+     289,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "installation, complete the 12-point PESO checklist in Grid…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     671.9,
+     168,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "28 Nov, 11:30 am · App, WhatsApp"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 693.9,
+ "sheetTop": 820,
+ "tab": "More"
+}

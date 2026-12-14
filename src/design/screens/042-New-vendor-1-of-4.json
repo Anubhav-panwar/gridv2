@@ -1,0 +1,817 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     100,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "New vendor"
+   },
+   {
+    "kind": "action",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "label": "Save draft",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Save draft"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d6a63a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     105.5,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     197,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288.5,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     63.6,
+     67.9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "STEP 1 OF 4"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     80.9,
+     97.8,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Identity &"
+   },
+   {
+    "kind": "text",
+    "box": [
+     111.8,
+     80.9,
+     113.6,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "registration"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     114.9,
+     69,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Vendor name"
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     114.9,
+     6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "*"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     133.1,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     133.1,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Sri Balaji Gas Equipments",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     179.1,
+     112,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Category (BOQ head)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     126,
+     179.1,
+     6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "*"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     197.3,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     197.3,
+     362,
+     34
+    ],
+    "label": "Burner",
+    "key": "m-select on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     206.8,
+     39,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Burner"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     207.3,
+     14,
+     14
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     241.3,
+     62,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Vendor type"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     259.5,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     259.5,
+     362,
+     34
+    ],
+    "label": "Dealer / stockist",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     269,
+     92,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "Dealer / stockist"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     269.5,
+     14,
+     14
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     303.5,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "GSTIN"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     321.7,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     321.7,
+     362,
+     36
+    ],
+    "label": "36AAPFS1234A1Z9\n✓ verified · unique",
+    "key": "m-input"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     331.7,
+     105,
+     16
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "36AAPFS1234A1Z9"
+   },
+   {
+    "kind": "text",
+    "box": [
+     269.7,
+     333.2,
+     95.3,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "✓ verified · unique"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     367.7,
+     22,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "PAN"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     386,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     386,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "AAPFS1234A",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     432,
+     97,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "MSME / Udyam no."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     450.2,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     450.2,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "UDYAM-TS-…",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     496.2,
+     163,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "PESO / statutory approvals held"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     514.4,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     514.4,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "PESO approved fabricator",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     560.4,
+     85,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Year established"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     578.6,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     578.6,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "2011",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     624.6,
+     139,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Brands / OEM authorisation"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     642.8,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     642.8,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Madas · Fiorentini",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     688.8,
+     67,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Delivery area"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     707,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     707,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Pan-India",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     753,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     753,
+     362,
+     37
+    ],
+    "label": "Next: contacts & address ›",
+    "key": "m-btn"
+   },
+   {
+    "kind": "text",
+    "box": [
+     116.5,
+     764,
+     157,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Next: contacts & address ›"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 790,
+ "sheetTop": 820,
+ "tab": null
+}

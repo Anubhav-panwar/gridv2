@@ -1,0 +1,3645 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     19,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     22,
+     50.2,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "2",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "2"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#f29d1b",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     354.8,
+     25,
+     14.5,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RR"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     58,
+     362,
+     35
+    ],
+    "style": {
+     "backgroundColor": "#f1efe8",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     17,
+     61,
+     178,
+     29
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     17,
+     61,
+     178,
+     29
+    ],
+    "label": "Summary",
+    "key": "on v11tv sum"
+   },
+   {
+    "kind": "text",
+    "box": [
+     78,
+     68,
+     56,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Summary"
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     61,
+     178,
+     29
+    ],
+    "label": "By the hour",
+    "key": "v11tv hour"
+   },
+   {
+    "kind": "text",
+    "box": [
+     251.5,
+     68,
+     65,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "By the hour"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     103,
+     362,
+     74.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     103,
+     362,
+     74.9
+    ],
+    "label": "03 DEC 2026 · 08:05 PM\nGood evening, Rajender.\nChecked in 09:18 am · on time · on duty · Head office · LB Naga",
+    "key": "p-card v9hero"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     115,
+     129.2,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "03 DEC 2026 · 08:05 PM"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     130,
+     205,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Good evening, Rajender."
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     152,
+     333,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Checked in 09:18 am · on time · on duty · Head office · LB Nagar"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     185.9,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     185.9,
+     177,
+     57
+    ],
+    "label": "9\nNeed you →",
+    "key": "v9tile v9jump td-in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     194.9,
+     13,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "9"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     219.9,
+     60.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Need you →"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     185.9,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     199,
+     185.9,
+     177,
+     57
+    ],
+    "label": "0\nMy tasks due →",
+    "key": "v9tile v9jump td-tk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     194.9,
+     13,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     219.9,
+     79.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "My tasks due →"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     250.9,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     250.9,
+     177,
+     57
+    ],
+    "label": "11\nTeam follow-ups due →",
+    "key": "v9tile v9jump td-fu"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     259.9,
+     18,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "11"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     284.9,
+     118.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Team follow-ups due →"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     250.9,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     199,
+     250.9,
+     177,
+     57
+    ],
+    "label": "10 / 12\nTeam checked in →",
+    "key": "v9tile v9jump td-tm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     259.9,
+     62,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "10 / 12"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     284.9,
+     97.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Team checked in →"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     320.9,
+     362,
+     11
+    ],
+    "label": "NEEDS YOU · 9",
+    "key": "p-lbl v11h v11lbl    td-in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     320.9,
+     76.7,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "NEEDS YOU · 9"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     316.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     339.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     339.9,
+     362,
+     62
+    ],
+    "label": "Akshay\nasked for 1 day of work from home · 10 Dec\nWaiting at home for the gas connection inspection",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     348.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     358.4,
+     13,
+     13
+    ],
+    "icon": 8
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     348.9,
+     44,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Akshay"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     363.9,
+     248,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "asked for 1 day of work from home · 10 Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     379.9,
+     245,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Waiting at home for the gas connection inspection"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     348.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     409.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     409.9,
+     362,
+     62
+    ],
+    "label": "Ravi Kumar\nappealed a rejected casual leave\nAppeal window closes 07 Dec",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     418.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     428.4,
+     13,
+     13
+    ],
+    "icon": 9
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     418.9,
+     67,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     433.9,
+     186,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "appealed a rejected casual leave"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     449.9,
+     151,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Appeal window closes 07 Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     418.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     479.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     479.9,
+     362,
+     62
+    ],
+    "label": "Dhiraj\nchecked in late · 09:52 am\n22 min after the 09:30 am reporting time",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     488.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     498.4,
+     13,
+     13
+    ],
+    "icon": 10
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     488.9,
+     34,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Dhiraj"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     503.9,
+     151,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "checked in late · 09:52 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     519.9,
+     199,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "22 min after the 09:30 am reporting time"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     488.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     549.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     549.9,
+     362,
+     62
+    ],
+    "label": "Ravi Kumar\nchecked in late · 08:47 am\n17 min after the 08:30 am reporting time",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     558.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     568.4,
+     13,
+     13
+    ],
+    "icon": 10
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     558.9,
+     67,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     573.9,
+     152,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "checked in late · 08:47 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     589.9,
+     197,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "17 min after the 08:30 am reporting time"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     558.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     619.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     619.9,
+     362,
+     62
+    ],
+    "label": "Amit Patil\nhas not checked in today\nNo leave applied · reporting time 09:30 am",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     628.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     638.4,
+     13,
+     13
+    ],
+    "icon": 11
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     628.9,
+     55,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Amit Patil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     643.9,
+     141,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "has not checked in today"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     659.9,
+     211,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "No leave applied · reporting time 09:30 am"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     628.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     689.9,
+     362,
+     91
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     689.9,
+     362,
+     91
+    ],
+    "label": "Ravi Kumar\nsubmitted a new item · LPG rubber hose 8 mm ID, 1.5 m with clamps (IS 9573)\nCylinders & LPG › Hoses",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     698.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     708.4,
+     13,
+     13
+    ],
+    "icon": 12
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     698.9,
+     67,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     713.9,
+     262,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "submitted a new item · LPG rubber hose 8 mm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     728.9,
+     174,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "ID, 1.5 m with clamps (IS 9573)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     744.9,
+     243,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG › Hoses, adaptors & pipes · cost"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     758.9,
+     41,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "₹410.00"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     698.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     788.9,
+     362,
+     91
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     788.9,
+     362,
+     91
+    ],
+    "label": "Sneha Verma\nsubmitted a new item · Gas filter Madas FM25 (DN25, 6 bar, 50 µ)\nFilters & strainers › Gas filters",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     797.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     807.4,
+     13,
+     13
+    ],
+    "icon": 12
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     797.9,
+     77,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Sneha Verma"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     812.9,
+     259,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "submitted a new item · Gas filter Madas FM25"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     827.9,
+     108,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "(DN25, 6 bar, 50 µ)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     843.9,
+     264,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Filters & strainers › Gas filters & filter elements · cost"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     857.9,
+     138,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "₹4,150.00 · from a quotation"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     797.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     887.9,
+     362,
+     90
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     887.9,
+     362,
+     90
+    ],
+    "label": "Ravi Kumar\nrequests material for\nBharat Polymers\n2 × Glycerin Filled Bourdon Tube P, 1 × 10 Point VOT Manifold",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     896.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     906.4,
+     13,
+     13
+    ],
+    "icon": 13
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     896.9,
+     67,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     911.9,
+     119,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "requests material for"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     926.9,
+     96,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Bharat Polymers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     942.9,
+     259,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2 × Glycerin Filled Bourdon Tube P, 1 × 10 Point VOT"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     955.9,
+     99,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Manifold · Dulapally"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     896.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     985.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     985.9,
+     362,
+     62
+    ],
+    "label": "Ravi Kumar\nrecorded goods received · GRN-0033\n10 × 3/8\" Omega Enolgas ball valve · Dulapally",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     994.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1004.4,
+     13,
+     13
+    ],
+    "icon": 13
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     994.9,
+     67,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1009.9,
+     216,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "recorded goods received · GRN-0033"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1025.9,
+     233,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "10 × 3/8\" Omega Enolgas ball valve · Dulapally"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     994.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1060.9,
+     362,
+     11
+    ],
+    "label": "MY TASKS DUE · 0",
+    "key": "p-lbl v11h v11lbl    td-tk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     1060.9,
+     94.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "MY TASKS DUE · 0"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     1056.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     158,
+     1091.9,
+     74,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "No tasks due."
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1132.9,
+     362,
+     11
+    ],
+    "label": "TEAM TASKS OVERDUE · 8",
+    "key": "p-lbl v11h v11lbl    td-ov"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     1132.9,
+     136.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "TEAM TASKS OVERDUE · 8"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     1128.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1151.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1151.9,
+     362,
+     62
+    ],
+    "label": "Dwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder trial\nSneha Verma · due 28 Nov · High",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1160.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1170.4,
+     13,
+     13
+    ],
+    "icon": 11
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1160.9,
+     257,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Dwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1175.9,
+     22,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "trial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1191.9,
+     163,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sneha Verma · due 28 Nov · High"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1160.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1221.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1221.9,
+     362,
+     50
+    ],
+    "label": "Sri Balaji Family Dhaba – first cylinder delivery\nAkshay · due 01 Dec · Medium",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1230.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1240.4,
+     13,
+     13
+    ],
+    "icon": 11
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1230.9,
+     264,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Sri Balaji Family Dhaba – first cylinder delivery"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1246.9,
+     149,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Akshay · due 01 Dec · Medium"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1230.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1279.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1279.9,
+     362,
+     50
+    ],
+    "label": "Annapurna Rice Mills – burner trial report\nAnil · due 02 Dec · Urgent",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1288.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1298.4,
+     13,
+     13
+    ],
+    "icon": 11
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1288.9,
+     233,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Annapurna Rice Mills – burner trial report"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1304.9,
+     127,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Anil · due 02 Dec · Urgent"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1288.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1337.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1337.9,
+     362,
+     50
+    ],
+    "label": "Follow up · Hyderabad Forgings\nAkshay · due 29 Nov · Medium",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1346.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1356.4,
+     13,
+     13
+    ],
+    "icon": 11
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1346.9,
+     179,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Follow up · Hyderabad Forgings"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1362.9,
+     151,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Akshay · due 29 Nov · Medium"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1346.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1395.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1395.9,
+     362,
+     50
+    ],
+    "label": "Follow up · Bharat Polymers\nRavi Kumar · due 01 Dec · Medium",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1404.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1414.4,
+     13,
+     13
+    ],
+    "icon": 11
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1404.9,
+     159,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Follow up · Bharat Polymers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1420.9,
+     169,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Ravi Kumar · due 01 Dec · Medium"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1404.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1458.9,
+     362,
+     11
+    ],
+    "label": "TEAM FOLLOW-UPS DUE · 11",
+    "key": "p-lbl v11h v11lbl    td-fu"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     1458.9,
+     146,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "TEAM FOLLOW-UPS DUE · 11"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     1454.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1477.9,
+     362,
+     60
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1477.9,
+     362,
+     60
+    ],
+    "label": "KNR Constructions Ltd\nSneha Verma · Proposal Sent · follow-up overdue since 02 Dec",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1486.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1496.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1486.9,
+     128,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "KNR Constructions Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1502.9,
+     152,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sneha Verma · Proposal Sent ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     219,
+     1502.9,
+     121,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "follow-up overdue since"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1515.9,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "02 Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1486.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1545.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1545.9,
+     362,
+     50
+    ],
+    "label": "SLMI Infra Projects Pvt Ltd\nSneha Verma · Proposal Sent · follow-up due today",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1554.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1564.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1554.9,
+     152,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "SLMI Infra Projects Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1570.9,
+     251,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sneha Verma · Proposal Sent · follow-up due today"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1554.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1603.9,
+     362,
+     60
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1603.9,
+     362,
+     60
+    ],
+    "label": "Cuttack Agro Oils Ltd\nBijay Nayak · Proposal Sent · follow-up overdue since 01 Dec",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1612.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1622.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1612.9,
+     121,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Cuttack Agro Oils Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1628.9,
+     147,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Bijay Nayak · Proposal Sent ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     214,
+     1628.9,
+     121,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "follow-up overdue since"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1641.9,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "01 Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1612.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1671.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1671.9,
+     362,
+     50
+    ],
+    "label": "Paradip Agro Chemicals Pvt Ltd\nBijay Nayak · Contacted · follow-up due today",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1680.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1690.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1680.9,
+     181,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Paradip Agro Chemicals Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1696.9,
+     227,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Bijay Nayak · Contacted · follow-up due today"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1680.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1729.9,
+     362,
+     60
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1729.9,
+     362,
+     60
+    ],
+    "label": "Nellore Aqua Feeds Ltd\nNaveen Kumar S · New · follow-up overdue since 02 Dec",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1738.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1748.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1738.9,
+     132,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Nellore Aqua Feeds Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1754.9,
+     124,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Naveen Kumar S · New ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     191,
+     1754.9,
+     137,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "follow-up overdue since 02"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1767.9,
+     20,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1738.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1797.9,
+     362,
+     60
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1797.9,
+     362,
+     60
+    ],
+    "label": "Bharat Polymers\nRavi Kumar · Contacted · follow-up overdue since 01 Dec",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1806.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1816.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1806.9,
+     95,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Bharat Polymers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1822.9,
+     125,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Ravi Kumar · Contacted ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     192,
+     1822.9,
+     135,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "follow-up overdue since 01"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1835.9,
+     20,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1806.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1865.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1865.9,
+     362,
+     50
+    ],
+    "label": "Kakatiya Foods\nRavi Kumar · Proposal Sent · follow-up due today",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1874.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1884.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1874.9,
+     87,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Kakatiya Foods"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1890.9,
+     243,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Ravi Kumar · Proposal Sent · follow-up due today"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1874.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1923.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1923.9,
+     362,
+     50
+    ],
+    "label": "Hyderabad Forgings\nAkshay · Contacted · follow-up overdue since 29 Nov",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1932.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1942.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1932.9,
+     115,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Hyderabad Forgings"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1948.9,
+     105,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Akshay · Contacted ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     172,
+     1948.9,
+     160,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "follow-up overdue since 29 Nov"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1932.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1981.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1981.9,
+     362,
+     50
+    ],
+    "label": "Annapurna Rice Mills\nAnil · Proposal Sent · follow-up overdue since 02 Dec",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1990.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     2000.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1990.9,
+     120,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Annapurna Rice Mills"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     2006.9,
+     106,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Anil · Proposal Sent ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     173,
+     2006.9,
+     160,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "follow-up overdue since 02 Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1990.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2039.9,
+     362,
+     60
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2039.9,
+     362,
+     60
+    ],
+    "label": "Dwarka Tiffins\nSneha Verma · Negotiation · follow-up overdue since 28 Nov",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2048.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     2058.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     2048.9,
+     85,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Dwarka Tiffins"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     2064.9,
+     139,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sneha Verma · Negotiation ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     206,
+     2064.9,
+     121,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "follow-up overdue since"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     2077.9,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "28 Nov"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     2048.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2107.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2107.9,
+     362,
+     50
+    ],
+    "label": "Godavari Rice Industries\nNaveen Kumar S · Contacted · follow-up due today",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2116.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     2126.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     2116.9,
+     138,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Godavari Rice Industries"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     2132.9,
+     250,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Naveen Kumar S · Contacted · follow-up due today"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     2116.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2170.9,
+     362,
+     11
+    ],
+    "label": "TEAM TODAY · 10 OF 12 CHECKED IN",
+    "key": "p-lbl v11h v11lbl    td-tm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     2170.9,
+     189.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "TEAM TODAY · 10 OF 12 CHECKED IN"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     2166.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2189.9,
+     362,
+     257
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2189.9,
+     362,
+     257
+    ],
+    "label": "Late · 2\nDhiraj 09:52 am · Ravi 08:47 am\nNot checked in · 1\nAmit\nOn leave · 1\nNaveen\nIn the field · 5\nSneha 09",
+    "key": "p-card"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2199.9,
+     338,
+     45
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2207.9,
+     43,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Late · 2"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2222.9,
+     80,
+     13
+    ],
+    "label": "Dhiraj 09:52 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2222.9,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Dhiraj 09:52 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     106,
+     2222.9,
+     9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "·"
+   },
+   {
+    "kind": "action",
+    "box": [
+     115,
+     2222.9,
+     73,
+     13
+    ],
+    "label": "Ravi 08:47 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     115,
+     2222.9,
+     73,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Ravi 08:47 am"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2244.9,
+     338,
+     45
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2252.9,
+     101,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Not checked in · 1"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2267.9,
+     22,
+     13
+    ],
+    "label": "Amit",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2267.9,
+     22,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Amit"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2289.9,
+     338,
+     45
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2297.9,
+     65,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "On leave · 1"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2312.9,
+     38,
+     13
+    ],
+    "label": "Naveen",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2312.9,
+     38,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Naveen"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2334.9,
+     338,
+     58
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2342.9,
+     77,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "In the field · 5"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2357.9,
+     82,
+     13
+    ],
+    "label": "Sneha 09:05 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2357.9,
+     82,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Sneha 09:05 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     108,
+     2357.9,
+     9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "·"
+   },
+   {
+    "kind": "action",
+    "box": [
+     117,
+     2357.9,
+     88,
+     13
+    ],
+    "label": "Akshay 08:56 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     117,
+     2357.9,
+     88,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Akshay 08:56 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     205,
+     2357.9,
+     9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "·"
+   },
+   {
+    "kind": "action",
+    "box": [
+     214,
+     2357.9,
+     68,
+     13
+    ],
+    "label": "Anil 07:55 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     214,
+     2357.9,
+     68,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Anil 07:55 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     282,
+     2357.9,
+     9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "·"
+   },
+   {
+    "kind": "action",
+    "box": [
+     291,
+     2357.9,
+     72,
+     13
+    ],
+    "label": "Ravi 09:22 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     291,
+     2357.9,
+     72,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Ravi 09:22 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2370.9,
+     6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "·"
+   },
+   {
+    "kind": "action",
+    "box": [
+     32,
+     2370.9,
+     76,
+     13
+    ],
+    "label": "Bijay 08:58 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     32,
+     2370.9,
+     76,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Bijay 08:58 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2400.9,
+     64,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "In office · 3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2415.9,
+     93,
+     13
+    ],
+    "label": "Rajender 09:18 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2415.9,
+     93,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Rajender 09:18 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     119,
+     2415.9,
+     9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "·"
+   },
+   {
+    "kind": "action",
+    "box": [
+     128,
+     2415.9,
+     77,
+     13
+    ],
+    "label": "Priya 09:30 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     128,
+     2415.9,
+     77,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Priya 09:30 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     205,
+     2415.9,
+     9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "·"
+   },
+   {
+    "kind": "action",
+    "box": [
+     214,
+     2415.9,
+     90,
+     13
+    ],
+    "label": "Swapnil 08:52 am",
+    "key": "v9go"
+   },
+   {
+    "kind": "text",
+    "box": [
+     214,
+     2415.9,
+     90,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Swapnil 08:52 am"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 2446.9,
+ "sheetTop": 820,
+ "tab": "Today"
+}

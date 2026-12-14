@@ -1,0 +1,921 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     77,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "New lead"
+   },
+   {
+    "kind": "action",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "label": "Save draft",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Save draft"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     48.6,
+     118,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     136,
+     48.6,
+     118,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d6a63a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     258,
+     48.6,
+     118,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     63.6,
+     70.9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "STEP 2 OF 3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     80.9,
+     62.6,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Fuel &"
+   },
+   {
+    "kind": "text",
+    "box": [
+     76.6,
+     80.9,
+     129.8,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "consumption"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     114.9,
+     60,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Current fuel"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     133.1,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     133.1,
+     362,
+     34
+    ],
+    "label": "Furnace oil (FO)",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     142.6,
+     90,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "Furnace oil (FO)"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     143.1,
+     14,
+     14
+    ],
+    "icon": 18
+   }
+  ],
+  "overlay": [],
+  "sheet": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     399.6,
+     390,
+     420.4
+    ],
+    "style": {
+     "boxShadow": "0 -10px 30px rgba(31,36,33,.14)",
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderTopRightRadius": 22,
+     "borderTopLeftRadius": 22
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     177,
+     408.6,
+     36,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d9e2dc",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     422.6,
+     325,
+     20
+    ],
+    "size": 17,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Main equipment · Agro processing (rice,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     447.3,
+     152,
+     20
+    ],
+    "size": 17,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "spices, tea, seeds)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     473.9,
+     362,
+     33.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     483.6,
+     14,
+     14
+    ],
+    "icon": 17
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     482.9,
+     114,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "Search equipment…"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     507.3,
+     362,
+     29.7
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     507.3,
+     362,
+     29.7
+    ],
+    "label": "✓\nDryer\nselected",
+    "key": "m-opt tick on"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     514.1,
+     15,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     21.1,
+     515.6,
+     8.8,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "✓"
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     514.3,
+     32,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Dryer"
+   },
+   {
+    "kind": "text",
+    "box": [
+     329,
+     515.4,
+     43,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "selected"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     537,
+     362,
+     29.7
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     537,
+     362,
+     29.7
+    ],
+    "label": "✓\nParboiling boiler\nselected",
+    "key": "m-opt tick on"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     543.8,
+     15,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     21.1,
+     545.3,
+     8.8,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "✓"
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     544,
+     91,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Parboiling boiler"
+   },
+   {
+    "kind": "text",
+    "box": [
+     329,
+     545,
+     43,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "selected"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     566.6,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     566.6,
+     362,
+     29.7
+    ],
+    "label": "Husk-fired boiler",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     573.5,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     573.6,
+     91,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Husk-fired boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     596.3,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     596.3,
+     362,
+     29.7
+    ],
+    "label": "Rice mill dryer",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     603.1,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     603.3,
+     77,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Rice mill dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     626,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     626,
+     362,
+     29.7
+    ],
+    "label": "Spice roaster / sterilizer",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     632.8,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     633,
+     129,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Spice roaster / sterilizer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     655.7,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     655.7,
+     362,
+     29.7
+    ],
+    "label": "Tea dryer (fluid-bed)",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     662.5,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     662.7,
+     111,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Tea dryer (fluid-bed)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     685.3,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     685.3,
+     362,
+     29.7
+    ],
+    "label": "Other — write the equipment",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     692.2,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     692.3,
+     159,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Other — write the equipment"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     721,
+     292,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12,
+     "borderStyle": "dashed"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     721,
+     292,
+     36
+    ],
+    "label": "Write the equipment",
+    "key": "m-input dis gm-ph"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     729,
+     115,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#9aa7a0",
+    "value": "Write the equipment"
+   },
+   {
+    "kind": "box",
+    "box": [
+     312,
+     721,
+     64,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     312,
+     721,
+     64,
+     36
+    ],
+    "label": "+ Add",
+    "key": "m-btn sm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     327,
+     731.5,
+     34,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "+ Add"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     767,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     767,
+     362,
+     37
+    ],
+    "label": "Done · 2 selected",
+    "key": "m-btn"
+   },
+   {
+    "kind": "text",
+    "box": [
+     143.5,
+     778,
+     103,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Done · 2 selected"
+   }
+  ],
+  "footer": []
+ },
+ "height": 167.1,
+ "sheetTop": 399.6,
+ "tab": null
+}

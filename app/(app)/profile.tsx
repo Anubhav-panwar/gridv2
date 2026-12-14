@@ -1,0 +1,253 @@
+/**
+ * V101 Profile & My Profile (`app/(app)/profile.tsx`).
+ * Displays role/office/manager, attendance pill, Mark Absent action for Admin/Manager,
+ * Call/WhatsApp/Email bar, Today shift stats, Leave balance grid, Contact card,
+ * and Sign out action when viewing own profile.
+ */
+
+import React, { useMemo } from 'react';
+import { ActivityIndicator, Alert, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import { Feather } from '@expo/vector-icons';
+import { useAuthStore } from '../../src/auth/store';
+import { canManageTeam } from '../../src/auth/roles';
+import { Colors, FontFamily, Radius, formatDMY, formatTime12 } from '../../src/components/theme';
+import { V101Header } from '../../src/components/v101/V101Header';
+import {
+  AvatarCircle,
+  BreadcrumbBar,
+  CommunicationBar,
+  KvRow,
+  PrimaryButton,
+  SectionLabel,
+  TagPill,
+  V101Card,
+} from '../../src/components/v101/V101UI';
+import {
+  LEAVE_LIMITS,
+  personByName,
+  personForRole,
+  useV101Store,
+} from '../../src/v101/store';
+import { PX_META, getTodayAtt } from './people';
+import { usePreviewStore } from '../../src/mocks/preview-store';
+import { useQuery } from '@tanstack/react-query';
+import { getEmployeeProfile } from '../../src/services/directory';
+
+export default function ProfileScreen() {
+  const preview = usePreviewStore(s => s.isPreview);
+  return __DEV__ && preview ? <PreviewProfileScreen /> : <ServerProfileScreen />;
+}
+
+function ServerProfileScreen() {
+  const user = useAuthStore(s => s.user);
+  const signOut = useAuthStore(s => s.signOut);
+  const profile = useQuery({ queryKey: ['employee-profile', user?.id, user?.employeeId], queryFn: ({ signal }) => getEmployeeProfile(user!.employeeId!, signal), enabled: !!user?.employeeId });
+  return <View style={styles.screen}><V101Header title="My profile" showBack showBell={false} showAvatar={false} />
+    <ScrollView contentContainerStyle={styles.scrollContent} refreshControl={<RefreshControl refreshing={profile.isRefetching} onRefresh={() => void profile.refetch()} />}>
+      <BreadcrumbBar parts={['More', 'My profile']} />
+      <V101Card style={styles.heroCard}><AvatarCircle name={user?.displayName ?? ''} size={58} color={Colors.primary} /><Text style={styles.name}>{user?.displayName}</Text><Text style={styles.sub}>{user?.role.name}</Text></V101Card>
+      <SectionLabel>Contact</SectionLabel><V101Card><KvRow label="Email" value={profile.data?.data.workEmail || user?.email || '—'} /><KvRow label="Phone" value={profile.data?.data.phone || '—'} last /></V101Card>
+      {user?.employeeId && profile.isPending ? <ActivityIndicator color={Colors.primary} /> : profile.isError ? <Text style={styles.sub}>Profile details could not be loaded: {profile.error.message}</Text> : null}
+      {!user?.employeeId ? <Text style={styles.sub}>No employee profile is linked to this account.</Text> : null}
+      <View style={{ marginTop: 14 }}><PrimaryButton label="Sign out" variant="outline" onPress={() => void signOut()} /></View>
+    </ScrollView></View>;
+}
+
+function PreviewProfileScreen() {
+  const params = useLocalSearchParams<{ name?: string }>();
+  const user = useAuthStore(s => s.user);
+  const signOut = useAuthStore(s => s.signOut);
+  const roleKey = user?.role.key || 'MEMBER';
+  const isManager = canManageTeam(user?.role?.key || 'MEMBER');
+  const currentUser = personForRole(roleKey);
+
+  const targetName = typeof params.name === 'string' && params.name ? params.name : currentUser.n;
+  const isMe = targetName === currentUser.n;
+  const person = personByName(targetName);
+  const meta = PX_META[targetName] || {
+    title: person.t,
+    ph: person.phone || '+91 98XXX XXX00',
+    em: person.email || 'team@clearenergy.in',
+    join: '2024-01-01',
+    base: person.o,
+  };
+
+  const { tasks, leaves, timings, absentUsers, markAbsent } = useV101Store();
+  const att = getTodayAtt(targetName, timings, absentUsers);
+  const timing = timings[targetName] || { s: '09:30', e: '18:30', g: 15, d: [1, 1, 1, 1, 1, 1, 0] };
+
+  const openTasks = useMemo(
+    () => tasks.filter(t => t.col !== 'done' && (t.a || '').includes(targetName)),
+    [tasks, targetName],
+  );
+  const overdueTasks = useMemo(
+    () => openTasks.filter(t => !!t.due && t.due < '2026-12-03').length,
+    [openTasks],
+  );
+
+  const leaveBalances = useMemo(() => {
+    const used = (ty: 'Casual' | 'Sick' | 'Earned') =>
+      leaves
+        .filter(l => l.who === targetName && l.ty === ty && (l.st === 'Approved' || l.st === 'Re-approved'))
+        .reduce((s, l) => s + l.days, 0);
+    return [
+      { key: 'Casual', left: Math.max(0, LEAVE_LIMITS.Casual - used('Casual')) },
+      { key: 'Sick', left: Math.max(0, LEAVE_LIMITS.Sick - used('Sick')) },
+      { key: 'Earned', left: Math.max(0, LEAVE_LIMITS.Earned - used('Earned')) },
+    ];
+  }, [leaves, targetName]);
+
+  const handleSignOut = async () => {
+    await signOut();
+    router.replace('/(auth)/signedout');
+  };
+
+  return (
+    <View style={styles.screen}>
+      <V101Header title={isMe ? 'My profile' : 'Profile'} showBack onBack={() => router.back()} />
+
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <BreadcrumbBar parts={['More', 'People', isMe ? 'My profile' : person.n]} />
+
+        <V101Card style={styles.heroCard}>
+          <AvatarCircle name={person.n} size={58} color={person.c} />
+          <Text style={styles.name}>{person.n}</Text>
+          <Text style={styles.sub}>{`${meta.title} · ${person.r}`}</Text>
+          <Text style={styles.sub}>{`${person.o} · ${meta.base}`}</Text>
+          <Text style={styles.sub}>{`Reports to ${person.to || (person.r === 'Admin' ? '—' : 'Rajender Reddy')}`}</Text>
+          <View style={{ marginTop: 8 }}>
+            <TagPill label={att.label} tone={att.tone} />
+          </View>
+
+          {att.st === 'absent' && isManager && !isMe ? (
+            <View style={{ marginTop: 10, width: '100%' }}>
+              <PrimaryButton
+                small
+                variant={absentUsers[person.n] ? 'outline' : 'danger'}
+                label={absentUsers[person.n] ? 'Undo absent mark' : 'Not checked in · mark absent'}
+                onPress={() => {
+                  const next = !absentUsers[person.n];
+                  markAbsent(person.n, next);
+                  Alert.alert('Attendance', next ? `${person.n} marked absent for today.` : `Absent mark removed for ${person.n}.`);
+                }}
+              />
+            </View>
+          ) : null}
+        </V101Card>
+
+        {!isMe ? (
+          <View style={{ marginBottom: 12 }}>
+            <CommunicationBar phone={meta.ph} email={meta.em} />
+          </View>
+        ) : null}
+
+        <SectionLabel>Today</SectionLabel>
+        <V101Card>
+          <KvRow label="Check-in" value={att.inT ? formatTime12(att.inT) : '—'} mono />
+          <KvRow label="Check-out" value={att.outT ? formatTime12(att.outT) : att.inT ? 'on duty' : '—'} mono />
+          <KvRow label="Reporting time" value={`${formatTime12(timing.s)} · ${timing.g} min grace`} />
+          <KvRow label="Attendance in Dec" value={att.st === 'late' ? '92 % · 1 late' : '100 % · 0 late'} last />
+        </V101Card>
+
+        <SectionLabel>Leave left</SectionLabel>
+        <View style={styles.balRow}>
+          {leaveBalances.map(b => (
+            <View key={b.key} style={styles.balTile}>
+              <Text style={styles.balNum}>{b.left}</Text>
+              <Text style={styles.balLab}>{b.key}</Text>
+            </View>
+          ))}
+        </View>
+
+        <SectionLabel>Contact</SectionLabel>
+        <V101Card>
+          <KvRow label="Mobile" value={meta.ph} mono />
+          <KvRow label="Email" value={meta.em} />
+          <KvRow label="Joined" value={formatDMY(meta.join)} last />
+        </V101Card>
+
+        <V101Card style={{ paddingVertical: 4 }}>
+          <Pressable
+            style={styles.linkRow}
+            onPress={() => router.push('/(app)/tasks')}
+          >
+            <Feather name="check-square" size={16} color={Colors.primary} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.linkTitle}>{`${isMe ? 'My open tasks' : 'Open tasks'} · ${openTasks.length}`}</Text>
+              <Text style={styles.sub}>{`${overdueTasks} overdue`}</Text>
+            </View>
+            <Feather name="chevron-right" size={16} color={Colors.textLight} />
+          </Pressable>
+
+          {isMe ? (
+            <>
+              <Pressable
+                style={styles.linkRow}
+                onPress={() => router.push('/(app)/timings')}
+              >
+                <Feather name="clock" size={16} color={Colors.primary} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.linkTitle}>My reporting time</Text>
+                  <Text style={styles.sub}>{`${formatTime12(timing.s)} – ${formatTime12(timing.e)}`}</Text>
+                </View>
+                <Feather name="chevron-right" size={16} color={Colors.textLight} />
+              </Pressable>
+
+              <Pressable
+                style={[styles.linkRow, { borderBottomWidth: 0 }]}
+                onPress={() => router.push('/(app)/leaves')}
+              >
+                <Feather name="calendar" size={16} color={Colors.primary} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.linkTitle}>Apply leave</Text>
+                  <Text style={styles.sub}>{`Goes to ${person.to || 'Rajender Reddy'}`}</Text>
+                </View>
+                <Feather name="chevron-right" size={16} color={Colors.textLight} />
+              </Pressable>
+            </>
+          ) : null}
+        </V101Card>
+
+        {isMe ? (
+          <PrimaryButton
+            variant="outline"
+            icon="log-out"
+            label="Sign out"
+            onPress={handleSignOut}
+            style={{ marginTop: 8 }}
+          />
+        ) : null}
+      </ScrollView>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  screen: { flex: 1, backgroundColor: Colors.surface },
+  scrollContent: { padding: 14, paddingBottom: 36 },
+  heroCard: { alignItems: 'center', paddingVertical: 18 },
+  name: { fontFamily: FontFamily.bold, fontSize: 18, color: Colors.text, marginTop: 8 },
+  sub: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 2 },
+  balRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
+  balTile: {
+    flex: 1,
+    backgroundColor: Colors.cream,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 10,
+    alignItems: 'center',
+  },
+  balNum: { fontFamily: FontFamily.bold, fontSize: 20, color: Colors.primary },
+  balLab: { fontFamily: FontFamily.semibold, fontSize: 11, color: Colors.textMuted, marginTop: 2 },
+  linkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 11,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  linkTitle: { fontFamily: FontFamily.bold, fontSize: 13, color: Colors.text },
+});

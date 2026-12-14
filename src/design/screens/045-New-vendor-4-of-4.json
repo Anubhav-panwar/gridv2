@@ -1,0 +1,1079 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     100,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "New vendor"
+   },
+   {
+    "kind": "action",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "label": "Save draft",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Save draft"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     105.5,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     197,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288.5,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d6a63a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     63.6,
+     70.9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "STEP 4 OF 4"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     80.9,
+     90.2,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Supply &"
+   },
+   {
+    "kind": "text",
+    "box": [
+     104.2,
+     80.9,
+     115,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "commercial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     114.9,
+     155,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Item price, quotation and note"
+   },
+   {
+    "kind": "text",
+    "box": [
+     169,
+     116.9,
+     100,
+     10
+    ],
+    "size": 8.8,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "— per item picked above"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     133.1,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     133.1,
+     362,
+     36
+    ],
+    "label": "Burner Regulation 25MM u…\n₹ 3,180.00",
+    "key": "m-input"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     143.6,
+     162,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "Burner Regulation 25MM u…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     294.8,
+     143.1,
+     70.2,
+     16
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "₹ 3,180.00"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     175.1,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     175.1,
+     178,
+     36
+    ],
+    "label": "Upload quotation (photo)",
+    "key": "m-btn outline sm"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     23,
+     186.6,
+     13,
+     13
+    ],
+    "icon": 45
+   },
+   {
+    "kind": "text",
+    "box": [
+     44,
+     185.6,
+     139,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Upload quotation (photo)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     175.1,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     175.1,
+     178,
+     36
+    ],
+    "label": "PDF",
+    "key": "m-btn outline sm"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     264.5,
+     186.6,
+     13,
+     13
+    ],
+    "icon": 46
+   },
+   {
+    "kind": "text",
+    "box": [
+     285.5,
+     185.6,
+     24,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "PDF"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     211.1,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     211.1,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "",
+    "hint": "Note about the product",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     257.1,
+     74,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Credit limit (₹)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     275.3,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     275.3,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "5,00,000",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     321.3,
+     67,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Price validity"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     339.5,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     339.5,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "30 days",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     385.5,
+     70,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "MOQ / freight"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     403.7,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     403.7,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "MOQ 5 · ex-works",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     449.7,
+     112,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Warranty / after-sales"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     468,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     468,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "12 months",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     514,
+     127,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Returns / rejection policy"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     532.2,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     532.2,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Replace within 7 days",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     578.2,
+     87,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Typical lead time"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     596.4,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     596.4,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "3 days",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     642.4,
+     76,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Payment terms"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     660.6,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     660.6,
+     362,
+     34
+    ],
+    "label": "Against PI",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     670.1,
+     57,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "Against PI"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     670.6,
+     14,
+     14
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     704.6,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Status"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     722.8,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     722.8,
+     362,
+     34
+    ],
+    "label": "Active",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     732.3,
+     37,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "Active"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     732.8,
+     14,
+     14
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     759.8,
+     198,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Blacklisting needs a reason and an Admin"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     783.3,
+     103,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Bank (for payments)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     801.5,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12,
+     "borderStyle": "dashed"
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     801.5,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "",
+    "hint": "Bank · A/c · IFSC — Admin only",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     847.5,
+     40,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Last PO"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     865.8,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     865.8,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "",
+    "hint": "dd-mm-yyyy",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     911.8,
+     30,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Notes"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     930,
+     362,
+     44
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     930,
+     362,
+     44
+    ],
+    "label": "Verify OEM packing before PO.",
+    "key": "m-input"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     938,
+     177,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "Verify OEM packing before PO."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     984,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     984,
+     362,
+     37
+    ],
+    "label": "Save vendor · add first quotation",
+    "key": "m-btn"
+   },
+   {
+    "kind": "text",
+    "box": [
+     97,
+     995,
+     196,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Save vendor · add first quotation"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 1021,
+ "sheetTop": 820,
+ "tab": null
+}

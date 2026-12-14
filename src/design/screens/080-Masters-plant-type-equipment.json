@@ -1,0 +1,724 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     200,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Plant type → equipment"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     128.6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More › Admin › Masters ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.6,
+     45.6,
+     124.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Plant type → equipment"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     68.9,
+     353.4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "22 PLANT TYPES · 304 EQUIPMENT ENTRIES · SYNCED 2 MIN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     84.1,
+     25.9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "AGO"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     106.3,
+     362,
+     33.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     116,
+     14,
+     14
+    ],
+    "icon": 17
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     115.3,
+     110,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "Search plant type…"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     147.7,
+     362,
+     156.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     147.7,
+     362,
+     156.1
+    ],
+    "label": "Hot-dip galvanizing\nZinc kettle furnacePre-treatment tank heatingDrying ovenDegreasing / pickling / flux tank ",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     157.7,
+     338,
+     18.1
+    ],
+    "label": "Hot-dip galvanizing",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     158.7,
+     118,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Hot-dip galvanizing"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     156.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     181.8,
+     111,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     186.8,
+     95,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Zinc kettle furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     141,
+     181.8,
+     153,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     149,
+     186.8,
+     137,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Pre-treatment tank heating"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     209.8,
+     77,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     214.8,
+     61,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Drying oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     237.8,
+     327,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     242.8,
+     311,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Degreasing / pickling / flux tank heating (steam or hot water)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     265.8,
+     157,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     270.8,
+     141,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-air generator for drying"
+   },
+   {
+    "kind": "box",
+    "box": [
+     187,
+     265.8,
+     163,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     195,
+     270.8,
+     147,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Steam boiler for tank heating"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     311.8,
+     362,
+     156.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     311.8,
+     362,
+     156.1
+    ],
+    "label": "Asphalt / hot mix plants\nDryer drum burnerHot-mix plant dryer drum (batch mix)Drum-mix (continuous) plant drye",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     321.8,
+     338,
+     18.1
+    ],
+    "label": "Asphalt / hot mix plants",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     322.8,
+     141,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Asphalt / hot mix plants"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     320.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     345.9,
+     109,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     350.9,
+     93,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Dryer drum burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     139,
+     345.9,
+     206,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     147,
+     350.9,
+     190,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-mix plant dryer drum (batch mix)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     373.9,
+     191,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     378.9,
+     175,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Drum-mix (continuous) plant dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     401.9,
+     192,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     406.9,
+     176,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Bitumen tank heater (thermic fluid)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     429.9,
+     147,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     434.9,
+     131,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-oil heater for bitumen"
+   },
+   {
+    "kind": "box",
+    "box": [
+     177,
+     429.9,
+     152,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     185,
+     434.9,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Wet-mix / aggregate dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     475.9,
+     362,
+     63
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     481.9,
+     163,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#8a6414",
+    "value": "Changed on web · refresh"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     498.6,
+     341,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "Admin added 1 equipment to Food processing — tap to update"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     515.3,
+     64,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "the pickers."
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 538.9,
+ "sheetTop": 820,
+ "tab": "More"
+}

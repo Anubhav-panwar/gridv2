@@ -1,0 +1,2133 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     16,
+     32,
+     32
+    ],
+    "label": "Back",
+    "key": "p-ib back"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     22.5,
+     24.5,
+     15,
+     15
+    ],
+    "icon": 78
+   },
+   {
+    "kind": "text",
+    "box": [
+     54,
+     22,
+     49.2,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Leave"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "3",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     357.9,
+     25,
+     8.2,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     54,
+     33,
+     16.5
+    ],
+    "label": "leaves",
+    "key": "v7bc 0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     55,
+     33,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "leaves"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     55,
+     4,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "›",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     61,
+     55,
+     32,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Leave"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     78.5,
+     40,
+     40
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 20
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     78.5,
+     40,
+     40
+    ],
+    "label": "Ravi Kumar",
+    "key": "avt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23.2,
+     89,
+     21.6,
+     19
+    ],
+    "size": 15,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.3,
+    "value": "RK"
+   },
+   {
+    "kind": "text",
+    "box": [
+     64,
+     78.6,
+     105.1,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     64,
+     102.9,
+     186,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Casual Leave · 08 Dec – 09 Dec · 2 d"
+   },
+   {
+    "kind": "box",
+    "box": [
+     255,
+     101.4,
+     63.1,
+     16
+    ],
+    "style": {
+     "backgroundColor": "#eee7f6",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     261,
+     104.4,
+     51.1,
+     10
+    ],
+    "size": 8.5,
+    "weight": 800,
+    "ink": "#6b4c9a",
+    "spacing": 0.5,
+    "value": "APPEALED"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     126.5,
+     362,
+     285.2
+    ],
+    "style": {
+     "backgroundColor": "#f2eef8",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     26,
+     138.5,
+     13,
+     13
+    ],
+    "icon": 106
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     137.5,
+     109,
+     15
+    ],
+    "size": 12.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Ravi has appealed"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     157.5,
+     327,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#444444",
+    "value": "“The wedding date was fixed only last week. Anil has agreed",
+    "italic": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     174.8,
+     292,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#444444",
+    "value": "to cover both site visits and I have updated the tasks.”",
+    "italic": true
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     197,
+     160,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#fbfaf6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     34,
+     202,
+     27,
+     14
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     204,
+     17,
+     10
+    ],
+    "size": 8.5,
+    "weight": 800,
+    "ink": "#ffffff",
+    "spacing": 0.3,
+    "value": "IMG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     68,
+     202.5,
+     110,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "wedding_invitation.jpg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     229,
+     338,
+     52.8
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     26,
+     229,
+     338,
+     52.8
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "",
+    "hint": "Note to Ravi (optional)",
+    "type": "textarea",
+    "checked": null,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     292.8,
+     338,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#2e7d4f",
+     "borderTopWidth": 1,
+     "borderTopColor": "#2e7d4f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#2e7d4f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#2e7d4f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#2e7d4f",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     292.8,
+     338,
+     39
+    ],
+    "label": "Re-approve leave",
+    "key": "p-btn grn lreap"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     134.5,
+     306.3,
+     12,
+     12
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "text",
+    "box": [
+     153.5,
+     304.8,
+     102,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Re-approve leave"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     339.8,
+     338,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     339.8,
+     338,
+     39
+    ],
+    "label": "Keep rejected",
+    "key": "p-btn sec lkeep"
+   },
+   {
+    "kind": "text",
+    "box": [
+     155.5,
+     351.8,
+     79,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Keep rejected"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     384.8,
+     182,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Re-approving uses 2 day(s); 6 left."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     419.7,
+     362,
+     302
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     419.7,
+     362,
+     302
+    ],
+    "label": "APPROVAL JOURNEY\nApplied\nRavi Kumar · 28 Nov, 09:15 am\nRejected\nDhiraj · 30 Nov, 11:00 am\nKakatiya Foods and B",
+    "key": "p-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     429.7,
+     338,
+     11
+    ],
+    "label": "APPROVAL JOURNEY",
+    "key": "v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     429.7,
+     108.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "APPROVAL JOURNEY"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     425.2,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     28,
+     447.7,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     35,
+     454.7,
+     12,
+     12
+    ],
+    "icon": 107
+   },
+   {
+    "kind": "text",
+    "box": [
+     63,
+     448.7,
+     43,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Applied"
+   },
+   {
+    "kind": "text",
+    "box": [
+     63,
+     463.7,
+     159,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Ravi Kumar · 28 Nov, 09:15 am"
+   },
+   {
+    "kind": "box",
+    "box": [
+     28,
+     489.7,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#fbe3e6",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     35,
+     496.7,
+     12,
+     12
+    ],
+    "icon": 108
+   },
+   {
+    "kind": "text",
+    "box": [
+     63,
+     490.7,
+     50,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Rejected"
+   },
+   {
+    "kind": "text",
+    "box": [
+     63,
+     505.7,
+     128,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dhiraj · 30 Nov, 11:00 am"
+   },
+   {
+    "kind": "box",
+    "box": [
+     63,
+     525.7,
+     301,
+     40
+    ],
+    "style": {
+     "backgroundColor": "#f8f5ec",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     71,
+     531.7,
+     270,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Kakatiya Foods and Bharat Polymers site visits are"
+   },
+   {
+    "kind": "text",
+    "box": [
+     71,
+     545.7,
+     127,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "planned for those days."
+   },
+   {
+    "kind": "box",
+    "box": [
+     28,
+     577.7,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#eee7f6",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     35,
+     584.7,
+     12,
+     12
+    ],
+    "icon": 105
+   },
+   {
+    "kind": "text",
+    "box": [
+     63,
+     578.7,
+     99,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Appeal submitted"
+   },
+   {
+    "kind": "text",
+    "box": [
+     63,
+     593.7,
+     158,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Ravi Kumar · 01 Dec, 08:20 am"
+   },
+   {
+    "kind": "box",
+    "box": [
+     63,
+     613.7,
+     301,
+     54
+    ],
+    "style": {
+     "backgroundColor": "#f8f5ec",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     71,
+     619.7,
+     281,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "The wedding date was fixed only last week. Anil has"
+   },
+   {
+    "kind": "text",
+    "box": [
+     71,
+     633.7,
+     274,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "agreed to cover both site visits and I have updated"
+   },
+   {
+    "kind": "text",
+    "box": [
+     71,
+     647.7,
+     52,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "the tasks."
+   },
+   {
+    "kind": "box",
+    "box": [
+     63,
+     675.7,
+     160,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#fbfaf6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     71,
+     680.7,
+     27,
+     14
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     76,
+     682.7,
+     17,
+     10
+    ],
+    "size": 8.5,
+    "weight": 800,
+    "ink": "#ffffff",
+    "spacing": 0.3,
+    "value": "IMG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     105,
+     681.2,
+     110,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "wedding_invitation.jpg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     729.7,
+     362,
+     74
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     729.7,
+     362,
+     74
+    ],
+    "label": "Reason\nSister's wedding\nApplied\n28 Nov 2026\nApprover\nDhiraj",
+    "key": "p-card"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     739.7,
+     40,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Reason"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     739.7,
+     92,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Sister's wedding",
+    "italic": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     759.7,
+     42,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Applied"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     759.7,
+     71,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "28 Nov 2026"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     779.7,
+     50,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Approver"
+   },
+   {
+    "kind": "text",
+    "box": [
+     122,
+     779.7,
+     32,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Dhiraj"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     811.7,
+     362,
+     450
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     811.7,
+     362,
+     450
+    ],
+    "label": "COMMENTS 2\nAll\nComments\nUpdates\nRK\nRavi Kumar\nMEMBER\n01 Dec, 08:22 am\n@Dhiraj I have attached the invitation. ",
+    "key": "p-card    cmts"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     827.7,
+     65,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "COMMENTS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     95,
+     827.7,
+     18,
+     11
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 5.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     827.7,
+     6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#555555",
+    "value": "2"
+   },
+   {
+    "kind": "box",
+    "box": [
+     218,
+     821.7,
+     146,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     218,
+     821.7,
+     146,
+     23
+    ],
+    "label": "All\nComments\nUpdates",
+    "key": "seg sm   filtwrap"
+   },
+   {
+    "kind": "box",
+    "box": [
+     221,
+     824.7,
+     23,
+     17
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     221,
+     824.7,
+     23,
+     17
+    ],
+    "label": "All",
+    "key": "on   filt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     827.7,
+     11,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "All"
+   },
+   {
+    "kind": "action",
+    "box": [
+     246,
+     824.7,
+     63,
+     17
+    ],
+    "label": "Comments",
+    "key": "filt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     252,
+     827.7,
+     51,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Comments"
+   },
+   {
+    "kind": "action",
+    "box": [
+     311,
+     824.7,
+     50,
+     17
+    ],
+    "label": "Updates",
+    "key": "filt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     317,
+     827.7,
+     38,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Updates"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     848.7,
+     338,
+     156
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     858.7,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     858.7,
+     26,
+     26
+    ],
+    "label": "Ravi Kumar",
+    "key": "avt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     31.8,
+     865.7,
+     14.4,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RK"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     858.7,
+     66,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "box",
+    "box": [
+     131,
+     860.2,
+     46.3,
+     11
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 5.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     136,
+     861.2,
+     36.3,
+     9
+    ],
+    "size": 7.5,
+    "weight": 800,
+    "ink": "#55605a",
+    "spacing": 0.4,
+    "value": "MEMBER"
+   },
+   {
+    "kind": "text",
+    "box": [
+     182.3,
+     858.7,
+     90,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "01 Dec, 08:22 am"
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     876.7,
+     54,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e4eee9",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     64,
+     876.7,
+     46,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "@Dhiraj"
+   },
+   {
+    "kind": "text",
+    "box": [
+     114,
+     876.7,
+     193,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "I have attached the invitation. Anil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     894.7,
+     217,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "confirmed he can do both visits on 8th."
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     919.7,
+     160,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#fbfaf6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     68,
+     924.7,
+     27,
+     14
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     73,
+     926.7,
+     17,
+     10
+    ],
+    "size": 8.5,
+    "weight": 800,
+    "ink": "#ffffff",
+    "spacing": 0.3,
+    "value": "IMG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     102,
+     925.2,
+     110,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "wedding_invitation.jpg"
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     951.7,
+     31,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     951.7,
+     31,
+     22
+    ],
+    "label": "Add reaction",
+    "key": "rc add   pal"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     69,
+     954.7,
+     13,
+     13
+    ],
+    "icon": 84
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     980.7,
+     45,
+     13
+    ],
+    "label": "Reply",
+    "key": "reply"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     60,
+     981.2,
+     12,
+     12
+    ],
+    "icon": 85
+   },
+   {
+    "kind": "text",
+    "box": [
+     76,
+     980.7,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Reply"
+   },
+   {
+    "kind": "action",
+    "box": [
+     116,
+     980.7,
+     32,
+     13
+    ],
+    "label": "Pin",
+    "key": "pin"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     116,
+     981.2,
+     12,
+     12
+    ],
+    "icon": 86
+   },
+   {
+    "kind": "text",
+    "box": [
+     132,
+     980.7,
+     16,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Pin"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1004.7,
+     338,
+     124
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1014.7,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#c2410c",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1014.7,
+     26,
+     26
+    ],
+    "label": "Anil",
+    "key": "avt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     35.4,
+     1021.7,
+     7.2,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     1014.7,
+     22,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Anil"
+   },
+   {
+    "kind": "box",
+    "box": [
+     87,
+     1016.2,
+     46.3,
+     11
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 5.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     92,
+     1017.2,
+     36.3,
+     9
+    ],
+    "size": 7.5,
+    "weight": 800,
+    "ink": "#55605a",
+    "spacing": 0.4,
+    "value": "MEMBER"
+   },
+   {
+    "kind": "text",
+    "box": [
+     138.3,
+     1014.7,
+     90,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "01 Dec, 09:05 am"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     1032.7,
+     282,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Confirmed, I will cover Kakatiya Foods and Bharat"
+   },
+   {
+    "kind": "text",
+    "box": [
+     60,
+     1050.7,
+     116,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Polymers on the 8th."
+   },
+   {
+    "kind": "box",
+    "box": [
+     60,
+     1076.2,
+     41,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10.5
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     1076.2,
+     41,
+     21
+    ],
+    "label": "Ravi Kumar",
+    "key": "rc   react"
+   },
+   {
+    "kind": "text",
+    "box": [
+     69,
+     1079.2,
+     23,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "🙏 1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     106,
+     1075.7,
+     31,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     106,
+     1075.7,
+     31,
+     22
+    ],
+    "label": "Add reaction",
+    "key": "rc add   pal"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     115,
+     1078.7,
+     13,
+     13
+    ],
+    "icon": 84
+   },
+   {
+    "kind": "action",
+    "box": [
+     60,
+     1104.7,
+     45,
+     13
+    ],
+    "label": "Reply",
+    "key": "reply"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     60,
+     1105.2,
+     12,
+     12
+    ],
+    "icon": 85
+   },
+   {
+    "kind": "text",
+    "box": [
+     76,
+     1104.7,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Reply"
+   },
+   {
+    "kind": "action",
+    "box": [
+     116,
+     1104.7,
+     32,
+     13
+    ],
+    "label": "Pin",
+    "key": "pin"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     116,
+     1105.2,
+     12,
+     12
+    ],
+    "icon": 86
+   },
+   {
+    "kind": "text",
+    "box": [
+     132,
+     1104.7,
+     16,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Pin"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     26,
+     1136.7,
+     12,
+     12
+    ],
+    "icon": 91
+   },
+   {
+    "kind": "text",
+    "box": [
+     44,
+     1136.7,
+     238,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Seen by Rajender Reddy, Naveen Kumar S, Dhiraj"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1162.7,
+     338,
+     89
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     27,
+     1163.7,
+     336,
+     48
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#000000",
+    "value": "",
+    "hint": "Write a comment… type @ to mention someone",
+    "type": "textarea",
+    "checked": null,
+    "inset": 11,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "box",
+    "box": [
+     27,
+     1211.7,
+     336,
+     39
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1ecdd"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     33,
+     1218.7,
+     27,
+     26
+    ],
+    "label": "Mention someone",
+    "key": "i   tb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1223.7,
+     13,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#555555",
+    "value": "@"
+   },
+   {
+    "kind": "action",
+    "box": [
+     62,
+     1218.7,
+     27,
+     26
+    ],
+    "label": "Attach file or photo",
+    "key": "i   attach"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     68,
+     1224.2,
+     15,
+     15
+    ],
+    "icon": 92
+   },
+   {
+    "kind": "action",
+    "box": [
+     91,
+     1218.7,
+     27,
+     26
+    ],
+    "label": "Emoji",
+    "key": "i   cpal"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     97,
+     1224.2,
+     15,
+     15
+    ],
+    "icon": 93
+   },
+   {
+    "kind": "action",
+    "box": [
+     120,
+     1218.7,
+     27,
+     26
+    ],
+    "label": "Voice note",
+    "key": "i   voice"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     126,
+     1224.2,
+     15,
+     15
+    ],
+    "icon": 94
+   },
+   {
+    "kind": "action",
+    "box": [
+     176,
+     1222.2,
+     104,
+     19
+    ],
+    "label": "Only managers and admins can see internal notes",
+    "key": "intt"
+   },
+   {
+    "kind": "field",
+    "box": [
+     180,
+     1225.2,
+     13,
+     13
+    ],
+    "size": 13.3,
+    "weight": 400,
+    "ink": "#000000",
+    "value": "on",
+    "hint": "",
+    "type": "checkbox",
+    "checked": false,
+    "inset": 0,
+    "leading": null,
+    "options": null
+   },
+   {
+    "kind": "svg",
+    "box": [
+     201,
+     1226.2,
+     11,
+     11
+    ],
+    "icon": 90
+   },
+   {
+    "kind": "text",
+    "box": [
+     217,
+     1225.7,
+     63,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#7a5f14",
+    "value": "Internal note"
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     1217.7,
+     69,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     288,
+     1217.7,
+     69,
+     28
+    ],
+    "label": "Send",
+    "key": "btn pri sm   send"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299,
+     1224.7,
+     28,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Send"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     334,
+     1225.7,
+     12,
+     12
+    ],
+    "icon": 95
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 1261.7,
+ "sheetTop": 820,
+ "tab": "More"
+}

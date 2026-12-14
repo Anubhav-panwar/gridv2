@@ -1,0 +1,810 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     19,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     22,
+     83.5,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "My leaves"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "7",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "7"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     354.3,
+     25,
+     15.5,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     64,
+     116.7,
+     47
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     22,
+     69,
+     12.8,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "5"
+   },
+   {
+    "kind": "text",
+    "box": [
+     22,
+     93,
+     48,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Casual left"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.7,
+     64,
+     116.7,
+     47
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     144.7,
+     69,
+     12.8,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "6"
+   },
+   {
+    "kind": "text",
+    "box": [
+     144.7,
+     93,
+     36,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sick left"
+   },
+   {
+    "kind": "box",
+    "box": [
+     259.3,
+     64,
+     116.7,
+     47
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     267.3,
+     69,
+     21.6,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "12"
+   },
+   {
+    "kind": "text",
+    "box": [
+     267.3,
+     93,
+     51,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Earned left"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     117,
+     116.7,
+     47
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     22,
+     122,
+     8.8,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     22,
+     146,
+     99,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Work From Home left"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.7,
+     117,
+     116.7,
+     47
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     144.7,
+     122,
+     13.8,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     144.7,
+     146,
+     70,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Emergency left"
+   },
+   {
+    "kind": "box",
+    "box": [
+     259.3,
+     117,
+     116.7,
+     47
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     267.3,
+     122,
+     13.8,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#1f2421",
+    "spacing": -0.2,
+    "value": "0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     267.3,
+     146,
+     63,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Comp-off left"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     172,
+     362,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     172,
+     362,
+     39
+    ],
+    "label": "Apply leave",
+    "key": "p-btn sec v4go leavenew"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     151.5,
+     185,
+     13,
+     13
+    ],
+    "icon": 12
+   },
+   {
+    "kind": "text",
+    "box": [
+     171.5,
+     184,
+     67,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Apply leave"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     219,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     219,
+     362,
+     50
+    ],
+    "label": "Comp-off\n0 days left · never expires",
+    "key": "p-li v4more comp"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     228,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#eee7f6",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     237,
+     14,
+     14
+    ],
+    "icon": 105
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     229.5,
+     57,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Comp-off"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     245.5,
+     130,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "0 days left · never expires"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     237,
+     14,
+     14
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     282,
+     362,
+     11
+    ],
+    "label": "MY REQUESTS",
+    "key": "p-lbl v11h v11lbl"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     282,
+     75.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "MY REQUESTS"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     277.5,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     301,
+     362,
+     61
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     301,
+     362,
+     61
+    ],
+    "label": "Casual Leave\n12 Dec · 1 d\nPersonal work\nREJECTED\nAppeal ›",
+    "key": "p-li oleave"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     315.5,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e4eee9",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     324.5,
+     14,
+     14
+    ],
+    "icon": 8
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     310,
+     78,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Casual Leave"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     326,
+     55,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "12 Dec · 1 d"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     340,
+     72,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Personal work",
+    "italic": true
+   },
+   {
+    "kind": "box",
+    "box": [
+     304.9,
+     315.5,
+     60.1,
+     16
+    ],
+    "style": {
+     "backgroundColor": "#fbe3e6",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     310.9,
+     318.5,
+     48.1,
+     10
+    ],
+    "size": 8.5,
+    "weight": 800,
+    "ink": "#c4122f",
+    "spacing": 0.5,
+    "value": "REJECTED"
+   },
+   {
+    "kind": "text",
+    "box": [
+     321,
+     333.5,
+     44,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#6b4c9a",
+    "value": "Appeal ›"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     370,
+     362,
+     61
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     370,
+     362,
+     61
+    ],
+    "label": "Casual Leave\n05 Oct · 1 d\nPersonal work\nAPPROVED",
+    "key": "p-li oleave"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     384.5,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e4eee9",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34,
+     393.5,
+     14,
+     14
+    ],
+    "icon": 8
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     379,
+     78,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Casual Leave"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     395,
+     55,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "05 Oct · 1 d"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     409,
+     72,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Personal work",
+    "italic": true
+   },
+   {
+    "kind": "box",
+    "box": [
+     298.9,
+     393,
+     66.1,
+     16
+    ],
+    "style": {
+     "backgroundColor": "#e2f1e8",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     304.9,
+     396,
+     54.1,
+     10
+    ],
+    "size": 8.5,
+    "weight": 800,
+    "ink": "#2e7d4f",
+    "spacing": 0.5,
+    "value": "APPROVED"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 431,
+ "sheetTop": 820,
+ "tab": "More"
+}

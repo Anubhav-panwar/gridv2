@@ -1,0 +1,7813 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     19,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     22,
+     49.2,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Tasks"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "3",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     357.9,
+     25,
+     8.2,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     58,
+     362,
+     31
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     67,
+     13,
+     13
+    ],
+    "icon": 68
+   },
+   {
+    "kind": "field",
+    "box": [
+     44,
+     65,
+     321,
+     17
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "",
+    "hint": "Search tasks or customers",
+    "type": "text",
+    "checked": false,
+    "inset": 2,
+    "leading": null,
+    "options": null
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     97,
+     62,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     97,
+     62,
+     26
+    ],
+    "label": "Filters",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     20,
+     104,
+     12,
+     12
+    ],
+    "icon": 69
+   },
+   {
+    "kind": "text",
+    "box": [
+     37,
+     103,
+     33,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Filters"
+   },
+   {
+    "kind": "box",
+    "box": [
+     82,
+     97,
+     70,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     82,
+     97,
+     70,
+     26
+    ],
+    "label": "Date",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     88,
+     104,
+     12,
+     12
+    ],
+    "icon": 70
+   },
+   {
+    "kind": "text",
+    "box": [
+     105,
+     103,
+     25,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Date"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     135,
+     104.5,
+     11,
+     11
+    ],
+    "icon": 71
+   },
+   {
+    "kind": "box",
+    "box": [
+     158,
+     97,
+     50,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     158,
+     97,
+     50,
+     26
+    ],
+    "label": "Age",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "text",
+    "box": [
+     164,
+     103,
+     22,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Age"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     191,
+     104.5,
+     11,
+     11
+    ],
+    "icon": 71
+   },
+   {
+    "kind": "box",
+    "box": [
+     214,
+     97,
+     73,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     214,
+     97,
+     73,
+     26
+    ],
+    "label": "Member",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "text",
+    "box": [
+     220,
+     103,
+     45,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Member"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     270,
+     104.5,
+     11,
+     11
+    ],
+    "icon": 71
+   },
+   {
+    "kind": "box",
+    "box": [
+     293,
+     97,
+     66,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     293,
+     97,
+     66,
+     26
+    ],
+    "label": "Priority",
+    "key": "p-chip fsheet"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299,
+     103,
+     38,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Priority"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     342,
+     104.5,
+     11,
+     11
+    ],
+    "icon": 71
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     131,
+     43,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Showing"
+   },
+   {
+    "kind": "text",
+    "box": [
+     63,
+     131,
+     14,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "55"
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     131,
+     55,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "of 55 tasks"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     152,
+     362,
+     41
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     17,
+     155,
+     89,
+     35
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     17,
+     155,
+     89,
+     35
+    ],
+    "label": "To-Do\n23",
+    "key": "on fcol todo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     46,
+     160,
+     31,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "To-Do"
+   },
+   {
+    "kind": "text",
+    "box": [
+     55.5,
+     173.1,
+     12,
+     11
+    ],
+    "size": 9.5,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "23",
+    "opacity": 0.8
+   },
+   {
+    "kind": "action",
+    "box": [
+     106,
+     155,
+     89,
+     35
+    ],
+    "label": "This Week\n24",
+    "key": "fcol week"
+   },
+   {
+    "kind": "text",
+    "box": [
+     124,
+     160,
+     53,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "This Week"
+   },
+   {
+    "kind": "text",
+    "box": [
+     144.5,
+     173.1,
+     12,
+     11
+    ],
+    "size": 9.5,
+    "weight": 500,
+    "ink": "#555555",
+    "value": "24",
+    "opacity": 0.8
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     155,
+     89,
+     35
+    ],
+    "label": "In Progress\n3",
+    "key": "fcol prog"
+   },
+   {
+    "kind": "text",
+    "box": [
+     210.5,
+     160,
+     58,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "In Progress"
+   },
+   {
+    "kind": "text",
+    "box": [
+     236.5,
+     173.1,
+     6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 500,
+    "ink": "#555555",
+    "value": "3",
+    "opacity": 0.8
+   },
+   {
+    "kind": "action",
+    "box": [
+     284,
+     155,
+     89,
+     35
+    ],
+    "label": "Done\n5",
+    "key": "fcol done"
+   },
+   {
+    "kind": "text",
+    "box": [
+     315.5,
+     160,
+     26,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Done"
+   },
+   {
+    "kind": "text",
+    "box": [
+     325.5,
+     173.1,
+     6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 500,
+    "ink": "#555555",
+    "value": "5",
+    "opacity": 0.8
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     200.6,
+     21.8,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#8a8270",
+    "spacing": 0.2,
+    "value": "Sort"
+   },
+   {
+    "kind": "box",
+    "box": [
+     40.8,
+     195,
+     38,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     40.8,
+     195,
+     38,
+     23.2
+    ],
+    "label": "Due",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     47.8,
+     199,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Due"
+   },
+   {
+    "kind": "box",
+    "box": [
+     82.8,
+     195,
+     55,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     82.8,
+     195,
+     55,
+     23.2
+    ],
+    "label": "Priority",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     89.8,
+     199,
+     38,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Priority"
+   },
+   {
+    "kind": "box",
+    "box": [
+     141.8,
+     195,
+     38,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     141.8,
+     195,
+     38,
+     23.2
+    ],
+    "label": "Age",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     148.8,
+     199,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Age"
+   },
+   {
+    "kind": "box",
+    "box": [
+     183.8,
+     195,
+     41,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     183.8,
+     195,
+     41,
+     23.2
+    ],
+    "label": "Task",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     190.8,
+     199,
+     24,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Task"
+   },
+   {
+    "kind": "box",
+    "box": [
+     228.8,
+     195,
+     66,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     228.8,
+     195,
+     66,
+     23.2
+    ],
+    "label": "Assignee",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     235.8,
+     199,
+     49,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Assignee"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     234.2,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     234.2,
+     362,
+     85.2
+    ],
+    "label": "Dwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder trial\nHigh\n48 d old\n28 Nov · late\n1\n1\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     242.2,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     242.2,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     248.7,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     244.2,
+     284,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Dwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder trial"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     267.4,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     271.9,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#9a6b12",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     269.4,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     267.4,
+     50,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f8e4dd",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     269.4,
+     36,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#b5472b",
+    "value": "48 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     293.9,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     292.9,
+     65,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "28 Nov · late"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     293,
+     293.9,
+     11,
+     11
+    ],
+    "icon": 73
+   },
+   {
+    "kind": "text",
+    "box": [
+     307,
+     292.9,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     319,
+     293.9,
+     11,
+     11
+    ],
+    "icon": 74
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     292.9,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#9a6b12",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     289.4,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     294.4,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     327.4,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     327.4,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Hyderabad Forgings\nMedium\n8 d old\n29 Nov · late\nA",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     335.4,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     335.4,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     341.9,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     337.4,
+     182,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Hyderabad Forgings"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     360.6,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     365.1,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     362.6,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     360.6,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     362.6,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "8 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     387.1,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     386.1,
+     65,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "29 Nov · late"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     382.6,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#a855f7",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     387.6,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     420.6,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     420.6,
+     362,
+     85.2
+    ],
+    "label": "Sri Balaji Family Dhaba – first cylinder delivery\nMedium\n49 d old\n01 Dec · late\nA",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     428.6,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     428.6,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     435.1,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     430.6,
+     265,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Sri Balaji Family Dhaba – first cylinder delivery"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     453.8,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     458.3,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     455.8,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     453.8,
+     50,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f8e4dd",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     455.8,
+     36,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#b5472b",
+    "value": "49 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     480.3,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     479.3,
+     62,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "01 Dec · late"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     475.8,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#a855f7",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     480.8,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     513.8,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     513.8,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Bharat Polymers\nMedium\n5 d old\n01 Dec · late\nRK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     521.8,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     521.8,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     528.3,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     523.8,
+     160,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Bharat Polymers"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     546.9,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     551.4,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     548.9,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     546.9,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     548.9,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "5 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     573.4,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     572.4,
+     62,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "01 Dec · late"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     568.9,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     573.9,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     606.9,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     606.9,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Cuttack Agro Oils Ltd\nHigh\n5 d old\n01 Dec · late\nBN",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     614.9,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     614.9,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     621.4,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     616.9,
+     187,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Cuttack Agro Oils Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     640.1,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     644.6,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#9a6b12",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     642.1,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     640.1,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     642.1,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "5 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     666.6,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     665.6,
+     62,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "01 Dec · late"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     662.1,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0e7490",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     667.1,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "BN"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     700.1,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     700.1,
+     362,
+     85.2
+    ],
+    "label": "Follow up · KNR Constructions Ltd\nHigh\n4 d old\n02 Dec · late\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     708.1,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     708.1,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     714.6,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     710.1,
+     194,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · KNR Constructions Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     733.3,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     737.8,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#9a6b12",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     735.3,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     733.3,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     735.3,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "4 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     759.8,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     758.8,
+     65,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "02 Dec · late"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     755.3,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     760.3,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     793.3,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     793.3,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Nellore Aqua Feeds Ltd\nLow\n3 d old\n02 Dec · late\nNK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     801.3,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     801.3,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     807.8,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     803.3,
+     197,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Nellore Aqua Feeds Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     826.5,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     831,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#55605a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     828.5,
+     19,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#55605a",
+    "value": "Low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     74,
+     826.5,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     828.5,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "3 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     853,
+     11,
+     11
+    ],
+    "icon": 72
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     852,
+     65,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#c4122f",
+    "value": "02 Dec · late"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     848.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#6b5bd6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     348.8,
+     853.5,
+     12.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "NK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     886.5,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     886.5,
+     362,
+     85.2
+    ],
+    "label": "Site survey – Bharat Polymers, Jeedimetla\nHigh\n13 d old\n03 Dec\n1\nRK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     894.5,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     894.5,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     901,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     896.5,
+     243,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Site survey – Bharat Polymers, Jeedimetla"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     919.7,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     924.2,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#9a6b12",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     921.7,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     919.7,
+     48,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     921.7,
+     34,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "13 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     946.2,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     945.2,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "03 Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     319,
+     946.2,
+     11,
+     11
+    ],
+    "icon": 73
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     945.2,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     941.7,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     946.7,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     979.7,
+     362,
+     101.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     979.7,
+     362,
+     101.4
+    ],
+    "label": "Godavari Rice Industries – call back after the harvest week\nMedium\n4 d old\n03 Dec\nNK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     987.7,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     987.7,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     994.2,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     989.7,
+     302,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Godavari Rice Industries – call back after the harvest"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1005.9,
+     31,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "week"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1029.1,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1033.6,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1031.1,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1029.1,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1031.1,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "4 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1055.6,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1054.6,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "03 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1051.1,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#6b5bd6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     348.8,
+     1056.1,
+     12.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "NK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1089.1,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1089.1,
+     362,
+     85.2
+    ],
+    "label": "Send revised quote to MRK Castings\nUrgent\n6 d old\n04 Dec\n3\n1\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1097.1,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1097.1,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1103.6,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1099.1,
+     209,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Send revised quote to MRK Castings"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1122.3,
+     57,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f8e4dd",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1126.8,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#b5472b",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1124.3,
+     32,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#b5472b",
+    "value": "Urgent"
+   },
+   {
+    "kind": "box",
+    "box": [
+     87,
+     1122.3,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     94,
+     1124.3,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "6 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1148.8,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1147.8,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "04 Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     290,
+     1148.8,
+     11,
+     11
+    ],
+    "icon": 73
+   },
+   {
+    "kind": "text",
+    "box": [
+     304,
+     1147.8,
+     7,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "3"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     319,
+     1148.8,
+     11,
+     11
+    ],
+    "icon": 74
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     1147.8,
+     4,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#9a6b12",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1144.3,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1149.3,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1182.3,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1182.3,
+     362,
+     85.2
+    ],
+    "label": "Sangam Dhaba – commercial LPG pitch\nMedium\n48 d old\n05 Dec\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1190.3,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1190.3,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1196.8,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1192.3,
+     226,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Sangam Dhaba – commercial LPG pitch"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1215.4,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1219.9,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1217.4,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1215.4,
+     50,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f8e4dd",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1217.4,
+     36,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#b5472b",
+    "value": "48 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1241.9,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1240.9,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "05 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1237.4,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1242.4,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1275.4,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1275.4,
+     362,
+     85.2
+    ],
+    "label": "Collect GST certificate from Kakatiya Foods\nMedium\n0 d old\n06 Dec\nRK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1283.4,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1283.4,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1289.9,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1285.4,
+     252,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Collect GST certificate from Kakatiya Foods"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1308.6,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1313.1,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1310.6,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1308.6,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1310.6,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "0 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1335.1,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1334.1,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "06 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1330.6,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1335.6,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1368.6,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1368.6,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Rourkela Steel Re-Rolling Mills Ltd\nHigh\n3 d old\n07 Dec\nBN",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1376.6,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1376.6,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1383.1,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1378.6,
+     261,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Rourkela Steel Re-Rolling Mills Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1401.8,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1406.3,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#9a6b12",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1403.8,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     1401.8,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     1403.8,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "3 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1428.3,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1427.3,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "07 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1423.8,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0e7490",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1428.8,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "BN"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1461.8,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1461.8,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Nashik Bio Pharma Ltd\nMedium\n-1 d old\n07 Dec\nAP",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1469.8,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1469.8,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1476.3,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1471.8,
+     194,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Nashik Bio Pharma Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1495,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1499.5,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1497,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1495,
+     46,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1497,
+     32,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "-1 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1521.5,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1520.5,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "07 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1517,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#9d174d",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1522,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "AP"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1555,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1555,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Venus Polymers\nHigh\n3 d old\n08 Dec\nA",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1563,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1563,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1569.5,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1565,
+     158,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Venus Polymers"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1588.2,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1592.7,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#9a6b12",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1590.2,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     1588.2,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     1590.2,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "3 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1614.7,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1613.7,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "08 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1610.2,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#a855f7",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     1615.2,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1648.2,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1648.2,
+     362,
+     85.2
+    ],
+    "label": "Assign an owner · Ciro Pharma Pvt Ltd\nLow\n-3 d old\n08 Dec\nD",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1656.2,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1656.2,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1662.7,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1658.2,
+     222,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Assign an owner · Ciro Pharma Pvt Ltd"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1681.4,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1685.9,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#55605a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1683.4,
+     19,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#55605a",
+    "value": "Low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     74,
+     1681.4,
+     48,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     1683.4,
+     34,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "-3 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1707.9,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1706.9,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "08 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1703.4,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     1708.4,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1741.4,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1741.4,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Guntur Spices & Foods\nMedium\n2 d old\n08 Dec\nNK",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1749.4,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1749.4,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1755.9,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1751.4,
+     194,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Guntur Spices & Foods"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1774.6,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1779.1,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1776.6,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     1774.6,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     1776.6,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "2 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1801.1,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1800.1,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "08 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1796.6,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#6b5bd6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     348.8,
+     1801.6,
+     12.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "NK"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1834.6,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1834.6,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Hubli Textile Processors\nHigh\n1 d old\n09 Dec\nRT",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1842.6,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1842.6,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1849.1,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1844.6,
+     204,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Hubli Textile Processors"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1867.8,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1872.3,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#9a6b12",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1869.8,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     1867.8,
+     42,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     1869.8,
+     28,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1894.3,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1893.3,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "09 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1889.8,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#b45309",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.8,
+     1894.8,
+     10.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RT"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1927.8,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1927.8,
+     362,
+     85.2
+    ],
+    "label": "Khadyam Tiffins – collect KYC documents\nLow\n48 d old\n10 Dec\nSV",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     1935.8,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1935.8,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     1942.3,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     1937.8,
+     241,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Khadyam Tiffins – collect KYC documents"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1960.9,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     1965.4,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#55605a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     1962.9,
+     19,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#55605a",
+    "value": "Low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     74,
+     1960.9,
+     50,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f8e4dd",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     1962.9,
+     36,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#b5472b",
+    "value": "48 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     1987.4,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1986.4,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "10 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     1982.9,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     1987.9,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2020.9,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2020.9,
+     362,
+     85.2
+    ],
+    "label": "Follow up · Utkal Dairy Cooperative\nLow\n-5 d old\n10 Dec\nBN",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     2028.9,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2028.9,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     2035.4,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2030.9,
+     201,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · Utkal Dairy Cooperative"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2054.1,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     2058.6,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#55605a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     2056.1,
+     19,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#55605a",
+    "value": "Low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     74,
+     2054.1,
+     48,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     2056.1,
+     34,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "-5 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2080.6,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2079.6,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "10 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     2076.1,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0e7490",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.3,
+     2081.1,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "BN"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2114.1,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2114.1,
+     362,
+     85.2
+    ],
+    "label": "Vendor KYC – Shree Gas Equipments\nLow\n8 d old\n12 Dec\nSR",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     2122.1,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2122.1,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     2128.6,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2124.1,
+     212,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Vendor KYC – Shree Gas Equipments"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2147.3,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#eef0ee",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     2151.8,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#55605a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     2149.3,
+     19,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#55605a",
+    "value": "Low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     74,
+     2147.3,
+     44,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     2149.3,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "8 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2173.8,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2172.8,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "12 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     2169.3,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#2563eb",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.8,
+     2174.3,
+     10.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SR"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2207.3,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2207.3,
+     362,
+     85.2
+    ],
+    "label": "Renew PESO licence documents\nHigh\n31 d old\n15 Dec\nSR",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     2215.3,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2215.3,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     2221.8,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2217.3,
+     185,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Renew PESO licence documents"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2240.5,
+     47,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#fbf0d6",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     2245,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#9a6b12",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     2242.5,
+     22,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#9a6b12",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     2240.5,
+     48,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f8e4dd",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     2242.5,
+     34,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#b5472b",
+    "value": "31 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2267,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2266,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "15 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     2262.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#2563eb",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     349.8,
+     2267.5,
+     10.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SR"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2300.5,
+     362,
+     85.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2300.5,
+     362,
+     85.2
+    ],
+    "label": "Follow up · SAPL Industries\nMedium\n18 d old\n15 Dec\nD",
+    "key": "p-tc otask"
+   },
+   {
+    "kind": "box",
+    "box": [
+     342,
+     2308.5,
+     26,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2308.5,
+     26,
+     26
+    ],
+    "label": "Send reminder",
+    "key": "p-qb remq"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     348.5,
+     2315,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     2310.5,
+     156,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Follow up · SAPL Industries"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     2333.7,
+     64,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf5",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     32,
+     2338.2,
+     6,
+     6
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     43,
+     2335.7,
+     39,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     94,
+     2333.7,
+     48,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#f4f1e8",
+     "borderRadius": 7.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     101,
+     2335.7,
+     34,
+     11
+    ],
+    "size": 9.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "18 d old"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     2360.2,
+     11,
+     11
+    ],
+    "icon": 75
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2359.2,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "15 Dec"
+   },
+   {
+    "kind": "box",
+    "box": [
+     345,
+     2355.7,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351.9,
+     2360.7,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   }
+  ],
+  "overlay": [],
+  "sheet": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     98.4,
+     390,
+     721.6
+    ],
+    "style": {
+     "boxShadow": "0 -10px 30px rgba(31,36,33,.14)",
+     "backgroundColor": "#ffffff",
+     "borderTopRightRadius": 22,
+     "borderTopLeftRadius": 22
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     176,
+     108.4,
+     38,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d9e2dc",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     120.4,
+     97.8,
+     21
+    ],
+    "size": 18,
+    "weight": 800,
+    "ink": "#1b5e3f",
+    "spacing": -0.2,
+    "value": "Filter tasks"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     143.4,
+     246,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Combine any of these. Applies to every status."
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     172.3,
+     27.7,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "DATE"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     189.3,
+     362,
+     29.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     17,
+     192.3,
+     118.7,
+     23.1
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     17,
+     192.3,
+     118.7,
+     23.1
+    ],
+    "label": "Due",
+    "key": "on ffield due"
+   },
+   {
+    "kind": "text",
+    "box": [
+     66.3,
+     197.3,
+     20,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Due"
+   },
+   {
+    "kind": "action",
+    "box": [
+     135.7,
+     192.3,
+     118.7,
+     23.1
+    ],
+    "label": "Created",
+    "key": "ffield created"
+   },
+   {
+    "kind": "text",
+    "box": [
+     174.5,
+     197.3,
+     41,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Created"
+   },
+   {
+    "kind": "action",
+    "box": [
+     254.3,
+     192.3,
+     118.7,
+     23.1
+    ],
+    "label": "Modified",
+    "key": "ffield mod"
+   },
+   {
+    "kind": "text",
+    "box": [
+     290.7,
+     197.3,
+     46,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#555555",
+    "value": "Modified"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     218.5,
+     362,
+     33
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     218.5,
+     362,
+     33
+    ],
+    "label": "Any time",
+    "key": "p-opt on fdate any"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     226.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 5,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 5,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 5,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 5,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     227,
+     50,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Any time"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     251.5,
+     362,
+     33
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     251.5,
+     362,
+     33
+    ],
+    "label": "Overdue",
+    "key": "p-opt fdate overdue"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     259.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     260,
+     49,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Overdue"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     284.5,
+     362,
+     33
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     284.5,
+     362,
+     33
+    ],
+    "label": "Due today",
+    "key": "p-opt fdate today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     292.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     293,
+     58,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Due today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     317.5,
+     362,
+     33
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     317.5,
+     362,
+     33
+    ],
+    "label": "Due this week",
+    "key": "p-opt fdate week"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     325.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     326,
+     80,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Due this week"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     350.5,
+     362,
+     33
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     350.5,
+     362,
+     33
+    ],
+    "label": "Next 7 days",
+    "key": "p-opt fdate next7"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     358.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     359,
+     67,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Next 7 days"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     383.5,
+     362,
+     33
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     383.5,
+     362,
+     33
+    ],
+    "label": "This month",
+    "key": "p-opt fdate month"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     391.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     392,
+     63,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "This month"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     416.5,
+     362,
+     33
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     416.5,
+     362,
+     33
+    ],
+    "label": "Custom range",
+    "key": "p-opt fdate custom"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     424.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     425,
+     80,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Custom range"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     462.5,
+     146,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "AGE · DAYS SINCE CREATED"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     487.5,
+     66,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     487.5,
+     66,
+     26
+    ],
+    "label": "Any age",
+    "key": "p-chip on fage any"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     493.5,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Any age"
+   },
+   {
+    "kind": "box",
+    "box": [
+     86,
+     487.5,
+     69,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     86,
+     487.5,
+     69,
+     26
+    ],
+    "label": "0–7 days",
+    "key": "p-chip fage 0-7"
+   },
+   {
+    "kind": "text",
+    "box": [
+     97,
+     493.5,
+     47,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "0–7 days"
+   },
+   {
+    "kind": "box",
+    "box": [
+     161,
+     487.5,
+     75,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     161,
+     487.5,
+     75,
+     26
+    ],
+    "label": "8–15 days",
+    "key": "p-chip fage 8-15"
+   },
+   {
+    "kind": "text",
+    "box": [
+     172,
+     493.5,
+     53,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "8–15 days"
+   },
+   {
+    "kind": "box",
+    "box": [
+     242,
+     487.5,
+     82,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     242,
+     487.5,
+     82,
+     26
+    ],
+    "label": "16–30 days",
+    "key": "p-chip fage 16-30"
+   },
+   {
+    "kind": "text",
+    "box": [
+     253,
+     493.5,
+     60,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "16–30 days"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     519.5,
+     71,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     519.5,
+     71,
+     26
+    ],
+    "label": "30+ days",
+    "key": "p-chip fage 30+"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     525.5,
+     49,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "30+ days"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     560.5,
+     80.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "MEMBER NAME"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     577.5,
+     362,
+     31
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     586.5,
+     13,
+     13
+    ],
+    "icon": 68
+   },
+   {
+    "kind": "field",
+    "box": [
+     44,
+     584.5,
+     321,
+     17
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "",
+    "hint": "Search members",
+    "type": "text",
+    "checked": false,
+    "inset": 2,
+    "leading": null,
+    "options": null
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     608.5,
+     362,
+     37
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     608.5,
+     362,
+     37
+    ],
+    "label": "SV\nSneha Verma\n11 open",
+    "key": "p-opt fmem Sneha Verma"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     618.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     621,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     616.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     45.3,
+     621.5,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     619,
+     76,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Sneha Verma"
+   },
+   {
+    "kind": "text",
+    "box": [
+     339,
+     620,
+     35,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "11 open"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     645.5,
+     362,
+     37
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     645.5,
+     362,
+     37
+    ],
+    "label": "A\nAkshay\n7 open",
+    "key": "p-opt fmem Akshay"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     655.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     658,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     653.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#a855f7",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     47.9,
+     658.5,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     656,
+     42,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Akshay"
+   },
+   {
+    "kind": "text",
+    "box": [
+     341,
+     657,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "7 open"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     682.5,
+     362,
+     37
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     682.5,
+     362,
+     37
+    ],
+    "label": "RK\nRavi Kumar\n6 open",
+    "key": "p-opt fmem Ravi Kumar"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     692.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     695,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     690.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0f766e",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     45.3,
+     695.5,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RK"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     693,
+     66,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     340,
+     694,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "6 open"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     719.5,
+     362,
+     37
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     719.5,
+     362,
+     37
+    ],
+    "label": "SR\nSwapnil Rawal\n2 open",
+    "key": "p-opt fmem Swapnil Rawal"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     729.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     732,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     727.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#2563eb",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     45.8,
+     732.5,
+     10.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SR"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     730,
+     83,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Swapnil Rawal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     341,
+     731,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2 open"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     756.5,
+     362,
+     37
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     756.5,
+     362,
+     37
+    ],
+    "label": "NK\nNaveen Kumar S\n7 open",
+    "key": "p-opt fmem Naveen Kumar S"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     766.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     769,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     764.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#6b5bd6",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     44.8,
+     769.5,
+     12.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "NK"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     767,
+     96,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Naveen Kumar S"
+   },
+   {
+    "kind": "text",
+    "box": [
+     341,
+     768,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "7 open"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     793.5,
+     362,
+     37
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     793.5,
+     362,
+     37
+    ],
+    "label": "A\nAnil\n3 open",
+    "key": "p-opt fmem Anil"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     803.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     806,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     801.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#c2410c",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     47.9,
+     806.5,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "A"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     804,
+     21,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Anil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     341,
+     805,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "3 open"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     830.5,
+     362,
+     37
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     830.5,
+     362,
+     37
+    ],
+    "label": "D\nDhiraj\n4 open",
+    "key": "p-opt fmem Dhiraj"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     840.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     843,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     838.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#e0574f",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     47.9,
+     843.5,
+     6.2,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "D"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     841,
+     34,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Dhiraj"
+   },
+   {
+    "kind": "text",
+    "box": [
+     340,
+     842,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "4 open"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     867.5,
+     362,
+     37
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     867.5,
+     362,
+     37
+    ],
+    "label": "BN\nBijay Nayak\n6 open",
+    "key": "p-opt fmem Bijay Nayak"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     877.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     880,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     875.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#0e7490",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     45.3,
+     880.5,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "BN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     878,
+     68,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Bijay Nayak"
+   },
+   {
+    "kind": "text",
+    "box": [
+     340,
+     879,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "6 open"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     904.5,
+     362,
+     37
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#edf1ee"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     904.5,
+     362,
+     37
+    ],
+    "label": "RT\nRavi Teja\n2 open",
+    "key": "p-opt fmem Ravi Teja"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     914.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     917,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     912.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#b45309",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     45.8,
+     917.5,
+     10.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "RT"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     915,
+     52,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Ravi Teja"
+   },
+   {
+    "kind": "text",
+    "box": [
+     341,
+     916,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2 open"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     941.5,
+     362,
+     36
+    ],
+    "label": "AP\nAmit Patil\n2 open",
+    "key": "p-opt fmem Amit Patil"
+   },
+   {
+    "kind": "box",
+    "box": [
+     16,
+     951.5,
+     16,
+     16
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#bdb6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bdb6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bdb6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bdb6a6",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     18.5,
+     954,
+     11,
+     11
+    ],
+    "icon": 76
+   },
+   {
+    "kind": "box",
+    "box": [
+     41,
+     949.5,
+     20,
+     20
+    ],
+    "style": {
+     "backgroundColor": "#9d174d",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     45.3,
+     954.5,
+     11.3,
+     10
+    ],
+    "size": 8,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "AP"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     952,
+     54,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Amit Patil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     341,
+     953,
+     33,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2 open"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     990.5,
+     49.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "PRIORITY"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1015.5,
+     71,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1015.5,
+     71,
+     26
+    ],
+    "label": "Urgent",
+    "key": "p-chip fpri Urgent"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1025,
+     7,
+     7
+    ],
+    "style": {
+     "backgroundColor": "#b3261e",
+     "borderRadius": 3.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     37,
+     1021.5,
+     37,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Urgent"
+   },
+   {
+    "kind": "box",
+    "box": [
+     91,
+     1015.5,
+     59,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     91,
+     1015.5,
+     59,
+     26
+    ],
+    "label": "High",
+    "key": "p-chip fpri High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     102,
+     1025,
+     7,
+     7
+    ],
+    "style": {
+     "backgroundColor": "#c9a14a",
+     "borderRadius": 3.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     114,
+     1021.5,
+     25,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     156,
+     1015.5,
+     78,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     156,
+     1015.5,
+     78,
+     26
+    ],
+    "label": "Medium",
+    "key": "p-chip fpri Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     167,
+     1025,
+     7,
+     7
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 3.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     179,
+     1021.5,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Medium"
+   },
+   {
+    "kind": "box",
+    "box": [
+     240,
+     1015.5,
+     56,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     240,
+     1015.5,
+     56,
+     26
+    ],
+    "label": "Low",
+    "key": "p-chip fpri Low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     251,
+     1025,
+     7,
+     7
+    ],
+    "style": {
+     "backgroundColor": "#9aa19c",
+     "borderRadius": 3.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     263,
+     1021.5,
+     22,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     768,
+     362,
+     52
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     779,
+     177,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     779,
+     177,
+     39
+    ],
+    "label": "Clear",
+    "key": "p-btn sec fclear"
+   },
+   {
+    "kind": "text",
+    "box": [
+     87,
+     791,
+     31,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Clear"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     779,
+     177,
+     39
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     199,
+     779,
+     177,
+     39
+    ],
+    "label": "Show 55 tasks",
+    "key": "p-btn shclose"
+   },
+   {
+    "kind": "text",
+    "box": [
+     245.5,
+     791,
+     84,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Show 55 tasks"
+   }
+  ],
+  "footer": []
+ },
+ "height": 2385.7,
+ "sheetTop": 98.4,
+ "tab": "Tasks"
+}

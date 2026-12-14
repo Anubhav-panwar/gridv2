@@ -1,0 +1,1270 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     100,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "New vendor"
+   },
+   {
+    "kind": "action",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "label": "Save draft",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Save draft"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     105.5,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     197,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288.5,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d6a63a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     63.6,
+     151.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "STEP 4 OF 4 · CONTINUED"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     85.9,
+     362,
+     279.7
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     85.9,
+     362,
+     279.7
+    ],
+    "label": "Documents\n✓\nGST certificate\n📎\n✓\nPAN\n📎\nCancelled cheque\n📎\nMSME certificate\n📎\nPESO / test certificates\n· exp",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     95.9,
+     338,
+     18.1
+    ],
+    "label": "Documents",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     96.9,
+     69,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Documents"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     94.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     114,
+     338,
+     26.8
+    ],
+    "label": "✓\nGST certificate\n📎",
+    "key": "m-check"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     119.9,
+     15,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     29.5,
+     121.2,
+     8,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#ffffff",
+    "value": "✓"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     120.1,
+     82,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "GST certificate"
+   },
+   {
+    "kind": "action",
+    "box": [
+     344,
+     118,
+     20,
+     18.8
+    ],
+    "label": "Attach the document",
+    "key": "v8x v8docb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     119,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "📎"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     140.8,
+     338,
+     26.8
+    ],
+    "label": "✓\nPAN\n📎",
+    "key": "m-check"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     146.8,
+     15,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     29.5,
+     148,
+     8,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#ffffff",
+    "value": "✓"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     146.9,
+     23,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "PAN"
+   },
+   {
+    "kind": "action",
+    "box": [
+     344,
+     144.8,
+     20,
+     18.8
+    ],
+    "label": "Attach the document",
+    "key": "v8x v8docb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     145.8,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "📎"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     167.7,
+     338,
+     26.8
+    ],
+    "label": "Cancelled cheque\n📎",
+    "key": "m-check"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     173.6,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     173.8,
+     100,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Cancelled cheque"
+   },
+   {
+    "kind": "action",
+    "box": [
+     344,
+     171.7,
+     20,
+     18.8
+    ],
+    "label": "Attach the document",
+    "key": "v8x v8docb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     172.7,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "📎"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     194.5,
+     338,
+     26.8
+    ],
+    "label": "MSME certificate\n📎",
+    "key": "m-check"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     200.4,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     200.6,
+     93,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "MSME certificate"
+   },
+   {
+    "kind": "action",
+    "box": [
+     344,
+     198.5,
+     20,
+     18.8
+    ],
+    "label": "Attach the document",
+    "key": "v8x v8docb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     199.5,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "📎"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     221.4,
+     338,
+     26.8
+    ],
+    "label": "PESO / test certificates\n· expiry\n📎",
+    "key": "m-check"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     227.3,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     227.4,
+     126,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "PESO / test certificates"
+   },
+   {
+    "kind": "text",
+    "box": [
+     183,
+     228.8,
+     34,
+     11
+    ],
+    "size": 9.6,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "· expiry"
+   },
+   {
+    "kind": "action",
+    "box": [
+     344,
+     225.4,
+     20,
+     18.8
+    ],
+    "label": "Attach the document",
+    "key": "v8x v8docb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     226.4,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "📎"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     248.2,
+     338,
+     26.8
+    ],
+    "label": "OEM authorisation letter\n· expiry\n📎",
+    "key": "m-check"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     254.1,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     254.3,
+     132,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "OEM authorisation letter"
+   },
+   {
+    "kind": "text",
+    "box": [
+     189,
+     255.7,
+     34,
+     11
+    ],
+    "size": 9.6,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "· expiry"
+   },
+   {
+    "kind": "action",
+    "box": [
+     344,
+     252.2,
+     20,
+     18.8
+    ],
+    "label": "Attach the document",
+    "key": "v8x v8docb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     253.2,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "📎"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     275,
+     338,
+     26.8
+    ],
+    "label": "ISO 9001\n📎",
+    "key": "m-check"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     281,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     281.1,
+     48,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "ISO 9001"
+   },
+   {
+    "kind": "action",
+    "box": [
+     344,
+     279,
+     20,
+     18.8
+    ],
+    "label": "Attach the document",
+    "key": "v8x v8docb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     280,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "📎"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     301.9,
+     338,
+     26.8
+    ],
+    "label": "Vendor agreement / NDA\n📎",
+    "key": "m-check"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     307.8,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     308,
+     136,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Vendor agreement / NDA"
+   },
+   {
+    "kind": "action",
+    "box": [
+     344,
+     305.9,
+     20,
+     18.8
+    ],
+    "label": "Attach the document",
+    "key": "v8x v8docb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     306.9,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "📎"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     328.7,
+     338,
+     26.8
+    ],
+    "label": "Rate contract / quotation\n📎",
+    "key": "m-check"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     334.7,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     49,
+     334.8,
+     135,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Rate contract / quotation"
+   },
+   {
+    "kind": "action",
+    "box": [
+     344,
+     332.7,
+     20,
+     18.8
+    ],
+    "label": "Attach the document",
+    "key": "v8x v8docb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     333.7,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "📎"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     373.6,
+     362,
+     152.5
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     373.6,
+     362,
+     152.5
+    ],
+    "label": "Used on projects\nK2 Infragen — pipeline 140 m · PO-2026-041\nSep-2026 · ₹4,90,000 · rated 4★\nTripura Bio-Tech —",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     383.6,
+     338,
+     18.1
+    ],
+    "label": "Used on projects",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     384.6,
+     102,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Used on projects"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     382.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     401.7,
+     338,
+     40.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     410.7,
+     8,
+     8
+    ],
+    "style": {
+     "backgroundColor": "#2a5d8f",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     46,
+     406.7,
+     63,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "K2 Infragen"
+   },
+   {
+    "kind": "text",
+    "box": [
+     109,
+     406.7,
+     173,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "— pipeline 140 m · PO-2026-041"
+   },
+   {
+    "kind": "text",
+    "box": [
+     46,
+     422.6,
+     185.5,
+     13
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Sep-2026 · ₹4,90,000 · rated 4★"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     442.4,
+     338,
+     40.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     451.4,
+     8,
+     8
+    ],
+    "style": {
+     "backgroundColor": "#d6a63a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     46,
+     447.4,
+     87,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Tripura Bio-Tech"
+   },
+   {
+    "kind": "text",
+    "box": [
+     133,
+     447.4,
+     89,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "— pipeline 90 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     46,
+     463.3,
+     113.7,
+     13
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Mar-2026 · rated 4★"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     488.1,
+     335,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Links to Tasks: each PO creates a delivery task with the due date = PO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     502.6,
+     80,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "date + lead time."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     534.1,
+     362,
+     151.5
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     534.1,
+     362,
+     151.5
+    ],
+    "label": "Access\nView\nAll users\nAdd / edit\nSales engineers, Projects\nRating & status\nProjects lead, Admin\nBank details\nA",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     544.1,
+     338,
+     18.1
+    ],
+    "label": "Access",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     545.1,
+     44,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Access"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     543.2,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     566.2,
+     27,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "View"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     566.2,
+     48,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "All users"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     588.9,
+     53,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Add / edit"
+   },
+   {
+    "kind": "text",
+    "box": [
+     223,
+     588.9,
+     141,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Sales engineers, Projects"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     611.6,
+     80,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Rating & status"
+   },
+   {
+    "kind": "text",
+    "box": [
+     250,
+     611.6,
+     114,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Projects lead, Admin"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     634.3,
+     66,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Bank details"
+   },
+   {
+    "kind": "text",
+    "box": [
+     302,
+     634.3,
+     62,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Admin only"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     656.9,
+     36,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Delete"
+   },
+   {
+    "kind": "text",
+    "box": [
+     237,
+     656.9,
+     127,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Admin (trash, 30 days)"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 685.6,
+ "sheetTop": 820,
+ "tab": null
+}

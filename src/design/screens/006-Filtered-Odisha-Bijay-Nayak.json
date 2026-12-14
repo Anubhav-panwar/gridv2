@@ -1,0 +1,2513 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "image",
+    "box": [
+     14,
+     10,
+     30,
+     26.6
+    ],
+    "radius": 0,
+    "asset": "45ca678a0ad4.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     13,
+     51,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Leads"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     15.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     15.3,
+     16,
+     16
+    ],
+    "icon": 16
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     52.6,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     15,
+     53.6,
+     120,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderBottomLeftRadius": 8,
+     "borderTopLeftRadius": 8
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     53.6,
+     120,
+     27.9
+    ],
+    "label": "Industrial",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     50,
+     59.6,
+     50,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Industrial"
+   },
+   {
+    "kind": "action",
+    "box": [
+     135,
+     53.6,
+     120,
+     27.9
+    ],
+    "label": "Retail",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     180,
+     59.6,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Retail"
+   },
+   {
+    "kind": "action",
+    "box": [
+     255,
+     53.6,
+     120,
+     27.9
+    ],
+    "label": "TEaaS",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.5,
+     59.6,
+     33,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "TEaaS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     90.6,
+     362,
+     27.2
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d6a63a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d6a63a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d6a63a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d6a63a",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     97.6,
+     46,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Showing"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     97.6,
+     104,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "Odisha · Bijay Nayak"
+   },
+   {
+    "kind": "text",
+    "box": [
+     339,
+     97.6,
+     27,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "Clear"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     125.8,
+     117.3,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     129.8,
+     9,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "5"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     150.5,
+     57.3,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "OPEN LEADS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     162.7,
+     55,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "5 total · 0 won"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.3,
+     125.8,
+     117.3,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     129.8,
+     10,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     150.5,
+     67.5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "HIGH PRIORITY"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     162.7,
+     91.4,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "score ≥ 70 · 1 medium · 1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     172.7,
+     14,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     258.7,
+     125.8,
+     117.3,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     129.8,
+     9,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "2"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     150.5,
+     84,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "FOLLOW-UPS DUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     162.7,
+     72,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "1 overdue · 1 today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     193.7,
+     117.3,
+     73.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     197.7,
+     37,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "253 t"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     218.5,
+     69.8,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "PIPELINE · LPG /"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     228.7,
+     35.1,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "MONTH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     240.8,
+     96.4,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "≈ 20 × 425 kg cylinders a"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     250.8,
+     15,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "day"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.3,
+     193.7,
+     117.3,
+     73.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     197.7,
+     64.6,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "₹60.53 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     218.5,
+     101.7,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "CUSTOMER SAVINGS /"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     228.7,
+     35.1,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "MONTH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     240.8,
+     95,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "open leads at Dec-2026"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     250.8,
+     24,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "prices"
+   },
+   {
+    "kind": "box",
+    "box": [
+     258.7,
+     193.7,
+     117.3,
+     73.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     197.7,
+     19,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "0 t"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     218.5,
+     92.2,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "WON · LPG / MONTH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     230.7,
+     66,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "0 plants supplied"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     274.8,
+     55,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     274.8,
+     55,
+     24
+    ],
+    "label": "All\n5",
+    "key": "m-chip on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     279.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "All"
+   },
+   {
+    "kind": "box",
+    "box": [
+     43,
+     280.3,
+     16,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     48,
+     280.3,
+     6,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "5"
+   },
+   {
+    "kind": "box",
+    "box": [
+     75,
+     274.8,
+     63,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     75,
+     274.8,
+     63,
+     24
+    ],
+    "label": "Due\n2",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     85,
+     279.8,
+     22,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Due"
+   },
+   {
+    "kind": "box",
+    "box": [
+     112,
+     280.3,
+     16,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     117,
+     280.3,
+     6,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "2"
+   },
+   {
+    "kind": "box",
+    "box": [
+     144,
+     274.8,
+     66,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     144,
+     274.8,
+     66,
+     24
+    ],
+    "label": "High\n3",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     154,
+     279.8,
+     25,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "High"
+   },
+   {
+    "kind": "box",
+    "box": [
+     184,
+     280.3,
+     16,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     189,
+     280.3,
+     6,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     16,
+     300.8,
+     358,
+     16
+    ],
+    "label": "Tap to reverse the order",
+    "key": "v12srt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     301.8,
+     56,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "Sorted by"
+   },
+   {
+    "kind": "text",
+    "box": [
+     72,
+     301.8,
+     104,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Score · high to low"
+   },
+   {
+    "kind": "text",
+    "box": [
+     363,
+     300.8,
+     11,
+     16
+    ],
+    "size": 13,
+    "weight": 500,
+    "ink": "#0f4a3a",
+    "value": "⇅"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     324.8,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     324.8,
+     362,
+     165
+    ],
+    "label": "1.Cuttack Agro Oils Ltd\nThermic fluid heater · 6 lakh kcal/hr · L-0512\nHigh 81\nCuttack, Odisha · Edible oil re",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     334.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "1."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     332.8,
+     132,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Cuttack Agro Oils Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     350.4,
+     187,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Thermic fluid heater · 6 lakh kcal/hr ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     213,
+     349.4,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0512"
+   },
+   {
+    "kind": "box",
+    "box": [
+     304.8,
+     333.8,
+     59.2,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1bfc7",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1bfc7",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1bfc7",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1bfc7",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     337.8,
+     41.2,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#e30f3b",
+    "spacing": 0.3,
+    "value": "High 81"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     367.7,
+     290,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cuttack, Odisha · Edible oil refinery / solvent extraction"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     387.9,
+     99,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "P. Das · Plant Head"
+   },
+   {
+    "kind": "box",
+    "box": [
+     276.1,
+     386.6,
+     87.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     284.1,
+     389.6,
+     71.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Proposal Sent"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     408.1,
+     84,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Furnace oil (FO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     249,
+     408.1,
+     115,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "84,000 L/mo · 117 L/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     427,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hrs/day"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     427,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "24"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     427,
+     24,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LPG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     235,
+     427,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "50,400"
+   },
+   {
+    "kind": "text",
+    "box": [
+     274,
+     427,
+     90,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg/mo · 70 kg/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     446,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     446,
+     56.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹4,56,842"
+   },
+   {
+    "kind": "text",
+    "box": [
+     121.3,
+     446,
+     145,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo · ₹635/hr · 6.9%"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     464.9,
+     156,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "overdue · task open · 01-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     464.9,
+     123,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Bijay Nayak · Odisha"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     497.8,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     497.8,
+     362,
+     165
+    ],
+    "label": "2.Jharsuguda Alu Products Pvt Ltd\nMelting / holding furnace · 12 t melting · L-0507\nHigh 81\nJharsuguda, Odisha",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     507.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "2."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     505.8,
+     204,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Jharsuguda Alu Products Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     523.4,
+     196,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Melting / holding furnace · 12 t melting ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     222,
+     522.4,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0507"
+   },
+   {
+    "kind": "box",
+    "box": [
+     304.8,
+     506.8,
+     59.2,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1bfc7",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1bfc7",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1bfc7",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1bfc7",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     510.8,
+     41.2,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#e30f3b",
+    "spacing": 0.3,
+    "value": "High 81"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     540.7,
+     250,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Jharsuguda, Odisha · Aluminium & non-ferrous"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     560.9,
+     134,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "R. Panda · GM Operations"
+   },
+   {
+    "kind": "box",
+    "box": [
+     287.7,
+     559.6,
+     76.3,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     295.7,
+     562.6,
+     60.3,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Site Survey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     581.1,
+     112,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Light diesel oil (LDO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     245,
+     581.1,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "98,000 L/mo · 194 L/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     600,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hrs/day"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     600,
+     12,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "18"
+   },
+   {
+    "kind": "text",
+    "box": [
+     206,
+     600,
+     24,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LPG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     230,
+     600,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "66,640"
+   },
+   {
+    "kind": "text",
+    "box": [
+     269,
+     600,
+     95,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg/mo · 132 kg/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     619,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     619,
+     60.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹29,15,030"
+   },
+   {
+    "kind": "text",
+    "box": [
+     125.3,
+     619,
+     145,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo · ₹5,784/hr · 26.5%"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     619,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 05-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     637.9,
+     123,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Bijay Nayak · Odisha"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     670.8,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     670.8,
+     362,
+     165
+    ],
+    "label": "3.Rourkela Steel Re-Rolling Mills Ltd\nReheating furnace · 40 TPH · L-0501\nHigh 80\nRourkela, Odisha · Steel re-",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     680.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "3."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     678.8,
+     209,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Rourkela Steel Re-Rolling Mills Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     696.4,
+     147,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Reheating furnace · 40 TPH ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     173,
+     695.4,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0501"
+   },
+   {
+    "kind": "box",
+    "box": [
+     302.8,
+     679.8,
+     61.2,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1bfc7",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1bfc7",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1bfc7",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1bfc7",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     311.8,
+     683.8,
+     43.2,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#e30f3b",
+    "spacing": 0.3,
+    "value": "High 80"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     713.7,
+     204,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Rourkela, Odisha · Steel re-rolling mills"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     733.9,
+     164,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "S. K. Mohanty · Works Manager"
+   },
+   {
+    "kind": "box",
+    "box": [
+     300.3,
+     732.6,
+     63.7,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     308.3,
+     735.6,
+     47.7,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Qualified"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     754.1,
+     84,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Furnace oil (FO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     235,
+     754.1,
+     129,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "1,56,000 L/mo · 300 L/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     773,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hrs/day"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     773,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "20"
+   },
+   {
+    "kind": "text",
+    "box": [
+     206,
+     773,
+     24,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LPG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     230,
+     773,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "93,600"
+   },
+   {
+    "kind": "text",
+    "box": [
+     269,
+     773,
+     95,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg/mo · 180 kg/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     792,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     792,
+     56.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹8,48,422"
+   },
+   {
+    "kind": "text",
+    "box": [
+     121.3,
+     792,
+     145,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo · ₹1,632/hr · 6.9%"
+   },
+   {
+    "kind": "text",
+    "box": [
+     271,
+     792,
+     93,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 07-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     810.9,
+     123,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Bijay Nayak · Odisha"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     843.8,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     843.8,
+     362,
+     165
+    ],
+    "label": "4.Paradip Agro Chemicals Pvt Ltd\nThermic fluid heater · 8 lakh kcal/hr · L-0519\nMedium 67\nParadip, Odisha · Ch",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     853.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "4."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     851.8,
+     195,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Paradip Agro Chemicals Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     869.4,
+     187,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Thermic fluid heater · 8 lakh kcal/hr ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     213,
+     868.4,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0519"
+   },
+   {
+    "kind": "box",
+    "box": [
+     285.2,
+     852.8,
+     78.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#e8d6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#e8d6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#e8d6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#e8d6a6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     294.2,
+     856.8,
+     60.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "spacing": 0.3,
+    "value": "Medium 67"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     886.7,
+     224,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Paradip, Odisha · Chemicals, dyes & paints"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     906.9,
+     101,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "A. Behera · Director"
+   },
+   {
+    "kind": "box",
+    "box": [
+     294.3,
+     905.6,
+     69.7,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     302.3,
+     908.6,
+     53.7,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Contacted"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     927.1,
+     112,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Light diesel oil (LDO)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     251,
+     927.1,
+     113,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "61,600 L/mo · 110 L/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     946,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hrs/day"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     946,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "20"
+   },
+   {
+    "kind": "text",
+    "box": [
+     213,
+     946,
+     24,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LPG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     237,
+     946,
+     37,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "41,888"
+   },
+   {
+    "kind": "text",
+    "box": [
+     274,
+     946,
+     90,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg/mo · 75 kg/hr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     965,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     965,
+     61.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹18,32,304"
+   },
+   {
+    "kind": "text",
+    "box": [
+     126.3,
+     965,
+     145,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo · ₹3,272/hr · 26.5%"
+   },
+   {
+    "kind": "text",
+    "box": [
+     284,
+     965,
+     80,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#7a5f14",
+    "value": "today · 03-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     983.9,
+     123,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Bijay Nayak · Odisha"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1016.8,
+     362,
+     165
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1016.8,
+     362,
+     165
+    ],
+    "label": "5.Utkal Dairy Cooperative\nBoiler · L-0516\nNew\nBhubaneswar, Odisha · Dairy\n—\nNew\nIndian coal (G-grade)\n— L/mo\nH",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1026.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "5."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1024.8,
+     148,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Utkal Dairy Cooperative"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1042.4,
+     38,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Boiler ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     64,
+     1041.4,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0516"
+   },
+   {
+    "kind": "box",
+    "box": [
+     322,
+     1025.8,
+     42,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     331,
+     1029.8,
+     24,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "New"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1059.7,
+     150,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Bhubaneswar, Odisha · Dairy"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1079.9,
+     11,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "—"
+   },
+   {
+    "kind": "box",
+    "box": [
+     324.1,
+     1078.6,
+     39.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     332.1,
+     1081.6,
+     23.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "New"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1100.1,
+     113,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Indian coal (G-grade)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     323,
+     1100.1,
+     41,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "— L/mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1119,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hrs/day"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     1119,
+     11,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "—"
+   },
+   {
+    "kind": "text",
+    "box": [
+     292,
+     1119,
+     24,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LPG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     1119,
+     11,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "—"
+   },
+   {
+    "kind": "text",
+    "box": [
+     327,
+     1119,
+     37,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "kg/mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1138,
+     39,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saving"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65,
+     1138,
+     11,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "—"
+   },
+   {
+    "kind": "text",
+    "box": [
+     76,
+     1138,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     273,
+     1138,
+     91,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 10-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1156.9,
+     123,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Bijay Nayak · Odisha"
+   }
+  ],
+  "overlay": [
+   {
+    "kind": "box",
+    "box": [
+     322,
+     706,
+     52,
+     52
+    ],
+    "style": {
+     "boxShadow": "0 6px 16px rgba(15,74,58,.24)",
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 26
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     322,
+     706,
+     52,
+     52
+    ],
+    "label": "New lead",
+    "key": "mfab"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     337,
+     721,
+     22,
+     22
+    ],
+    "icon": 19
+   }
+  ],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 1181.8,
+ "sheetTop": 820,
+ "tab": "Leads"
+}

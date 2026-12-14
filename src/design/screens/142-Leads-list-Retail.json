@@ -1,0 +1,5550 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "image",
+    "box": [
+     14,
+     10,
+     30,
+     26.6
+    ],
+    "radius": 0,
+    "asset": "45ca678a0ad4.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     13,
+     51,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Leads"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     15.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     15.3,
+     16,
+     16
+    ],
+    "icon": 16
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     52.6,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     53.6,
+     120,
+     27.9
+    ],
+    "label": "Industrial",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     50,
+     59.6,
+     50,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Industrial"
+   },
+   {
+    "kind": "box",
+    "box": [
+     135,
+     53.6,
+     120,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     135,
+     53.6,
+     120,
+     27.9
+    ],
+    "label": "Retail",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     180,
+     59.6,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Retail"
+   },
+   {
+    "kind": "action",
+    "box": [
+     255,
+     53.6,
+     120,
+     27.9
+    ],
+    "label": "TEaaS",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.5,
+     59.6,
+     33,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "TEaaS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     90.6,
+     117.3,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     94.6,
+     16,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "10"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     115.3,
+     57.3,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "OPEN LEADS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     127.5,
+     58,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "18 total · 8 won"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.3,
+     90.6,
+     117.3,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     94.6,
+     6,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     115.3,
+     67.5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "HIGH PRIORITY"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     127.5,
+     93.4,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "score ≥ 70 · 1 medium · 8"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     137.5,
+     14,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "low"
+   },
+   {
+    "kind": "box",
+    "box": [
+     258.7,
+     90.6,
+     117.3,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     94.6,
+     6,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     115.3,
+     84,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "FOLLOW-UPS DUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     127.5,
+     74,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "1 overdue · 0 today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     158.5,
+     117.3,
+     63.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     162.5,
+     44,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "3,642"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     183.3,
+     104.4,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "PIPELINE · CYLINDERS /"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     193.4,
+     35.1,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "MONTH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     205.6,
+     77.6,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "deal ₹13.91 Cr / year"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.3,
+     158.5,
+     117.3,
+     63.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     162.5,
+     55.6,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "₹1.16 Cr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     183.3,
+     101.9,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "PIPELINE · DEAL VALUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     193.4,
+     41,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "/ MONTH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.3,
+     205.6,
+     58,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "at our price list"
+   },
+   {
+    "kind": "box",
+    "box": [
+     258.7,
+     158.5,
+     117.3,
+     63.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     162.5,
+     29,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "238"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     183.3,
+     55.7,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "SUPPLYING ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     193.4,
+     95.2,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "CYLINDERS / MONTH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     264.7,
+     205.6,
+     79.6,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "deal ₹5.32 L / month"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     229.6,
+     362,
+     33.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     239.3,
+     14,
+     14
+    ],
+    "icon": 17
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     238.6,
+     293,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "Search company, city, state, contact, phone, notes…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     271,
+     30.7,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "STATE"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     284,
+     178,
+     30
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     284,
+     178,
+     30
+    ],
+    "label": "All states",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     292,
+     49,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "All states"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     171,
+     293,
+     12,
+     12
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "text",
+    "box": [
+     198,
+     271,
+     82.6,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "SALES ENGINEER"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     284,
+     178,
+     30
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     284,
+     178,
+     30
+    ],
+    "label": "All sales engineers",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     292,
+     99,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "All sales engineers"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     355,
+     293,
+     12,
+     12
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     322,
+     68,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     322,
+     68,
+     24
+    ],
+    "label": "My leads",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     327,
+     48,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "My leads"
+   },
+   {
+    "kind": "box",
+    "box": [
+     88,
+     322,
+     125,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     88,
+     322,
+     125,
+     24
+    ],
+    "label": "Follow-ups due\n1",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     98,
+     327,
+     84,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Follow-ups due"
+   },
+   {
+    "kind": "box",
+    "box": [
+     187,
+     327.5,
+     16,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     192,
+     327.5,
+     6,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "1"
+   },
+   {
+    "kind": "box",
+    "box": [
+     219,
+     322,
+     75,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     219,
+     322,
+     75,
+     24
+    ],
+    "label": "Open only",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     229,
+     327,
+     55,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Open only"
+   },
+   {
+    "kind": "action",
+    "box": [
+     300,
+     322,
+     59,
+     24
+    ],
+    "label": "18 of 18",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     309,
+     327,
+     41,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "18 of 18"
+   },
+   {
+    "kind": "action",
+    "box": [
+     16,
+     348,
+     358,
+     16
+    ],
+    "label": "Tap to reverse the order",
+    "key": "v12srt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     349,
+     56,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "Sorted by"
+   },
+   {
+    "kind": "text",
+    "box": [
+     72,
+     349,
+     104,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Score · high to low"
+   },
+   {
+    "kind": "text",
+    "box": [
+     363,
+     348,
+     11,
+     16
+    ],
+    "size": 13,
+    "weight": 500,
+    "ink": "#0f4a3a",
+    "value": "⇅"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     372,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     372,
+     362,
+     146.1
+    ],
+    "label": "1.Sunrise Hospitals – central kitchen\nHospital · L-0543\nHigh 91\nGachibowli, Telangana\nDr. K. Madhavi · Directo",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     382,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "1."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     380,
+     215,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Sunrise Hospitals – central kitchen"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     397.6,
+     50,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hospital ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     76,
+     396.6,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0543"
+   },
+   {
+    "kind": "box",
+    "box": [
+     304.8,
+     381,
+     59.2,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1bfc7",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1bfc7",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1bfc7",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1bfc7",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     385,
+     41.2,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#e30f3b",
+    "spacing": 0.3,
+    "value": "High 91"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     414.8,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gachibowli, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     435,
+     185,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dr. K. Madhavi · Director – Facilities"
+   },
+   {
+    "kind": "box",
+    "box": [
+     286.7,
+     433.8,
+     77.3,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     294.7,
+     436.8,
+     61.3,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Negotiation"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     455.3,
+     29,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "1,700"
+   },
+   {
+    "kind": "text",
+    "box": [
+     55,
+     455.3,
+     271,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 47.5 kg Bharat × 1200 + 19 kg HP × 500"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     474.2,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     474.2,
+     44.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹7.05 Cr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     96.3,
+     474.2,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     474.2,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 04-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     493.1,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Akshay · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     526.1,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     526.1,
+     362,
+     146.1
+    ],
+    "label": "2.Annapurna Caterers\nCaterer · L-0542\nMedium 50\nBegumpet, Telangana\nP. Srinivas · Owner\nProposal Sent\n800 cyl/",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     536.1,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "2."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     534.1,
+     126,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Annapurna Caterers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     551.7,
+     46,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Caterer ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     72,
+     550.7,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0542"
+   },
+   {
+    "kind": "box",
+    "box": [
+     284.2,
+     535.1,
+     79.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#e8d6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#e8d6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#e8d6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#e8d6a6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     293.2,
+     539.1,
+     61.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "spacing": 0.3,
+    "value": "Medium 50"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     568.9,
+     114,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Begumpet, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     589.1,
+     98,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "P. Srinivas · Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     276.1,
+     587.8,
+     87.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     284.1,
+     590.8,
+     71.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Proposal Sent"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     609.3,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "800"
+   },
+   {
+    "kind": "text",
+    "box": [
+     47,
+     609.3,
+     177,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 47.5 kg Indane × 800"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     628.3,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     628.3,
+     46.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹4.02 Cr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     98.3,
+     628.3,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     628.3,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 05-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     647.2,
+     149,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Sneha Verma · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     680.1,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     680.1,
+     362,
+     146.1
+    ],
+    "label": "3.Hyderabad Food Court Co.\nRestaurant · L-0544\nQualified\nHitec City, Telangana\nImran Khan · Operations Manager",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     690.1,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "3."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     688.1,
+     168,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Hyderabad Food Court Co."
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     705.7,
+     62,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Restaurant ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     88,
+     704.7,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0544"
+   },
+   {
+    "kind": "box",
+    "box": [
+     296.2,
+     689.1,
+     67.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     305.2,
+     693.1,
+     49.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Qualified"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     723,
+     111,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hitec City, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     743.2,
+     176,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Imran Khan · Operations Manager"
+   },
+   {
+    "kind": "box",
+    "box": [
+     300.3,
+     741.9,
+     63.7,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     308.3,
+     744.9,
+     47.7,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Qualified"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     763.4,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "1,020"
+   },
+   {
+    "kind": "text",
+    "box": [
+     56,
+     763.4,
+     317,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg Go Gas × 900 + 47.5 kg Local refiller × 120"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     782.3,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     782.3,
+     46.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹2.43 Cr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     98.3,
+     782.3,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     782.3,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 09-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     801.3,
+     166,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Naveen Kumar S · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     834.2,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     834.2,
+     362,
+     146.1
+    ],
+    "label": "4.City Care Clinic\nHospital · L-0466\nNew\nNagole, Telangana\nDr. Kavitha · Administrator\nNew\n8 cyl/month · 19 kg",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     844.2,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "4."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     842.2,
+     97,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "City Care Clinic"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     859.8,
+     50,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hospital ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     76,
+     858.8,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0466"
+   },
+   {
+    "kind": "box",
+    "box": [
+     322,
+     843.2,
+     42,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     331,
+     847.2,
+     24,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "New"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     877,
+     97,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Nagole, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     897.2,
+     138,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dr. Kavitha · Administrator"
+   },
+   {
+    "kind": "box",
+    "box": [
+     324.1,
+     896,
+     39.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     332.1,
+     899,
+     23.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "New"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     917.5,
+     7,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "8"
+   },
+   {
+    "kind": "text",
+    "box": [
+     33,
+     917.5,
+     140,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg Pure × 8"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     936.4,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     936.4,
+     38.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹1.62 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     90.3,
+     936.4,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     936.4,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 05-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     955.3,
+     139,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Ravi Kumar · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     988.3,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     988.3,
+     362,
+     146.1
+    ],
+    "label": "5.Deccan Pharma canteen\nIndustrial canteen · L-0459\nProposal Sent\nDundigal, Telangana\nMohan · Admin Manager\nPr",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     998.3,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "5."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     996.3,
+     153,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Deccan Pharma canteen"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1013.9,
+     97,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Industrial canteen ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     123,
+     1012.9,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0459"
+   },
+   {
+    "kind": "box",
+    "box": [
+     270.9,
+     997.3,
+     93.1,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     279.9,
+     1001.3,
+     75.1,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Proposal Sent"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1031.1,
+     108,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dundigal, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1051.3,
+     130,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Mohan · Admin Manager"
+   },
+   {
+    "kind": "box",
+    "box": [
+     276.1,
+     1050,
+     87.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     284.1,
+     1053,
+     71.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Proposal Sent"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1071.5,
+     12,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "12"
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     1071.5,
+     157,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 47.5 kg Total × 12"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1090.5,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     1090.5,
+     40.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹6.03 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92.3,
+     1090.5,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     1090.5,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 04-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1109.4,
+     139,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Ravi Kumar · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1142.3,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1142.3,
+     362,
+     146.1
+    ],
+    "label": "6.Dwarka Tiffins\nTiffin centre · L-0458\nNegotiation\nLakdi-ka-pul, Telangana\nRamesh · Owner\nNegotiation\n12 cyl/",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1152.3,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "6."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1150.3,
+     88,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Dwarka Tiffins"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1167.9,
+     70,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Tiffin centre ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     96,
+     1166.9,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0458"
+   },
+   {
+    "kind": "box",
+    "box": [
+     282.5,
+     1151.3,
+     81.5,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     291.5,
+     1155.3,
+     63.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Negotiation"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1185.1,
+     127,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Lakdi-ka-pul, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1205.4,
+     85,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Ramesh · Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     286.7,
+     1204.1,
+     77.3,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     294.7,
+     1207.1,
+     61.3,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Negotiation"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1225.6,
+     12,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "12"
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     1225.6,
+     135,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg HP × 12"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1244.5,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     1244.5,
+     40.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹2.43 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92.3,
+     1244.5,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     206,
+     1244.5,
+     158,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "overdue · task open · 28-Nov"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1263.5,
+     149,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Sneha Verma · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1296.4,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1296.4,
+     362,
+     146.1
+    ],
+    "label": "7.Hotel Krishna Residency\nHotel · L-0397\nSupplying\nSaroornagar, Telangana\nRao · General Manager\nWon\n22 cyl/mon",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1306.4,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "7."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1304.4,
+     153,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Hotel Krishna Residency"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1322,
+     35,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hotel ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     61,
+     1321,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0397"
+   },
+   {
+    "kind": "box",
+    "box": [
+     289.2,
+     1305.4,
+     74.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.2,
+     1309.4,
+     56.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Supplying"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1339.2,
+     124,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saroornagar, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1359.4,
+     118,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Rao · General Manager"
+   },
+   {
+    "kind": "box",
+    "box": [
+     325.1,
+     1358.1,
+     38.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333.1,
+     1361.1,
+     22.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1379.6,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "22"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1379.6,
+     158,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 47.5 kg Pure × 22"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1398.6,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     1398.6,
+     43.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹11.06 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     95.3,
+     1398.6,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     298,
+     1398.6,
+     66,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1417.5,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Akshay · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1450.5,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1450.5,
+     362,
+     146.1
+    ],
+    "label": "8.Hotel Minerva Grand\nHotel · L-0452\nNegotiation\nSecunderabad, Telangana\nChef Arjun · Executive Chef\nNegotiati",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1460.5,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "8."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1458.5,
+     129,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Hotel Minerva Grand"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1476,
+     35,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hotel ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     61,
+     1475,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0452"
+   },
+   {
+    "kind": "box",
+    "box": [
+     282.5,
+     1459.5,
+     81.5,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     291.5,
+     1463.5,
+     63.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Negotiation"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1493.3,
+     136,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Secunderabad, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1513.5,
+     145,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Chef Arjun · Executive Chef"
+   },
+   {
+    "kind": "box",
+    "box": [
+     286.7,
+     1512.2,
+     77.3,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     294.7,
+     1515.2,
+     61.3,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Negotiation"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1533.7,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "46"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1533.7,
+     248,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg Indane × 40 + 47.5 kg HP × 6"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1552.6,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     1552.6,
+     40.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹11.13 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92.3,
+     1552.6,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     1552.6,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 05-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1571.6,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Akshay · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1604.5,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1604.5,
+     362,
+     146.1
+    ],
+    "label": "9.Karachi Bakery\nBakery · L-0402\nSupplying\nSaroornagar, Telangana\nImtiaz · Store Manager\nWon\n44 cyl/month · 47",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1614.5,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "9."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1612.5,
+     94,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Karachi Bakery"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1630.1,
+     44,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Bakery ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     1629.1,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0402"
+   },
+   {
+    "kind": "box",
+    "box": [
+     289.2,
+     1613.5,
+     74.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.2,
+     1617.5,
+     56.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Supplying"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1647.3,
+     124,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Saroornagar, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1667.5,
+     118,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Imtiaz · Store Manager"
+   },
+   {
+    "kind": "box",
+    "box": [
+     325.1,
+     1666.3,
+     38.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333.1,
+     1669.3,
+     22.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1687.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "44"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     1687.8,
+     299,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 47.5 kg Bharat × 30 + 19 kg Local refiller × 14"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1706.7,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     1706.7,
+     43.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹17.92 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     95.3,
+     1706.7,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     298,
+     1706.7,
+     66,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1725.6,
+     149,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Sneha Verma · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1758.6,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1758.6,
+     362,
+     146.1
+    ],
+    "label": "10.Khadyam Tiffins\nTiffin centre · L-0463\nQualified\nUppal, Telangana\nLalitha · Owner\nQualified\n8 cyl/month · 1",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1768.6,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "10."
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     1766.6,
+     101,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Khadyam Tiffins"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1784.2,
+     70,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Tiffin centre ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     96,
+     1783.2,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0463"
+   },
+   {
+    "kind": "box",
+    "box": [
+     296.2,
+     1767.6,
+     67.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     305.2,
+     1771.6,
+     49.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Qualified"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1801.4,
+     91,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Uppal, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1821.6,
+     78,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Lalitha · Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     300.3,
+     1820.3,
+     63.7,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     308.3,
+     1823.3,
+     47.7,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Qualified"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1841.8,
+     7,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "8"
+   },
+   {
+    "kind": "text",
+    "box": [
+     33,
+     1841.8,
+     170,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg Super Gas × 8"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1860.8,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     1860.8,
+     38.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹1.62 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     90.3,
+     1860.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     273,
+     1860.8,
+     91,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 10-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1879.7,
+     149,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Sneha Verma · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1912.6,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1912.6,
+     362,
+     146.1
+    ],
+    "label": "11.Krupa Tiffin Centre\nTiffin centre · L-0431\nSupplying\nHayathnagar, Telangana\nKrupa · Owner\nWon\n16 cyl/month ",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1922.6,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "11."
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     1920.6,
+     119,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Krupa Tiffin Centre"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1938.2,
+     70,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Tiffin centre ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     96,
+     1937.2,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0431"
+   },
+   {
+    "kind": "box",
+    "box": [
+     289.2,
+     1921.6,
+     74.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.2,
+     1925.6,
+     56.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Supplying"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1955.5,
+     126,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hayathnagar, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1975.7,
+     74,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Krupa · Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     325.1,
+     1974.4,
+     38.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333.1,
+     1977.4,
+     22.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1995.9,
+     12,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "16"
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     1995.9,
+     135,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg HP × 16"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2014.8,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2014.8,
+     40.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹3.24 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92.3,
+     2014.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     298,
+     2014.8,
+     66,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2033.8,
+     166,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Naveen Kumar S · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2066.7,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2066.7,
+     362,
+     146.1
+    ],
+    "label": "12.Maryadha Ramana\nRestaurant · L-0449\nSite Survey\nDilsukhnagar, Telangana\nSrinivas · Manager\nSite Survey\n26 c",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2076.7,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "12."
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2074.7,
+     114,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Maryadha Ramana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2092.3,
+     62,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Restaurant ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     88,
+     2091.3,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0449"
+   },
+   {
+    "kind": "box",
+    "box": [
+     284.5,
+     2075.7,
+     79.5,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     293.5,
+     2079.7,
+     61.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Site Survey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2109.5,
+     129,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dilsukhnagar, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2129.7,
+     97,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Srinivas · Manager"
+   },
+   {
+    "kind": "box",
+    "box": [
+     287.7,
+     2128.5,
+     76.3,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     295.7,
+     2131.5,
+     60.3,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Site Survey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2150,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "26"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2150,
+     172,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 47.5 kg Go Gas × 26"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2168.9,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2168.9,
+     44.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹13.07 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     96.3,
+     2168.9,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     2168.9,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 04-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2187.8,
+     166,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Naveen Kumar S · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2220.8,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2220.8,
+     362,
+     146.1
+    ],
+    "label": "13.Nilachal Bakery\nBakery · L-0388\nSupplying\nVanasthalipuram, Telangana\nPrakash · Owner\nWon\n20 cyl/month · 19 ",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2230.8,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "13."
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2228.8,
+     96,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Nilachal Bakery"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2246.4,
+     44,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Bakery ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     2245.4,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0388"
+   },
+   {
+    "kind": "box",
+    "box": [
+     289.2,
+     2229.8,
+     74.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.2,
+     2233.8,
+     56.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Supplying"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2263.6,
+     149,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Vanasthalipuram, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2283.8,
+     85,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Prakash · Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     325.1,
+     2282.5,
+     38.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333.1,
+     2285.5,
+     22.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2304,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "20"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2304,
+     177,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg Super Gas × 20"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2323,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2323,
+     40.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹4.06 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92.3,
+     2323,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     298,
+     2323,
+     66,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2341.9,
+     111,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Dhiraj · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2374.8,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2374.8,
+     362,
+     146.1
+    ],
+    "label": "14.Sagar Biryani House\nRestaurant · L-0395\nSupplying\nDilsukhnagar, Telangana\nSagar · Owner\nWon\n64 cyl/month · ",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2384.8,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "14."
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2382.8,
+     125,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Sagar Biryani House"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2400.4,
+     62,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Restaurant ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     88,
+     2399.4,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0395"
+   },
+   {
+    "kind": "box",
+    "box": [
+     289.2,
+     2383.8,
+     74.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.2,
+     2387.8,
+     56.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Supplying"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2417.6,
+     129,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dilsukhnagar, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2437.9,
+     73,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sagar · Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     325.1,
+     2436.6,
+     38.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333.1,
+     2439.6,
+     22.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2458.1,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "64"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2458.1,
+     161,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg Go Gas × 64"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2477,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2477,
+     45.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹12.98 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     97.3,
+     2477,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     298,
+     2477,
+     66,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2496,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Akshay · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2528.9,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2528.9,
+     362,
+     146.1
+    ],
+    "label": "15.Sangam Dhaba\nDhaba · L-0461\nContacted\nNagole, Telangana\nGurpreet · Owner\nContacted\n10 cyl/month · 47.5 kg B",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2538.9,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "15."
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2536.9,
+     92,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Sangam Dhaba"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2554.5,
+     41,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dhaba ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     2553.5,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0461"
+   },
+   {
+    "kind": "box",
+    "box": [
+     289.2,
+     2537.9,
+     74.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.2,
+     2541.9,
+     56.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Contacted"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2571.7,
+     97,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Nagole, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2591.9,
+     89,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gurpreet · Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     294.3,
+     2590.6,
+     69.7,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     302.3,
+     2593.6,
+     53.7,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Contacted"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2612.1,
+     12,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "10"
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     2612.1,
+     165,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 47.5 kg Bharat × 10"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2631.1,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2631.1,
+     40.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹5.03 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92.3,
+     2631.1,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270,
+     2631.1,
+     94,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up 05-Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2650,
+     149,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Sneha Verma · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2683,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2683,
+     362,
+     146.1
+    ],
+    "label": "16.Sri Balaji Family Dhaba\nDhaba · L-0444\nSupplying\nHayathnagar, Telangana\nBalaji · Owner\nWon\n24 cyl/month · 1",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2693,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "16."
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2691,
+     137,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Sri Balaji Family Dhaba"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2708.5,
+     41,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dhaba ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     2707.5,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0444"
+   },
+   {
+    "kind": "box",
+    "box": [
+     289.2,
+     2692,
+     74.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.2,
+     2696,
+     56.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Supplying"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2725.8,
+     126,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hayathnagar, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2746,
+     71,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Balaji · Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     325.1,
+     2744.7,
+     38.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333.1,
+     2747.7,
+     22.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2766.2,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "24"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2766.2,
+     159,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg Indane × 24"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2785.1,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2785.1,
+     39.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹4.87 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     91.3,
+     2785.1,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     298,
+     2785.1,
+     66,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2804.1,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Akshay · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2837,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2837,
+     362,
+     146.1
+    ],
+    "label": "17.Sri Sai Sweets & Bakery\nBakery · L-0411\nSupplying\nB.N. Reddy Nagar, Telangana\nSai · Owner\nWon\n30 cyl/month ",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2847,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "17."
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2845,
+     146,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Sri Sai Sweets & Bakery"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2862.6,
+     44,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Bakery ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     2861.6,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0411"
+   },
+   {
+    "kind": "box",
+    "box": [
+     289.2,
+     2846,
+     74.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.2,
+     2850,
+     56.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Supplying"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2879.8,
+     150,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "B.N. Reddy Nagar, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2900,
+     59,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sai · Owner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     325.1,
+     2898.8,
+     38.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333.1,
+     2901.8,
+     22.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2920.3,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "30"
+   },
+   {
+    "kind": "text",
+    "box": [
+     40,
+     2920.3,
+     159,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg Indane × 30"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2939.2,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2939.2,
+     40.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹6.08 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92.3,
+     2939.2,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     298,
+     2939.2,
+     66,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2958.1,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Akshay · Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2991.1,
+     362,
+     146.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2991.1,
+     362,
+     146.1
+    ],
+    "label": "18.Vasavi Ladies Hostel\nHostel · L-0405\nSupplying\nKothapet, Telangana\nVasavi · Warden\nWon\n18 cyl/month · 19 kg",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3001.1,
+     21,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "18."
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     2999.1,
+     127,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Vasavi Ladies Hostel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3016.7,
+     41,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hostel ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     3015.7,
+     36,
+     14
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "L-0405"
+   },
+   {
+    "kind": "box",
+    "box": [
+     289.2,
+     3000.1,
+     74.8,
+     21.2
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 10.6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     298.2,
+     3004.1,
+     56.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "Supplying"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3033.9,
+     108,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Kothapet, Telangana"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3054.1,
+     83,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Vasavi · Warden"
+   },
+   {
+    "kind": "box",
+    "box": [
+     325.1,
+     3052.8,
+     38.9,
+     18.5
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 9.3
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333.1,
+     3055.8,
+     22.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3074.3,
+     12,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "18"
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     3074.3,
+     146,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "cyl/month · 19 kg Total × 18"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3093.3,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Deal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     52,
+     3093.3,
+     40.3,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹3.65 L"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92.3,
+     3093.3,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "/yr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     298,
+     3093.3,
+     66,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "follow-up —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3112.2,
+     139,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "👤 Ravi Kumar · Telangana"
+   }
+  ],
+  "overlay": [
+   {
+    "kind": "box",
+    "box": [
+     322,
+     706,
+     52,
+     52
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 26
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     322,
+     706,
+     52,
+     52
+    ],
+    "label": "New lead",
+    "key": "mfab"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     337,
+     721,
+     22,
+     22
+    ],
+    "icon": 19
+   }
+  ],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 3137.1,
+ "sheetTop": 820,
+ "tab": "Leads"
+}

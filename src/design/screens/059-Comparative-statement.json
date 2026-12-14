@@ -1,0 +1,763 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     77,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Compare"
+   },
+   {
+    "kind": "action",
+    "box": [
+     319,
+     14.8,
+     57,
+     15
+    ],
+    "label": "Download",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     319,
+     14.8,
+     57,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Download"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     183.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "Vendors › Items › FM060000-D20 ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     197.5,
+     45.6,
+     46.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Compare"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     68.9,
+     301,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "Comparative statement — K2 Infragen gas bank BOQ"
+   },
+   {
+    "kind": "text",
+    "box": [
+     318,
+     68.9,
+     52,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "7 lines · 3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     85.5,
+     133,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "vendors · sample quotes"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     109.2,
+     362,
+     138.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     109.2,
+     362,
+     138.9
+    ],
+    "label": "LOT Cylinder Manifold for 2 Nos of 425/450 Kg Cylinders with…\nZoho rate ₹28,746.00 · 9 No.\nGas-train dealer – ",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     119.2,
+     338,
+     33.3
+    ],
+    "label": "LOT Cylinder Manifold for 2 Nos of 425/450 Kg Cylinders with…",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     120.2,
+     264,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "LOT Cylinder Manifold for 2 Nos of 425/450 Kg"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     136.9,
+     91,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Cylinders with…"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     125.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     153.5,
+     136.7,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Zoho rate ₹28,746.00 · 9 No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     174,
+     134,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-train dealer – Madas"
+   },
+   {
+    "kind": "text",
+    "box": [
+     278.4,
+     174,
+     85.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "₹27,900.00 · L1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     196.7,
+     132,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Pipeline & fittings dealer"
+   },
+   {
+    "kind": "text",
+    "box": [
+     253.4,
+     196.7,
+     110.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹28,746.00 · +3.0 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     219.4,
+     180,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Valves & instrumentation stockist"
+   },
+   {
+    "kind": "text",
+    "box": [
+     253.4,
+     219.4,
+     110.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹29,500.00 · +5.7 %"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     256.1,
+     362,
+     122.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     256.1,
+     362,
+     122.2
+    ],
+    "label": "Gas filter Madas FM060000-D20 (DN20)\nZoho rate ₹3,400.00 · 2 No.\nGas-train dealer – Madas\n₹3,049.65 · L1\nPipel",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     266.1,
+     338,
+     16.7
+    ],
+    "label": "Gas filter Madas FM060000-D20 (DN20)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     267.1,
+     231,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Gas filter Madas FM060000-D20 (DN20)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     264.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     283.7,
+     131.7,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Zoho rate ₹3,400.00 · 2 No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     304.2,
+     134,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-train dealer – Madas"
+   },
+   {
+    "kind": "text",
+    "box": [
+     285.4,
+     304.2,
+     78.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "₹3,049.65 · L1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     326.9,
+     132,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Pipeline & fittings dealer"
+   },
+   {
+    "kind": "text",
+    "box": [
+     253.4,
+     326.9,
+     110.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹3,400.00 · +11.5 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     349.6,
+     180,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Valves & instrumentation stockist"
+   },
+   {
+    "kind": "text",
+    "box": [
+     260.4,
+     349.6,
+     103.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹3,180.00 · +4.3 %"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     386.3,
+     362,
+     122.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     386.3,
+     362,
+     122.2
+    ],
+    "label": "Filter Right Contaminant Separator (up to 400 Kg/hr)\nZoho rate ₹35,443.00 · 1 No.\nGas-train dealer – Madas\n₹35",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     396.3,
+     338,
+     16.7
+    ],
+    "label": "Filter Right Contaminant Separator (up to 400 Kg/hr)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     397.3,
+     294,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Filter Right Contaminant Separator (up to 400 Kg/hr)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     394.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     413.9,
+     135.7,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Zoho rate ₹35,443.00 · 1 No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     434.4,
+     134,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-train dealer – Madas"
+   },
+   {
+    "kind": "text",
+    "box": [
+     253.4,
+     434.4,
+     110.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹35,443.00 · +3.6 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     457.1,
+     132,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Pipeline & fittings dealer"
+   },
+   {
+    "kind": "text",
+    "box": [
+     278.4,
+     457.1,
+     85.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "₹34,200.00 · L1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     479.8,
+     180,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Valves & instrumentation stockist"
+   },
+   {
+    "kind": "text",
+    "box": [
+     304,
+     479.8,
+     60,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "not quoted"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     516.4,
+     362,
+     122.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     516.4,
+     362,
+     122.2
+    ],
+    "label": "1\" ASA300 Fire Safe Ball Valve\nZoho rate ₹5,200.00 · 18 No.\nGas-train dealer – Madas\n₹4,950.00 · L1\nPipeline &",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     526.4,
+     338,
+     16.7
+    ],
+    "label": "1\" ASA300 Fire Safe Ball Valve",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     527.4,
+     171,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "1\" ASA300 Fire Safe Ball Valve"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     524.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     544.1,
+     135.7,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Zoho rate ₹5,200.00 · 18 No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     564.6,
+     134,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-train dealer – Madas"
+   },
+   {
+    "kind": "text",
+    "box": [
+     285.4,
+     564.6,
+     78.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "₹4,950.00 · L1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     587.3,
+     132,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Pipeline & fittings dealer"
+   },
+   {
+    "kind": "text",
+    "box": [
+     260.4,
+     587.3,
+     103.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹5,200.00 · +5.1 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     610,
+     180,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Valves & instrumentation stockist"
+   },
+   {
+    "kind": "text",
+    "box": [
+     260.4,
+     610,
+     103.6,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹5,100.00 · +3.0 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     641.6,
+     108,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "+ 3 more lines · scroll"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 654.6,
+ "sheetTop": 820,
+ "tab": "Vendors"
+}

@@ -1,0 +1,560 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     69,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Masters"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     77.6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More › Admin ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     91.6,
+     45.6,
+     42.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Masters"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     68.9,
+     260,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "READ-ONLY · EDITED BY ADMIN ON THE WEB"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     83.1,
+     362,
+     33.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     92.4,
+     14,
+     14
+    ],
+    "icon": 55
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     92.1,
+     162.5,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Plant type → main equipment"
+   },
+   {
+    "kind": "text",
+    "box": [
+     237,
+     92.1,
+     123,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "22 plant types + Other"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     364,
+     93.4,
+     12,
+     12
+    ],
+    "icon": 56
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     116.8,
+     362,
+     33.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     126.1,
+     14,
+     14
+    ],
+    "icon": 55
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     125.8,
+     95,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "More plant types"
+   },
+   {
+    "kind": "text",
+    "box": [
+     250,
+     125.8,
+     110,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "37 · Admin-enabled"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     364,
+     127.1,
+     12,
+     12
+    ],
+    "icon": 56
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     150.4,
+     362,
+     33.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     159.8,
+     14,
+     14
+    ],
+    "icon": 57
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     159.4,
+     101,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Equipment master"
+   },
+   {
+    "kind": "text",
+    "box": [
+     269,
+     159.4,
+     91,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "39 items + Other"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     364,
+     160.8,
+     12,
+     12
+    ],
+    "icon": 56
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     184.1,
+     362,
+     33.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     193.4,
+     14,
+     14
+    ],
+    "icon": 58
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     193.1,
+     66,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Fuel master"
+   },
+   {
+    "kind": "text",
+    "box": [
+     198,
+     193.1,
+     162,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "32 fuels · 27 with an estimate"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     364,
+     194.4,
+     12,
+     12
+    ],
+    "icon": 56
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     217.8,
+     362,
+     33.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     227.1,
+     14,
+     14
+    ],
+    "icon": 59
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     226.8,
+     70,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Items (Zoho)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     254,
+     226.8,
+     106,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "927 · 17 categories"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     364,
+     228.1,
+     12,
+     12
+    ],
+    "icon": 56
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     251.4,
+     362,
+     33.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     260.8,
+     14,
+     14
+    ],
+    "icon": 59
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     260.4,
+     177,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Vendor categories (BOQ heads)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     260.4,
+     14,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "14"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     364,
+     261.8,
+     12,
+     12
+    ],
+    "icon": 56
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     285.1,
+     362,
+     33.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     294.4,
+     14,
+     14
+    ],
+    "icon": 32
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     294.1,
+     38,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Stages"
+   },
+   {
+    "kind": "text",
+    "box": [
+     268,
+     294.1,
+     92,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "9 · with cadence"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     364,
+     295.4,
+     12,
+     12
+    ],
+    "icon": 56
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     318.8,
+     362,
+     33.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     328.1,
+     14,
+     14
+    ],
+    "icon": 58
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     327.8,
+     121,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Payment terms · units"
+   },
+   {
+    "kind": "text",
+    "box": [
+     235,
+     327.8,
+     125,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "6 · L · KL · kg · MT · No."
+   },
+   {
+    "kind": "svg",
+    "box": [
+     364,
+     329.1,
+     12,
+     12
+    ],
+    "icon": 56
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 352.5,
+ "sheetTop": 820,
+ "tab": "More"
+}

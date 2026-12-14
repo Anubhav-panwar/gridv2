@@ -1,0 +1,3671 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     154,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Equipment master"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     128.6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More › Admin › Masters ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.6,
+     45.6,
+     93.7,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Equipment master"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     68.9,
+     109.1,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "39 ITEMS + OTHER"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     93.1,
+     163,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Steam, hot water & thermal fluid"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     115.3,
+     362,
+     85.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     115.3,
+     362,
+     85.8
+    ],
+    "label": "Steam boiler (fire-tube / smoke-tube / coil / IBR)\nToday's fuel: FO · LDO · HSD\nGas-side change: Gas burner + ",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     125.3,
+     338,
+     17.4
+    ],
+    "label": "Steam boiler (fire-tube / smoke-tube / coil / IBR)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     126.3,
+     276,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Steam boiler (fire-tube / smoke-tube / coil / IBR)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     124,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     144.7,
+     168,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · LDO · HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     161.7,
+     296,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner + gas train; pre-heater and oil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     176.9,
+     88,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "pumping removed"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     209.1,
+     362,
+     85.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     209.1,
+     362,
+     85.8
+    ],
+    "label": "Thermic fluid heater\nToday's fuel: FO · LDO\nGas-side change: Gas burner (mono / duo-block), flame safeguard, g",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     219.1,
+     338,
+     17.4
+    ],
+    "label": "Thermic fluid heater",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     220.1,
+     116,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Thermic fluid heater"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     217.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     238.5,
+     132,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     255.5,
+     334,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner (mono / duo-block), flame safeguard,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     270.7,
+     43,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "gas train"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     303,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     303,
+     362,
+     70.6
+    ],
+    "label": "Hot water generator\nToday's fuel: HSD · LDO\nGas-side change: Gas burner + gas train",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     313,
+     338,
+     17.4
+    ],
+    "label": "Hot water generator",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     314,
+     116,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Hot water generator"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     311.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     332.3,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     349.3,
+     202,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner + gas train"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     381.6,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     381.6,
+     362,
+     70.6
+    ],
+    "label": "Hot air generator (direct / indirect)\nToday's fuel: HSD · LDO\nGas-side change: Gas burner or direct-fired duct",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     391.6,
+     338,
+     17.4
+    ],
+    "label": "Hot air generator (direct / indirect)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     392.6,
+     196,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Hot air generator (direct / indirect)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     390.3,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     411,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     428,
+     277,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner or direct-fired duct burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     460.2,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     460.2,
+     362,
+     70.6
+    ],
+    "label": "Parboiling boiler (rice)\nToday's fuel: FO · husk\nGas-side change: Gas burner + gas train",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     470.2,
+     338,
+     17.4
+    ],
+    "label": "Parboiling boiler (rice)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     471.2,
+     126,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Parboiling boiler (rice)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     468.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     489.6,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · husk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     506.6,
+     202,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner + gas train"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     538.8,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     538.8,
+     362,
+     70.6
+    ],
+    "label": "Laundry boiler / ironer\nToday's fuel: HSD\nGas-side change: Gas burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     548.8,
+     338,
+     17.4
+    ],
+    "label": "Laundry boiler / ironer",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     549.8,
+     127,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Laundry boiler / ironer"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     547.5,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     568.2,
+     102,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     585.2,
+     146,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     619.4,
+     77,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Dryers & ovens"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     641.6,
+     362,
+     85.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     641.6,
+     362,
+     85.8
+    ],
+    "label": "Dryer drum burner (asphalt batch / drum / wet mix)\nToday's fuel: FO · LDO · tyre oil\nGas-side change: LPG burn",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     651.6,
+     338,
+     17.4
+    ],
+    "label": "Dryer drum burner (asphalt batch / drum / wet mix)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     652.6,
+     292,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Dryer drum burner (asphalt batch / drum / wet mix)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     650.3,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     671,
+     198,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · LDO · tyre oil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     688,
+     314,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: LPG burner with FGR and 1:8 modulation, gas"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     703.2,
+     244,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "train, vaporiser bank — the SLMI / KNR / K2 case"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     735.4,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     735.4,
+     362,
+     70.6
+    ],
+    "label": "Spray dryer\nToday's fuel: HSD · LDO · FO\nGas-side change: Direct-fired air-heater gas burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     745.4,
+     338,
+     17.4
+    ],
+    "label": "Spray dryer",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     746.4,
+     68,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Spray dryer"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     744.1,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     764.8,
+     168,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO · FO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     781.8,
+     257,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Direct-fired air-heater gas burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     814,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     814,
+     362,
+     70.6
+    ],
+    "label": "Rotary / fluid-bed / tray / belt dryer\nToday's fuel: HSD · LDO\nGas-side change: Gas-fired air heater or direct",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     824,
+     338,
+     17.4
+    ],
+    "label": "Rotary / fluid-bed / tray / belt dryer",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     825,
+     201,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Rotary / fluid-bed / tray / belt dryer"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     822.7,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     843.4,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     860.4,
+     268,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas-fired air heater or direct burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     892.7,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     892.7,
+     362,
+     70.6
+    ],
+    "label": "Sand / aggregate dryer\nToday's fuel: HSD · LDO\nGas-side change: Gas burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     902.7,
+     338,
+     17.4
+    ],
+    "label": "Sand / aggregate dryer",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     903.7,
+     135,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Sand / aggregate dryer"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     901.3,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     922,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     939,
+     146,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     971.3,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     971.3,
+     362,
+     70.6
+    ],
+    "label": "Tunnel oven (bakery / biscuits)\nToday's fuel: HSD · LDO\nGas-side change: Gas ribbon / line burners with zone c",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     981.3,
+     338,
+     17.4
+    ],
+    "label": "Tunnel oven (bakery / biscuits)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     982.3,
+     176,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Tunnel oven (bakery / biscuits)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     980,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1000.7,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1017.7,
+     302,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas ribbon / line burners with zone control"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1049.9,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1049.9,
+     362,
+     70.6
+    ],
+    "label": "Rotary rack / deck oven\nToday's fuel: HSD\nGas-side change: Gas burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1059.9,
+     338,
+     17.4
+    ],
+    "label": "Rotary rack / deck oven",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1060.9,
+     137,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Rotary rack / deck oven"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1058.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1079.3,
+     102,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1096.3,
+     146,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1128.5,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1128.5,
+     362,
+     70.6
+    ],
+    "label": "Curing oven (powder coating / paint)\nToday's fuel: HSD · LDO\nGas-side change: Direct-fired gas line burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1138.5,
+     338,
+     17.4
+    ],
+    "label": "Curing oven (powder coating / paint)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1139.5,
+     209,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Curing oven (powder coating / paint)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1137.2,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1157.9,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1174.9,
+     226,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Direct-fired gas line burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1207.1,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1207.1,
+     362,
+     70.6
+    ],
+    "label": "Drying oven (galvanizing / general)\nToday's fuel: HSD · LDO\nGas-side change: Gas burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1217.1,
+     338,
+     17.4
+    ],
+    "label": "Drying oven (galvanizing / general)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1218.1,
+     203,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Drying oven (galvanizing / general)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1215.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1236.5,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1253.5,
+     146,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1285.7,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1285.7,
+     362,
+     70.6
+    ],
+    "label": "Continuous fryer\nToday's fuel: HSD · TFH oil\nGas-side change: Gas burner on TFH or direct-fired pan",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1295.7,
+     338,
+     17.4
+    ],
+    "label": "Continuous fryer",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1296.7,
+     97,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Continuous fryer"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1294.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1315.1,
+     162,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · TFH oil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1332.1,
+     278,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner on TFH or direct-fired pan"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1364.3,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1364.3,
+     362,
+     70.6
+    ],
+    "label": "Roaster (coffee / spice / nuts)\nToday's fuel: HSD · LDO\nGas-side change: Gas burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1374.3,
+     338,
+     17.4
+    ],
+    "label": "Roaster (coffee / spice / nuts)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1375.3,
+     172,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Roaster (coffee / spice / nuts)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1373,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1393.7,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1410.7,
+     146,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1442.9,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1442.9,
+     362,
+     70.6
+    ],
+    "label": "Stenter / drying range (textile)\nToday's fuel: HSD · LDO · TFH\nGas-side change: Direct gas-fired chamber burne",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1452.9,
+     338,
+     17.4
+    ],
+    "label": "Stenter / drying range (textile)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1453.9,
+     173,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Stenter / drying range (textile)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1451.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1472.3,
+     174,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO · TFH"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1489.3,
+     257,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Direct gas-fired chamber burners"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1521.5,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1521.5,
+     362,
+     70.6
+    ],
+    "label": "Tobacco curing barn\nToday's fuel: HSD · wood\nGas-side change: Gas burner with heat exchanger",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1531.5,
+     338,
+     17.4
+    ],
+    "label": "Tobacco curing barn",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1532.5,
+     118,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Tobacco curing barn"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1530.2,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1550.9,
+     144,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · wood"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1567.9,
+     249,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner with heat exchanger"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     1602.1,
+     97,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Furnaces & melting"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1624.4,
+     362,
+     85.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1624.4,
+     362,
+     85.8
+    ],
+    "label": "Zinc kettle furnace (galvanizing)\nToday's fuel: FO · LDO · HSD\nGas-side change: High-velocity gas burners arou",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1634.4,
+     338,
+     17.4
+    ],
+    "label": "Zinc kettle furnace (galvanizing)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1635.4,
+     186,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Zinc kettle furnace (galvanizing)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1633,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1653.8,
+     168,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · LDO · HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1670.8,
+     335,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: High-velocity gas burners around the kettle, zone"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1686,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "control"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1718.2,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1718.2,
+     362,
+     70.6
+    ],
+    "label": "Pre-treatment tank heating (galvanizing / plating)\nToday's fuel: HSD · LDO\nGas-side change: Immersion-tube gas",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1728.2,
+     338,
+     17.4
+    ],
+    "label": "Pre-treatment tank heating (galvanizing / plating)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1729.2,
+     284,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Pre-treatment tank heating (galvanizing / plating)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1726.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1747.6,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1764.6,
+     231,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Immersion-tube gas burners"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1796.8,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1796.8,
+     362,
+     70.6
+    ],
+    "label": "Forging furnace / billet heater\nToday's fuel: FO · LDO\nGas-side change: Gas burners with recuperator",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1806.8,
+     338,
+     17.4
+    ],
+    "label": "Forging furnace / billet heater",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1807.8,
+     171,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Forging furnace / billet heater"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1805.5,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1826.2,
+     132,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1843.2,
+     236,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burners with recuperator"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1875.4,
+     362,
+     103.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1875.4,
+     362,
+     103.2
+    ],
+    "label": "Hardening / annealing / tempering / normalising furnace\nToday's fuel: LDO · HSD\nGas-side change: Gas burners; ",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1885.4,
+     338,
+     34.8
+    ],
+    "label": "Hardening / annealing / tempering / normalising furnace",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1886.4,
+     276,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Hardening / annealing / tempering / normalising"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1903.8,
+     45,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "furnace"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1892.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1922.2,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: LDO · HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1939.2,
+     300,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burners; radiant tubes for atmosphere"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1954.4,
+     44,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "furnaces"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1986.6,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1986.6,
+     362,
+     70.6
+    ],
+    "label": "Carburising / sealed-quench furnace\nToday's fuel: LDO · HSD\nGas-side change: Radiant-tube gas burners",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1996.6,
+     338,
+     17.4
+    ],
+    "label": "Carburising / sealed-quench furnace",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1997.6,
+     213,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Carburising / sealed-quench furnace"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1995.3,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2016,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: LDO · HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2033,
+     216,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Radiant-tube gas burners"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2065.2,
+     362,
+     88
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2065.2,
+     362,
+     88
+    ],
+    "label": "Melting furnace (crucible / rotary / reverberatory / tilting)\nToday's fuel: FO · LDO · HSD\nGas-side change: Ga",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2075.2,
+     338,
+     34.8
+    ],
+    "label": "Melting furnace (crucible / rotary / reverberatory / tilting)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2076.2,
+     289,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Melting furnace (crucible / rotary / reverberatory /"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2093.6,
+     36,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "tilting)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2082.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2112,
+     168,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · LDO · HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2129,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burners, flame safeguard"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2161.2,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2161.2,
+     362,
+     70.6
+    ],
+    "label": "Holding / bale-out furnace\nToday's fuel: LDO\nGas-side change: Gas burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2171.2,
+     338,
+     17.4
+    ],
+    "label": "Holding / bale-out furnace",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2172.2,
+     151,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Holding / bale-out furnace"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2169.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2190.6,
+     102,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2207.6,
+     146,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2239.8,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2239.8,
+     362,
+     70.6
+    ],
+    "label": "Ladle / tundish pre-heater\nToday's fuel: LDO · HSD\nGas-side change: Gas pre-heater burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2249.8,
+     338,
+     17.4
+    ],
+    "label": "Ladle / tundish pre-heater",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2250.8,
+     149,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Ladle / tundish pre-heater"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2248.5,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2269.2,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: LDO · HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2286.2,
+     201,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas pre-heater burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2318.5,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2318.5,
+     362,
+     70.6
+    ],
+    "label": "Reheating furnace (re-rolling)\nToday's fuel: FO\nGas-side change: Gas burners with recuperator",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2328.5,
+     338,
+     17.4
+    ],
+    "label": "Reheating furnace (re-rolling)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2329.5,
+     171,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Reheating furnace (re-rolling)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2327.1,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2347.8,
+     96,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2364.8,
+     236,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burners with recuperator"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2397.1,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2397.1,
+     362,
+     70.6
+    ],
+    "label": "Aluminium melting / holding furnace\nToday's fuel: FO · LDO\nGas-side change: Gas burners",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2407.1,
+     338,
+     17.4
+    ],
+    "label": "Aluminium melting / holding furnace",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2408.1,
+     208,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Aluminium melting / holding furnace"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2405.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2426.5,
+     132,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2443.5,
+     152,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burners"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2475.7,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2475.7,
+     362,
+     70.6
+    ],
+    "label": "Glass melting furnace\nToday's fuel: FO · LDO\nGas-side change: Gas-fired conversion",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2485.7,
+     338,
+     17.4
+    ],
+    "label": "Glass melting furnace",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2486.7,
+     127,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Glass melting furnace"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2484.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2505.1,
+     132,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2522.1,
+     197,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas-fired conversion"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2554.3,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2554.3,
+     362,
+     70.6
+    ],
+    "label": "Annealing lehr (glass)\nToday's fuel: LDO\nGas-side change: Gas burners",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2564.3,
+     338,
+     17.4
+    ],
+    "label": "Annealing lehr (glass)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2565.3,
+     126,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Annealing lehr (glass)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2563,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2583.7,
+     102,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2600.7,
+     152,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burners"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2632.9,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2632.9,
+     362,
+     70.6
+    ],
+    "label": "Kiln (tunnel / shuttle / roller — ceramics, refractory)\nToday's fuel: SKO · LDO · HSD\nGas-side change: High-ve",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2642.9,
+     338,
+     17.4
+    ],
+    "label": "Kiln (tunnel / shuttle / roller — ceramics, refractory)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2643.9,
+     296,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Kiln (tunnel / shuttle / roller — ceramics, refractory)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2641.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2662.3,
+     174,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: SKO · LDO · HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2679.3,
+     220,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: High-velocity gas burners"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2711.5,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2711.5,
+     362,
+     70.6
+    ],
+    "label": "Rotary / vertical kiln (lime, cement)\nToday's fuel: FO · pet coke\nGas-side change: Gas kiln burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2721.5,
+     338,
+     17.4
+    ],
+    "label": "Rotary / vertical kiln (lime, cement)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2722.5,
+     200,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Rotary / vertical kiln (lime, cement)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2720.2,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2740.9,
+     162,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · pet coke"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2757.9,
+     167,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas kiln burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2790.1,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2790.1,
+     362,
+     70.6
+    ],
+    "label": "Reactor heating (TFH loop)\nToday's fuel: FO · LDO\nGas-side change: Gas burner on the TFH",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2800.1,
+     338,
+     17.4
+    ],
+    "label": "Reactor heating (TFH loop)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2801.1,
+     153,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Reactor heating (TFH loop)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2798.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2819.5,
+     132,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: FO · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2836.5,
+     203,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner on the TFH"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2868.7,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2868.7,
+     362,
+     70.6
+    ],
+    "label": "Cremation furnace\nToday's fuel: HSD · LDO · wood\nGas-side change: Gas burners",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2878.7,
+     338,
+     17.4
+    ],
+    "label": "Cremation furnace",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2879.7,
+     108,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Cremation furnace"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2877.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2898.1,
+     180,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO · wood"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2915.1,
+     152,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burners"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     2949.3,
+     117,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Process heat & utilities"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2971.5,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2971.5,
+     362,
+     70.6
+    ],
+    "label": "Bitumen tank / storage heater\nToday's fuel: HSD · LDO\nGas-side change: Gas-fired tank heater",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2981.5,
+     338,
+     17.4
+    ],
+    "label": "Bitumen tank / storage heater",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2982.5,
+     171,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Bitumen tank / storage heater"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2980.2,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3000.9,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3017.9,
+     197,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas-fired tank heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3050.2,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     3050.2,
+     362,
+     70.6
+    ],
+    "label": "Incinerator / thermal oxidiser (support fuel)\nToday's fuel: HSD · LDO\nGas-side change: Gas support burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     3060.2,
+     338,
+     17.4
+    ],
+    "label": "Incinerator / thermal oxidiser (support fuel)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3061.2,
+     246,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Incinerator / thermal oxidiser (support fuel)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     3058.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3079.5,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3096.5,
+     186,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas support burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3128.8,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     3128.8,
+     362,
+     70.6
+    ],
+    "label": "Bulk cooking / kitchen ranges\nToday's fuel: HSD · kerosene\nGas-side change: LPG burners",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     3138.8,
+     338,
+     17.4
+    ],
+    "label": "Bulk cooking / kitchen ranges",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3139.8,
+     171,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Bulk cooking / kitchen ranges"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     3137.5,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3158.2,
+     168,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · kerosene"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3175.2,
+     153,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: LPG burners"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3207.4,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     3207.4,
+     362,
+     70.6
+    ],
+    "label": "DG set\nToday's fuel: HSD\nGas-side change: Dual-fuel kit or gas genset",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     3217.4,
+     338,
+     17.4
+    ],
+    "label": "DG set",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3218.4,
+     39,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "DG set"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     3216.1,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3236.8,
+     102,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3253.8,
+     223,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Dual-fuel kit or gas genset"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3286,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     3286,
+     362,
+     70.6
+    ],
+    "label": "Direct-fired vapour absorption chiller (VAM)\nToday's fuel: HSD · LDO\nGas-side change: Gas burner",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     3296,
+     338,
+     17.4
+    ],
+    "label": "Direct-fired vapour absorption chiller (VAM)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3297,
+     252,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Direct-fired vapour absorption chiller (VAM)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     3294.7,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3315.4,
+     138,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: HSD · LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3332.4,
+     146,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: Gas burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3364.6,
+     362,
+     70.6
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     3364.6,
+     362,
+     70.6
+    ],
+    "label": "Other (you type the equipment)\nToday's fuel: —\nGas-side change: —",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     3374.6,
+     338,
+     17.4
+    ],
+    "label": "Other (you type the equipment)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3375.6,
+     176,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Other (you type the equipment)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     3373.3,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3394,
+     90,
+     14
+    ],
+    "size": 10.5,
+    "weight": 500,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "Today's fuel: —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3411,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gas-side change: —"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 3435.2,
+ "sheetTop": 820,
+ "tab": "More"
+}

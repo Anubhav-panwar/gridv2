@@ -1,0 +1,783 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     119,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Add quotation"
+   },
+   {
+    "kind": "action",
+    "box": [
+     347,
+     14.8,
+     29,
+     15
+    ],
+    "label": "Save",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     347,
+     14.8,
+     29,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Save"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     52.6,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Vendor"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     70.9,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12,
+     "borderStyle": "dashed"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     70.9,
+     362,
+     36
+    ],
+    "label": "Valves & instrumentation stockist (Secunderabad)",
+    "key": "m-input dis gm-ph"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     81.4,
+     282,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#9aa7a0",
+    "value": "Valves & instrumentation stockist (Secunderabad)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     116.9,
+     69,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Item / service"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     135.1,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     135.1,
+     362,
+     34
+    ],
+    "label": "Choose from 928 items",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     144.6,
+     134,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "Choose from 928 items"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     145.1,
+     14,
+     14
+    ],
+    "icon": 18
+   }
+  ],
+  "overlay": [],
+  "sheet": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     326.3,
+     390,
+     493.8
+    ],
+    "style": {
+     "boxShadow": "0 -10px 30px rgba(31,36,33,.14)",
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderTopRightRadius": 22,
+     "borderTopLeftRadius": 22
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     177,
+     335.3,
+     36,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d9e2dc",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     349.3,
+     110,
+     20
+    ],
+    "size": 17,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Item / service"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     375.9,
+     362,
+     33.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     385.6,
+     14,
+     14
+    ],
+    "icon": 15
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     384.9,
+     26,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "filter"
+   },
+   {
+    "kind": "text",
+    "box": [
+     355,
+     384.9,
+     10,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "✕"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     418.3,
+     65.2,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "NEW ITEMS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     434.8,
+     362,
+     30
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     434.8,
+     362,
+     30
+    ],
+    "label": "Gas filter Madas FM25 (DN25, 6 bar, 50 µ)\nPending approval",
+    "key": "m-opt v10opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     441.9,
+     225,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Gas filter Madas FM25 (DN25, 6 bar, 50 µ)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     272,
+     440.8,
+     100,
+     17
+    ],
+    "style": {
+     "backgroundColor": "#fff6e5",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1d79f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1d79f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1d79f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1d79f",
+     "borderRadius": 8.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     280,
+     443.8,
+     84,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#8a5a00",
+    "value": "Pending approval"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     464.8,
+     362,
+     30
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     464.8,
+     362,
+     30
+    ],
+    "label": "Pressure gauge 0–4 bar, 100 mm dial, glycerine filled\nNew",
+    "key": "m-opt v10opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     471.9,
+     284,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Pressure gauge 0–4 bar, 100 mm dial, glycerine filled"
+   },
+   {
+    "kind": "box",
+    "box": [
+     335,
+     470.8,
+     37,
+     17
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 8.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     343,
+     473.8,
+     21,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "New"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     503.8,
+     340,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "FILTERS & STRAINERS › LIQUID-LINE FILTER SKIDS (VALVE +"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     518.3,
+     154.4,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "STRAINER + SIGHT GLASS)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     534.8,
+     362,
+     46.3
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     534.8,
+     362,
+     46.3
+    ],
+    "label": "Class 300 Fire Safe ball Valve,Y Strainer, Sight Glass Indicator for LPG Liquid Line 25MM",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     541.8,
+     349,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Class 300 Fire Safe ball Valve,Y Strainer, Sight Glass Indicator for"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     558.5,
+     124,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "LPG Liquid Line 25MM"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     581.1,
+     362,
+     46.3
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     581.1,
+     362,
+     46.3
+    ],
+    "label": "Socket Weld Fire Safe ball Valve, Y Strainer, Sight Flow Indicator with bypass for LPG Liquid Line 25MM",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     588.1,
+     345,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Socket Weld Fire Safe ball Valve, Y Strainer, Sight Flow Indicator"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     604.8,
+     209,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "with bypass for LPG Liquid Line 25MM"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     627.5,
+     362,
+     46.3
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     627.5,
+     362,
+     46.3
+    ],
+    "label": "Socket Weld Fire Safe ball Valve, Y Strainer, Sight Flow Indicator with bypass for LPG Liquid Line 25MM",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     634.5,
+     345,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Socket Weld Fire Safe ball Valve, Y Strainer, Sight Flow Indicator"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     651.1,
+     209,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "with bypass for LPG Liquid Line 25MM"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     682.8,
+     325.4,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "GAS TRAINS & CONTROLS › GAS TRAINS & MULTIBLOCKS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     699.3,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     699.3,
+     362,
+     29.7
+    ],
+    "label": "Gas Train",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     706.3,
+     50,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Gas Train"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     729,
+     362,
+     46.3
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     729,
+     362,
+     46.3
+    ],
+    "label": "Low Pressure (Lp) Gas Train For 3.5 Tph Boiler. Complete Assembly Of Multiblock And Pilot Block VPS .",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     736,
+     309,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Low Pressure (Lp) Gas Train For 3.5 Tph Boiler. Complete"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     752.7,
+     246,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Assembly Of Multiblock And Pilot Block VPS ."
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     775.3,
+     362,
+     28.7
+    ],
+    "label": "Not in the list?\nCreate new item",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     782.3,
+     79,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Not in the list?"
+   },
+   {
+    "kind": "action",
+    "box": [
+     278,
+     782.2,
+     94,
+     15
+    ],
+    "label": "Create new item",
+    "key": "m-link v10cni"
+   },
+   {
+    "kind": "text",
+    "box": [
+     278,
+     782.2,
+     94,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Create new item"
+   }
+  ],
+  "footer": []
+ },
+ "height": 169.1,
+ "sheetTop": 326.3,
+ "tab": null
+}

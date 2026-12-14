@@ -1,0 +1,476 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     144,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Site visit · L-0421"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     85.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "Leads › L-0421 ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     99.8,
+     45.6,
+     46.1,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Site visit"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     67.9,
+     362,
+     187.3
+    ],
+    "style": {
+     "backgroundColor": "#eef1ea",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     15,
+     68.9,
+     360,
+     185.3
+    ],
+    "icon": 41
+   },
+   {
+    "kind": "box",
+    "box": [
+     21,
+     234.1,
+     138.9,
+     15
+    ],
+    "style": {
+     "backgroundColor": "rgba(255, 255, 255, 0.92)",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     236.1,
+     126.9,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "● Site pin ● You · 2.4 km away"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     263.1,
+     362,
+     80
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     273.1,
+     66,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Coordinates"
+   },
+   {
+    "kind": "text",
+    "box": [
+     254,
+     272.1,
+     112,
+     15
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "17.0361, 79.2559"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     295.8,
+     45,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Address"
+   },
+   {
+    "kind": "text",
+    "box": [
+     194,
+     295.8,
+     172,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Clock Tower Centre, Nalgonda"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     318.5,
+     71,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "From site pin"
+   },
+   {
+    "kind": "text",
+    "box": [
+     182,
+     318.5,
+     184,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "2.4 km · outside the 200 m radius"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     353.2,
+     215,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Reason for checking in away from the site"
+   },
+   {
+    "kind": "text",
+    "box": [
+     229,
+     353.2,
+     6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "*"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     371.4,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     371.4,
+     362,
+     34
+    ],
+    "label": "Select a reason…",
+    "key": "m-select on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     380.9,
+     100,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Select a reason…"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     381.4,
+     14,
+     14
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     411.4,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     411.4,
+     362,
+     36
+    ],
+    "label": "Add a short note",
+    "key": "m-input gm-ph"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     421.9,
+     93,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#9aa7a0",
+    "value": "Add a short note"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     457.4,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    },
+    "opacity": 0.5
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     457.4,
+     362,
+     37
+    ],
+    "label": "Check in with reason",
+    "key": "m-btn dis",
+    "opacity": 0.5
+   },
+   {
+    "kind": "text",
+    "box": [
+     132.5,
+     468.4,
+     125,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Check in with reason",
+    "opacity": 0.5
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     502.4,
+     362,
+     63
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     508.4,
+     116,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#8a6414",
+    "value": "Blocked location?"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     525,
+     330,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "Allow location for Grid in settings, or pin the spot on the map"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     541.7,
+     144,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "— the visit is then marked"
+   },
+   {
+    "kind": "text",
+    "box": [
+     168,
+     541.7,
+     39,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "manual",
+    "italic": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     541.7,
+     3,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "."
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 565.4,
+ "sheetTop": 820,
+ "tab": null
+}

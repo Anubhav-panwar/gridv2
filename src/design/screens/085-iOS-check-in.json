@@ -1,0 +1,444 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     143,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Site visit · L-0412"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     85.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "Leads › L-0412 ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     99.8,
+     45.6,
+     46.1,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Site visit"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     67.9,
+     362,
+     187.3
+    ],
+    "style": {
+     "backgroundColor": "#eef1ea",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     15,
+     68.9,
+     360,
+     185.3
+    ],
+    "icon": 40
+   },
+   {
+    "kind": "box",
+    "box": [
+     21,
+     234.1,
+     141.9,
+     15
+    ],
+    "style": {
+     "backgroundColor": "rgba(255, 255, 255, 0.92)",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     236.1,
+     129.9,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "● Site pin · 200 m radius ● You"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     263.1,
+     362,
+     80
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     273.1,
+     71,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "From site pin"
+   },
+   {
+    "kind": "text",
+    "box": [
+     292,
+     273.1,
+     74,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "38 m · on site"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     295.8,
+     52,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Accuracy"
+   },
+   {
+    "kind": "text",
+    "box": [
+     332,
+     295.8,
+     34,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "±12 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     318.5,
+     68,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Time source"
+   },
+   {
+    "kind": "text",
+    "box": [
+     329,
+     318.5,
+     37,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "server"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     353.2,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     353.2,
+     362,
+     37
+    ],
+    "label": "Check in",
+    "key": "m-btn"
+   },
+   {
+    "kind": "text",
+    "box": [
+     169,
+     364.2,
+     52,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Check in"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     398.2,
+     362,
+     128.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     398.2,
+     362,
+     128.8
+    ],
+    "label": "iOS specifics\nLocation\nCoreLocation · precise\nMap\nGoogle Maps SDK for iOS\nVoice note\nAVAudioRecorder · AAC\nPho",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     408.2,
+     338,
+     18.1
+    ],
+    "label": "iOS specifics",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     409.2,
+     78,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "iOS specifics"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     407.2,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     430.3,
+     48,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Location"
+   },
+   {
+    "kind": "text",
+    "box": [
+     236,
+     430.3,
+     128,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "CoreLocation · precise"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     453,
+     23,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Map"
+   },
+   {
+    "kind": "text",
+    "box": [
+     223,
+     453,
+     141,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Google Maps SDK for iOS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     475.6,
+     59,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Voice note"
+   },
+   {
+    "kind": "text",
+    "box": [
+     231,
+     475.6,
+     133,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "AVAudioRecorder · AAC"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     498.3,
+     38,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Photos"
+   },
+   {
+    "kind": "text",
+    "box": [
+     224,
+     498.3,
+     140,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "AVFoundation · PHPicker"
+   },
+   {
+    "kind": "box",
+    "box": [
+     140,
+     812,
+     110,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#14201b",
+     "borderRadius": 2
+    },
+    "opacity": 0.5
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 816,
+ "sheetTop": 820,
+ "tab": null
+}

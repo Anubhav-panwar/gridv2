@@ -1,0 +1,821 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     61,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "My day"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 49
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     111.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More › Field Activity ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     125.5,
+     45.6,
+     38.6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "My day"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     68.9,
+     214,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Thu 3 Dec · Ravi Kumar (sample) · so far"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     92.5,
+     362,
+     254.8
+    ],
+    "style": {
+     "backgroundColor": "#eef1ea",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     15,
+     93.5,
+     360,
+     252.8
+    ],
+    "icon": 64
+   },
+   {
+    "kind": "box",
+    "box": [
+     21,
+     326.3,
+     123.9,
+     15
+    ],
+    "style": {
+     "backgroundColor": "rgba(255, 255, 255, 0.92)",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     328.3,
+     111.9,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "● Visits · ━ Route · ■ Office"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     355.3,
+     116.7,
+     47.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     363.3,
+     50,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "21.4 km"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     382.1,
+     41,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "travelled"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136.7,
+     355.3,
+     116.7,
+     47.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     145.7,
+     363.3,
+     53,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "1 h 40 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     145.7,
+     382.1,
+     55,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "on the road"
+   },
+   {
+    "kind": "box",
+    "box": [
+     259.3,
+     355.3,
+     116.7,
+     47.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     268.3,
+     363.3,
+     51,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "2 h 21 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     268.3,
+     382.1,
+     62,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "at customers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     419.6,
+     28,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "09:12"
+   },
+   {
+    "kind": "box",
+    "box": [
+     56,
+     422.6,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#d6a63a",
+     "borderRadius": 3
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     70,
+     410.6,
+     306,
+     45.9
+    ],
+    "style": {
+     "backgroundColor": "#f1f3f2",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     418.6,
+     108,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Checked in · office"
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     435,
+     169,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "Mansoorabad · inside office radius"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     476.5,
+     28,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "09:14"
+   },
+   {
+    "kind": "box",
+    "box": [
+     56,
+     479.5,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     70,
+     467.5,
+     306,
+     45.9
+    ],
+    "style": {
+     "backgroundColor": "#eef3f8",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     475.5,
+     30,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Drive"
+   },
+   {
+    "kind": "text",
+    "box": [
+     330.3,
+     476.5,
+     34.7,
+     11
+    ],
+    "size": 9,
+    "weight": 800,
+    "ink": "#2f5d8a",
+    "spacing": 0.5,
+    "value": "24 MIN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     491.9,
+     111,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "6.2 km · 09:14 → 09:38"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     533.4,
+     31,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "09:38"
+   },
+   {
+    "kind": "box",
+    "box": [
+     56,
+     536.4,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     70,
+     524.4,
+     306,
+     45.9
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     532.4,
+     196,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Nilachal Bakery · Vanasthalipuram"
+   },
+   {
+    "kind": "text",
+    "box": [
+     326,
+     533.4,
+     39,
+     12
+    ],
+    "size": 10,
+    "weight": 800,
+    "ink": "#0f4a3a",
+    "spacing": 0.5,
+    "value": "43 MIN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     548.8,
+     117,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "Arrived 09:38 · left 10:21"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     590.3,
+     25,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "10:21"
+   },
+   {
+    "kind": "box",
+    "box": [
+     56,
+     593.3,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     70,
+     581.3,
+     306,
+     45.9
+    ],
+    "style": {
+     "backgroundColor": "#eef3f8",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     589.3,
+     30,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Drive"
+   },
+   {
+    "kind": "text",
+    "box": [
+     331.3,
+     590.3,
+     33.7,
+     11
+    ],
+    "size": 9,
+    "weight": 800,
+    "ink": "#2f5d8a",
+    "spacing": 0.5,
+    "value": "37 MIN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     605.6,
+     106,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "8.9 km · 10:21 → 10:58"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     647.1,
+     27,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "10:58"
+   },
+   {
+    "kind": "box",
+    "box": [
+     56,
+     650.1,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     70,
+     638.1,
+     306,
+     45.9
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     646.1,
+     139,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "City Care Clinic · Nagole"
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     647.1,
+     32,
+     12
+    ],
+    "size": 10,
+    "weight": 800,
+    "ink": "#0f4a3a",
+    "spacing": 0.5,
+    "value": "1 H 04"
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     662.5,
+     117,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "Arrived 10:58 · left 12:02"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     704,
+     28,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "12:02"
+   },
+   {
+    "kind": "box",
+    "box": [
+     56,
+     707,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#2f5d8a",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     70,
+     695,
+     306,
+     45.9
+    ],
+    "style": {
+     "backgroundColor": "#eef3f8",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     703,
+     30,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "Drive"
+   },
+   {
+    "kind": "text",
+    "box": [
+     330.3,
+     704,
+     34.7,
+     11
+    ],
+    "size": 9,
+    "weight": 800,
+    "ink": "#2f5d8a",
+    "spacing": 0.5,
+    "value": "39 MIN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     719.4,
+     107,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "6.3 km · 12:02 → 12:41"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     760.9,
+     25,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "12:41"
+   },
+   {
+    "kind": "box",
+    "box": [
+     56,
+     763.9,
+     10,
+     10
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     70,
+     751.9,
+     306,
+     45.9
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     759.9,
+     178,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Vasavi Ladies Hostel · Kothapet"
+   },
+   {
+    "kind": "text",
+    "box": [
+     320.5,
+     760.9,
+     44.5,
+     12
+    ],
+    "size": 10,
+    "weight": 800,
+    "ink": "#0f4a3a",
+    "spacing": 0.5,
+    "value": "ON SITE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     81,
+     776.3,
+     128,
+     12
+    ],
+    "size": 10,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "Since 12:41 · 34 min so far"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 797.8,
+ "sheetTop": 820,
+ "tab": "Today"
+}

@@ -1,0 +1,5 @@
+# Testing report
+
+Recorded during this work: mobile TypeScript check passed; 17 Jest suites and 1,019 tests passed; the screen catalog check passed for 284 states including compact and wide layouts; Prisma client generation and schema validation passed; Expo dependency checking passed after updating the Jest type package; Expo Doctor passed all 20 checks after installing the required peer dependencies. Android, iOS and web exports passed. These export commands build JavaScript bundles and are not native device builds.
+
+An isolated database was migrated and seeded. Direct backend HTTP checks passed for health/live, health/ready, invalid login, successful login, current user, Today, CSRF rejection, logout and session revocation. LAN health was reachable from the Windows host using its Wi-Fi address. These checks do not verify the mobile app's native cookie handling. No physical device, UI interaction, cookie persistence after restart, business-record mutation persistence, role switching, upload or real notification testing was performed. Automated auth tests mock fetch and secure storage. No backend test suite was run against an unknown database.

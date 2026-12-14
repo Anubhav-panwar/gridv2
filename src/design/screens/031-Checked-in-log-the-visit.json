@@ -1,0 +1,1000 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     102,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Log the visit"
+   },
+   {
+    "kind": "action",
+    "box": [
+     347,
+     14.8,
+     29,
+     15
+    ],
+    "label": "Save",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     347,
+     14.8,
+     29,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Save"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     50.6,
+     362,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     58.7,
+     110.7,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "● On site since 11:42"
+   },
+   {
+    "kind": "text",
+    "box": [
+     301,
+     57.6,
+     64,
+     18
+    ],
+    "size": 14,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "00:38:14"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     90.6,
+     22,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     22,
+     94.6,
+     6,
+     14
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "face": "Mono",
+    "value": "1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     95.6,
+     52.8,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.9,
+    "value": "CHECK IN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     110.6,
+     221,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Checked in 11:42 · 38 m from the site pin"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     135.6,
+     22,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     22,
+     139.6,
+     6,
+     14
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "face": "Mono",
+    "value": "2"
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     140.6,
+     55,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.9,
+    "value": "OUTCOME"
+   },
+   {
+    "kind": "box",
+    "box": [
+     45,
+     155.6,
+     331,
+     44
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     56,
+     163.6,
+     251,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Positive — technical agreement, commercial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     56,
+     177.6,
+     45,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "pending"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     353.4,
+     171.6,
+     11.6,
+     12
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "box",
+    "box": [
+     45,
+     205.6,
+     182,
+     23
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     46,
+     206.6,
+     43,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomLeftRadius": 8,
+     "borderTopLeftRadius": 8
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     46,
+     206.6,
+     43,
+     21
+    ],
+    "label": "Met",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     57,
+     210.6,
+     20,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Met"
+   },
+   {
+    "kind": "box",
+    "box": [
+     89,
+     206.6,
+     75,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     89,
+     206.6,
+     75,
+     21
+    ],
+    "label": "Partly met",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     100,
+     210.6,
+     52,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Partly met"
+   },
+   {
+    "kind": "box",
+    "box": [
+     164,
+     206.6,
+     62,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     164,
+     206.6,
+     62,
+     21
+    ],
+    "label": "Not met",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     175,
+     210.6,
+     40,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Not met"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     237.6,
+     22,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     22,
+     241.6,
+     6,
+     14
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "face": "Mono",
+    "value": "3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     242.6,
+     59.7,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.9,
+    "value": "NEXT STEP"
+   },
+   {
+    "kind": "box",
+    "box": [
+     45,
+     257.6,
+     331,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     56,
+     267.6,
+     243,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Send revised commercial with 7-year TESA"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     353,
+     268.6,
+     12,
+     12
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "box",
+    "box": [
+     45,
+     297.6,
+     331,
+     45.2
+    ],
+    "style": {
+     "backgroundColor": "#f1f3f1",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 8,
+     "borderStyle": "dashed"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     45,
+     297.6,
+     331,
+     45.2
+    ],
+    "label": "Tap to change the follow-up date",
+    "key": "fu v8fu"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54,
+     305.6,
+     68,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Next follow-up"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54,
+     319.3,
+     77,
+     16
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "05-Dec-2026"
+   },
+   {
+    "kind": "text",
+    "box": [
+     230,
+     323.9,
+     137,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "auto · +2 days · tap to change"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     351.7,
+     22,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     22,
+     355.7,
+     6,
+     14
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "face": "Mono",
+    "value": "4"
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     356.7,
+     150.7,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.9,
+    "value": "NOTES, PHOTOS AND VOICE"
+   },
+   {
+    "kind": "box",
+    "box": [
+     45,
+     371.7,
+     331,
+     48.2
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     56,
+     380.7,
+     282,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "Burner spec accepted (TBR FGR 16). Asked for LPG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     56,
+     396.8,
+     134,
+     14
+    ],
+    "size": 11.5,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "price lock for 12 months."
+   },
+   {
+    "kind": "box",
+    "box": [
+     45,
+     425.9,
+     124,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#f1f3f1",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     54,
+     429.9,
+     89,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "📷 nameplate.jpg"
+   },
+   {
+    "kind": "action",
+    "box": [
+     148,
+     430.4,
+     12,
+     12
+    ],
+    "label": "Remove",
+    "key": "v8x",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     150,
+     430.4,
+     8,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "✕",
+    "opacity": 0.6
+   },
+   {
+    "kind": "box",
+    "box": [
+     174,
+     425.9,
+     120,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#f1f3f1",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     183,
+     429.9,
+     85,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "📷 gas-bank.jpg"
+   },
+   {
+    "kind": "action",
+    "box": [
+     273,
+     430.4,
+     12,
+     12
+    ],
+    "label": "Remove",
+    "key": "v8x",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     275,
+     430.4,
+     8,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "✕",
+    "opacity": 0.6
+   },
+   {
+    "kind": "box",
+    "box": [
+     45,
+     451.9,
+     137,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#f1f3f1",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     54,
+     455.9,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "🎙 Voice note · 0:42"
+   },
+   {
+    "kind": "action",
+    "box": [
+     161,
+     456.4,
+     12,
+     12
+    ],
+    "label": "Remove",
+    "key": "v8x",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     163,
+     456.4,
+     8,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "✕",
+    "opacity": 0.6
+   },
+   {
+    "kind": "box",
+    "box": [
+     45,
+     477.9,
+     90,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10.5,
+     "borderStyle": "dashed"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     45,
+     477.9,
+     90,
+     21
+    ],
+    "label": "📷 Add photo",
+    "key": "v8x v8ph"
+   },
+   {
+    "kind": "text",
+    "box": [
+     55,
+     481.9,
+     70,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "📷 Add photo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     140,
+     477.9,
+     102,
+     21
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10.5,
+     "borderStyle": "dashed"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     140,
+     477.9,
+     102,
+     21
+    ],
+    "label": "🎙 Record voice",
+    "key": "v8x v8vo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     150,
+     481.9,
+     82,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "🎙 Record voice"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     507.9,
+     22,
+     22
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 11
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     22,
+     511.9,
+     6,
+     14
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "face": "Mono",
+    "value": "5"
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     512.9,
+     63.7,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.9,
+    "value": "CHECK OUT"
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     528.9,
+     290,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Works from anywhere. The location is saved with the visit."
+   },
+   {
+    "kind": "box",
+    "box": [
+     45,
+     553.1,
+     331,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#e30f3b",
+     "borderRightWidth": 1,
+     "borderRightColor": "#e30f3b",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#e30f3b",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#e30f3b",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     45,
+     553.1,
+     331,
+     37
+    ],
+    "label": "📍 Check out",
+    "key": "m-btn danger"
+   },
+   {
+    "kind": "text",
+    "box": [
+     170.5,
+     564.1,
+     80,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "📍 Check out"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 590.1,
+ "sheetTop": 820,
+ "tab": null
+}

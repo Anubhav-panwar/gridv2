@@ -1,0 +1,1052 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     77,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "New lead"
+   },
+   {
+    "kind": "action",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "label": "Save draft",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Save draft"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     48.6,
+     118,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d6a63a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     136,
+     48.6,
+     118,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     258,
+     48.6,
+     118,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     63.6,
+     67.9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "STEP 1 OF 3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     80.9,
+     116,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Company &"
+   },
+   {
+    "kind": "text",
+    "box": [
+     130,
+     80.9,
+     75.6,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "contact"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     114.9,
+     48,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Company"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     133.1,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     14,
+     133.1,
+     362,
+     36
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Vintage Coffee and Beverages Ltd",
+    "hint": "",
+    "type": "text",
+    "checked": false,
+    "inset": 10,
+    "leading": 17.4,
+    "options": null
+   }
+  ],
+  "overlay": [],
+  "sheet": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     205.1,
+     390,
+     614.9
+    ],
+    "style": {
+     "boxShadow": "0 -10px 30px rgba(31,36,33,.14)",
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderTopRightRadius": 22,
+     "borderTopLeftRadius": 22
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     177,
+     214.1,
+     36,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d9e2dc",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     228.1,
+     163,
+     20
+    ],
+    "size": 17,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Plant type / industry"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     254.7,
+     362,
+     33.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     264.4,
+     14,
+     14
+    ],
+    "icon": 17
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     263.7,
+     110,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "Search plant type…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     297.1,
+     100.8,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "PLANT TYPES · 22"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     313.6,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     313.6,
+     362,
+     29.7
+    ],
+    "label": "Asphalt / hot mix plants\nDryer drum burner",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     320.6,
+     127,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Asphalt / hot mix plants"
+   },
+   {
+    "kind": "text",
+    "box": [
+     282,
+     321.7,
+     90,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dryer drum burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     343.3,
+     362,
+     42
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     343.3,
+     362,
+     42
+    ],
+    "label": "Hot-dip galvanizing\nZinc kettle furnace · Pre-treatment tank heating · Drying oven",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     356.4,
+     106,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Hot-dip galvanizing"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     350.3,
+     165,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Zinc kettle furnace · Pre-treatment"
+   },
+   {
+    "kind": "text",
+    "box": [
+     247,
+     364.8,
+     125,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "tank heating · Drying oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     385.3,
+     362,
+     42
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     385.3,
+     362,
+     42
+    ],
+    "label": "Pharma & bulk drugs\nSteam boiler · Thermic fluid heater · Dryers",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     398.4,
+     110,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Pharma & bulk drugs"
+   },
+   {
+    "kind": "text",
+    "box": [
+     202,
+     392.3,
+     170,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Steam boiler · Thermic fluid heater ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     340,
+     406.8,
+     32,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dryers"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     427.3,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     427.3,
+     362,
+     29.7
+    ],
+    "label": "Food processing\nBoiler · Fryer · Oven",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     434.3,
+     92,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Food processing"
+   },
+   {
+    "kind": "text",
+    "box": [
+     275,
+     435.4,
+     97,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Boiler · Fryer · Oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     457,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     457,
+     362,
+     29.7
+    ],
+    "label": "Bakery & biscuits\nTunnel oven",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     464,
+     93,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Bakery & biscuits"
+   },
+   {
+    "kind": "text",
+    "box": [
+     314,
+     465,
+     58,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Tunnel oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     486.6,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     486.6,
+     362,
+     29.7
+    ],
+    "label": "Dairy\nBoiler · Spray dryer",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     493.6,
+     27,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Dairy"
+   },
+   {
+    "kind": "text",
+    "box": [
+     279,
+     494.7,
+     93,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Boiler · Spray dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     516.3,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     516.3,
+     362,
+     29.7
+    ],
+    "label": "Edible oil refinery / solvent extraction\nThermic fluid heater · Boiler",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     523.3,
+     203,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Edible oil refinery / solvent extraction"
+   },
+   {
+    "kind": "text",
+    "box": [
+     240,
+     524.4,
+     132,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Thermic fluid heater · Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     546,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     546,
+     362,
+     29.7
+    ],
+    "label": "Textiles, dyeing & processing\nBoiler · Thermic fluid heater · Stenter",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     553,
+     159,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Textiles, dyeing & processing"
+   },
+   {
+    "kind": "text",
+    "box": [
+     197,
+     554,
+     175,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Boiler · Thermic fluid heater · Stenter"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     575.6,
+     362,
+     42
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     575.6,
+     362,
+     42
+    ],
+    "label": "Chemicals, dyes & paints\nThermic fluid heater · Boiler · Reactor heating",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     588.8,
+     135,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Chemicals, dyes & paints"
+   },
+   {
+    "kind": "text",
+    "box": [
+     194,
+     582.6,
+     178,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Thermic fluid heater · Boiler · Reactor"
+   },
+   {
+    "kind": "text",
+    "box": [
+     337,
+     597.1,
+     35,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "heating"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     617.6,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     617.6,
+     362,
+     29.7
+    ],
+    "label": "… 13 more plant types",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     624.6,
+     119,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "… 13 more plant types"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     656.3,
+     39,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "OTHER"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     672.8,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     672.8,
+     362,
+     29.7
+    ],
+    "label": "Other — write the name\nequipment typed too",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     679.8,
+     130,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Other — write the name"
+   },
+   {
+    "kind": "text",
+    "box": [
+     274,
+     680.9,
+     98,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "equipment typed too"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     711.5,
+     136.8,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "MORE PLANT TYPES · 37"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     728,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     728,
+     362,
+     29.7
+    ],
+    "label": "Bitumen emulsion / modified bitumen\nBitumen tank heater · Boiler",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     735,
+     205,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Bitumen emulsion / modified bitumen"
+   },
+   {
+    "kind": "text",
+    "box": [
+     240,
+     736.1,
+     132,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Bitumen tank heater · Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     757.7,
+     362,
+     46.3
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     757.7,
+     362,
+     46.3
+    ],
+    "label": "Ready-mix concrete / aggregate & sand drying\nSand / aggregate dryer",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     764.7,
+     214,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Ready-mix concrete / aggregate & sand"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     781.3,
+     34,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "drying"
+   },
+   {
+    "kind": "text",
+    "box": [
+     289,
+     766.8,
+     83,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sand / aggregate"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     781.3,
+     26,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "dryer"
+   }
+  ],
+  "footer": []
+ },
+ "height": 169.1,
+ "sheetTop": 205.1,
+ "tab": null
+}

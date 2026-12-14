@@ -1,0 +1,1336 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     19,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     22,
+     90.5,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Dashboard"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "7",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "7"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     354.3,
+     25,
+     15.5,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     64,
+     44,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     64,
+     44,
+     26
+    ],
+    "label": "Today",
+    "key": "p-chip v4dbr today"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     70,
+     32,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     64,
+     64,
+     66,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     64,
+     64,
+     66,
+     26
+    ],
+    "label": "Yesterday",
+    "key": "p-chip v4dbr yesterday"
+   },
+   {
+    "kind": "text",
+    "box": [
+     70,
+     70,
+     54,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Yesterday"
+   },
+   {
+    "kind": "box",
+    "box": [
+     136,
+     64,
+     66,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     136,
+     64,
+     66,
+     26
+    ],
+    "label": "Last week",
+    "key": "p-chip v4dbr lastweek"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142,
+     70,
+     54,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "Last week"
+   },
+   {
+    "kind": "box",
+    "box": [
+     208,
+     64,
+     39,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     208,
+     64,
+     39,
+     26
+    ],
+    "label": "3 mo",
+    "key": "p-chip v4dbr 3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     214,
+     70,
+     27,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "3 mo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     253,
+     64,
+     39,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     253,
+     64,
+     39,
+     26
+    ],
+    "label": "6 mo",
+    "key": "p-chip on v4dbr 6"
+   },
+   {
+    "kind": "text",
+    "box": [
+     259,
+     70,
+     27,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "6 mo"
+   },
+   {
+    "kind": "box",
+    "box": [
+     298,
+     64,
+     44,
+     26
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 13
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     298,
+     64,
+     44,
+     26
+    ],
+    "label": "12 mo",
+    "key": "p-chip v4dbr 12"
+   },
+   {
+    "kind": "text",
+    "box": [
+     304,
+     70,
+     32,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#33413a",
+    "value": "12 mo"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     98,
+     315,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Jun 26 – Nov 26 (last 6 full months) · vs previous 6 months"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     121.9,
+     178,
+     71
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     121.9,
+     178,
+     71
+    ],
+    "label": "LEADS CREATED\n84\n▲ 50 %",
+    "key": "v4mt v4tab reports"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     130.9,
+     81,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "LEADS CREATED"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     143.9,
+     26,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#14201b",
+    "value": "84"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     170.9,
+     36.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2e7d4f",
+    "value": "▲ 50 %"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     121.9,
+     178,
+     71
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     121.9,
+     178,
+     71
+    ],
+    "label": "PROPOSALS\n26\n▲ 44 %",
+    "key": "v4mt v4tab reports"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     130.9,
+     60.9,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "PROPOSALS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     143.9,
+     25,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#14201b",
+    "value": "26"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     170.9,
+     37.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2e7d4f",
+    "value": "▲ 44 %"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     198.9,
+     178,
+     74
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     198.9,
+     178,
+     74
+    ],
+    "label": "WON\n9\n▲ 50 %",
+    "key": "v4mt v4tab reports"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     207.9,
+     24.6,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "WON"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     220.9,
+     13,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#14201b",
+    "value": "9"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     247.9,
+     36.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2e7d4f",
+    "value": "▲ 50 %"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     198.9,
+     178,
+     74
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     198.9,
+     178,
+     74
+    ],
+    "label": "SAVING / YR\n₹20.3 Cr\n▲ 47 %",
+    "key": "v4mt v4tab reports"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     207.9,
+     63,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "SAVING / YR"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     222.9,
+     79.9,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#14201b",
+    "value": "₹20.3 Cr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     250.9,
+     36.9,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#2e7d4f",
+    "value": "▲ 47 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     285.9,
+     36.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "TODAY"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     304.9,
+     178,
+     71
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     304.9,
+     178,
+     71
+    ],
+    "label": "TASKS OVERDUE\n2\ntap to see",
+    "key": "v4mt v4go tasks"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     313.9,
+     83,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "TASKS OVERDUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     326.9,
+     12,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#c4122f",
+    "value": "2"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     353.9,
+     47,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "tap to see"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     304.9,
+     178,
+     71
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     304.9,
+     178,
+     71
+    ],
+    "label": "FOLLOW-UPS OVERDUE\n2\ntap to see",
+    "key": "v4mt v4go leads"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     313.9,
+     116.7,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "FOLLOW-UPS OVERDUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     326.9,
+     12,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#c4122f",
+    "value": "2"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     353.9,
+     47,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "tap to see"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     381.9,
+     178,
+     71
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     381.9,
+     178,
+     71
+    ],
+    "label": "CHECKED IN\n1/1\n0 late",
+    "key": "v4mt v4go people"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     390.9,
+     61.4,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "CHECKED IN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     403.9,
+     24,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#14201b",
+    "value": "1/1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     430.9,
+     26,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "0 late"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     381.9,
+     178,
+     71
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     381.9,
+     178,
+     71
+    ],
+    "label": "APPROVALS\n0\nleave and appeals",
+    "key": "v4mt v4go leaves"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     390.9,
+     60.9,
+     11
+    ],
+    "size": 9,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "APPROVALS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     403.9,
+     13,
+     23
+    ],
+    "size": 19,
+    "weight": 800,
+    "ink": "#14201b",
+    "value": "0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     430.9,
+     87,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "leave and appeals"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     465.9,
+     362,
+     11
+    ],
+    "label": "PIPELINE BY STAGE",
+    "key": "p-lbl v11h v11lbl"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     465.9,
+     101.3,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "PIPELINE BY STAGE"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     461.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     484.9,
+     362,
+     119
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     484.9,
+     362,
+     119
+    ],
+    "label": "New\n84\nContacted\n76\nQualified\n56\nSite survey\n37\nProposal\n26\nWon\n9",
+    "key": "p-card"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     497.9,
+     23,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "New"
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     499.9,
+     224,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#edf1ee",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     499.9,
+     224,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     350,
+     497.9,
+     14,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "84"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     513.9,
+     50,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Contacted"
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     515.9,
+     224,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#edf1ee",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     515.9,
+     202.7,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351,
+     513.9,
+     13,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "76"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     529.9,
+     45,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Qualified"
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     531.9,
+     224,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#edf1ee",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     531.9,
+     149.3,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     350,
+     529.9,
+     14,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "56"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     545.9,
+     56,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Site survey"
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     547.9,
+     224,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#edf1ee",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     547.9,
+     98.7,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     351,
+     545.9,
+     13,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "37"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     561.9,
+     44,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Proposal"
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     563.9,
+     224,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#edf1ee",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     563.9,
+     69.3,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     350,
+     561.9,
+     14,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "26"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     577.9,
+     21,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Won"
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     579.9,
+     224,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#edf1ee",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     104,
+     579.9,
+     24,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 4.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     357,
+     577.9,
+     7,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "9"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 603.9,
+ "sheetTop": 820,
+ "tab": "More"
+}

@@ -1,0 +1,989 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     161,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 49
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     35.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49.8,
+     45.6,
+     101,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     67.9,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     15,
+     68.9,
+     90,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderBottomLeftRadius": 8,
+     "borderTopLeftRadius": 8
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Overview",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     74.9,
+     50,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Overview"
+   },
+   {
+    "kind": "action",
+    "box": [
+     105,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Pipeline",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     128,
+     74.9,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Pipeline"
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Field",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     74.9,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Field"
+   },
+   {
+    "kind": "action",
+    "box": [
+     285,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Vendors",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     307.5,
+     74.9,
+     45,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Vendors"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     105.8,
+     362,
+     27.2
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d6a63a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d6a63a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d6a63a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d6a63a",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     112.8,
+     240,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "Odisha · all engineers in Odisha · last 6 months"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     141,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     141,
+     178,
+     64.2
+    ],
+    "label": "LEADS CREATED\n6\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     148,
+     81,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "LEADS CREATED"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     160,
+     12,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "6"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     184.8,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     141,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     141,
+     178,
+     64.2
+    ],
+    "label": "PROPOSALS SENT\n1\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     148,
+     89.6,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "PROPOSALS SENT"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     160,
+     8,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "1"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     184.8,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     211.2,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     211.2,
+     178,
+     64.2
+    ],
+    "label": "WON\n0\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     218.2,
+     24.6,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "WON"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     230.2,
+     12,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     255,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     211.2,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     211.2,
+     178,
+     64.2
+    ],
+    "label": "WIN RATE\n0 %\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     218.2,
+     47.3,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "WIN RATE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     230.2,
+     35,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "0 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     255,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     281.4,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     281.4,
+     178,
+     64.2
+    ],
+    "label": "SAVING PIPELINE / YR\n₹9.3 Cr\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     288.4,
+     104.8,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "SAVING PIPELINE / YR"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     300.4,
+     63.3,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹9.3 Cr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     325.2,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     281.4,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     281.4,
+     178,
+     64.2
+    ],
+    "label": "VISITS\n0\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     288.4,
+     32.3,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "VISITS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     300.4,
+     12,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     325.2,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     351.6,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     351.6,
+     178,
+     64.2
+    ],
+    "label": "DAYS TO PROPOSAL\n54.1 d\naverage, created → proposal sent",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     358.6,
+     100.6,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "DAYS TO PROPOSAL"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     370.6,
+     50,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "54.1 d"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     395.4,
+     145,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "average, created → proposal sent"
+   }
+  ],
+  "overlay": [],
+  "sheet": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     566.1,
+     390,
+     253.9
+    ],
+    "style": {
+     "boxShadow": "0 -10px 30px rgba(31,36,33,.14)",
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderTopRightRadius": 22,
+     "borderTopLeftRadius": 22
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     177,
+     575.1,
+     36,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d9e2dc",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     589.1,
+     54,
+     20
+    ],
+    "size": 17,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Export"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     615.7,
+     362,
+     42
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     615.7,
+     362,
+     42
+    ],
+    "label": "Excel (.xlsx)\none sheet per chart · same rows as the Table view",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     628.9,
+     69,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Excel (.xlsx)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     203,
+     622.7,
+     169,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "one sheet per chart · same rows as"
+   },
+   {
+    "kind": "text",
+    "box": [
+     304,
+     637.2,
+     68,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "the Table view"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     657.7,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     657.7,
+     362,
+     29.7
+    ],
+    "label": "PDF\nthis segment as a one-page summary",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     664.7,
+     22,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "PDF"
+   },
+   {
+    "kind": "text",
+    "box": [
+     191,
+     665.8,
+     181,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "this segment as a one-page summary"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     687.4,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     687.4,
+     362,
+     29.7
+    ],
+    "label": "Share…\nWhatsApp · email · save to files",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     694.4,
+     46,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Share…"
+   },
+   {
+    "kind": "text",
+    "box": [
+     223,
+     695.5,
+     149,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "WhatsApp · email · save to files"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     725.1,
+     362,
+     31.9
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     67.5,
+     733.1,
+     255,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Grid_Reports_Odisha_6m.xlsx saved · 14 sheets"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     767,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     767,
+     362,
+     37
+    ],
+    "label": "Cancel",
+    "key": "m-btn outline"
+   },
+   {
+    "kind": "text",
+    "box": [
+     174.5,
+     778,
+     41,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Cancel"
+   }
+  ],
+  "footer": []
+ },
+ "height": 415.8,
+ "sheetTop": 566.1,
+ "tab": "More"
+}

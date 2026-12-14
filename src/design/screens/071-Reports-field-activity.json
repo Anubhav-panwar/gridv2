@@ -1,0 +1,1453 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     161,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 49
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     35.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49.8,
+     45.6,
+     101,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     67.9,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Overview",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     74.9,
+     50,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Overview"
+   },
+   {
+    "kind": "action",
+    "box": [
+     105,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Pipeline",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     128,
+     74.9,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Pipeline"
+   },
+   {
+    "kind": "box",
+    "box": [
+     195,
+     68.9,
+     90,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Field",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     74.9,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Field"
+   },
+   {
+    "kind": "action",
+    "box": [
+     285,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Vendors",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     307.5,
+     74.9,
+     45,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Vendors"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     105.8,
+     362,
+     215.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     113.8,
+     78,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     289,
+     114.8,
+     39,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     296,
+     115.8,
+     25,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Chart"
+   },
+   {
+    "kind": "text",
+    "box": [
+     335,
+     115.8,
+     23,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Table"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     113.8,
+     94,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Visits per month"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     129.8,
+     255,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Site visits and online meetings recorded in Field Activity"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     24,
+     148.6,
+     342,
+     160.1
+    ],
+    "icon": 54
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     329.1,
+     362,
+     394.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     337.1,
+     78,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     289,
+     338.1,
+     39,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     296,
+     339.1,
+     25,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Chart"
+   },
+   {
+    "kind": "text",
+    "box": [
+     335,
+     339.1,
+     23,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Table"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     337.1,
+     86,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Visit outcomes"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     353.1,
+     179,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "What engineers recorded at check-out"
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     372,
+     342,
+     26.2
+    ],
+    "label": "Refill / order booked\n667",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     373,
+     101,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Refill / order booked"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     372,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "667"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     389.2,
+     342,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     403.2,
+     342,
+     26.2
+    ],
+    "label": "Follow-up fixed\n569",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     404.2,
+     78,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Follow-up fixed"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     403.2,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "569"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     420.4,
+     290.7,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     434.4,
+     342,
+     26.2
+    ],
+    "label": "Service check done\n430",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     435.4,
+     98,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Service check done"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     434.4,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "430"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     451.6,
+     218.9,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     465.6,
+     342,
+     26.2
+    ],
+    "label": "Interested\n249",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     466.6,
+     49,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Interested"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     465.6,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "249"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     482.8,
+     126.5,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     496.8,
+     342,
+     26.2
+    ],
+    "label": "Decision maker away\n243",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     497.8,
+     108,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Decision maker away"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     496.8,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "243"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     514,
+     123.1,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     528,
+     342,
+     26.2
+    ],
+    "label": "Complaint noted\n190",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     529,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Complaint noted"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     528,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "190"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     545.3,
+     95.8,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     559.3,
+     342,
+     26.2
+    ],
+    "label": "Not interested\n159",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     560.3,
+     69,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Not interested"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     559.3,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "159"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     576.5,
+     82.1,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     590.5,
+     342,
+     26.2
+    ],
+    "label": "Asked for proposal\n131",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     591.5,
+     94,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Asked for proposal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     590.5,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "131"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     607.7,
+     68.4,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     621.7,
+     342,
+     26.2
+    ],
+    "label": "Quote shared\n95",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     622.7,
+     66,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Quote shared"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     621.7,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "95"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     638.9,
+     47.9,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     652.9,
+     342,
+     26.2
+    ],
+    "label": "Trial agreed\n90",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     653.9,
+     59,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Trial agreed"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     652.9,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "90"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     670.1,
+     44.5,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     684.1,
+     342,
+     26.2
+    ],
+    "label": "Price negotiated\n23",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     685.1,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Price negotiated"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     684.1,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "23"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     701.4,
+     10.3,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     731.4,
+     362,
+     238.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     739.4,
+     78,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     289,
+     740.4,
+     39,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     296,
+     741.4,
+     25,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Chart"
+   },
+   {
+    "kind": "text",
+    "box": [
+     335,
+     741.4,
+     23,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Table"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     739.4,
+     104,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Visits by engineer"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     755.4,
+     245,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Share of check-ins made inside the 200 m site radius"
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     774.2,
+     342,
+     26.2
+    ],
+    "label": "Akshay · 87 % in radius\n528",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     775.2,
+     40,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Akshay"
+   },
+   {
+    "kind": "text",
+    "box": [
+     64,
+     776.2,
+     71,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 87 % in radius"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     774.2,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "528"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     791.4,
+     342,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     805.4,
+     342,
+     26.2
+    ],
+    "label": "Sneha Verma · 90 % in radius\n519",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     806.4,
+     68,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Sneha Verma"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92,
+     807.4,
+     72,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 90 % in radius"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     805.4,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "519"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     822.6,
+     335.2,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     836.6,
+     342,
+     26.2
+    ],
+    "label": "Ravi Kumar · 87 % in radius\n511",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     837.6,
+     60,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     84,
+     838.6,
+     71,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 87 % in radius"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     836.6,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "511"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     853.8,
+     331.7,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     867.8,
+     342,
+     26.2
+    ],
+    "label": "Priya · 85 % in radius\n507",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     868.8,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Priya"
+   },
+   {
+    "kind": "text",
+    "box": [
+     53,
+     869.8,
+     72,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 85 % in radius"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     867.8,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "507"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     885,
+     328.3,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     899,
+     342,
+     26.2
+    ],
+    "label": "Amit Patil · 87 % in radius\n487",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     900,
+     50,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Amit Patil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     74,
+     901,
+     71,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 87 % in radius"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     899,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "487"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     916.3,
+     314.6,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     930.3,
+     342,
+     26.2
+    ],
+    "label": "Anil · 86 % in radius\n294",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     931.3,
+     22,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Anil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     46,
+     932.3,
+     72,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 86 % in radius"
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     930.3,
+     18,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "294"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     947.5,
+     191.5,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 969.5,
+ "sheetTop": 820,
+ "tab": "More"
+}

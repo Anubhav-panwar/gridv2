@@ -1,0 +1,1338 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     161,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 49
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     35.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49.8,
+     45.6,
+     101,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     67.9,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     15,
+     68.9,
+     90,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderBottomLeftRadius": 8,
+     "borderTopLeftRadius": 8
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Overview",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     74.9,
+     50,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Overview"
+   },
+   {
+    "kind": "action",
+    "box": [
+     105,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Pipeline",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     128,
+     74.9,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Pipeline"
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Field",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     74.9,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Field"
+   },
+   {
+    "kind": "action",
+    "box": [
+     285,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Vendors",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     307.5,
+     74.9,
+     45,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Vendors"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     105.8,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     105.8,
+     178,
+     64.2
+    ],
+    "label": "LEADS CREATED\n53\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     112.8,
+     81,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "LEADS CREATED"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     124.8,
+     22,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "53"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     149.6,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     105.8,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     105.8,
+     178,
+     64.2
+    ],
+    "label": "PROPOSALS SENT\n26\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     112.8,
+     89.6,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "PROPOSALS SENT"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     124.8,
+     23,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "26"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     149.6,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     176,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     176,
+     178,
+     64.2
+    ],
+    "label": "WON\n11\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     183,
+     24.6,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "WON"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     195,
+     16,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "11"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     219.8,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     176,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     176,
+     178,
+     64.2
+    ],
+    "label": "WIN RATE\n42 %\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     183,
+     47.3,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "WIN RATE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     195,
+     46,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "42 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     219.8,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     246.2,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     246.2,
+     178,
+     64.2
+    ],
+    "label": "SAVING PIPELINE / YR\n₹63.0 Cr\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     253.2,
+     104.8,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "SAVING PIPELINE / YR"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     265.2,
+     75.3,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "₹63.0 Cr"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     290,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     246.2,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     246.2,
+     178,
+     64.2
+    ],
+    "label": "VISITS\n2,846\nno earlier period",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     253.2,
+     32.3,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "VISITS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     265.2,
+     53,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "2,846"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     290,
+     68,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no earlier period"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     316.4,
+     178,
+     64.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     316.4,
+     178,
+     64.2
+    ],
+    "label": "DAYS TO PROPOSAL\n46.8 d\naverage, created → proposal sent",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     323.4,
+     100.6,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "DAYS TO PROPOSAL"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     335.4,
+     57,
+     21
+    ],
+    "size": 18,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "46.8 d"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     360.2,
+     145,
+     11
+    ],
+    "size": 9,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "average, created → proposal sent"
+   }
+  ],
+  "overlay": [],
+  "sheet": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     490.4,
+     390,
+     329.6
+    ],
+    "style": {
+     "boxShadow": "0 -10px 30px rgba(31,36,33,.14)",
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderTopRightRadius": 22,
+     "borderTopLeftRadius": 22
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     177,
+     499.4,
+     36,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d9e2dc",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     513.4,
+     50,
+     20
+    ],
+    "size": 17,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Filters"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     541.1,
+     56,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Date range"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     559.3,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     560.3,
+     120,
+     27.9
+    ],
+    "label": "3 months",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     49.5,
+     566.3,
+     51,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "3 months"
+   },
+   {
+    "kind": "box",
+    "box": [
+     135,
+     560.3,
+     120,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     135,
+     560.3,
+     120,
+     27.9
+    ],
+    "label": "6 months",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     169.5,
+     566.3,
+     51,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "6 months"
+   },
+   {
+    "kind": "action",
+    "box": [
+     255,
+     560.3,
+     120,
+     27.9
+    ],
+    "label": "12 months",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     287,
+     566.3,
+     56,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "12 months"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     599.2,
+     27,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "State"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     617.4,
+     34,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     617.4,
+     34,
+     24
+    ],
+    "label": "All",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     622.4,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "All"
+   },
+   {
+    "kind": "box",
+    "box": [
+     54,
+     617.4,
+     75,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     54,
+     617.4,
+     75,
+     24
+    ],
+    "label": "Telangana",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     64,
+     622.4,
+     55,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Telangana"
+   },
+   {
+    "kind": "box",
+    "box": [
+     135,
+     617.4,
+     106,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     135,
+     617.4,
+     106,
+     24
+    ],
+    "label": "Andhra Pradesh",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     145,
+     622.4,
+     86,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Andhra Pradesh"
+   },
+   {
+    "kind": "box",
+    "box": [
+     247,
+     617.4,
+     73,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     247,
+     617.4,
+     73,
+     24
+    ],
+    "label": "Karnataka",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     257,
+     622.4,
+     53,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Karnataka"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     647.4,
+     57,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     647.4,
+     57,
+     24
+    ],
+    "label": "Odisha",
+    "key": "m-chip on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     652.4,
+     37,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Odisha"
+   },
+   {
+    "kind": "box",
+    "box": [
+     77,
+     647.4,
+     86,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     77,
+     647.4,
+     86,
+     24
+    ],
+    "label": "Maharashtra",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     87,
+     652.4,
+     66,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Maharashtra"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     681.4,
+     78,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Sales engineer"
+   },
+   {
+    "kind": "text",
+    "box": [
+     92,
+     683.4,
+     84,
+     10
+    ],
+    "size": 8.8,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "· narrowed to Odisha"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     699.7,
+     362,
+     29.7
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     699.7,
+     362,
+     29.7
+    ],
+    "label": "All engineers in Odisha\n1 engineer",
+    "key": "m-opt on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     706.7,
+     128,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "All engineers in Odisha"
+   },
+   {
+    "kind": "text",
+    "box": [
+     322,
+     707.7,
+     50,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "1 engineer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     729.3,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     729.3,
+     362,
+     29.7
+    ],
+    "label": "Bijay Nayak\nOdisha",
+    "key": "m-opt"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     736.3,
+     62,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Bijay Nayak"
+   },
+   {
+    "kind": "text",
+    "box": [
+     339,
+     737.4,
+     33,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Odisha"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     767,
+     178,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     767,
+     178,
+     37
+    ],
+    "label": "Reset",
+    "key": "m-btn outline"
+   },
+   {
+    "kind": "text",
+    "box": [
+     86.5,
+     778,
+     33,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Reset"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     767,
+     178,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     767,
+     178,
+     37
+    ],
+    "label": "Apply",
+    "key": "m-btn"
+   },
+   {
+    "kind": "text",
+    "box": [
+     269.5,
+     778,
+     35,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Apply"
+   }
+  ],
+  "footer": []
+ },
+ "height": 380.5,
+ "sheetTop": 490.4,
+ "tab": "More"
+}

@@ -1,0 +1,2666 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "Back",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     110,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Field Activity"
+   },
+   {
+    "kind": "box",
+    "box": [
+     326,
+     13.3,
+     50,
+     18
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     334,
+     18.3,
+     8,
+     8
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     347,
+     16.3,
+     21,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "Live"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     50.6,
+     362,
+     29.2
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     51.6,
+     90,
+     27.2
+    ],
+    "label": "Live map",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     37,
+     58.6,
+     46,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Live map"
+   },
+   {
+    "kind": "action",
+    "box": [
+     105,
+     51.6,
+     90,
+     27.2
+    ],
+    "label": "Check-ins",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     124.5,
+     58.6,
+     51,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Check-ins"
+   },
+   {
+    "kind": "box",
+    "box": [
+     195,
+     51.6,
+     90,
+     27.2
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     51.6,
+     90,
+     27.2
+    ],
+    "label": "Report",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     223,
+     58.6,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Report"
+   },
+   {
+    "kind": "action",
+    "box": [
+     285,
+     51.6,
+     90,
+     27.2
+    ],
+    "label": "Performance",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     298,
+     58.6,
+     64,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Performance"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     87.9,
+     48.3,
+     45
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     87.9,
+     48.3,
+     45
+    ],
+    "label": "Fri 27 Nov",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     31.1,
+     92.9,
+     14,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.3,
+    "value": "FRI"
+   },
+   {
+    "kind": "text",
+    "box": [
+     30.1,
+     102.9,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "27"
+   },
+   {
+    "kind": "box",
+    "box": [
+     66.3,
+     87.9,
+     48.3,
+     45
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     66.3,
+     87.9,
+     48.3,
+     45
+    ],
+    "label": "Sat 21 Nov",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     81.4,
+     92.9,
+     18,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.3,
+    "value": "SAT"
+   },
+   {
+    "kind": "text",
+    "box": [
+     83.4,
+     102.9,
+     14,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "21"
+   },
+   {
+    "kind": "box",
+    "box": [
+     118.6,
+     87.9,
+     48.3,
+     45
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     118.6,
+     87.9,
+     48.3,
+     45
+    ],
+    "label": "Sun 22 Nov",
+    "key": "sun"
+   },
+   {
+    "kind": "text",
+    "box": [
+     133.2,
+     92.9,
+     19,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.3,
+    "value": "SUN"
+   },
+   {
+    "kind": "text",
+    "box": [
+     134.7,
+     102.9,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#9aa7a0",
+    "value": "22"
+   },
+   {
+    "kind": "text",
+    "box": [
+     135.4,
+     118.9,
+     14.7,
+     9
+    ],
+    "size": 7.5,
+    "weight": 700,
+    "ink": "#9aa7a0",
+    "spacing": 0.2,
+    "value": "OFF"
+   },
+   {
+    "kind": "box",
+    "box": [
+     170.8,
+     87.9,
+     48.3,
+     45
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     170.8,
+     87.9,
+     48.3,
+     45
+    ],
+    "label": "Mon 23 Nov",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     184,
+     92.9,
+     22,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.3,
+    "value": "MON"
+   },
+   {
+    "kind": "text",
+    "box": [
+     187,
+     102.9,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "23"
+   },
+   {
+    "kind": "box",
+    "box": [
+     223.1,
+     87.9,
+     48.3,
+     45
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     223.1,
+     87.9,
+     48.3,
+     45
+    ],
+    "label": "Tue 24 Nov",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     238.3,
+     92.9,
+     18,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.3,
+    "value": "TUE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     238.8,
+     102.9,
+     17,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "24"
+   },
+   {
+    "kind": "box",
+    "box": [
+     275.4,
+     87.9,
+     48.3,
+     45
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     275.4,
+     87.9,
+     48.3,
+     45
+    ],
+    "label": "Wed 25 Nov",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     289,
+     92.9,
+     21,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.3,
+    "value": "WED"
+   },
+   {
+    "kind": "text",
+    "box": [
+     291.6,
+     102.9,
+     16,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "25"
+   },
+   {
+    "kind": "box",
+    "box": [
+     327.7,
+     87.9,
+     48.3,
+     45
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     327.7,
+     87.9,
+     48.3,
+     45
+    ],
+    "label": "Thu 3 Dec",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     342.3,
+     92.9,
+     19,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.3,
+    "value": "THU"
+   },
+   {
+    "kind": "text",
+    "box": [
+     347.8,
+     102.9,
+     8,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     338.3,
+     118.9,
+     27.1,
+     9
+    ],
+    "size": 7.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "TODAY"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     142.9,
+     80.5,
+     20
+    ],
+    "size": 16.5,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Thu 3 Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     148.9,
+     60,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "up to 1:15 PM"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     170.9,
+     178,
+     47.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     178.9,
+     41,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Distance"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     193.4,
+     52,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "94.6 km"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     170.9,
+     178,
+     47.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     178.9,
+     52,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Travel time"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     193.4,
+     53,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#2f5d8a",
+    "value": "6 h 28 m"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     224.2,
+     178,
+     47.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     232.2,
+     63,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "At customers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     246.7,
+     57,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "11 h 32 m"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     224.2,
+     178,
+     47.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     232.2,
+     24,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Visits"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     246.7,
+     48,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "10 of 19"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     278.5,
+     120,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "5 of 6 on duty · 4 flags"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     306.2,
+     59,
+     11
+    ],
+    "size": 9.5,
+    "weight": 800,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "BY PERSON"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     321.2,
+     362,
+     436.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     321.2,
+     362,
+     436.8
+    ],
+    "label": "Sort\nName\nStatus\nCheck-in\nKm\nVisits\nRavi Kumar\nOn a visit\n08:47 → — · 21.4 km · 3 of 5 visits\nTravel 1 h 40 m ",
+    "key": "m-card ft-list"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     330.8,
+     21.8,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#8a8270",
+    "spacing": 0.2,
+    "value": "Sort"
+   },
+   {
+    "kind": "box",
+    "box": [
+     50.8,
+     325.2,
+     47,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     50.8,
+     325.2,
+     47,
+     23.2
+    ],
+    "label": "Name",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     57.8,
+     329.2,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Name"
+   },
+   {
+    "kind": "box",
+    "box": [
+     101.8,
+     325.2,
+     51,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     101.8,
+     325.2,
+     51,
+     23.2
+    ],
+    "label": "Status",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     108.8,
+     329.2,
+     34,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Status"
+   },
+   {
+    "kind": "box",
+    "box": [
+     156.8,
+     325.2,
+     64,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     156.8,
+     325.2,
+     64,
+     23.2
+    ],
+    "label": "Check-in",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     163.8,
+     329.2,
+     47,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Check-in"
+   },
+   {
+    "kind": "box",
+    "box": [
+     224.8,
+     325.2,
+     35,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     224.8,
+     325.2,
+     35,
+     23.2
+    ],
+    "label": "Km",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     231.8,
+     329.2,
+     18,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Km"
+   },
+   {
+    "kind": "box",
+    "box": [
+     263.8,
+     325.2,
+     47,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     263.8,
+     325.2,
+     47,
+     23.2
+    ],
+    "label": "Visits",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     270.8,
+     329.2,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Visits"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     356.4,
+     342,
+     61.8
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     356.4,
+     342,
+     61.8
+    ],
+    "label": "Ravi Kumar\nOn a visit\n08:47 → — · 21.4 km · 3 of 5 visits\nTravel 1 h 40 m · at customers 2 h 21 m",
+    "key": "ft-rrow ft-tap"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     366,
+     66,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Ravi Kumar"
+   },
+   {
+    "kind": "box",
+    "box": [
+     304.1,
+     364.4,
+     61.9,
+     17.8
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 8.9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     312.1,
+     367.4,
+     45.9,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "On a visit"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     383.2,
+     161,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "08:47 → — · 21.4 km · 3 of 5 visits"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     397.7,
+     186,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Travel 1 h 40 m · at customers 2 h 21 m"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     418.2,
+     342,
+     61.8
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     418.2,
+     342,
+     61.8
+    ],
+    "label": "Akshay\nTravelling\n08:56 → — · 28.9 km · 2 of 4 visits\nTravel 1 h 27 m · at customers 2 h 21 m",
+    "key": "ft-rrow ft-tap"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     427.7,
+     43,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Akshay"
+   },
+   {
+    "kind": "box",
+    "box": [
+     299.1,
+     426.2,
+     66.9,
+     17.8
+    ],
+    "style": {
+     "backgroundColor": "#e3ecf6",
+     "borderRadius": 8.9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     307.1,
+     429.2,
+     50.9,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#2a5d8f",
+    "spacing": 0.3,
+    "value": "Travelling"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     444.9,
+     163,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "08:56 → — · 28.9 km · 2 of 4 visits"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     459.4,
+     186,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Travel 1 h 27 m · at customers 2 h 21 m"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     479.9,
+     342,
+     76.3
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     479.9,
+     342,
+     76.3
+    ],
+    "label": "Sneha Verma\nOn a visit\n09:05 → — · 15.4 km · 3 of 4 visits\nTravel 1 h 09 m · at customers 2 h 45 m\n⚑ 14 min",
+    "key": "ft-rrow ft-tap"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     489.5,
+     77,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Sneha Verma"
+   },
+   {
+    "kind": "box",
+    "box": [
+     304.1,
+     487.9,
+     61.9,
+     17.8
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#bfd6c9",
+     "borderRightWidth": 1,
+     "borderRightColor": "#bfd6c9",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#bfd6c9",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#bfd6c9",
+     "borderRadius": 8.9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     312.1,
+     490.9,
+     45.9,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.3,
+    "value": "On a visit"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     506.7,
+     161,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "09:05 → — · 15.4 km · 3 of 4 visits"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     521.2,
+     188,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Travel 1 h 09 m · at customers 2 h 45 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     535.7,
+     44,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#8a6414",
+    "value": "⚑ 14 min"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     556.2,
+     342,
+     76.3
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     556.2,
+     342,
+     76.3
+    ],
+    "label": "Anil\nUnplanned stop\n07:55 → — · 18.3 km · 1 of 2 visits\nTravel 1 h 11 m · at customers 2 h 50 m\n⚑ 22 min",
+    "key": "ft-rrow ft-tap"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     565.8,
+     22,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Anil"
+   },
+   {
+    "kind": "box",
+    "box": [
+     272,
+     564.2,
+     94,
+     17.8
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderTopWidth": 1,
+     "borderTopColor": "#e8d6a6",
+     "borderRightWidth": 1,
+     "borderRightColor": "#e8d6a6",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#e8d6a6",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#e8d6a6",
+     "borderRadius": 8.9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     280,
+     567.2,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "spacing": 0.3,
+    "value": "Unplanned stop"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     583,
+     159,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "07:55 → — · 18.3 km · 1 of 2 visits"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     597.5,
+     184,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Travel 1 h 11 m · at customers 2 h 50 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     612,
+     45,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#8a6414",
+    "value": "⚑ 22 min"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     632.5,
+     342,
+     76.3
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     632.5,
+     342,
+     76.3
+    ],
+    "label": "Priya\nNo signal\n09:30 → — · 10.6 km · 1 of 4 visits\nTravel 1 h 01 m · at customers 1 h 15 m\n⚑ 1 h 27 m no sign",
+    "key": "ft-rrow ft-tap"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     642,
+     29,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Priya"
+   },
+   {
+    "kind": "box",
+    "box": [
+     303.4,
+     640.5,
+     62.6,
+     17.8
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 8.9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     311.4,
+     643.5,
+     46.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.3,
+    "value": "No signal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     659.2,
+     159,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "09:30 → — · 10.6 km · 1 of 4 visits"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     673.7,
+     182,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Travel 1 h 01 m · at customers 1 h 15 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     688.2,
+     100,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#8a6414",
+    "value": "⚑ 1 h 27 m no signal"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     708.7,
+     342,
+     47.3
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     718.3,
+     54,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Amit Patil"
+   },
+   {
+    "kind": "box",
+    "box": [
+     275,
+     716.7,
+     91,
+     17.8
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1bfc7",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1bfc7",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1bfc7",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1bfc7",
+     "borderRadius": 8.9
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     283,
+     719.7,
+     75,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#e30f3b",
+    "spacing": 0.3,
+    "value": "Not checked in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     735.5,
+     106,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "No check-in recorded"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     770,
+     173,
+     11
+    ],
+    "size": 9.5,
+    "weight": 800,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "VISIT LOG · 10 CUSTOMER VISITS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     785,
+     362,
+     310
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     785,
+     362,
+     310
+    ],
+    "label": "Sort\nCustomer\nTime on site\nPerson\nArrived\nKm\nKrupa Tiffin Centre · Hayathnagar\n2 h 50 m\nAnil · 09:20 → 12:10 ·",
+    "key": "m-card ft-list"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     794.6,
+     21.8,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#8a8270",
+    "spacing": 0.2,
+    "value": "Sort"
+   },
+   {
+    "kind": "box",
+    "box": [
+     50.8,
+     789,
+     69,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     50.8,
+     789,
+     69,
+     23.2
+    ],
+    "label": "Customer",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     57.8,
+     793,
+     52,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Customer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     123.8,
+     789,
+     82,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     123.8,
+     789,
+     82,
+     23.2
+    ],
+    "label": "Time on site",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     130.8,
+     793,
+     65,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Time on site"
+   },
+   {
+    "kind": "box",
+    "box": [
+     209.8,
+     789,
+     54,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     209.8,
+     789,
+     54,
+     23.2
+    ],
+    "label": "Person",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     216.8,
+     793,
+     37,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Person"
+   },
+   {
+    "kind": "box",
+    "box": [
+     267.8,
+     789,
+     55,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     267.8,
+     789,
+     55,
+     23.2
+    ],
+    "label": "Arrived",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     274.8,
+     793,
+     38,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Arrived"
+   },
+   {
+    "kind": "box",
+    "box": [
+     326.8,
+     789,
+     35,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     326.8,
+     789,
+     35,
+     23.2
+    ],
+    "label": "Km",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     333.8,
+     793,
+     18,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#3b3a36",
+    "value": "Km"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     820.2,
+     342,
+     46.2
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     829.2,
+     194,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Krupa Tiffin Centre · Hayathnagar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     326,
+     831,
+     40,
+     11
+    ],
+    "size": 9.5,
+    "weight": 800,
+    "ink": "#0f4a3a",
+    "value": "2 h 50 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     845.9,
+     200,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Anil · 09:20 → 12:10 · drive 28 min · 7.5 km"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     866.4,
+     342,
+     46.2
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     875.4,
+     196,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Nilachal Bakery · Vanasthalipuram"
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     877.2,
+     33,
+     11
+    ],
+    "size": 9.5,
+    "weight": 800,
+    "ink": "#0f4a3a",
+    "value": "43 min"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     892,
+     239,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Ravi Kumar · 09:38 → 10:21 · drive 24 min · 6.2 km"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     912.5,
+     342,
+     46.2
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     921.5,
+     136,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Sangam Dhaba · Nagole"
+   },
+   {
+    "kind": "text",
+    "box": [
+     334,
+     923.4,
+     32,
+     11
+    ],
+    "size": 9.5,
+    "weight": 800,
+    "ink": "#0f4a3a",
+    "value": "52 min"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     938.2,
+     247,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sneha Verma · 09:40 → 10:32 · drive 33 min · 9.1 km"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     958.7,
+     342,
+     46.2
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     967.7,
+     200,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Sagar Biryani House · Dilsukhnagar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     969.5,
+     33,
+     11
+    ],
+    "size": 9.5,
+    "weight": 800,
+    "ink": "#0f4a3a",
+    "value": "48 min"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     984.4,
+     220,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Akshay · 09:52 → 10:40 · drive 25 min · 7.8 km"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     1004.9,
+     342,
+     46.2
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1013.9,
+     170,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Karachi Bakery · Saroornagar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     331,
+     1015.7,
+     35,
+     11
+    ],
+    "size": 9.5,
+    "weight": 800,
+    "ink": "#0f4a3a",
+    "value": "1 h 15 m"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1030.5,
+     206,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Priya · 10:05 → 11:20 · drive 33 min · 8.0 km"
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     1057,
+     342,
+     36
+    ],
+    "label": "Show all 10 visits",
+    "key": "m-btn ghost sm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     146,
+     1067.5,
+     98,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Show all 10 visits"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     1107,
+     108,
+     11
+    ],
+    "size": 9.5,
+    "weight": 800,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "FLAGS TO CHECK · 4"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1124,
+     362,
+     65.4
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1132,
+     174,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "value": "Sneha Verma · Unplanned stop"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1148,
+     289,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "12:48 · 14 min — No customer within 200 m · 12:48 – 13:02"
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     1166.7,
+     342,
+     14.7
+    ],
+    "label": "See on map ›",
+    "key": "ft-lnk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1166.7,
+     66,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "See on map ›"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1195.4,
+     362,
+     65.4
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1203.4,
+     119,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "value": "Anil · Unplanned stop"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1219.4,
+     311,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "12:53 · 22 min · live — No customer within 200 m · still stopped"
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     1238.1,
+     342,
+     14.7
+    ],
+    "label": "See on map ›",
+    "key": "ft-lnk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1238.1,
+     66,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "See on map ›"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1266.8,
+     362,
+     80.1
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1274.8,
+     91,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "value": "Priya · No signal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1290.8,
+     327,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "11:48 · 1 h 27 m — Phone stopped sending location · last point near"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1305.5,
+     61,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "Saroornagar"
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     1324.2,
+     342,
+     14.7
+    ],
+    "label": "See on map ›",
+    "key": "ft-lnk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1324.2,
+     66,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "See on map ›"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1352.9,
+     362,
+     65.4
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1360.9,
+     149,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#8a6414",
+    "value": "Amit Patil · Not checked in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1376.9,
+     269,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#8a6414",
+    "value": "09:30 · 3 h 45 m — Not checked in · was due at 09:30"
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     1395.5,
+     342,
+     14.7
+    ],
+    "label": "Open check-ins ›",
+    "key": "ft-lnk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     1395.5,
+     88,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "Open check-ins ›"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1426.2,
+     178,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1426.2,
+     178,
+     37
+    ],
+    "label": "Download Excel",
+    "key": "m-btn"
+   },
+   {
+    "kind": "text",
+    "box": [
+     55,
+     1437.2,
+     96,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Download Excel"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     1426.2,
+     178,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     1426.2,
+     178,
+     37
+    ],
+    "label": "PDF",
+    "key": "m-btn outline"
+   },
+   {
+    "kind": "text",
+    "box": [
+     275,
+     1437.2,
+     24,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "PDF"
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     1468.2,
+     320,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Excel saves a CSV of this day · PDF opens the print window"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 1482.2,
+ "sheetTop": 820,
+ "tab": "More"
+}

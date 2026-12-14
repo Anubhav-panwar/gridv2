@@ -1,0 +1,418 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     103,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Site location"
+   },
+   {
+    "kind": "action",
+    "box": [
+     346,
+     14.8,
+     30,
+     15
+    ],
+    "label": "Done",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     346,
+     14.8,
+     30,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Done"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     50.6,
+     362,
+     187.3
+    ],
+    "style": {
+     "backgroundColor": "#eef1ea",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     15,
+     51.6,
+     360,
+     185.3
+    ],
+    "icon": 31
+   },
+   {
+    "kind": "box",
+    "box": [
+     21,
+     216.9,
+     156.4,
+     15
+    ],
+    "style": {
+     "backgroundColor": "rgba(255, 255, 255, 0.92)",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     218.9,
+     144.4,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "● Site pin · 200 m check-in radius"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     245.9,
+     362,
+     33.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     255.6,
+     14,
+     14
+    ],
+    "icon": 17
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     254.9,
+     173,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "Search address or drop a pin…"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     287.3,
+     362,
+     96.7
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     297.3,
+     66,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Coordinates"
+   },
+   {
+    "kind": "text",
+    "box": [
+     254,
+     296.3,
+     112,
+     15
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "16.7488, 77.9855"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     320,
+     45,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Address"
+   },
+   {
+    "kind": "text",
+    "box": [
+     192,
+     320,
+     174,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Industrial Area, Mahabubnagar"
+   },
+   {
+    "kind": "text",
+    "box": [
+     324,
+     336.7,
+     42,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "509001"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     359.3,
+     52,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Accuracy"
+   },
+   {
+    "kind": "text",
+    "box": [
+     243,
+     359.3,
+     123,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "±9 m (GPS + network)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     390,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     390,
+     178,
+     36
+    ],
+    "label": "Use my current location",
+    "key": "m-btn outline sm"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     24,
+     401.5,
+     13,
+     13
+    ],
+    "icon": 30
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     400.5,
+     137,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Use my current location"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     390,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     390,
+     178,
+     36
+    ],
+    "label": "Confirm pin",
+    "key": "m-btn sm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     253.5,
+     400.5,
+     67,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Confirm pin"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     435,
+     327,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Visits are checked against this point. If it is wrong, the engineer or"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     450.2,
+     299,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "manager can move the pin later; earlier visits keep their own"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     465.4,
+     61,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "coordinates."
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 478.4,
+ "sheetTop": 820,
+ "tab": null
+}

@@ -1,0 +1,1133 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     161,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 49
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     35.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     49.8,
+     45.6,
+     101,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Reports & analytics"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     67.9,
+     362,
+     29.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     15,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Overview",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     35,
+     74.9,
+     50,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Overview"
+   },
+   {
+    "kind": "box",
+    "box": [
+     105,
+     68.9,
+     90,
+     27.9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     105,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Pipeline",
+    "key": "on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     128,
+     74.9,
+     44,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Pipeline"
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Field",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     74.9,
+     26,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Field"
+   },
+   {
+    "kind": "action",
+    "box": [
+     285,
+     68.9,
+     90,
+     27.9
+    ],
+    "label": "Vendors",
+    "key": ""
+   },
+   {
+    "kind": "text",
+    "box": [
+     307.5,
+     74.9,
+     45,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Vendors"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     105.8,
+     362,
+     238.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     113.8,
+     78,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     289,
+     114.8,
+     39,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     296,
+     115.8,
+     25,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Chart"
+   },
+   {
+    "kind": "text",
+    "box": [
+     335,
+     115.8,
+     23,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Table"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     113.8,
+     84,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Pipeline funnel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     129.8,
+     313,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Leads that reached each stage, and the drop from the stage before"
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     148.6,
+     342,
+     26.2
+    ],
+    "label": "New\n53",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     149.6,
+     23,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "New"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     148.6,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "53"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     165.8,
+     342,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#86b59c"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     179.8,
+     342,
+     26.2
+    ],
+    "label": "Contacted · 89 %\n47",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     180.8,
+     53,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Contacted"
+   },
+   {
+    "kind": "text",
+    "box": [
+     77,
+     181.8,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 89 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     179.8,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "47"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     197,
+     304.4,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#68a083"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     211,
+     342,
+     26.2
+    ],
+    "label": "Qualified · 83 %\n39",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     212,
+     48,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Qualified"
+   },
+   {
+    "kind": "text",
+    "box": [
+     72,
+     213,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 83 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     211,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "39"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     228.3,
+     253.1,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#4a8a69"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     242.3,
+     342,
+     26.2
+    ],
+    "label": "Site survey · 87 %\n34",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     243.3,
+     59,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Site survey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     244.3,
+     29,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 87 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     242.3,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "34"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     259.5,
+     218.9,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#2f7051"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     273.5,
+     342,
+     26.2
+    ],
+    "label": "Proposal & negotiation · 82 %\n28",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     274.5,
+     114,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Proposal & negotiation"
+   },
+   {
+    "kind": "text",
+    "box": [
+     138,
+     275.5,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 82 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     273.5,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "28"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     290.7,
+     181.3,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#1b5e3f"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     304.7,
+     342,
+     26.2
+    ],
+    "label": "Won · 39 %\n11",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     305.7,
+     24,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Won"
+   },
+   {
+    "kind": "text",
+    "box": [
+     48,
+     306.7,
+     30,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· 39 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     304.7,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "11"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     321.9,
+     71.8,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f3d27"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     351.9,
+     362,
+     269.3
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     359.9,
+     78,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 7
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     289,
+     360.9,
+     39,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed"
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     296,
+     361.9,
+     25,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Chart"
+   },
+   {
+    "kind": "text",
+    "box": [
+     335,
+     361.9,
+     23,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Table"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     359.9,
+     122,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Leads by current fuel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     375.9,
+     158,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Which fuel switch is most common"
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     394.7,
+     342,
+     26.2
+    ],
+    "label": "Already on LPG\n11",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     395.7,
+     77,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Already on LPG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     394.7,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "11"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     412,
+     342,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     426,
+     342,
+     26.2
+    ],
+    "label": "LDO\n10",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     427,
+     22,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "LDO"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     426,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "10"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     443.2,
+     311.2,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     457.2,
+     342,
+     26.2
+    ],
+    "label": "Furnace oil\n10",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     458.2,
+     55,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Furnace oil"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     457.2,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "10"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     474.4,
+     311.2,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     488.4,
+     342,
+     26.2
+    ],
+    "label": "LPG cylinders\n10",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     489.4,
+     70,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "LPG cylinders"
+   },
+   {
+    "kind": "text",
+    "box": [
+     354,
+     488.4,
+     12,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "10"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     505.6,
+     311.2,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     519.6,
+     342,
+     26.2
+    ],
+    "label": "HSD / diesel\n6",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     520.6,
+     63,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "HSD / diesel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     360,
+     519.6,
+     6,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "6"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     536.8,
+     188.1,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     550.8,
+     342,
+     26.2
+    ],
+    "label": "Coal\n3",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     551.8,
+     23,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Coal"
+   },
+   {
+    "kind": "text",
+    "box": [
+     360,
+     550.8,
+     6,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "3"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     568,
+     92.3,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     24,
+     582,
+     342,
+     26.2
+    ],
+    "label": "To confirm\n3",
+    "key": "rb"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     583,
+     53,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "To confirm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     360,
+     582,
+     6,
+     14
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "3"
+   },
+   {
+    "kind": "box",
+    "box": [
+     24,
+     599.3,
+     92.3,
+     9
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a"
+    }
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 621.3,
+ "sheetTop": 820,
+ "tab": "More"
+}

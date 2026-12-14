@@ -1,0 +1,5912 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     200,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Plant type → equipment"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     128.6,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "More › Admin › Masters ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     142.6,
+     45.6,
+     124.8,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Plant type → equipment"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     68.9,
+     152.9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "22 PLANT TYPES + OTHER"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     91.1,
+     362,
+     156.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     91.1,
+     362,
+     156.1
+    ],
+    "label": "Asphalt / hot mix plants\nDryer drum burnerHot-mix plant dryer drum (batch mix)Drum-mix (continuous) plant drye",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     101.1,
+     338,
+     18.1
+    ],
+    "label": "Asphalt / hot mix plants",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     102.1,
+     141,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Asphalt / hot mix plants"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     100.1,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     125.2,
+     109,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     130.2,
+     93,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Dryer drum burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     139,
+     125.2,
+     206,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     147,
+     130.2,
+     190,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-mix plant dryer drum (batch mix)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     153.2,
+     191,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     158.2,
+     175,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Drum-mix (continuous) plant dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     181.2,
+     192,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     186.2,
+     176,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Bitumen tank heater (thermic fluid)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     209.2,
+     147,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     214.2,
+     131,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-oil heater for bitumen"
+   },
+   {
+    "kind": "box",
+    "box": [
+     177,
+     209.2,
+     152,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     185,
+     214.2,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Wet-mix / aggregate dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     255.2,
+     362,
+     156.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     255.2,
+     362,
+     156.1
+    ],
+    "label": "Hot-dip galvanizing\nZinc kettle furnacePre-treatment tank heatingDrying ovenDegreasing / pickling / flux tank ",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     265.2,
+     338,
+     18.1
+    ],
+    "label": "Hot-dip galvanizing",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     266.2,
+     118,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Hot-dip galvanizing"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     264.3,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     289.3,
+     111,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     294.3,
+     95,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Zinc kettle furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     141,
+     289.3,
+     153,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     149,
+     294.3,
+     137,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Pre-treatment tank heating"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     317.3,
+     77,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     322.3,
+     61,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Drying oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     345.3,
+     327,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     350.3,
+     311,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Degreasing / pickling / flux tank heating (steam or hot water)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     373.3,
+     157,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     378.3,
+     141,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-air generator for drying"
+   },
+   {
+    "kind": "box",
+    "box": [
+     187,
+     373.3,
+     163,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     195,
+     378.3,
+     147,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Steam boiler for tank heating"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     419.3,
+     362,
+     156.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     419.3,
+     362,
+     156.1
+    ],
+    "label": "Pharma & bulk drugs\nSteam boilerThermic fluid heaterDryersFluid-bed dryer air heaterTray / vacuum dryer (steam",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     429.3,
+     338,
+     18.1
+    ],
+    "label": "Pharma & bulk drugs",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     430.3,
+     125,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Pharma & bulk drugs"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     428.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     453.5,
+     80,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     458.5,
+     64,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Steam boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     110,
+     453.5,
+     118,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     118,
+     458.5,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Thermic fluid heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     232,
+     453.5,
+     50,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     240,
+     458.5,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Dryers"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     481.5,
+     147,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     486.5,
+     131,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Fluid-bed dryer air heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     509.5,
+     263,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     514.5,
+     247,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Tray / vacuum dryer (steam or hot-water heated)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     537.5,
+     76,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     542.5,
+     60,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Spray dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     583.5,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     583.5,
+     362,
+     128.1
+    ],
+    "label": "Food processing\nBoilerFryerOvenDryerCooking kettle / steam-jacketed kettleRetort / pressure cooker (steam)",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     593.5,
+     338,
+     18.1
+    ],
+    "label": "Food processing",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     594.5,
+     102,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Food processing"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     592.5,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     617.6,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     622.6,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     75,
+     617.6,
+     42,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     622.6,
+     26,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Fryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     121,
+     617.6,
+     42,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     129,
+     622.6,
+     26,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     167,
+     617.6,
+     44,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     175,
+     622.6,
+     28,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     645.6,
+     212,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     650.6,
+     196,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cooking kettle / steam-jacketed kettle"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     673.6,
+     181,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     678.6,
+     165,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Retort / pressure cooker (steam)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     719.6,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     719.6,
+     362,
+     128.1
+    ],
+    "label": "Bakery & biscuits\nTunnel ovenRotary rack ovenDeck ovenThermic-fluid baking ovenSteam injection boiler (proofer",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     729.6,
+     338,
+     18.1
+    ],
+    "label": "Bakery & biscuits",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     730.6,
+     102,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Bakery & biscuits"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     728.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     753.7,
+     76,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     758.7,
+     60,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Tunnel oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     106,
+     753.7,
+     101,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     114,
+     758.7,
+     85,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Rotary rack oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     211,
+     753.7,
+     69,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     219,
+     758.7,
+     53,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Deck oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     781.7,
+     150,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     786.7,
+     134,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Thermic-fluid baking oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     809.7,
+     208,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     814.7,
+     192,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Steam injection boiler (proofer / oven)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     238,
+     809.7,
+     109,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     246,
+     814.7,
+     93,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Biscuit band-oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     855.7,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     855.7,
+     362,
+     128.1
+    ],
+    "label": "Dairy\nBoilerSpray dryerPasteuriser (steam / hot water)Milk-powder spray dryerGhee / khoa kettleHot-water gener",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     865.7,
+     338,
+     18.1
+    ],
+    "label": "Dairy",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     866.7,
+     31,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Dairy"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     864.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     889.8,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     894.8,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     75,
+     889.8,
+     76,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     894.8,
+     60,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Spray dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     155,
+     889.8,
+     174,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     163,
+     894.8,
+     158,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Pasteuriser (steam / hot water)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     917.8,
+     143,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     922.8,
+     127,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Milk-powder spray dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     173,
+     917.8,
+     108,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     181,
+     922.8,
+     92,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Ghee / khoa kettle"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     945.8,
+     149,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     950.8,
+     133,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-water generator (CIP)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     991.8,
+     362,
+     156.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     991.8,
+     362,
+     156.1
+    ],
+    "label": "Edible oil refinery / solvent extraction\nThermic fluid heaterBoilerDesolventiser-toaster (steam)Deodoriser hea",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1001.8,
+     338,
+     18.1
+    ],
+    "label": "Edible oil refinery / solvent extraction",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1002.8,
+     222,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Edible oil refinery / solvent extraction"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1000.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1026,
+     118,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1031,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Thermic fluid heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     148,
+     1026,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     156,
+     1031,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1054,
+     169,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1059,
+     153,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Desolventiser-toaster (steam)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1082,
+     188,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1087,
+     172,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Deodoriser heating (thermic fluid)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1110,
+     165,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1115,
+     149,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Bleacher / neutraliser heating"
+   },
+   {
+    "kind": "box",
+    "box": [
+     195,
+     1110,
+     115,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     203,
+     1115,
+     99,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Meal dryer / cooker"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1156,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1156,
+     362,
+     128.1
+    ],
+    "label": "Textiles, dyeing & processing\nBoilerThermic fluid heaterStenterThermosol / heat-setting rangeDrying range / ho",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1166,
+     338,
+     18.1
+    ],
+    "label": "Textiles, dyeing & processing",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1167,
+     175,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Textiles, dyeing & processing"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1165,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1190.1,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1195.1,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     75,
+     1190.1,
+     118,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     1195.1,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Thermic fluid heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     197,
+     1190.1,
+     53,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     205,
+     1195.1,
+     37,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Stenter"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1218.1,
+     174,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1223.1,
+     158,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Thermosol / heat-setting range"
+   },
+   {
+    "kind": "box",
+    "box": [
+     204,
+     1218.1,
+     156,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     212,
+     1223.1,
+     140,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Drying range / hot-air dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1246.1,
+     106,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1251.1,
+     90,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Singeing machine"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1292.1,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1292.1,
+     362,
+     128.1
+    ],
+    "label": "Chemicals, dyes & paints\nThermic fluid heaterBoilerReactor heatingDistillation column reboilerKettle heating (",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1302.1,
+     338,
+     18.1
+    ],
+    "label": "Chemicals, dyes & paints",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1303.1,
+     149,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Chemicals, dyes & paints"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1301.1,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1326.2,
+     118,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1331.2,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Thermic fluid heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     148,
+     1326.2,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     156,
+     1331.2,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     197,
+     1326.2,
+     96,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     205,
+     1331.2,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Reactor heating"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1354.2,
+     152,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1359.2,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Distillation column reboiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     182,
+     1354.2,
+     129,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     190,
+     1359.2,
+     113,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Kettle heating (jacket)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1382.2,
+     76,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1387.2,
+     60,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Spray dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1428.2,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1428.2,
+     362,
+     128.1
+    ],
+    "label": "Powder coating & paint shops\nCuring ovenBatch curing ovenConveyorised curing ovenDry-off ovenPre-treatment tan",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1438.2,
+     338,
+     18.1
+    ],
+    "label": "Powder coating & paint shops",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1439.2,
+     179,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Powder coating & paint shops"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1437.3,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1462.3,
+     77,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1467.3,
+     61,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Curing oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     107,
+     1462.3,
+     107,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     115,
+     1467.3,
+     91,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Batch curing oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1490.3,
+     148,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1495.3,
+     132,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Conveyorised curing oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     178,
+     1490.3,
+     80,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     186,
+     1495.3,
+     64,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Dry-off oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1518.3,
+     147,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1523.3,
+     131,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Pre-treatment tank heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     177,
+     1518.3,
+     153,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     185,
+     1523.3,
+     137,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-air generator for booth"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1564.3,
+     362,
+     156.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1564.3,
+     362,
+     156.1
+    ],
+    "label": "Forging & heat treatment\nForging furnaceHardening / annealing / tempering furnaceBillet heaterNormalising furn",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1574.3,
+     338,
+     18.1
+    ],
+    "label": "Forging & heat treatment",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1575.3,
+     147,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Forging & heat treatment"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1573.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1598.5,
+     96,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1603.5,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Forging furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     126,
+     1598.5,
+     231,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     134,
+     1603.5,
+     215,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hardening / annealing / tempering furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1626.5,
+     77,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1631.5,
+     61,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Billet heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     107,
+     1626.5,
+     118,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     115,
+     1631.5,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Normalising furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1654.5,
+     203,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1659.5,
+     187,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Carburising / sealed-quench furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1682.5,
+     139,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1687.5,
+     123,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Stress-relieving furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1728.5,
+     362,
+     156.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1728.5,
+     362,
+     156.1
+    ],
+    "label": "Foundry\nMelting furnaceLadle preheatingCrucible / rotary / reverberatory melting furnaceHolding furnaceCore / ",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1738.5,
+     338,
+     18.1
+    ],
+    "label": "Foundry",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1739.5,
+     51,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Foundry"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1737.5,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1762.6,
+     96,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1767.6,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Melting furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     126,
+     1762.6,
+     102,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     134,
+     1767.6,
+     86,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Ladle preheating"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1790.6,
+     260,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1795.6,
+     244,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Crucible / rotary / reverberatory melting furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1818.6,
+     97,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1823.6,
+     81,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Holding furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     127,
+     1818.6,
+     144,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     135,
+     1823.6,
+     128,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Core / mould drying oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1846.6,
+     135,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1851.6,
+     119,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Heat-treatment furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1892.6,
+     362,
+     156.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1892.6,
+     362,
+     156.1
+    ],
+    "label": "Steel re-rolling mills\nReheating furnacePusher / walking-beam reheating furnaceBillet / ingot heaterLadle preh",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     1902.6,
+     338,
+     18.1
+    ],
+    "label": "Steel re-rolling mills",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     1903.6,
+     118,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Steel re-rolling mills"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     1901.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1926.7,
+     108,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1931.7,
+     92,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Reheating furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1954.7,
+     226,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1959.7,
+     210,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Pusher / walking-beam reheating furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     1982.7,
+     113,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     1987.7,
+     97,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Billet / ingot heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     143,
+     1982.7,
+     96,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     151,
+     1987.7,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Ladle preheater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     243,
+     1982.7,
+     108,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     251,
+     1987.7,
+     92,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Annealing furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2010.7,
+     118,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2015.7,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Normalising furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2056.7,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2056.7,
+     362,
+     128.1
+    ],
+    "label": "Aluminium & non-ferrous\nMelting / holding furnaceBillet heaterCrucible / tilting furnaceHomogenising furnaceAg",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2066.7,
+     338,
+     18.1
+    ],
+    "label": "Aluminium & non-ferrous",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2067.7,
+     153,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Aluminium & non-ferrous"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2065.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2090.8,
+     144,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2095.8,
+     128,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Melting / holding furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     174,
+     2090.8,
+     77,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     182,
+     2095.8,
+     61,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Billet heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2118.8,
+     140,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2123.8,
+     124,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Crucible / tilting furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     170,
+     2118.8,
+     130,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     178,
+     2123.8,
+     114,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Homogenising furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2146.8,
+     80,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2151.8,
+     64,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Ageing oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     110,
+     2146.8,
+     96,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     118,
+     2151.8,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Die pre-heating"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2192.8,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2192.8,
+     362,
+     128.1
+    ],
+    "label": "Ceramics, tiles & sanitaryware\nKilnSpray dryerKiln (tunnel / shuttle / roller)Tile dryer (vertical / horizonta",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2202.8,
+     338,
+     18.1
+    ],
+    "label": "Ceramics, tiles & sanitaryware",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2203.8,
+     178,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Ceramics, tiles & sanitaryware"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2201.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2227,
+     35,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2232,
+     19,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Kiln"
+   },
+   {
+    "kind": "box",
+    "box": [
+     65,
+     2227,
+     76,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     73,
+     2232,
+     60,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Spray dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     145,
+     2227,
+     158,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     153,
+     2232,
+     142,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Kiln (tunnel / shuttle / roller)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2255,
+     174,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2260,
+     158,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Tile dryer (vertical / horizontal)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     204,
+     2255,
+     104,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     212,
+     2260,
+     88,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-air generator"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2283,
+     134,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2288,
+     118,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Decoration / muffle kiln"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2329,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2329,
+     362,
+     128.1
+    ],
+    "label": "Glass\nMelting furnaceAnnealing lehrForehearth & feederTempering furnaceBending furnaceFire-polishing burners",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2339,
+     338,
+     18.1
+    ],
+    "label": "Glass",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2340,
+     33,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Glass"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2338,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2363.1,
+     96,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2368.1,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Melting furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     126,
+     2363.1,
+     89,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     134,
+     2368.1,
+     73,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Annealing lehr"
+   },
+   {
+    "kind": "box",
+    "box": [
+     219,
+     2363.1,
+     116,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     227,
+     2368.1,
+     100,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Forehearth & feeder"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2391.1,
+     111,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2396.1,
+     95,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Tempering furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     141,
+     2391.1,
+     99,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     149,
+     2396.1,
+     83,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Bending furnace"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2419.1,
+     129,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2424.1,
+     113,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Fire-polishing burners"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2465.1,
+     362,
+     100.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2465.1,
+     362,
+     100.1
+    ],
+    "label": "Rubber & tyre\nBoilerCuring press heating (steam / thermic fluid)AutoclaveHot-air ovenRetreading chamber",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2475.1,
+     338,
+     18.1
+    ],
+    "label": "Rubber & tyre",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2476.1,
+     81,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Rubber & tyre"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2474.1,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2499.2,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2504.2,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     75,
+     2499.2,
+     239,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     2504.2,
+     223,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Curing press heating (steam / thermic fluid)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2527.2,
+     67,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2532.2,
+     51,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Autoclave"
+   },
+   {
+    "kind": "box",
+    "box": [
+     97,
+     2527.2,
+     79,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     105,
+     2532.2,
+     63,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-air oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     180,
+     2527.2,
+     119,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     188,
+     2532.2,
+     103,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Retreading chamber"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2573.2,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2573.2,
+     362,
+     128.1
+    ],
+    "label": "Paper & corrugated packaging\nBoilerYankee hood burnerDryer cylinders (steam)Corrugator steam boilerThermic flu",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2583.2,
+     338,
+     18.1
+    ],
+    "label": "Paper & corrugated packaging",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2584.2,
+     182,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Paper & corrugated packaging"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2582.3,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2607.3,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2612.3,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     75,
+     2607.3,
+     116,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     2612.3,
+     100,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Yankee hood burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     195,
+     2607.3,
+     136,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     203,
+     2612.3,
+     120,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Dryer cylinders (steam)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2635.3,
+     137,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2640.3,
+     121,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Corrugator steam boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     167,
+     2635.3,
+     179,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     175,
+     2640.3,
+     163,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Thermic fluid heater (calenders)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2663.3,
+     110,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2668.3,
+     94,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-air dryer hood"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2709.3,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2709.3,
+     362,
+     128.1
+    ],
+    "label": "Distillery & brewery\nBoilerStill reboilerSpent-wash concentrator / incineration boilerHot-water generatorMalt ",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2719.3,
+     338,
+     18.1
+    ],
+    "label": "Distillery & brewery",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2720.3,
+     114,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Distillery & brewery"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2718.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2743.5,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2748.5,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     75,
+     2743.5,
+     78,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     2748.5,
+     62,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Still reboiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2771.5,
+     246,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2776.5,
+     230,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Spent-wash concentrator / incineration boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2799.5,
+     120,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2804.5,
+     104,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-water generator"
+   },
+   {
+    "kind": "box",
+    "box": [
+     150,
+     2799.5,
+     96,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     158,
+     2804.5,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Malt kiln burner"
+   },
+   {
+    "kind": "box",
+    "box": [
+     250,
+     2799.5,
+     72,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     258,
+     2804.5,
+     56,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Wort kettle"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2845.5,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2845.5,
+     362,
+     128.1
+    ],
+    "label": "Hotels, hospitals & laundries\nBoilerHot water generatorLaundry flatwork ironerTumble dryerBulk cooking range /",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2855.5,
+     338,
+     18.1
+    ],
+    "label": "Hotels, hospitals & laundries",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2856.5,
+     170,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Hotels, hospitals & laundries"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2854.5,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2879.6,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2884.6,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     75,
+     2879.6,
+     118,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     83,
+     2884.6,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot water generator"
+   },
+   {
+    "kind": "box",
+    "box": [
+     197,
+     2879.6,
+     134,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     205,
+     2884.6,
+     118,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Laundry flatwork ironer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2907.6,
+     83,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2912.6,
+     67,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Tumble dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     113,
+     2907.6,
+     162,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     121,
+     2912.6,
+     146,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Bulk cooking range / tandoor"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     2935.6,
+     141,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     2940.6,
+     125,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Autoclave / CSSD steam"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2981.6,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     2981.6,
+     362,
+     128.1
+    ],
+    "label": "Agro processing (rice, spices, tea, seeds)\nDryerParboiling boilerHusk-fired boilerRice mill dryerSpice roaster",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     2991.6,
+     338,
+     18.1
+    ],
+    "label": "Agro processing (rice, spices, tea, seeds)",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     2992.6,
+     250,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Agro processing (rice, spices, tea, seeds)"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     2990.6,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     3015.7,
+     44,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     3020.7,
+     28,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     74,
+     3015.7,
+     100,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     82,
+     3020.7,
+     84,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Parboiling boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     178,
+     3015.7,
+     102,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     186,
+     3020.7,
+     86,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Husk-fired boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     3043.7,
+     89,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     3048.7,
+     73,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Rice mill dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     119,
+     3043.7,
+     139,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     127,
+     3048.7,
+     123,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Spice roaster / sterilizer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     3071.7,
+     123,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     3076.7,
+     107,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Tea dryer (fluid-bed)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3117.7,
+     362,
+     128.1
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     3117.7,
+     362,
+     128.1
+    ],
+    "label": "Plastics & PVC\nThermic fluid heaterCalender roll heating (thermic fluid)Hopper / resin dryerThermoforming oven",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     3127.7,
+     338,
+     18.1
+    ],
+    "label": "Plastics & PVC",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3128.7,
+     86,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Plastics & PVC"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     3126.8,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     3151.8,
+     118,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     3156.8,
+     102,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Thermic fluid heater"
+   },
+   {
+    "kind": "box",
+    "box": [
+     148,
+     3151.8,
+     197,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     156,
+     3156.8,
+     181,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Calender roll heating (thermic fluid)"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     3179.8,
+     119,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     3184.8,
+     103,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hopper / resin dryer"
+   },
+   {
+    "kind": "box",
+    "box": [
+     149,
+     3179.8,
+     120,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     157,
+     3184.8,
+     104,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Thermoforming oven"
+   },
+   {
+    "kind": "box",
+    "box": [
+     273,
+     3179.8,
+     45,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     281,
+     3184.8,
+     29,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Boiler"
+   },
+   {
+    "kind": "box",
+    "box": [
+     26,
+     3207.8,
+     104,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     34,
+     3212.8,
+     88,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Hot-air generator"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3253.8,
+     362,
+     56.8
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     3253.8,
+     362,
+     56.8
+    ],
+    "label": "Other\nYou type the industry and equipment",
+    "key": "m-card v11box"
+   },
+   {
+    "kind": "action",
+    "box": [
+     26,
+     3263.8,
+     338,
+     18.1
+    ],
+    "label": "Other",
+    "key": "t v11h"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3264.8,
+     34,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Other"
+   },
+   {
+    "kind": "action",
+    "box": [
+     342,
+     3262.9,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     3285,
+     201,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "You type the industry and equipment"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 3310.6,
+ "sheetTop": 820,
+ "tab": "More"
+}

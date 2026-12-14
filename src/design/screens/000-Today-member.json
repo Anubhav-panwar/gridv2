@@ -1,0 +1,2210 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     48
+    ],
+    "style": {
+     "backgroundColor": "#ffffff"
+    }
+   },
+   {
+    "kind": "image",
+    "box": [
+     14,
+     19,
+     32.2,
+     26
+    ],
+    "radius": 0,
+    "asset": "1126ac34e838.png"
+   },
+   {
+    "kind": "text",
+    "box": [
+     54.2,
+     22,
+     50.2,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Today"
+   },
+   {
+    "kind": "box",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     308,
+     16,
+     32,
+     32
+    ],
+    "label": "7",
+    "key": "p-ib tab notifs"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     317,
+     25,
+     14,
+     14
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "box",
+    "box": [
+     329,
+     14,
+     13,
+     12
+    ],
+    "style": {
+     "backgroundColor": "#c4122f",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     333,
+     15,
+     5,
+     10
+    ],
+    "size": 8.5,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "7"
+   },
+   {
+    "kind": "action",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "label": "My profile",
+    "key": "p-avb v4go me"
+   },
+   {
+    "kind": "box",
+    "box": [
+     348,
+     18,
+     28,
+     28
+    ],
+    "style": {
+     "backgroundColor": "#3b82f6",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     354.3,
+     25,
+     15.5,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#ffffff",
+    "spacing": 0.2,
+    "value": "SV"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     58,
+     362,
+     35
+    ],
+    "style": {
+     "backgroundColor": "#f1efe8",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     17,
+     61,
+     178,
+     29
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderRadius": 8
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     17,
+     61,
+     178,
+     29
+    ],
+    "label": "Summary",
+    "key": "on v11tv sum"
+   },
+   {
+    "kind": "text",
+    "box": [
+     78,
+     68,
+     56,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Summary"
+   },
+   {
+    "kind": "action",
+    "box": [
+     195,
+     61,
+     178,
+     29
+    ],
+    "label": "By the hour",
+    "key": "v11tv hour"
+   },
+   {
+    "kind": "text",
+    "box": [
+     251.5,
+     68,
+     65,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "By the hour"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     103,
+     362,
+     90.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     103,
+     362,
+     90.9
+    ],
+    "label": "03 DEC 2026 · 08:05 PM\nGood evening, Sneha.\nChecked in 09:05 am · on time · checked out 05:40 pm · Field · Hyd",
+    "key": "p-card v9hero"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     115,
+     129.2,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "03 DEC 2026 · 08:05 PM"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     130,
+     184,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Good evening, Sneha."
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     152,
+     330,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Checked in 09:05 am · on time · checked out 05:40 pm · Field ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     167.9,
+     240,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hyderabad · reporting 09:00 am, grace 10 min"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     201.9,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     201.9,
+     177,
+     57
+    ],
+    "label": "7\nNeed you →",
+    "key": "v9tile v9jump td-in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     210.9,
+     12,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "7"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     235.9,
+     60.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Need you →"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     201.9,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     199,
+     201.9,
+     177,
+     57
+    ],
+    "label": "5\nMy tasks due →",
+    "key": "v9tile v9jump td-tk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     210.9,
+     12,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "5"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     235.9,
+     79.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "My tasks due →"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     266.9,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     266.9,
+     177,
+     57
+    ],
+    "label": "3\nFollow-ups due →",
+    "key": "v9tile v9jump td-fu"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     275.9,
+     13,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "3"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     300.9,
+     90.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Follow-ups due →"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     266.9,
+     177,
+     57
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     199,
+     266.9,
+     177,
+     57
+    ],
+    "label": "100 %\nMy attendance →",
+    "key": "v9tile tab mytime"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     275.9,
+     60,
+     24
+    ],
+    "size": 20,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "100 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     211,
+     300.9,
+     85.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "My attendance →"
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     336.9,
+     362,
+     11
+    ],
+    "label": "NEEDS YOU · 7",
+    "key": "p-lbl v11h v11lbl    td-in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     336.9,
+     76.7,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "NEEDS YOU · 7"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     332.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     355.9,
+     362,
+     103
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     355.9,
+     362,
+     103
+    ],
+    "label": "Priya\nmentioned you on\nSend revised quote to MRK Castings\n@Sneha Verma please take this over from Anil — he is",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     364.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     374.4,
+     13,
+     13
+    ],
+    "icon": 1
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     364.9,
+     30,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Priya"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     379.9,
+     101,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "mentioned you on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     394.9,
+     213,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Send revised quote to MRK Castings"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     410.9,
+     270,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "@Sneha Verma please take this over from Anil — he is"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     423.9,
+     260,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "tied up at Pashamylaram this week. Customer wants"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     436.9,
+     34,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "the rev"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     364.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     466.9,
+     362,
+     90
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     466.9,
+     362,
+     90
+    ],
+    "label": "Dhiraj\nreminded you · Dwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder trial\nHi Sneha, the Dwarka Tiffins trial i",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     475.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     485.4,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     475.9,
+     34,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Dhiraj"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     490.9,
+     263,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "reminded you · Dwarka Tiffins, Lakdi-ka-pul –"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     505.9,
+     104,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "19 kg cylinder trial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     521.9,
+     267,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hi Sneha, the Dwarka Tiffins trial is overdue since 28"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     534.9,
+     141,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Nov. Please update the plan."
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     475.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     564.9,
+     362,
+     103
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     564.9,
+     362,
+     103
+    ],
+    "label": "Rajender Reddy\nreminded you · Send revised quote to MRK Castings\nHi Sneha, the revised quote for MRK Castings ",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     573.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     583.4,
+     13,
+     13
+    ],
+    "icon": 0
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     573.9,
+     93,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Rajender Reddy"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     588.9,
+     241,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "reminded you · Send revised quote to MRK"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     603.9,
+     49,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Castings"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     619.9,
+     259,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Hi Sneha, the revised quote for MRK Castings is due"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     632.9,
+     258,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "tomorrow (04 Dec). Please send it today and update"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     645.9,
+     42,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "the task."
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     573.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     675.9,
+     362,
+     103
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     675.9,
+     362,
+     103
+    ],
+    "label": "Rajender Reddy\nasks you to acknowledge · PESO checklist before every manifold handover\nBefore handing over any",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     684.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     694.4,
+     13,
+     13
+    ],
+    "icon": 3
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     684.9,
+     93,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "Rajender Reddy"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     699.9,
+     239,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "asks you to acknowledge · PESO checklist"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     714.9,
+     184,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "before every manifold handover"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     730.9,
+     254,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Before handing over any LPG manifold or vaporiser"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     743.9,
+     256,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "installation, complete the 12-point PESO checklist in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     756.9,
+     30,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Grid a"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     684.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     786.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     786.9,
+     362,
+     62
+    ],
+    "label": "Your casual leave for 12 Dec was\nrejected\nYou can appeal until 09 Dec",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     795.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     805.4,
+     13,
+     13
+    ],
+    "icon": 4
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     795.9,
+     187,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Your casual leave for 12 Dec was"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     810.9,
+     48,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "rejected"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     826.9,
+     139,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "You can appeal until 09 Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     795.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     856.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     856.9,
+     362,
+     62
+    ],
+    "label": "Your material request ISS-0042 is\nin transit\nDhiraj · DC-0042",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     865.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     875.4,
+     13,
+     13
+    ],
+    "icon": 5
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     865.9,
+     193,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Your material request ISS-0042 is"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     880.9,
+     50,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "in transit"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     896.9,
+     87,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dhiraj · DC-0042"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     865.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     926.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     926.9,
+     362,
+     62
+    ],
+    "label": "Your material request ISS-0043 is\napproved · to dispatch\nDhiraj",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     935.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     945.4,
+     13,
+     13
+    ],
+    "icon": 5
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     935.9,
+     194,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Your material request ISS-0043 is"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     950.9,
+     132,
+     15
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "approved · to dispatch"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     966.9,
+     30,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Dhiraj"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     935.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1001.9,
+     362,
+     11
+    ],
+    "label": "MY TASKS DUE · 5",
+    "key": "p-lbl v11h v11lbl    td-tk"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     1001.9,
+     94.6,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "MY TASKS DUE · 5"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     997.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1020.9,
+     362,
+     62
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1020.9,
+     362,
+     62
+    ],
+    "label": "Dwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder trial\nHigh · overdue since 28 Nov · Dwarka Tiffins",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1029.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1039.4,
+     13,
+     13
+    ],
+    "icon": 6
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1029.9,
+     257,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Dwarka Tiffins, Lakdi-ka-pul – 19 kg cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1044.9,
+     22,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "trial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1060.9,
+     32,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "High ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     99,
+     1060.9,
+     109,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "overdue since 28 Nov"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     1060.9,
+     84,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· Dwarka Tiffins"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1029.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1090.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1090.9,
+     362,
+     50
+    ],
+    "label": "Follow up · KNR Constructions Ltd\nHigh · overdue since 02 Dec · KNR Constructions Ltd",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1099.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1109.4,
+     13,
+     13
+    ],
+    "icon": 6
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1099.9,
+     192,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Follow up · KNR Constructions Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1115.9,
+     32,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "High ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     99,
+     1115.9,
+     109,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "overdue since 02 Dec"
+   },
+   {
+    "kind": "text",
+    "box": [
+     208,
+     1115.9,
+     121,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· KNR Constructions Ltd"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1099.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1148.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1148.9,
+     362,
+     50
+    ],
+    "label": "Follow up · SLMI Infra Projects Pvt Ltd\nHigh · due today · SLMI Infra Projects Pvt Ltd",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1157.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1167.4,
+     13,
+     13
+    ],
+    "icon": 6
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1157.9,
+     216,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Follow up · SLMI Infra Projects Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1173.9,
+     221,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "High · due today · SLMI Infra Projects Pvt Ltd"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1157.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1206.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1206.9,
+     362,
+     50
+    ],
+    "label": "Send revised quote to MRK Castings\nUrgent · due tomorrow · MRK Castings",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1215.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1225.4,
+     13,
+     13
+    ],
+    "icon": 6
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1215.9,
+     205,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Send revised quote to MRK Castings"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1231.9,
+     189,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Urgent · due tomorrow · MRK Castings"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1215.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1264.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1264.9,
+     362,
+     50
+    ],
+    "label": "Follow up · K2 Infragen Ltd\nHigh · due tomorrow · K2 Infragen Ltd",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1273.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1283.4,
+     13,
+     13
+    ],
+    "icon": 6
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1273.9,
+     151,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Follow up · K2 Infragen Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1289.9,
+     184,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "High · due tomorrow · K2 Infragen Ltd"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1273.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1327.9,
+     362,
+     11
+    ],
+    "label": "FOLLOW-UPS DUE · 3",
+    "key": "p-lbl v11h v11lbl    td-fu"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     1327.9,
+     110,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "spacing": 0.7,
+    "value": "FOLLOW-UPS DUE · 3"
+   },
+   {
+    "kind": "action",
+    "box": [
+     354,
+     1323.4,
+     20,
+     20
+    ],
+    "label": "Fold or open this box",
+    "key": "v11chev"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1346.9,
+     362,
+     60
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1346.9,
+     362,
+     60
+    ],
+    "label": "KNR Constructions Ltd\nSneha Verma · Proposal Sent · follow-up overdue since 02 Dec",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1355.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1365.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1355.9,
+     128,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "KNR Constructions Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1371.9,
+     152,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sneha Verma · Proposal Sent ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     219,
+     1371.9,
+     121,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "follow-up overdue since"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1384.9,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "02 Dec"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1355.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1414.9,
+     362,
+     50
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1414.9,
+     362,
+     50
+    ],
+    "label": "SLMI Infra Projects Pvt Ltd\nSneha Verma · Proposal Sent · follow-up due today",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1423.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1433.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1423.9,
+     152,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "SLMI Infra Projects Pvt Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1439.9,
+     251,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sneha Verma · Proposal Sent · follow-up due today"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1423.9,
+     13,
+     13
+    ],
+    "icon": 2
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1472.9,
+     362,
+     60
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     1472.9,
+     362,
+     60
+    ],
+    "label": "Dwarka Tiffins\nSneha Verma · Negotiation · follow-up overdue since 28 Nov",
+    "key": "p-li v9go"
+   },
+   {
+    "kind": "box",
+    "box": [
+     25,
+     1481.9,
+     32,
+     32
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     34.5,
+     1491.4,
+     13,
+     13
+    ],
+    "icon": 7
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1481.9,
+     85,
+     15
+    ],
+    "size": 12,
+    "weight": 500,
+    "ink": "#1f2421",
+    "value": "Dwarka Tiffins"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1497.9,
+     139,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Sneha Verma · Negotiation ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     206,
+     1497.9,
+     121,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "follow-up overdue since"
+   },
+   {
+    "kind": "text",
+    "box": [
+     67,
+     1510.9,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#c4122f",
+    "value": "28 Nov"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     352,
+     1481.9,
+     13,
+     13
+    ],
+    "icon": 2
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 1532.9,
+ "sheetTop": 820,
+ "tab": "Today"
+}

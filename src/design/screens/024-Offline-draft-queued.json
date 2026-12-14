@@ -1,0 +1,405 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "box",
+    "box": [
+     0,
+     8,
+     390,
+     32.5
+    ],
+    "style": {
+     "backgroundColor": "#fbf2d6"
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     17.3,
+     14,
+     14
+    ],
+    "icon": 34
+   },
+   {
+    "kind": "text",
+    "box": [
+     120.8,
+     18,
+     110.2,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#8a6414",
+    "spacing": 0.4,
+    "value": "OFFLINE · ON PHONE"
+   },
+   {
+    "kind": "text",
+    "box": [
+     323.8,
+     18,
+     52.2,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#8a6414",
+    "spacing": 0.4,
+    "value": "2 QUEUED"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     54.5,
+     51,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Drafts"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     88.1,
+     112.6,
+     26
+    ],
+    "size": 22,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Waiting to"
+   },
+   {
+    "kind": "text",
+    "box": [
+     126.6,
+     88.1,
+     53.1,
+     26
+    ],
+    "size": 22,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "sync"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     119.4,
+     320,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Drafts upload automatically when the phone is back online."
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     136.1,
+     188,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Nothing is lost if the app is closed."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     159.8,
+     362,
+     52.5
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     159.8,
+     362,
+     52.5
+    ],
+    "label": "1.Vintage Coffee and Beverages Ltd\nIndustrial lead · 3 photos · 2.4 MB\nqueued",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     169.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "1."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     167.8,
+     214,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Vintage Coffee and Beverages Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     187.4,
+     178,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Industrial lead · 3 photos · 2.4 MB"
+   },
+   {
+    "kind": "text",
+    "box": [
+     322,
+     187.4,
+     42,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#8a6414",
+    "value": "queued"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     220.3,
+     362,
+     52.5
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     220.3,
+     362,
+     52.5
+    ],
+    "label": "2.Site visit · K2 Infragen Ltd\nActivity · GPS check-in · voice note\nqueued",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     230.3,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "2."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     228.3,
+     159,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Site visit · K2 Infragen Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     247.9,
+     184,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Activity · GPS check-in · voice note"
+   },
+   {
+    "kind": "text",
+    "box": [
+     322,
+     247.9,
+     42,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#8a6414",
+    "value": "queued"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     280.8,
+     362,
+     52.5
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 16
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     280.8,
+     362,
+     52.5
+    ],
+    "label": "3.Vintage Coffee and Beverages Ltd\nIndustrial lead\nsynced 14:12",
+    "key": "m-lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     290.8,
+     14,
+     14
+    ],
+    "size": 11,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "3."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     288.8,
+     214,
+     16
+    ],
+    "size": 13,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Vintage Coffee and Beverages Ltd"
+   },
+   {
+    "kind": "text",
+    "box": [
+     26,
+     308.4,
+     75,
+     14
+    ],
+    "size": 11,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Industrial lead"
+   },
+   {
+    "kind": "text",
+    "box": [
+     294,
+     308.4,
+     70,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "synced 14:12"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     343.4,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     343.4,
+     362,
+     37
+    ],
+    "label": "Retry now",
+    "key": "m-btn outline"
+   },
+   {
+    "kind": "text",
+    "box": [
+     165,
+     354.4,
+     60,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Retry now"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 380.4,
+ "sheetTop": 820,
+ "tab": "Leads"
+}

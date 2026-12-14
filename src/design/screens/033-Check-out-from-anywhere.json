@@ -1,0 +1,360 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     85,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Check out"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     50.6,
+     362,
+     187.3
+    ],
+    "style": {
+     "backgroundColor": "#eef1ea",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     15,
+     51.6,
+     360,
+     185.3
+    ],
+    "icon": 43
+   },
+   {
+    "kind": "box",
+    "box": [
+     21,
+     216.9,
+     185.9,
+     15
+    ],
+    "style": {
+     "backgroundColor": "rgba(255, 255, 255, 0.92)",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     218.9,
+     173.9,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "● Check-in ● Check-out · different place"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     245.9,
+     362,
+     125.4
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     255.9,
+     70,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Checked out"
+   },
+   {
+    "kind": "text",
+    "box": [
+     254,
+     255.9,
+     112,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "12:20 · 00:38 on site"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     278.6,
+     66,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Coordinates"
+   },
+   {
+    "kind": "text",
+    "box": [
+     254,
+     277.6,
+     112,
+     15
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "face": "Mono",
+    "value": "17.0361, 79.2559"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     301.3,
+     45,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Address"
+   },
+   {
+    "kind": "text",
+    "box": [
+     194,
+     301.3,
+     172,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Clock Tower Centre, Nalgonda"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     323.9,
+     79,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "From check-in"
+   },
+   {
+    "kind": "text",
+    "box": [
+     236,
+     323.9,
+     38,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "2.4 km"
+   },
+   {
+    "kind": "text",
+    "box": [
+     274,
+     323.9,
+     92,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "· different place"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     346.6,
+     71,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "From site pin"
+   },
+   {
+    "kind": "text",
+    "box": [
+     329,
+     346.6,
+     37,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "2.4 km"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     379.3,
+     362,
+     63
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     385.3,
+     116,
+     16
+    ],
+    "size": 13,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "No reason needed"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     401.9,
+     293,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#0f4a3a",
+    "value": "Check-out can be done from anywhere — the place is"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     418.6,
+     209,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#0f4a3a",
+    "value": "information for the manager, not a flag."
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     452.3,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     452.3,
+     362,
+     37
+    ],
+    "label": "Save visit",
+    "key": "m-btn"
+   },
+   {
+    "kind": "text",
+    "box": [
+     167,
+     463.3,
+     56,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Save visit"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 489.3,
+ "sheetTop": 820,
+ "tab": null
+}

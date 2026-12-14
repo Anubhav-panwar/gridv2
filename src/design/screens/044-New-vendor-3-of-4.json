@@ -1,0 +1,1170 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "label": "Cancel",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     14.8,
+     40,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Cancel"
+   },
+   {
+    "kind": "text",
+    "box": [
+     62,
+     12,
+     100,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "New vendor"
+   },
+   {
+    "kind": "action",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "label": "Save draft",
+    "key": "m-link"
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     14.8,
+     60,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Save draft"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     105.5,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     197,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#d6a63a",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     288.5,
+     48.6,
+     87.5,
+     4
+    ],
+    "style": {
+     "backgroundColor": "#e7eee9",
+     "borderRadius": 2
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     63.6,
+     70.9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "STEP 3 OF 4"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     80.9,
+     76.4,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "Items &"
+   },
+   {
+    "kind": "text",
+    "box": [
+     90.4,
+     80.9,
+     82.4,
+     24
+    ],
+    "size": 20,
+    "weight": 800,
+    "ink": "#14201b",
+    "spacing": -0.2,
+    "value": "services"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     114.9,
+     47,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Category"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     133.1,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     133.1,
+     362,
+     34
+    ],
+    "label": "Burners · 57",
+    "key": "m-select on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     142.6,
+     70,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Burners · 57"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     143.1,
+     14,
+     14
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     177.1,
+     70,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Sub-category"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     195.3,
+     362,
+     34
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     195.3,
+     362,
+     34
+    ],
+    "label": "Burner regulation (pressure train per burner) · 7",
+    "key": "m-select on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     25,
+     204.8,
+     272,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Burner regulation (pressure train per burner) · 7"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     351,
+     205.3,
+     14,
+     14
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     237.3,
+     362,
+     33.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "svg",
+    "box": [
+     25,
+     247,
+     14,
+     14
+    ],
+    "icon": 17
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     246.3,
+     79,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "Search item…"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     270.7,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     270.7,
+     362,
+     29.7
+    ],
+    "label": "All items in this sub-category\n7",
+    "key": "m-opt tick v8all"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     277.5,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     277.7,
+     164,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#1f2421",
+    "value": "All items in this sub-category"
+   },
+   {
+    "kind": "text",
+    "box": [
+     366,
+     278.8,
+     6,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "7"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     300.4,
+     362,
+     46.3
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     300.4,
+     362,
+     46.3
+    ],
+    "label": "✓\nBurner Regulation 25MM upto 100 kg/hr with OPSO & Liquid Trap",
+    "key": "m-opt tick on"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     315.5,
+     15,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     21.1,
+     317,
+     8.8,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "✓"
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     307.4,
+     299,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Burner Regulation 25MM upto 100 kg/hr with OPSO &"
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     324,
+     63,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Liquid Trap"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     346.7,
+     362,
+     46.3
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     346.7,
+     362,
+     46.3
+    ],
+    "label": "✓\nBurner Regulation 50MM upto 300 kg/hr with OPSO & Liquid Trap",
+    "key": "m-opt tick on"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     361.9,
+     15,
+     15
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     21.1,
+     363.4,
+     8.8,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#ffffff",
+    "value": "✓"
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     353.7,
+     302,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Burner Regulation 50MM upto 300 kg/hr with OPSO &"
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     370.4,
+     63,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Liquid Trap"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     393,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     393,
+     362,
+     29.7
+    ],
+    "label": "Burner Regulation with Safety shut off valve",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     399.9,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     400,
+     237,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Burner Regulation with Safety shut off valve"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     422.7,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     422.7,
+     362,
+     29.7
+    ],
+    "label": "Burner Regulation with Safety shut off valve 100MM",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     429.5,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     429.7,
+     279,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Burner Regulation with Safety shut off valve 100MM"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     452.4,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     452.4,
+     362,
+     29.7
+    ],
+    "label": "Burner Regulation with Safety shut off valve 80MM",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     459.2,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     459.4,
+     274,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Burner Regulation with Safety shut off valve 80MM"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     482.1,
+     362,
+     29.7
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     482.1,
+     362,
+     29.7
+    ],
+    "label": "Burner Regulation with Slam shut off valve 50MM",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     488.9,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     489.1,
+     266,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Burner Regulation with Slam shut off valve 50MM"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     511.7,
+     362,
+     46.3
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     511.7,
+     362,
+     46.3
+    ],
+    "label": "Vanaz Burner Regulation 25MM upto 100 kg/hr with Liquid Trap",
+    "key": "m-opt tick"
+   },
+   {
+    "kind": "box",
+    "box": [
+     18,
+     526.9,
+     15,
+     15
+    ],
+    "style": {
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 4
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     518.7,
+     314,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Vanaz Burner Regulation 25MM upto 100 kg/hr with Liquid"
+   },
+   {
+    "kind": "text",
+    "box": [
+     41,
+     535.4,
+     23,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#1f2421",
+    "value": "Trap"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     558.1,
+     362,
+     42
+    ],
+    "style": {
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderRadius": 6
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     558.1,
+     362,
+     42
+    ],
+    "label": "Other — create a new item\nAdmin approves it before it joins the master",
+    "key": "m-opt v8oth v8newitem"
+   },
+   {
+    "kind": "text",
+    "box": [
+     18,
+     571.2,
+     151,
+     14
+    ],
+    "size": 11.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Other — create a new item"
+   },
+   {
+    "kind": "text",
+    "box": [
+     201,
+     565.1,
+     171,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Admin approves it before it joins the"
+   },
+   {
+    "kind": "text",
+    "box": [
+     339,
+     579.6,
+     33,
+     12
+    ],
+    "size": 10,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "master"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     610.1,
+     79,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "Selected items"
+   },
+   {
+    "kind": "text",
+    "box": [
+     93,
+     612.1,
+     10,
+     10
+    ],
+    "size": 8.8,
+    "weight": 500,
+    "ink": "#66756d",
+    "value": "· 2"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     628.3,
+     362,
+     67
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 10,
+     "borderStyle": "dashed"
+    }
+   },
+   {
+    "kind": "box",
+    "box": [
+     22,
+     636.3,
+     194.3,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     30,
+     641.3,
+     164.3,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "✓ Burner Regulation 25MM up…"
+   },
+   {
+    "kind": "action",
+    "box": [
+     199.3,
+     641.3,
+     9,
+     13
+    ],
+    "label": "✕",
+    "key": "x",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     199.3,
+     641.3,
+     9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "✕",
+    "opacity": 0.6
+   },
+   {
+    "kind": "box",
+    "box": [
+     22,
+     664.3,
+     194.3,
+     23
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 10
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     30,
+     669.3,
+     164.3,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "✓ Burner Regulation 50MM up…"
+   },
+   {
+    "kind": "action",
+    "box": [
+     199.3,
+     669.3,
+     9,
+     13
+    ],
+    "label": "✕",
+    "key": "x",
+    "opacity": 0.6
+   },
+   {
+    "kind": "text",
+    "box": [
+     199.3,
+     669.3,
+     9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "✕",
+    "opacity": 0.6
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     705.3,
+     362,
+     37
+    ],
+    "style": {
+     "backgroundColor": "#0f4a3a",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     705.3,
+     362,
+     37
+    ],
+    "label": "Next: commercial terms ›",
+    "key": "m-btn"
+   },
+   {
+    "kind": "text",
+    "box": [
+     121,
+     716.3,
+     148,
+     15
+    ],
+    "size": 12.5,
+    "weight": 600,
+    "ink": "#ffffff",
+    "value": "Next: commercial terms ›"
+   }
+  ],
+  "overlay": [],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 742.3,
+ "sheetTop": 820,
+ "tab": null
+}

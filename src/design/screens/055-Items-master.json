@@ -1,0 +1,5919 @@
+{
+ "layers": {
+  "body": [
+   {
+    "kind": "action",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     14,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 14
+   },
+   {
+    "kind": "text",
+    "box": [
+     38,
+     12,
+     47,
+     20
+    ],
+    "size": 17,
+    "weight": 700,
+    "ink": "#14201b",
+    "value": "Items"
+   },
+   {
+    "kind": "action",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "label": "",
+    "key": "m-link"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     360,
+     14.3,
+     16,
+     16
+    ],
+    "icon": 48
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     45.6,
+     51.1,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "spacing": 0.1,
+    "value": "Vendors ›"
+   },
+   {
+    "kind": "text",
+    "box": [
+     65.1,
+     45.6,
+     28.5,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#1d1b17",
+    "spacing": 0.1,
+    "value": "Items"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     68.9,
+     165.9,
+     13
+    ],
+    "size": 10.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.6,
+    "value": "SYNCED FROM ZOHO BOOKS"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     91.1,
+     178.5,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     95.1,
+     29,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "928"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     115.8,
+     29.1,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "ITEMS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     128,
+     92,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "904 goods · 23 services"
+   },
+   {
+    "kind": "box",
+    "box": [
+     197.5,
+     91.1,
+     178.5,
+     62.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     95.1,
+     15,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "17"
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     115.8,
+     58.3,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "CATEGORIES"
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     128,
+     166,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "auto-assigned from item name, Admin can"
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     138,
+     30,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "change"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     159,
+     178.5,
+     52.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     163,
+     25,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "312"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     183.8,
+     139.2,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "ITEMS WITH VENDOR QUOTES"
+   },
+   {
+    "kind": "text",
+    "box": [
+     20,
+     196,
+     102,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "96 with 2 or more vendors"
+   },
+   {
+    "kind": "box",
+    "box": [
+     197.5,
+     159,
+     178.5,
+     52.9
+    ],
+    "style": {
+     "backgroundColor": "#f2f5f3",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     163,
+     16,
+     19
+    ],
+    "size": 15,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "value": "41"
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     183.8,
+     108.1,
+     10
+    ],
+    "size": 8.5,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.4,
+    "value": "PROBABLE DUPLICATES"
+   },
+   {
+    "kind": "text",
+    "box": [
+     203.5,
+     196,
+     131,
+     10
+    ],
+    "size": 8,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "same make/model, different price"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     220,
+     134,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     220,
+     134,
+     24
+    ],
+    "label": "Pipes & fittings\n198",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     225,
+     81,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Pipes & fittings"
+   },
+   {
+    "kind": "box",
+    "box": [
+     110,
+     225.5,
+     28,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     115,
+     225.5,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "198"
+   },
+   {
+    "kind": "box",
+    "box": [
+     154,
+     220,
+     83,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     154,
+     220,
+     83,
+     24
+    ],
+    "label": "Other\n134",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     164,
+     225,
+     30,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Other"
+   },
+   {
+    "kind": "box",
+    "box": [
+     199,
+     225.5,
+     28,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     204,
+     225.5,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "134"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     250,
+     140,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     250,
+     140,
+     24
+    ],
+    "label": "Civil & fabrication\n74",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     255,
+     93,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Civil & fabrication"
+   },
+   {
+    "kind": "box",
+    "box": [
+     122,
+     255.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     127,
+     255.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "74"
+   },
+   {
+    "kind": "box",
+    "box": [
+     160,
+     250,
+     82,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     160,
+     250,
+     82,
+     24
+    ],
+    "label": "Valves\n71",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     170,
+     255,
+     35,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Valves"
+   },
+   {
+    "kind": "box",
+    "box": [
+     210,
+     255.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     215,
+     255.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "71"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     280,
+     132,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     280,
+     132,
+     24
+    ],
+    "label": "Cylinders & LPG\n58",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     285,
+     85,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Cylinders & LPG"
+   },
+   {
+    "kind": "box",
+    "box": [
+     114,
+     285.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     119,
+     285.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "58"
+   },
+   {
+    "kind": "box",
+    "box": [
+     152,
+     280,
+     89,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     152,
+     280,
+     89,
+     24
+    ],
+    "label": "Burners\n57",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     162,
+     285,
+     42,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Burners"
+   },
+   {
+    "kind": "box",
+    "box": [
+     209,
+     285.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     214,
+     285.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "57"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     310,
+     140,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     310,
+     140,
+     24
+    ],
+    "label": "Services & labour\n51",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     315,
+     93,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Services & labour"
+   },
+   {
+    "kind": "box",
+    "box": [
+     122,
+     315.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     127,
+     315.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "51"
+   },
+   {
+    "kind": "box",
+    "box": [
+     160,
+     310,
+     157,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     160,
+     310,
+     157,
+     24
+    ],
+    "label": "Gas trains & controls\n39",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     170,
+     315,
+     110,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Gas trains & controls"
+   },
+   {
+    "kind": "box",
+    "box": [
+     285,
+     315.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     290,
+     315.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "39"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     340,
+     144,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     340,
+     144,
+     24
+    ],
+    "label": "Electrical & cables\n39",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     345,
+     97,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Electrical & cables"
+   },
+   {
+    "kind": "box",
+    "box": [
+     126,
+     345.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     131,
+     345.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "39"
+   },
+   {
+    "kind": "box",
+    "box": [
+     164,
+     340,
+     146,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     164,
+     340,
+     146,
+     24
+    ],
+    "label": "Detection & safety\n37",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     174,
+     345,
+     99,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Detection & safety"
+   },
+   {
+    "kind": "box",
+    "box": [
+     278,
+     345.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     283,
+     345.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "37"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     370,
+     134,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     370,
+     134,
+     24
+    ],
+    "label": "Manifolds & LOT\n36",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     375,
+     87,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Manifolds & LOT"
+   },
+   {
+    "kind": "box",
+    "box": [
+     116,
+     375.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     121,
+     375.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "36"
+   },
+   {
+    "kind": "box",
+    "box": [
+     154,
+     370,
+     166,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     154,
+     370,
+     166,
+     24
+    ],
+    "label": "Gauges & instruments\n35",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     164,
+     375,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Gauges & instruments"
+   },
+   {
+    "kind": "box",
+    "box": [
+     288,
+     375.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     293,
+     375.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "35"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     400,
+     104,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     400,
+     104,
+     24
+    ],
+    "label": "Vaporisers\n34",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     405,
+     57,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Vaporisers"
+   },
+   {
+    "kind": "box",
+    "box": [
+     86,
+     405.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     91,
+     405.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "34"
+   },
+   {
+    "kind": "box",
+    "box": [
+     124,
+     400,
+     140,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderTopWidth": 1,
+     "borderTopColor": "#0f4a3a",
+     "borderRightWidth": 1,
+     "borderRightColor": "#0f4a3a",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#0f4a3a",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#0f4a3a",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     124,
+     400,
+     140,
+     24
+    ],
+    "label": "Filters & strainers\n28",
+    "key": "m-chip on"
+   },
+   {
+    "kind": "text",
+    "box": [
+     134,
+     405,
+     93,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "value": "Filters & strainers"
+   },
+   {
+    "kind": "box",
+    "box": [
+     232,
+     405.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     237,
+     405.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "28"
+   },
+   {
+    "kind": "box",
+    "box": [
+     270,
+     400,
+     105,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     270,
+     400,
+     105,
+     24
+    ],
+    "label": "Regulators\n25",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     280,
+     405,
+     58,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Regulators"
+   },
+   {
+    "kind": "box",
+    "box": [
+     343,
+     405.5,
+     22,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     348,
+     405.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "25"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     430,
+     132,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     430,
+     132,
+     24
+    ],
+    "label": "Boilers & heaters\n6",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     435,
+     91,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Boilers & heaters"
+   },
+   {
+    "kind": "box",
+    "box": [
+     120,
+     435.5,
+     16,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     125,
+     435.5,
+     6,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "6"
+   },
+   {
+    "kind": "box",
+    "box": [
+     152,
+     430,
+     110,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     152,
+     430,
+     110,
+     24
+    ],
+    "label": "Adjustments\n5",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     162,
+     435,
+     69,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Adjustments"
+   },
+   {
+    "kind": "box",
+    "box": [
+     236,
+     435.5,
+     16,
+     13
+    ],
+    "style": {
+     "backgroundColor": "#fbe7e9",
+     "borderRadius": 6.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     241,
+     435.5,
+     6,
+     13
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#e30f3b",
+    "face": "Mono",
+    "value": "5"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     462,
+     54.3,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "CATEGORY"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     475,
+     178,
+     30
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     475,
+     178,
+     30
+    ],
+    "label": "All categories",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     23,
+     483,
+     72,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "All categories"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     171,
+     484,
+     12,
+     12
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "text",
+    "box": [
+     198,
+     462,
+     79.5,
+     11
+    ],
+    "size": 9,
+    "weight": 600,
+    "ink": "#66756d",
+    "spacing": 0.5,
+    "value": "SUB-CATEGORY"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     475,
+     178,
+     30
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     475,
+     178,
+     30
+    ],
+    "label": "All sub-categories",
+    "key": "m-select"
+   },
+   {
+    "kind": "text",
+    "box": [
+     207,
+     483,
+     97,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#14201b",
+    "value": "All sub-categories"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     355,
+     484,
+     12,
+     12
+    ],
+    "icon": 18
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     513,
+     139,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     513,
+     139,
+     24
+    ],
+    "label": "Has 2+ vendor quotes",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     24,
+     518,
+     119,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Has 2+ vendor quotes"
+   },
+   {
+    "kind": "box",
+    "box": [
+     159,
+     513,
+     54,
+     24
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     159,
+     513,
+     54,
+     24
+    ],
+    "label": "Active",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     169,
+     518,
+     34,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Active"
+   },
+   {
+    "kind": "action",
+    "box": [
+     219,
+     513,
+     87,
+     24
+    ],
+    "label": "all 928 items",
+    "key": "m-chip"
+   },
+   {
+    "kind": "text",
+    "box": [
+     228,
+     518,
+     69,
+     14
+    ],
+    "size": 11,
+    "weight": 600,
+    "ink": "#66756d",
+    "value": "all 928 items"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     537,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     537,
+     178,
+     36
+    ],
+    "label": "Sync from Zoho",
+    "key": "m-btn outline sm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     57,
+     547.5,
+     92,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Sync from Zoho"
+   },
+   {
+    "kind": "box",
+    "box": [
+     198,
+     537,
+     178,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     198,
+     537,
+     178,
+     36
+    ],
+    "label": "Download",
+    "key": "m-btn outline sm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     258.5,
+     547.5,
+     57,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#14201b",
+    "value": "Download"
+   },
+   {
+    "kind": "text",
+    "box": [
+     16,
+     592.2,
+     194.6,
+     12
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "MY ITEM REQUESTS · 1 · 1 WAITING"
+   },
+   {
+    "kind": "action",
+    "box": [
+     239.4,
+     591,
+     134.6,
+     15
+    ],
+    "label": "+ CREATE NEW ITEM",
+    "key": "m-link v10mnew"
+   },
+   {
+    "kind": "text",
+    "box": [
+     239.4,
+     591,
+     134.6,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#0f4a3a",
+    "spacing": 0.8,
+    "value": "+ CREATE NEW ITEM"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     617,
+     362,
+     87.2
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     628,
+     227,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Gas filter Madas FM25 (DN25, 6 bar, 50"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     645.3,
+     11,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "µ)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     664.7,
+     213,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "NI-0008 · Filters & strainers › Gas filters &"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     680,
+     129,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "filter elements · ₹4,150.00"
+   },
+   {
+    "kind": "box",
+    "box": [
+     263,
+     628.2,
+     100,
+     17
+    ],
+    "style": {
+     "backgroundColor": "#fff6e5",
+     "borderTopWidth": 1,
+     "borderTopColor": "#f1d79f",
+     "borderRightWidth": 1,
+     "borderRightColor": "#f1d79f",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#f1d79f",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#f1d79f",
+     "borderRadius": 8.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     271,
+     631.2,
+     84,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#8a5a00",
+    "value": "Pending approval"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     712.2,
+     362,
+     35.4
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 9
+    }
+   },
+   {
+    "kind": "field",
+    "box": [
+     25,
+     720.2,
+     340,
+     19.4
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#9aa7a0",
+    "value": "",
+    "hint": "Search 928 items by name or SKU…",
+    "type": "text",
+    "checked": false,
+    "inset": 2,
+    "leading": 17.4,
+    "options": null
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     752.6,
+     50,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Showing"
+   },
+   {
+    "kind": "text",
+    "box": [
+     64,
+     752.6,
+     15,
+     14
+    ],
+    "size": 11.5,
+    "weight": 700,
+    "ink": "#66756d",
+    "value": "30"
+   },
+   {
+    "kind": "text",
+    "box": [
+     79,
+     752.6,
+     220,
+     14
+    ],
+    "size": 11.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "of 928 · same list as the web Items page"
+   },
+   {
+    "kind": "text",
+    "box": [
+     14,
+     779.8,
+     21.8,
+     12
+    ],
+    "size": 10,
+    "weight": 600,
+    "ink": "#8a8270",
+    "spacing": 0.2,
+    "value": "Sort"
+   },
+   {
+    "kind": "box",
+    "box": [
+     40.8,
+     774.2,
+     40,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     40.8,
+     774.2,
+     40,
+     23.2
+    ],
+    "label": "Item",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     47.8,
+     778.2,
+     23,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Item"
+   },
+   {
+    "kind": "box",
+    "box": [
+     84.8,
+     774.2,
+     65,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     84.8,
+     774.2,
+     65,
+     23.2
+    ],
+    "label": "Category",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     91.8,
+     778.2,
+     48,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Category"
+   },
+   {
+    "kind": "box",
+    "box": [
+     153.8,
+     774.2,
+     40,
+     23.2
+    ],
+    "style": {
+     "borderRadius": 11.6,
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#ded6c4",
+     "borderRightWidth": 1,
+     "borderRightColor": "#ded6c4",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#ded6c4",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#ded6c4"
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     153.8,
+     774.2,
+     40,
+     23.2
+    ],
+    "label": "Rate",
+    "key": "sortKey"
+   },
+   {
+    "kind": "text",
+    "box": [
+     160.8,
+     778.2,
+     23,
+     14
+    ],
+    "size": 11,
+    "weight": 500,
+    "ink": "#ffffff",
+    "value": "Rate"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     811.4,
+     362,
+     82.6
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     823.4,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "1."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     821.4,
+     222,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Pressure gauge 0–4 bar, 100 mm dial,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     836.4,
+     88,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "glycerine filled"
+   },
+   {
+    "kind": "box",
+    "box": [
+     115,
+     836.6,
+     82,
+     17
+    ],
+    "style": {
+     "backgroundColor": "#e8f3ed",
+     "borderRadius": 8.5
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     123,
+     839.6,
+     66,
+     11
+    ],
+    "size": 9.5,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "value": "New · NI-0006"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     855.6,
+     247,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Gauges & instruments · Pressure gauges · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     869.8,
+     184,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 90262000 · GST 18 %"
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     822.4,
+     49.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹690.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     840.8,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     900,
+     362,
+     94.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     912,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "2."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     910,
+     202,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "LOT Cylinder Manifold for 2 Nos of"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     925,
+     228,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "425/450 Kg Cylinders with 25MM outlet"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     942,
+     256,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Manifolds & LOT · LOT cylinder manifolds (SCH80)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     956.2,
+     42,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     970.3,
+     190,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "LOTMF-2C25OU-2210 · HSN 730411.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     292.8,
+     911,
+     70.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹28,746.00"
+   },
+   {
+    "kind": "text",
+    "box": [
+     323,
+     929.4,
+     40,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "1 vendor"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.6,
+     943.1,
+     63.4,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "L1 ₹28,746.00"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1000.5,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1012.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "3."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     1010.5,
+     238,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "FM060000-D20 Madas Make, Gas Filter"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1027.5,
+     258,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Filters & strainers · Gas filters & filter elements · per"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1041.7,
+     17,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1055.8,
+     135,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 84169000.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     1011.5,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹3,049.65",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     1029.9,
+     47,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "3 vendors"
+   },
+   {
+    "kind": "text",
+    "box": [
+     303.6,
+     1043.7,
+     59.4,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "L1 ₹3,049.65"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1086,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1098,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "4."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     1096,
+     166,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Gas Filter - FM060000-D20"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1113,
+     258,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Filters & strainers · Gas filters & filter elements · per"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1127.2,
+     17,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1141.4,
+     133,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 84213990.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     1097,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹3,400.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     316,
+     1115.4,
+     47,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "3 vendors"
+   },
+   {
+    "kind": "text",
+    "box": [
+     303.6,
+     1129.2,
+     59.4,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "L1 ₹3,049.65"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1171.5,
+     362,
+     94.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1183.5,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "5."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     1181.5,
+     238,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Detect Right Fixed Type Gas Detector for"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1196.5,
+     161,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "LPG /NG (Catalytic sensing)"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1213.5,
+     246,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Detection & safety · Gas leak detectors & alarms ·"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1227.7,
+     36,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1241.9,
+     172,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "GLDS-LD01-2402 · HSN 902710.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     292.8,
+     1182.5,
+     70.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹16,675.00"
+   },
+   {
+    "kind": "text",
+    "box": [
+     323,
+     1200.9,
+     40,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "1 vendor"
+   },
+   {
+    "kind": "text",
+    "box": [
+     300.6,
+     1214.7,
+     62.4,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "L1 ₹16,675.00"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1272,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1284,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "6."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     1282,
+     173,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "19 KG FILLED HP GAS RAZOR"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1299,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1313.2,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1327.4,
+     83,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     1283,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹2,149.76",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     1301.4,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1357.6,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1369.6,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "7."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     1367.6,
+     101,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "19 Kg Flame Plus"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1384.6,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1398.7,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1412.9,
+     113,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     1368.6,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹1,825.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     1387,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1443.1,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1455.1,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "8."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     1453.1,
+     142,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "19Kg Empty HP Cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1470.1,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1484.3,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1498.4,
+     129,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 27112900.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     327.8,
+     1454.1,
+     35.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹0.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     1472.5,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1528.6,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1540.6,
+     12,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "9."
+   },
+   {
+    "kind": "text",
+    "box": [
+     39,
+     1538.6,
+     59,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "19Kg LPG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1555.6,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1569.8,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1583.9,
+     80,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "1 · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     1539.6,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹1,810.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     1558,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1614.1,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1626.1,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "10."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1624.1,
+     98,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "2 KG FTL FILLED"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1641.1,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1655.3,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1669.5,
+     113,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     1625.1,
+     49.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹698.86",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     1643.5,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1699.6,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1711.6,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "11."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1709.6,
+     115,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "2 KG REFILL FILLED"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1726.6,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1740.8,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1755,
+     127,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 73110010.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     1710.6,
+     49.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹160.86",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     1729,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1785.1,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1797.1,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "12."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1795.1,
+     136,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "2kg Filled LPG Cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1812.1,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1826.3,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1840.5,
+     129,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 27112900.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     1796.1,
+     49.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹237.29",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     1814.5,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1870.7,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1882.7,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "13."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1880.7,
+     104,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "2Kg LPG Cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1897.7,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1911.8,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1926,
+     129,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 27112900.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     1881.7,
+     49.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹600.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     1900,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     1956.2,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1968.2,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "14."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     1966.2,
+     112,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "35Kg LPG Cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1983.2,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     1997.3,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2011.5,
+     113,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     1967.2,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹3,000.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     1985.6,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2041.7,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2053.7,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "15."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2051.7,
+     192,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "425 KGS IN 450 FILLED LPG CYL"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2068.7,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2082.9,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2097,
+     83,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     292.8,
+     2052.7,
+     70.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹33,987.36"
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2071.1,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2127.2,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2139.2,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "16."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2137.2,
+     213,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "425KG FILLED HP GAS FLAME PLUS"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2154.2,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2168.4,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2182.5,
+     113,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     292.8,
+     2138.2,
+     70.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹34,366.17"
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2156.6,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2212.7,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2224.7,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "17."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2222.7,
+     194,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "425Kg Flameplus SUMO Cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2239.7,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2253.9,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2268.1,
+     83,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "9 · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     292.8,
+     2223.7,
+     70.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹45,000.00"
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2242.1,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2298.2,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2310.2,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "18."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2308.2,
+     119,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "425Kg LPG Cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2325.2,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2339.4,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2353.6,
+     82,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "5 · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     292.8,
+     2309.2,
+     70.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹37,000.00"
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2327.6,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2383.8,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2395.8,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "19."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2393.8,
+     122,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "47.5Kg LPG Cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2410.8,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2424.9,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2439.1,
+     113,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     2394.8,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹3,834.74",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2413.1,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2469.3,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2481.3,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "20."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2479.3,
+     218,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "5KG CYLINDER BLUE (NON DOM)FUL"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2496.3,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2510.4,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2524.6,
+     113,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     2480.3,
+     49.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹377.15",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2498.7,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2554.8,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2566.8,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "21."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2564.8,
+     65,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "5Kg Empty"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2581.8,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2596,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2610.1,
+     83,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     327.8,
+     2565.8,
+     35.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹0.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2584.2,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2640.3,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2652.3,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "22."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2650.3,
+     103,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "5kg LPG Cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2667.3,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2681.5,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2695.6,
+     82,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2 · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     2651.3,
+     49.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹300.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2669.7,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2725.8,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2737.8,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "23."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2735.8,
+     144,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "5Kg ND New Connection"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2752.8,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2767,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2781.2,
+     129,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 27112900.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     2736.8,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹1,240.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2755.2,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2811.3,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2823.3,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "24."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2821.3,
+     134,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Dummy 19 Kg Cylinder"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2838.3,
+     239,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · LPG cylinders (filled & empty,"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2852.5,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "2–47.5 kg, 425 kg) · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2866.7,
+     83,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN —"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     2822.3,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹1,000.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2840.7,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2896.8,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2908.8,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "25."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2906.8,
+     79,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Bulk Propane"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2923.8,
+     242,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · Bulk LPG, propane & industrial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2938,
+     71,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "gases · per Kg"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2952.2,
+     126,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 27111200.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     313.8,
+     2907.8,
+     49.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹104.40",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     2926.2,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     2982.4,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     2994.4,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "26."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     2992.4,
+     27,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "LPG"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3009.4,
+     242,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · Bulk LPG, propane & industrial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3023.5,
+     70,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "gases · per kg"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3037.7,
+     113,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 271119.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     320.8,
+     2993.4,
+     42.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹97.07",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     3011.8,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3067.9,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3079.9,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "27."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     3077.9,
+     111,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Nitrogen Cylinders"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3094.9,
+     242,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · Bulk LPG, propane & industrial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3109,
+     75,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "gases · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3123.2,
+     136,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 28043000.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     3078.9,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹1,000.00",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     3097.3,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3153.4,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3165.4,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "28."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     3163.4,
+     143,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Razor Metal Cutting Gas"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3180.4,
+     242,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · Bulk LPG, propane & industrial"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3194.6,
+     75,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "gases · per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3208.7,
+     99,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "6 · HSN 27112900.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     299.8,
+     3164.4,
+     63.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹1,552.50",
+    "alignEnd": true
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     3182.8,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3238.9,
+     362,
+     109.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3250.9,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "29."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     3248.9,
+     190,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "19.8 MT (45.3m3) Propane Road"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3263.9,
+     227,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "Tanker with mounting on Primover - CA"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3278.9,
+     39,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "1.0mm"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3295.9,
+     236,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · Bulk storage, tanks & tankers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3310.1,
+     42,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3324.3,
+     127,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 73110010.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     271.8,
+     3249.9,
+     91.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹17,10,000.00"
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     3268.3,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3354.4,
+     362,
+     79.5
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderTopWidth": 1,
+     "borderTopColor": "#d9e2dc",
+     "borderRightWidth": 1,
+     "borderRightColor": "#d9e2dc",
+     "borderBottomWidth": 1,
+     "borderBottomColor": "#d9e2dc",
+     "borderLeftWidth": 1,
+     "borderLeftColor": "#d9e2dc",
+     "borderRadius": 12
+    }
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3366.4,
+     18,
+     13
+    ],
+    "size": 10,
+    "weight": 700,
+    "ink": "#66756d",
+    "face": "Mono",
+    "value": "30."
+   },
+   {
+    "kind": "text",
+    "box": [
+     45,
+     3364.4,
+     178,
+     15
+    ],
+    "size": 12,
+    "weight": 600,
+    "ink": "#1f2421",
+    "value": "LPG Bullet Tank - 28213.66 kg"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3381.4,
+     236,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "Cylinders & LPG · Bulk storage, tanks & tankers"
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3395.6,
+     42,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "· per No."
+   },
+   {
+    "kind": "text",
+    "box": [
+     27,
+     3409.8,
+     127,
+     13
+    ],
+    "size": 10.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no SKU · HSN 73110010.0"
+   },
+   {
+    "kind": "text",
+    "box": [
+     271.8,
+     3365.4,
+     91.2,
+     16
+    ],
+    "size": 12,
+    "weight": 700,
+    "ink": "#0f4a3a",
+    "face": "Mono",
+    "value": "₹25,38,337.50"
+   },
+   {
+    "kind": "text",
+    "box": [
+     285,
+     3383.8,
+     78,
+     11
+    ],
+    "size": 9.5,
+    "weight": 400,
+    "ink": "#66756d",
+    "value": "no vendor quote"
+   },
+   {
+    "kind": "box",
+    "box": [
+     14,
+     3439.9,
+     362,
+     36
+    ],
+    "style": {
+     "backgroundColor": "#ffffff",
+     "borderRadius": 14
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     14,
+     3439.9,
+     362,
+     36
+    ],
+    "label": "Show 30 more",
+    "key": "m-btn outline sm v8x v9more"
+   },
+   {
+    "kind": "text",
+    "box": [
+     153.5,
+     3450.2,
+     83,
+     15
+    ],
+    "size": 12,
+    "weight": 400,
+    "ink": "#14201b",
+    "value": "Show 30 more"
+   }
+  ],
+  "overlay": [
+   {
+    "kind": "box",
+    "box": [
+     322,
+     706,
+     52,
+     52
+    ],
+    "style": {
+     "boxShadow": "0 6px 16px rgba(15,74,58,.24)",
+     "backgroundColor": "#0f4a3a",
+     "borderRadius": 26
+    }
+   },
+   {
+    "kind": "action",
+    "box": [
+     322,
+     706,
+     52,
+     52
+    ],
+    "label": "New item",
+    "key": "mfab"
+   },
+   {
+    "kind": "svg",
+    "box": [
+     337,
+     721,
+     22,
+     22
+    ],
+    "icon": 19
+   }
+  ],
+  "sheet": [],
+  "footer": []
+ },
+ "height": 3475.9,
+ "sheetTop": 820,
+ "tab": "Vendors"
+}
