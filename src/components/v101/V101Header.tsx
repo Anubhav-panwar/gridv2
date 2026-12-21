@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Colors, FontFamily, V101Images } from '../theme';
 import { AvatarCircle } from './V101UI';
 import { useAuthStore } from '../../auth/store';
+import { hasModuleAccess } from '../../auth/roles';
 import { usePreviewStore } from '../../mocks/preview-store';
 import { personForRole, useV101Store } from '../../v101/store';
 import { useNotifications } from '../../hooks/useNotifications';
@@ -43,10 +44,12 @@ export function V101Header({
   const insets = useSafeAreaInsets();
   const isPreview = usePreviewStore(s => s.isPreview);
   const user = useAuthStore(s => s.user);
+  const permissions = useAuthStore(s => s.permissions);
   const roleKey = user?.role.key;
   const person = personForRole(roleKey);
   const { leaves, anns, tasks, leads, readNotifs } = useV101Store();
-  const realNotifications = useNotifications(showBell && !isPreview);
+  const canReadNotifications = hasModuleAccess(permissions, roleKey || 'MEMBER', 'notifications');
+  const realNotifications = useNotifications(showBell && !isPreview && canReadNotifications);
 
   const previewUnreadCount = readNotifs.__all
     ? 0

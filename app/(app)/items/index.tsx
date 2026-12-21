@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerItemsMasterScreen } from '../../../src/components/v101/ServerItemsScreens';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
@@ -9,6 +11,12 @@ import { PickerSheet } from '../../../src/components/v101/V101Sheets';
 import { useV101Store, V101_MASTER_ITEMS, V101_OPTIONS } from '../../../src/v101/store';
 
 export default function ItemsMasterScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewItemsMasterScreen />;
+  return <ServerItemsMasterScreen />;
+}
+
+function PreviewItemsMasterScreen() {
   const newItemRequests = useV101Store(s => s.newItemRequests);
   const [query, setQuery] = useState('');
   const [cat, setCat] = useState('All categories');

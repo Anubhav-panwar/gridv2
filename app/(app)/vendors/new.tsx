@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerNewVendorScreen } from '../../../src/components/v101/ServerVendorsScreens';
 import {
   Alert,
   Pressable,
@@ -17,6 +19,12 @@ import { PickerSheet } from '../../../src/components/v101/V101Sheets';
 import { useV101Store, V101_OPTIONS } from '../../../src/v101/store';
 
 export default function NewVendorScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewNewVendorScreen />;
+  return <ServerNewVendorScreen />;
+}
+
+function PreviewNewVendorScreen() {
   const { addVendor } = useV101Store();
   const [step, setStep] = useState<1 | 2 | 3 | 4>(1);
 

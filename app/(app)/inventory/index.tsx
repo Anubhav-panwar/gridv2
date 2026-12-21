@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerStockScreen } from '../../../src/components/v101/ServerInventoryScreens';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { useAuthStore } from '../../../src/auth/store';
@@ -20,6 +22,12 @@ import {
 } from '../../../src/v101/store';
 
 export default function StockScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewStockScreen />;
+  return <ServerStockScreen />;
+}
+
+function PreviewStockScreen() {
   const user = useAuthStore(s => s.user);
   const isMgr = canManageTeam(user?.role.key || 'MEMBER');
   const { invMoves, leads } = useV101Store();

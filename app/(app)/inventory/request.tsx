@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerMaterialRequestScreen } from '../../../src/components/v101/ServerInventoryScreens';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
@@ -13,6 +15,12 @@ import { computeInventorySnapshot, personForRole, useV101Store } from '../../../
 const PURPOSES = ['Installation at site', 'Trial / on approval', 'Supply against order', 'Replacement', 'Return to vendor'];
 
 export default function MaterialRequestScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewMaterialRequestScreen />;
+  return <ServerMaterialRequestScreen />;
+}
+
+function PreviewMaterialRequestScreen() {
   const user = useAuthStore(s => s.user);
   const canApprove = canManageTeam(user?.role.key || 'MEMBER');
   const me = personForRole(user?.role.key);

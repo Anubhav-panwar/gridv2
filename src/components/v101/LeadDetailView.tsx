@@ -1,8 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
+  ActivityIndicator,
   Alert,
   Modal,
   Pressable,
+  RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
@@ -11,8 +13,9 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../auth/store';
-import { canManageTeam } from '../../auth/roles';
+import { canManageTeam, hasModuleAccess } from '../../auth/roles';
 import {
   Colors,
   FontFamily,
@@ -44,7 +47,38 @@ import { V101CommentSection } from './V101CommentSection';
 import { SiteCheckinMapCanvas } from './V101MapCanvas';
 import { calcIndustrialEstimate, calcRetailLead, calcTeaasLead, cadenceDays } from '../../v101/calcs';
 import { personForRole, useV101Store, V101_OPTIONS, V101_PEOPLE, V101_TODAY } from '../../v101/store';
-import type { LeadStage } from '../../v101/types';
+import { usePreviewStore } from '../../mocks/preview-store';
+import type { CommentItem, LeadStage } from '../../v101/types';
+import { request } from '../../lib/api';
+import { createTask } from '../../services/tasks';
+import {
+  addCommentReaction,
+  addDaysIso,
+  createLeadComment,
+  createLeadContactLog,
+  createLeadReminder,
+  deleteLead,
+  formatEquipSummary,
+  formatShortDay,
+  getLead,
+  getLeadReferenceLookups,
+  getLeadScore,
+  getLeadTimeline,
+  listLeadComments,
+  listLeadContactLogs,
+  listLeadFollowUps,
+  listLeadReminders,
+  listLeadVisits,
+  removeCommentReaction,
+  scoreBreakdownRows,
+  segmentForLeadTypeId,
+  toNumber,
+  updateLeadFollowUp,
+  updateLeadOwner,
+  updateLeadSiteLocation,
+  updateLeadStage,
+  type ServerComment,
+} from '../../services/leads';
 
 const STAGES: LeadStage[] = [
   'New',
@@ -59,6 +93,1085 @@ const STAGES: LeadStage[] = [
 ];
 
 export function LeadDetailView({ id }: { id?: string }) {
+  const preview = usePreviewStore(s => s.isPreview);
+  return __DEV__ && preview ? <PreviewLeadDetailView id={id} /> : <ServerLeadDetailView id={id} />;
+}
+
+function ServerLeadDetailView({ id }: { id?: string }) {
+  const user = useAuthStore(s => s.user);
+  const permissions = useAuthStore(s => s.permissions);
+  const roleKey = user?.role.key || 'MEMBER';
+  const isMgr = canManageTeam(roleKey);
+  const canDeleteLead = roleKey === 'ADMIN' || hasModuleAccess(permissions, roleKey, 'leads', 'delete');
+  const canComments = hasModuleAccess(permissions, roleKey, 'comments');
+  const canReminders = hasModuleAccess(permissions, roleKey, 'reminders');
+  const canField = hasModuleAccess(permissions, roleKey, 'field');
+  const canCreateTask = hasModuleAccess(permissions, roleKey, 'tasks', 'write');
+  const client = useQueryClient();
+
+  const leadQuery = useQuery({
+    queryKey: ['lead', user?.id, id],
+    queryFn: ({ signal }) => getLead(id!, signal),
+    enabled: !!user?.id && !!id,
+  });
+
+  const lookupsQuery = useQuery({
+    queryKey: ['lead-lookups', user?.id, roleKey],
+    queryFn: ({ signal }) => getLeadReferenceLookups(permissions, roleKey, signal),
+    enabled: !!user?.id,
+  });
+
+  const scoreQuery = useQuery({
+    queryKey: ['lead-score', user?.id, id],
+    queryFn: ({ signal }) => getLeadScore(id!, undefined, signal),
+    enabled: !!user?.id && !!id,
+    retry: false,
+  });
+
+  const followUpsQuery = useQuery({
+    queryKey: ['lead-followups', user?.id, id],
+    queryFn: ({ signal }) => listLeadFollowUps(id!, 1, signal),
+    enabled: !!user?.id && !!id,
+  });
+
+  const contactLogsQuery = useQuery({
+    queryKey: ['lead-contact-logs', user?.id, id],
+    queryFn: ({ signal }) => listLeadContactLogs(id!, 1, signal),
+    enabled: !!user?.id && !!id,
+  });
+
+  const timelineQuery = useQuery({
+    queryKey: ['lead-timeline', user?.id, id],
+    queryFn: ({ signal }) => getLeadTimeline(id!, 1, signal),
+    enabled: !!user?.id && !!id,
+  });
+
+  const visitsQuery = useQuery({
+    queryKey: ['lead-visits', user?.id, id],
+    queryFn: ({ signal }) => listLeadVisits(id!, signal),
+    enabled: !!user?.id && !!id && canField,
+  });
+
+  const commentsQuery = useQuery({
+    queryKey: ['lead-comments', user?.id, id],
+    queryFn: ({ signal }) => listLeadComments(id!, signal),
+    enabled: !!user?.id && !!id && canComments,
+  });
+
+  const remindersQuery = useQuery({
+    queryKey: ['lead-reminders', user?.id, id],
+    queryFn: ({ signal }) => listLeadReminders(id!, signal),
+    enabled: !!user?.id && !!id && canReminders,
+  });
+
+  const [moreMenuOpen, setMoreMenuOpen] = useState(false);
+  const [stageModalOpen, setStageModalOpen] = useState(false);
+  const [ownerSheetOpen, setOwnerSheetOpen] = useState(false);
+  const [followUpModalOpen, setFollowUpModalOpen] = useState(false);
+  const [fuDateInput, setFuDateInput] = useState('');
+  const [fuNotesInput, setFuNotesInput] = useState('');
+  const [remindOpen, setRemindOpen] = useState(false);
+  const [activityOpen, setActivityOpen] = useState(false);
+  const [visitModalOpen, setVisitModalOpen] = useState(false);
+  const [busyAction, setBusyAction] = useState(false);
+
+  const [actChannel, setActChannel] = useState<'Call' | 'Meeting' | 'Email' | 'Visit' | 'WhatsApp'>('Call');
+  const [actNote, setActNote] = useState('');
+  const [outsideReason, setOutsideReason] = useState('');
+  const [visitOutcomeId, setVisitOutcomeId] = useState('');
+  const [visitNextStepId, setVisitNextStepId] = useState('');
+  const [visitNotes, setVisitNotes] = useState('');
+  const [outcomeSheet, setOutcomeSheet] = useState(false);
+  const [nextStepSheet, setNextStepSheet] = useState(false);
+
+  const lead = leadQuery.data?.data;
+  const lookups = lookupsQuery.data;
+  const options = lookups?.options;
+
+  const empNameById = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const e of lookups?.employees || []) map.set(e.id, e.fullName);
+    if (user?.id && user?.displayName && !map.has(user.id)) map.set(user.id, user.displayName);
+    if (user?.employeeId && user?.displayName && !map.has(user.employeeId)) map.set(user.employeeId, user.displayName);
+    return map;
+  }, [lookups?.employees, user]);
+
+  useEffect(() => {
+    if (!visitOutcomeId && lookups?.visitOutcomes?.length) {
+      setVisitOutcomeId(lookups.visitOutcomes[0].id);
+    }
+    if (!visitNextStepId && lookups?.nextStepTypes?.length) {
+      setVisitNextStepId(lookups.nextStepTypes[0].id);
+    }
+  }, [lookups, visitOutcomeId, visitNextStepId]);
+
+  const invalidateAll = async () => {
+    await Promise.all([
+      client.invalidateQueries({ queryKey: ['lead', user?.id, id] }),
+      client.invalidateQueries({ queryKey: ['lead-score', user?.id, id] }),
+      client.invalidateQueries({ queryKey: ['lead-followups', user?.id, id] }),
+      client.invalidateQueries({ queryKey: ['lead-contact-logs', user?.id, id] }),
+      client.invalidateQueries({ queryKey: ['lead-timeline', user?.id, id] }),
+      client.invalidateQueries({ queryKey: ['lead-visits', user?.id, id] }),
+      client.invalidateQueries({ queryKey: ['lead-comments', user?.id, id] }),
+      client.invalidateQueries({ queryKey: ['lead-reminders', user?.id, id] }),
+      client.invalidateQueries({ queryKey: ['leads-board'] }),
+      client.invalidateQueries({ queryKey: ['today'] }),
+      client.invalidateQueries({ queryKey: ['dashboard'] }),
+    ]);
+  };
+
+  const commentItems = useMemo<CommentItem[]>(() => {
+    const raw = commentsQuery.data?.data || [];
+    const byId = new Map<string, ServerComment>();
+    raw.forEach(c => byId.set(c.id, c));
+    const repliesByParent = new Map<string, CommentItem[]>();
+    const mapOne = (c: ServerComment): CommentItem => {
+      const author = (c.ownerId ? empNameById.get(c.ownerId) : undefined) || (c.createdBy ? empNameById.get(c.createdBy) : undefined) || 'Team member';
+      const re: Record<string, string[]> = {};
+      for (const r of c.reactions || []) {
+        const who = (r.createdBy ? empNameById.get(r.createdBy) : undefined) || r.createdBy || 'User';
+        re[r.code] = [...(re[r.code] || []), who];
+      }
+      return {
+        id: c.id,
+        by: author,
+        at: formatShortDay(c.createdAt?.slice(0, 10)),
+        text: c.text || '',
+        internal: !!c.internal,
+        re,
+        rp: [],
+      };
+    };
+
+    const roots: CommentItem[] = [];
+    for (const c of raw) {
+      if (c.parentCommentId && byId.has(c.parentCommentId)) {
+        const arr = repliesByParent.get(c.parentCommentId) || [];
+        arr.push(mapOne(c));
+        repliesByParent.set(c.parentCommentId, arr);
+      }
+    }
+    for (const c of raw) {
+      if (!c.parentCommentId || !byId.has(c.parentCommentId)) {
+        const item = mapOne(c);
+        item.rp = repliesByParent.get(c.id) || [];
+        roots.push(item);
+      }
+    }
+    return roots;
+  }, [commentsQuery.data, empNameById]);
+
+  if (leadQuery.isPending) {
+    return (
+      <View style={styles.root}>
+        <V101Header title="Lead" showBack showBell={false} />
+        <View style={{ padding: 28, alignItems: 'center' }}>
+          <ActivityIndicator color={Colors.primary} />
+          <Text style={[styles.emptyTxt, { marginTop: 10 }]}>Loading lead details…</Text>
+        </View>
+      </View>
+    );
+  }
+
+  if (leadQuery.isError || !lead) {
+    return (
+      <View style={styles.root}>
+        <V101Header title="Lead" showBack showBell={false} />
+        <View style={{ padding: 20 }}>
+          <Text style={{ fontFamily: FontFamily.bold, fontSize: 15, color: Colors.text, marginBottom: 6 }}>
+            Unable to load lead
+          </Text>
+          <Text style={styles.emptyTxt}>
+            {leadQuery.error instanceof Error ? leadQuery.error.message : 'Lead not found.'}
+          </Text>
+          <View style={{ marginTop: 12 }}>
+            <PrimaryButton label="Try again" small onPress={() => void leadQuery.refetch()} />
+          </View>
+        </View>
+      </View>
+    );
+  }
+
+  const seg = segmentForLeadTypeId(options, lead.leadTypeId);
+  const displayCode = lead.code || lead.id;
+  const calc = scoreQuery.data?.data || lead.calculation || undefined;
+  const score = Math.round(toNumber(calc?.score ?? lead.score, 0));
+  const band = calc?.priorityBand || lead.priorityBand || 'Low';
+  const stageName = options?.['lead-stages']?.find(s => s.id === lead.stageId)?.name || 'New';
+  const sourceName = options?.['lead-sources']?.find(s => s.id === lead.sourceId)?.name || '—';
+  const stateName = lookups?.states.find(s => s.id === lead.stateId)?.name || '';
+  const plantName =
+    seg === 'retail'
+      ? options?.['retail-business-types']?.find(b => b.id === lead.retailBusinessTypeId)?.name || 'Retail'
+      : options?.['plant-types']?.find(p => p.id === lead.plantTypeId)?.name || lead.otherPlantType || 'Industrial';
+  const fuelName =
+    options?.fuels?.find(f => f.id === lead.fuelId)?.name ||
+    lead.otherFuel ||
+    (lead.proposedFuelIds?.length
+      ? lead.proposedFuelIds.map(fid => options?.fuels?.find(f => f.id === fid)?.name).filter(Boolean).join(', ')
+      : '') ||
+    '—';
+  const equipDisplay = formatEquipSummary(lead, options);
+  const ownerName = (lead.ownerId ? empNameById.get(lead.ownerId) : undefined) || 'Unassigned';
+  const todayIso = lookups?.todayDate || new Date().toISOString().slice(0, 10);
+
+  const isHigh = band === 'High';
+  const heroBg = isHigh ? '#F9E4DC' : '#F6EFE1';
+  const savMo = toNumber(calc?.monthlySavings, 0);
+  const dealYr = toNumber(calc?.annualRevenue, 0);
+  const cylMo = Math.round(toNumber(calc?.cylinderQuantity, 0));
+  const kgMo = Math.round(toNumber(calc?.lpgKgPerMonth, 0));
+  const breakdown = scoreBreakdownRows(calc);
+  const activeVisit = (visitsQuery.data?.data || []).find(v => !v.checkOutAt);
+  const visitsList = visitsQuery.data?.data || [];
+  const followUpsList = followUpsQuery.data?.data || [];
+  const contactLogsList = contactLogsQuery.data?.data || [];
+  const timelineList = timelineQuery.data?.data || [];
+  const remindersList = remindersQuery.data?.data || [];
+
+  const estimate = (share = false) =>
+    router.push({ pathname: '/(app)/leads/estimate', params: { id: lead.id, share: share ? '1' : '0' } } as never);
+
+  async function readGpsCoords() {
+    const Location = await import('expo-location');
+    const perm = await Location.requestForegroundPermissionsAsync();
+    if (perm.status !== 'granted') {
+      throw new Error('Location permission denied.');
+    }
+    const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+    return {
+      latitude: Number(pos.coords.latitude.toFixed(6)),
+      longitude: Number(pos.coords.longitude.toFixed(6)),
+      accuracyMetres: pos.coords.accuracy != null ? Math.round(pos.coords.accuracy) : 15,
+    };
+  }
+
+  async function handlePinSiteLocation() {
+    setBusyAction(true);
+    try {
+      const gps = await readGpsCoords();
+      await updateLeadSiteLocation(lead!.id, {
+        latitude: gps.latitude,
+        longitude: gps.longitude,
+        accuracyMetres: gps.accuracyMetres,
+        address: [lead!.city, stateName].filter(Boolean).join(', ') || undefined,
+        version: lead!.version,
+      });
+      await invalidateAll();
+      Alert.alert('Site pinned', `GPS coordinates (${gps.latitude}, ${gps.longitude}) saved.`);
+    } catch (err) {
+      Alert.alert('Unable to pin site', err instanceof Error ? err.message : 'GPS unavailable.');
+    } finally {
+      setBusyAction(false);
+    }
+  }
+
+  async function handleVisitCheckIn() {
+    setBusyAction(true);
+    try {
+      const gps = await readGpsCoords();
+      if (lead!.siteLatitude == null || lead!.siteLongitude == null) {
+        await updateLeadSiteLocation(lead!.id, {
+          latitude: gps.latitude,
+          longitude: gps.longitude,
+          accuracyMetres: gps.accuracyMetres,
+          address: [lead!.city, stateName].filter(Boolean).join(', ') || undefined,
+          version: lead!.version,
+        });
+      }
+      await request('/visits/check-in', {
+        method: 'POST',
+        body: JSON.stringify({
+          leadId: lead!.id,
+          latitude: gps.latitude,
+          longitude: gps.longitude,
+          accuracyMetres: gps.accuracyMetres,
+          outsideRadiusReason: outsideReason.trim() || undefined,
+        }),
+      });
+      setOutsideReason('');
+      await invalidateAll();
+      Alert.alert('Checked in', `Site visit started for ${lead!.companyName}.`);
+    } catch (err) {
+      Alert.alert('Unable to check in', err instanceof Error ? err.message : 'Please try again.');
+    } finally {
+      setBusyAction(false);
+    }
+  }
+
+  async function handleVisitCheckOut() {
+    if (!activeVisit) return;
+    setBusyAction(true);
+    try {
+      let version = toNumber((activeVisit as unknown as Record<string, unknown>).version, 1);
+      if (visitOutcomeId) {
+        const res = await request<{ data: { version?: number } }>(`/visits/${encodeURIComponent(activeVisit.id)}/outcome`, {
+          method: 'PATCH',
+          body: JSON.stringify({
+            outcomeId: visitOutcomeId,
+            objectiveResult: 'completed',
+            nextStepTypeId: visitNextStepId || undefined,
+            notes: visitNotes.trim() || undefined,
+            version,
+          }),
+        });
+        version = res.data?.version || version + 1;
+      }
+      const gps = await readGpsCoords().catch(() => null);
+      await request(`/visits/${encodeURIComponent(activeVisit.id)}/check-out`, {
+        method: 'POST',
+        body: JSON.stringify(
+          gps
+            ? { latitude: gps.latitude, longitude: gps.longitude, accuracyMetres: gps.accuracyMetres, version }
+            : { locationUnavailableReason: 'GPS unavailable on check-out', version },
+        ),
+      });
+      setVisitNotes('');
+      setVisitModalOpen(false);
+      await invalidateAll();
+      Alert.alert('Visit completed', 'Site visit checked out and saved.');
+    } catch (err) {
+      Alert.alert('Unable to check out', err instanceof Error ? err.message : 'Please try again.');
+    } finally {
+      setBusyAction(false);
+    }
+  }
+
+  async function handleStageChange(newStageId: string) {
+    setBusyAction(true);
+    try {
+      await updateLeadStage(lead!.id, newStageId, lead!.version);
+      setStageModalOpen(false);
+      await invalidateAll();
+    } catch (err) {
+      Alert.alert('Unable to update stage', err instanceof Error ? err.message : 'Please try again.');
+    } finally {
+      setBusyAction(false);
+    }
+  }
+
+  async function handleOwnerChange(newOwnerId: string) {
+    setBusyAction(true);
+    try {
+      await updateLeadOwner(lead!.id, newOwnerId || null, lead!.version);
+      setOwnerSheetOpen(false);
+      await invalidateAll();
+    } catch (err) {
+      Alert.alert('Unable to reassign owner', err instanceof Error ? err.message : 'Please try again.');
+    } finally {
+      setBusyAction(false);
+    }
+  }
+
+  async function handleSaveFollowUp() {
+    const cleanDate = fuDateInput.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
+      Alert.alert('Invalid date', 'Enter follow-up date as YYYY-MM-DD.');
+      return;
+    }
+    setBusyAction(true);
+    try {
+      await updateLeadFollowUp(lead!.id, {
+        followUpDate: cleanDate,
+        notes: fuNotesInput.trim() || undefined,
+        version: lead!.version,
+      });
+      setFollowUpModalOpen(false);
+      setFuNotesInput('');
+      await invalidateAll();
+    } catch (err) {
+      Alert.alert('Unable to schedule follow-up', err instanceof Error ? err.message : 'Please try again.');
+    } finally {
+      setBusyAction(false);
+    }
+  }
+
+  async function handleLogActivity() {
+    if (!actNote.trim()) {
+      Alert.alert('Note required', 'Add what happened in this call or meeting.');
+      return;
+    }
+    setBusyAction(true);
+    try {
+      await createLeadContactLog(lead!.id, {
+        channel: actChannel,
+        notes: actNote.trim(),
+        contactedAt: new Date().toISOString(),
+      });
+      setActNote('');
+      setActivityOpen(false);
+      await invalidateAll();
+    } catch (err) {
+      Alert.alert('Unable to log activity', err instanceof Error ? err.message : 'Please try again.');
+    } finally {
+      setBusyAction(false);
+    }
+  }
+
+  async function handleCreateLinkedTask() {
+    const assignee = lead!.ownerId || user?.employeeId || lookups?.employees?.[0]?.id;
+    const priorityId =
+      lookups?.taskPriorities.find(p =>
+        new RegExp(band === 'High' ? 'high' : 'medium', 'i').test(p.name || p.code || ''),
+      )?.id || lookups?.taskPriorities?.[0]?.id;
+    if (!assignee || !priorityId) {
+      Alert.alert('Task defaults missing', 'Please create the task from the Tasks tab.');
+      return;
+    }
+    const defaultDue = lead!.followUpDate && lead!.followUpDate >= todayIso ? lead!.followUpDate : todayIso;
+    setBusyAction(true);
+    try {
+      const res = await createTask({
+        title: `${lead!.companyName} – Follow up`,
+        assigneeIds: [assignee],
+        priorityId,
+        dueDate: defaultDue,
+        leadId: lead!.id,
+      });
+      await invalidateAll();
+      Alert.alert('Task created', `${res.data.title} scheduled for ${defaultDue}.`);
+    } catch (err) {
+      Alert.alert('Unable to create task', err instanceof Error ? err.message : 'Please try again.');
+    } finally {
+      setBusyAction(false);
+    }
+  }
+
+  function confirmTrash() {
+    Alert.alert('Move lead to Trash', `Move ${lead!.companyName} (${displayCode}) to Trash? Recoverable by Admin.`, [
+      { text: 'Cancel', style: 'cancel' },
+      {
+        text: 'Move to Trash',
+        style: 'destructive',
+        onPress: () => {
+          void (async () => {
+            try {
+              await deleteLead(lead!.id, lead!.version);
+              await invalidateAll();
+              router.replace('/(app)/leads' as never);
+            } catch (err) {
+              Alert.alert('Unable to delete lead', err instanceof Error ? err.message : 'Please try again.');
+            }
+          })();
+        },
+      },
+    ]);
+  }
+
+  return (
+    <View style={styles.root}>
+      <V101Header
+        title={displayCode}
+        showBack
+        showBell={false}
+        showMore
+        onMore={() => setMoreMenuOpen(true)}
+      />
+
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="handled"
+        refreshControl={
+          <RefreshControl
+            refreshing={leadQuery.isRefetching}
+            onRefresh={() => void invalidateAll()}
+            tintColor={Colors.primary}
+          />
+        }
+      >
+        <View style={[styles.hero, { backgroundColor: heroBg }]}>
+          <BreadcrumbBar parts={['Leads', displayCode, lead.companyName]} />
+          <Text style={[styles.eyebrow, isHigh && { color: Colors.terracotta }]}>
+            {[plantName, [lead.city, stateName].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}
+          </Text>
+          <SerifDisplay prefix={lead.companyName} size={25} />
+          <View style={styles.badgeRow}>
+            <TagPill label={`${band} ${score}`} tone={toneForBand(band)} />
+            <TagPill label={stageName} tone={toneForStage(stageName as LeadStage)} />
+            {lead.followUpDate ? (
+              <Pressable
+                onPress={() => {
+                  setFuDateInput(lead.followUpDate || addDaysIso(todayIso, 2));
+                  setFollowUpModalOpen(true);
+                }}
+              >
+                <TagPill
+                  label={
+                    lead.followUpDate < todayIso
+                      ? `Overdue ${formatDM(lead.followUpDate)}`
+                      : `Next ${formatDM(lead.followUpDate)}`
+                  }
+                  tone={lead.followUpDate < todayIso ? 'ter' : 'grn'}
+                />
+              </Pressable>
+            ) : (
+              <Pressable
+                onPress={() => {
+                  setFuDateInput(addDaysIso(todayIso, 2));
+                  setFollowUpModalOpen(true);
+                }}
+              >
+                <TagPill label="+ Schedule follow-up" tone="gry" />
+              </Pressable>
+            )}
+          </View>
+        </View>
+
+        <CommunicationBar
+          phone={lead.phone || undefined}
+          email={lead.email || undefined}
+          fourthLabel={activeVisit ? 'Check out' : 'Check in'}
+          fourthIcon="map-pin"
+          onCall={() => openExternalPhone(lead.phone || undefined)}
+          onWhatsApp={() =>
+            openExternalWhatsApp(
+              lead.phone || undefined,
+              `Namaste ${lead.contactName || ''}, sharing Clear Energy LPG savings summary for ${lead.companyName}.`,
+            )
+          }
+          onThird={() =>
+            openExternalEmail(lead.email || 'contact@customer.in', `LPG Conversion Proposal · ${lead.companyName}`)
+          }
+          onFourth={() => setVisitModalOpen(true)}
+        />
+
+        <Pressable style={styles.estBanner} onPress={() => estimate(false)}>
+          <Text style={styles.estMain}>
+            {seg === 'retail'
+              ? dealYr > 0
+                ? `${formatLakhCrore(dealYr)} / year`
+                : 'Estimate ready'
+              : savMo > 0
+              ? `${formatLakhCrore(savMo)} / month`
+              : 'Estimate ready'}
+          </Text>
+          <Text style={styles.estSub}>
+            {seg === 'ind'
+              ? `estimated customer saving · ${kgMo > 0 ? `${inr(Math.round(kgMo / 1000))} t LPG/mo` : 'industrial LPG'}`
+              : seg === 'retail'
+              ? `${inr(cylMo)} cylinders/mo · Commercial LPG`
+              : 'TEaaS / SAAS thermal utility'}
+          </Text>
+          <Text style={{ fontFamily: FontFamily.bold, color: Colors.primary, marginTop: 6 }}>
+            Estimate &amp; score detail ›
+          </Text>
+        </Pressable>
+
+        <View style={styles.kpiGrid}>
+          <View style={styles.kpiRow}>
+            <KpiTile
+              label="Owner"
+              value={ownerName}
+              sub={isMgr ? 'Tap to change' : 'Assigned engineer'}
+              tone="default"
+              onPress={isMgr ? () => setOwnerSheetOpen(true) : undefined}
+            />
+            <KpiTile
+              label="Stage"
+              value={stageName}
+              sub="Tap to update"
+              tone="blue"
+              onPress={() => setStageModalOpen(true)}
+            />
+          </View>
+        </View>
+
+        <View style={styles.actionGrid}>
+          <PrimaryButton label="Update stage" icon="flag" small variant="outline" onPress={() => setStageModalOpen(true)} style={{ flex: 1 }} />
+          <PrimaryButton label="Log activity" icon="plus-circle" small variant="outline" onPress={() => setActivityOpen(true)} style={{ flex: 1 }} />
+        </View>
+        <View style={[styles.actionGrid, { marginTop: 6 }]}>
+          <PrimaryButton
+            label="Generate proposal"
+            icon="file-text"
+            small
+            onPress={() => router.push({ pathname: '/(app)/proposal', params: { leadId: lead.id } } as never)}
+            style={{ flex: 1 }}
+          />
+          {canCreateTask ? (
+            <PrimaryButton
+              label="Create task"
+              icon="check-square"
+              small
+              variant="outline"
+              disabled={busyAction}
+              onPress={() => void handleCreateLinkedTask()}
+              style={{ flex: 1 }}
+            />
+          ) : null}
+        </View>
+
+        <FoldableCard title="Contact & site" style={{ marginTop: 12 }}>
+          <KvRow label="Contact" value={[lead.contactName, lead.designation].filter(Boolean).join(' · ') || '—'} />
+          <KvRow label="Mobile" value={lead.phone || '—'} mono />
+          <KvRow label="Email" value={lead.email || '—'} />
+          <KvRow label="Location" value={[lead.city, stateName].filter(Boolean).join(', ') || '—'} />
+          <KvRow
+            label="Site pin"
+            value={
+              lead.siteLatitude != null && lead.siteLongitude != null
+                ? `${Number(lead.siteLatitude).toFixed(4)}, ${Number(lead.siteLongitude).toFixed(4)}`
+                : 'Not pinned yet'
+            }
+            mono
+          />
+          <KvRow label="Source" value={sourceName} last />
+        </FoldableCard>
+
+        <FoldableCard title="Plant, equipment & current fuel">
+          <KvRow label="Industry" value={plantName} />
+          <KvRow label="Equipment" value={equipDisplay} />
+          <KvRow label="Fuel today" value={fuelName} />
+          {kgMo > 0 ? <KvRow label="LPG equivalent" value={`${inr(kgMo)} kg/month`} mono /> : null}
+          {lead.notes ? (
+            <KvRow label="Site note" value={lead.notes} last />
+          ) : (
+            <KvRow label="Last updated" value={formatShortDay(lead.updatedAt?.slice(0, 10))} last />
+          )}
+        </FoldableCard>
+
+        {breakdown.length > 0 ? (
+          <FoldableCard title="Score breakdown" rightMeta={`${score} / 100 · ${band}`}>
+            {breakdown.map(([label, pts, max], idx, arr) => (
+              <View key={label} style={[styles.scoreRow, idx === arr.length - 1 && { borderBottomWidth: 0 }]}>
+                <Text style={styles.scoreLbl}>{label}</Text>
+                <View style={styles.scoreBarTrack}>
+                  <View style={[styles.scoreBarFill, { width: `${Math.min(100, Math.round((pts / max) * 100))}%` }]} />
+                </View>
+                <Text style={styles.scoreVal}>{pts}/{max}</Text>
+              </View>
+            ))}
+          </FoldableCard>
+        ) : null}
+
+        {seg === 'retail' && lead.cylinderLines?.length ? (
+          <FoldableCard title="Cylinder lines" rightMeta={`${inr(cylMo)} cyl/mo`}>
+            {lead.cylinderLines.map((ln, idx) => {
+              const bName = ln.otherBrandName || options?.brands?.find(b => b.id === ln.brandId)?.name || 'Brand';
+              const cName = options?.['cylinder-types']?.find(c => c.id === ln.cylinderTypeId)?.name || 'Cylinder';
+              return (
+                <KvRow
+                  key={idx}
+                  label={`${bName} · ${cName}`}
+                  value={`${ln.quantityPerMonth}/mo${ln.ourPrice ? ` @ ₹${inr(toNumber(ln.ourPrice))}` : ''}`}
+                  last={idx === lead.cylinderLines!.length - 1}
+                />
+              );
+            })}
+          </FoldableCard>
+        ) : null}
+
+        {seg === 'teaas' && lead.thermalEquipment?.length ? (
+          <FoldableCard title="TEaaS boilers & heaters" rightMeta={`${lead.tenureYears || 10} yrs`}>
+            {lead.thermalEquipment.map((eq, idx) => {
+              const eqName = eq.otherName || options?.['equipment-types']?.find(e => e.id === eq.equipmentTypeId)?.name || 'Equipment';
+              return (
+                <KvRow
+                  key={idx}
+                  label={eqName}
+                  value={
+                    toNumber(eq.steamKgPerHour, 0) > 0
+                      ? `${eq.steamKgPerHour} kg/hr · ${eq.hoursPerDay || 16}h/day`
+                      : `${inr(toNumber(eq.heatKcalPerHour))} kcal/hr`
+                  }
+                  last={idx === lead.thermalEquipment!.length - 1}
+                />
+              );
+            })}
+          </FoldableCard>
+        ) : null}
+
+        <FoldableCard
+          title="Visit log, contact & timeline"
+          rightMeta={`${visitsList.length} visits · ${contactLogsList.length} logs`}
+        >
+          {visitsList.map((v, i) => (
+            <View key={`vis-${v.id || i}`} style={styles.visitRow}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                <Text style={styles.visitWho}>
+                  {(v.employeeId ? empNameById.get(v.employeeId) : undefined) || 'Engineer'} · {lead.city || 'Site'}
+                </Text>
+                <TagPill label={v.insideRadius === false ? 'Away' : 'On site'} tone={v.insideRadius === false ? 'ter' : 'grn'} />
+              </View>
+              <Text style={styles.visitSub}>
+                {formatShortDay(v.checkInAt?.slice(0, 10))} → {v.checkOutAt ? formatShortDay(v.checkOutAt.slice(0, 10)) : 'on site'}
+                {v.notes ? ` · ${v.notes}` : ''}
+              </Text>
+            </View>
+          ))}
+
+          {contactLogsList.map((c, i) => (
+            <View key={`cl-${c.id || i}`} style={styles.visitRow}>
+              <Text style={styles.visitWho}>
+                {c.channel} · {(c.createdBy ? empNameById.get(c.createdBy) : undefined) || 'Team'}
+              </Text>
+              <Text style={styles.visitSub}>
+                {[c.outcome, c.notes, formatShortDay((c.contactedAt || c.createdAt || '').slice(0, 10))].filter(Boolean).join(' · ')}
+              </Text>
+            </View>
+          ))}
+
+          {followUpsList.map((f, i) => (
+            <View key={`fu-${f.id || i}`} style={styles.visitRow}>
+              <Text style={styles.visitWho}>
+                Follow-up · {formatShortDay((f.followUpDate || f.createdAt || '').slice(0, 10))}
+              </Text>
+              {f.notes ? <Text style={styles.visitSub}>{f.notes}</Text> : null}
+            </View>
+          ))}
+
+          {timelineList.map((t, i) => (
+            <View key={`tl-${t.id || i}`} style={styles.visitRow}>
+              <Text style={styles.visitSub}>
+                {[t.summary || t.message || t.action || 'Updated', t.actorName, formatShortDay(t.createdAt?.slice(0, 10))].filter(Boolean).join(' · ')}
+              </Text>
+            </View>
+          ))}
+
+          {!visitsList.length && !contactLogsList.length && !followUpsList.length && !timelineList.length ? (
+            <Text style={styles.emptyTxt}>No visits or logs yet. Tap Check in or Log activity to record one.</Text>
+          ) : null}
+        </FoldableCard>
+
+        {canReminders ? (
+          <V101Card>
+            <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+              <Text style={styles.cardTitle}>Reminders ({remindersList.length})</Text>
+              {isMgr ? (
+                <Pressable onPress={() => setRemindOpen(true)}>
+                  <Text style={styles.linkTxt}>+ Send reminder</Text>
+                </Pressable>
+              ) : null}
+            </View>
+            {remindersList.length === 0 ? (
+              <Text style={styles.emptyTxt}>No reminders sent for this lead yet.</Text>
+            ) : (
+              remindersList.map((r, i) => (
+                <View key={r.id || i} style={{ paddingVertical: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: Colors.border }}>
+                  <Text style={{ fontFamily: FontFamily.semibold, fontSize: 12.5 }}>
+                    {(r.recipientIds || []).map(rid => empNameById.get(rid) || 'User').join(', ')} ({(r.channels || []).join(', ')})
+                  </Text>
+                  <Text style={{ fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted }}>{r.message}</Text>
+                </View>
+              ))
+            )}
+          </V101Card>
+        ) : null}
+
+        {canComments ? (
+          <V101CommentSection
+            comments={commentItems}
+            currentUser={user?.displayName || 'User'}
+            canInternal={isMgr}
+            mentionPeople={(lookups?.employees || []).map(e => ({ n: e.fullName, r: e.roleCode || 'Member' }))}
+            onAddComment={(txt, opts) => {
+              void (async () => {
+                try {
+                  await createLeadComment(lead.id, {
+                    text: txt,
+                    parentCommentId: opts?.parentId,
+                    internal: opts?.internal,
+                  });
+                  await invalidateAll();
+                } catch (err) {
+                  Alert.alert('Unable to post comment', err instanceof Error ? err.message : 'Please try again.');
+                }
+              })();
+            }}
+            onToggleReaction={(cid, emoji) => {
+              void (async () => {
+                try {
+                  const target = (commentsQuery.data?.data || []).find(c => c.id === cid);
+                  const hasMine = target?.reactions?.some(r => r.code === emoji && r.createdBy === user?.id);
+                  if (hasMine) await removeCommentReaction(cid, emoji);
+                  else await addCommentReaction(cid, emoji);
+                  await invalidateAll();
+                } catch {
+                  // Ignore optimistic mismatch
+                }
+              })();
+            }}
+          />
+        ) : null}
+      </ScrollView>
+
+      <Modal visible={stageModalOpen} transparent animationType="slide" onRequestClose={() => setStageModalOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setStageModalOpen(false)} />
+        <View style={styles.sheet}>
+          <View style={styles.grabber} />
+          <Text style={styles.sheetTitle}>Update stage · {lead.companyName}</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 10 }}>
+            {(options?.['lead-stages'] || []).map(st => (
+              <FilterChip
+                key={st.id}
+                label={st.name || st.code || st.id}
+                active={lead.stageId === st.id}
+                onPress={() => void handleStageChange(st.id)}
+              />
+            ))}
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={followUpModalOpen} transparent animationType="slide" onRequestClose={() => setFollowUpModalOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setFollowUpModalOpen(false)} />
+        <View style={styles.sheet}>
+          <View style={styles.grabber} />
+          <Text style={styles.sheetTitle}>Schedule follow-up</Text>
+          <Text style={styles.fldLbl}>Follow-up date (YYYY-MM-DD)</Text>
+          <TextInput
+            style={styles.input}
+            value={fuDateInput}
+            onChangeText={setFuDateInput}
+            placeholder={todayIso}
+          />
+          <Text style={styles.fldLbl}>Notes (optional)</Text>
+          <TextInput
+            style={styles.input}
+            value={fuNotesInput}
+            onChangeText={setFuNotesInput}
+            placeholder="Next step / agenda"
+          />
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+            <PrimaryButton label="Cancel" variant="outline" onPress={() => setFollowUpModalOpen(false)} style={{ flex: 1 }} />
+            <PrimaryButton label={busyAction ? 'Saving…' : 'Save'} disabled={busyAction} onPress={() => void handleSaveFollowUp()} style={{ flex: 1 }} />
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={activityOpen} transparent animationType="slide" onRequestClose={() => setActivityOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setActivityOpen(false)} />
+        <View style={styles.sheet}>
+          <View style={styles.grabber} />
+          <Text style={styles.sheetTitle}>Log activity</Text>
+          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 10 }}>
+            {(['Call', 'Meeting', 'Email', 'Visit', 'WhatsApp'] as const).map(c => (
+              <FilterChip key={c} label={c} active={actChannel === c} onPress={() => setActChannel(c)} />
+            ))}
+          </View>
+          <TextInput
+            style={[styles.input, { minHeight: 80, textAlignVertical: 'top' }]}
+            multiline
+            value={actNote}
+            onChangeText={setActNote}
+            placeholder="What was discussed and agreed?"
+          />
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+            <PrimaryButton label="Cancel" variant="outline" onPress={() => setActivityOpen(false)} style={{ flex: 1 }} />
+            <PrimaryButton label={busyAction ? 'Saving…' : 'Save'} disabled={busyAction} onPress={() => void handleLogActivity()} style={{ flex: 1 }} />
+          </View>
+        </View>
+      </Modal>
+
+      <Modal visible={visitModalOpen} transparent animationType="slide" onRequestClose={() => setVisitModalOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setVisitModalOpen(false)} />
+        <ScrollView style={[styles.sheet, { maxHeight: '90%' }]} keyboardShouldPersistTaps="handled">
+          <View style={styles.grabber} />
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+            <Text style={styles.sheetTitle}>Site visit · {displayCode}</Text>
+            <Pressable onPress={() => setVisitModalOpen(false)}>
+              <Feather name="x" size={20} color={Colors.textMuted} />
+            </Pressable>
+          </View>
+
+          {!activeVisit ? (
+            <>
+              <SiteCheckinMapCanvas mode="onsite" height={150} />
+              <V101Card>
+                <KvRow
+                  label="Site pin"
+                  value={
+                    lead.siteLatitude != null && lead.siteLongitude != null
+                      ? `${Number(lead.siteLatitude).toFixed(4)}, ${Number(lead.siteLongitude).toFixed(4)}`
+                      : 'Not set yet (will use current GPS)'
+                  }
+                  mono
+                  last
+                />
+              </V101Card>
+              <Text style={styles.fldLbl}>Reason if away from site (&gt; 200 m)</Text>
+              <TextInput
+                style={styles.input}
+                value={outsideReason}
+                onChangeText={setOutsideReason}
+                placeholder="Optional unless outside 200 m geofence"
+              />
+              <View style={{ gap: 8, marginTop: 12, marginBottom: 16 }}>
+                <PrimaryButton
+                  label="Update site GPS pin"
+                  variant="outline"
+                  icon="navigation"
+                  disabled={busyAction}
+                  onPress={() => void handlePinSiteLocation()}
+                />
+                {canField ? (
+                  <PrimaryButton
+                    label={busyAction ? 'Checking in…' : 'Check in with GPS'}
+                    icon="map-pin"
+                    disabled={busyAction}
+                    onPress={() => void handleVisitCheckIn()}
+                  />
+                ) : null}
+              </View>
+            </>
+          ) : (
+            <>
+              <View style={styles.timerBox}>
+                <Text style={styles.timerLive}>● Active site visit</Text>
+                <Text style={styles.timerClock}>{formatShortDay(activeVisit.checkInAt?.slice(0, 10))}</Text>
+              </View>
+
+              <Text style={styles.fldLbl}>Outcome</Text>
+              <Pressable style={styles.selectBox} onPress={() => setOutcomeSheet(true)}>
+                <Text style={styles.selectTxt}>
+                  {lookups?.visitOutcomes.find(o => o.id === visitOutcomeId)?.name || 'Select outcome'}
+                </Text>
+                <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+              </Pressable>
+
+              <Text style={styles.fldLbl}>Next step</Text>
+              <Pressable style={styles.selectBox} onPress={() => setNextStepSheet(true)}>
+                <Text style={styles.selectTxt}>
+                  {lookups?.nextStepTypes.find(o => o.id === visitNextStepId)?.name || 'Select next step'}
+                </Text>
+                <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+              </Pressable>
+
+              <Text style={styles.fldLbl}>Visit notes</Text>
+              <TextInput
+                style={[styles.input, { minHeight: 70, textAlignVertical: 'top' }]}
+                multiline
+                value={visitNotes}
+                onChangeText={setVisitNotes}
+                placeholder="What happened at site, burner specs, photos taken…"
+              />
+
+              <View style={{ marginTop: 14, marginBottom: 20 }}>
+                <PrimaryButton
+                  label={busyAction ? 'Saving visit…' : 'Check out & save visit'}
+                  icon="check"
+                  disabled={busyAction}
+                  onPress={() => void handleVisitCheckOut()}
+                />
+              </View>
+            </>
+          )}
+        </ScrollView>
+      </Modal>
+
+      <Modal visible={moreMenuOpen} transparent animationType="slide" onRequestClose={() => setMoreMenuOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setMoreMenuOpen(false)} />
+        <View style={styles.sheet}>
+          <View style={styles.grabber} />
+          <Text style={styles.sheetTitle}>{lead.companyName}</Text>
+          <Pressable
+            style={styles.mRow}
+            onPress={() => {
+              setMoreMenuOpen(false);
+              router.push({ pathname: '/(app)/leads/industrial/edit/[id]', params: { id: lead.id } } as never);
+            }}
+          >
+            <Text style={styles.mRowTxt}>Edit lead</Text>
+          </Pressable>
+          <Pressable
+            style={styles.mRow}
+            onPress={() => {
+              setMoreMenuOpen(false);
+              estimate(true);
+            }}
+          >
+            <Text style={styles.mRowTxt}>Share estimate</Text>
+          </Pressable>
+          <Pressable
+            style={styles.mRow}
+            onPress={() => {
+              setMoreMenuOpen(false);
+              router.push({ pathname: '/(app)/proposal', params: { leadId: lead.id } } as never);
+            }}
+          >
+            <Text style={styles.mRowTxt}>Open in Proposal Builder</Text>
+          </Pressable>
+          {canDeleteLead ? (
+            <Pressable
+              style={styles.mRow}
+              onPress={() => {
+                setMoreMenuOpen(false);
+                confirmTrash();
+              }}
+            >
+              <Text style={[styles.mRowTxt, { color: Colors.red }]}>Move to Trash</Text>
+            </Pressable>
+          ) : null}
+        </View>
+      </Modal>
+
+      <PickerSheet
+        visible={ownerSheetOpen}
+        title="Reassign owner"
+        options={(lookups?.employees || []).map(e => ({ value: e.id, label: e.fullName }))}
+        selected={lead.ownerId || ''}
+        onSelect={v => void handleOwnerChange(v)}
+        onClose={() => setOwnerSheetOpen(false)}
+      />
+
+      <PickerSheet
+        visible={outcomeSheet}
+        title="Visit outcome"
+        options={(lookups?.visitOutcomes || []).map(o => ({ value: o.id, label: o.name || o.code || o.id }))}
+        selected={visitOutcomeId}
+        onSelect={setVisitOutcomeId}
+        onClose={() => setOutcomeSheet(false)}
+      />
+
+      <PickerSheet
+        visible={nextStepSheet}
+        title="Next step"
+        options={(lookups?.nextStepTypes || []).map(o => ({ value: o.id, label: o.name || o.code || o.id }))}
+        selected={visitNextStepId}
+        onSelect={setVisitNextStepId}
+        onClose={() => setNextStepSheet(false)}
+      />
+
+      <ReminderComposerSheet
+        visible={remindOpen}
+        subjectLabel={lead.companyName}
+        people={(lookups?.employees || []).slice(0, 8).map(e => e.fullName)}
+        defaultTo={ownerName !== 'Unassigned' ? [ownerName] : []}
+        defaultMsg={`Follow up with ${lead.companyName} (${stageName}) — ${lead.contactName || lead.phone || ''}.`}
+        onClose={() => setRemindOpen(false)}
+        onSend={rem => {
+          void (async () => {
+            try {
+              const recipientIds = rem.to
+                .map(name => lookups?.employees.find(e => e.fullName === name)?.id)
+                .filter((x): x is string => !!x);
+              if (!recipientIds.length && lead.ownerId) recipientIds.push(lead.ownerId);
+              if (!recipientIds.length && user?.employeeId) recipientIds.push(user.employeeId);
+              const scheduleType = rem.when === 'sched' ? 'once' : rem.when === 'daily' ? 'daily' : 'now';
+              const tomorrowAtTen = `${addDaysIso(todayIso, 1)}T10:00:00+05:30`;
+              await createLeadReminder(lead.id, {
+                recipientIds,
+                channels: rem.ch,
+                message: rem.msg,
+                scheduleType,
+                scheduledAt: scheduleType === 'once' ? tomorrowAtTen : undefined,
+                repeatTime: scheduleType === 'daily' ? '10:00' : undefined,
+                repeatUntil: scheduleType === 'daily' ? addDaysIso(todayIso, 30) : undefined,
+              });
+              await invalidateAll();
+              Alert.alert('Reminder sent', 'Reminder queued on the server.');
+            } catch (err) {
+              Alert.alert('Unable to send reminder', err instanceof Error ? err.message : 'Please try again.');
+            }
+          })();
+        }}
+      />
+    </View>
+  );
+}
+
+function PreviewLeadDetailView({ id }: { id?: string }) {
   const user = useAuthStore(s => s.user);
   const roleKey = user?.role.key || 'MEMBER';
   const isMgr = canManageTeam(roleKey);
@@ -68,12 +1181,12 @@ export function LeadDetailView({ id }: { id?: string }) {
     leads,
     visits,
     activeVisit,
-    updateLeadStage,
-    updateLeadOwner,
+    updateLeadStage: updatePreviewStage,
+    updateLeadOwner: updatePreviewOwner,
     addLeadComment,
     addLeadReminder,
     toggleCommentReaction,
-    createTask,
+    createTask: createPreviewTask,
     trashLead,
     startFieldVisit,
     completeFieldVisit,
@@ -85,15 +1198,14 @@ export function LeadDetailView({ id }: { id?: string }) {
   const [stageModalOpen, setStageModalOpen] = useState(false);
   const [ownerSheetOpen, setOwnerSheetOpen] = useState(false);
   const [remindOpen, setRemindOpen] = useState(false);
-  const estimate = (share = false) => router.push({ pathname: '/(app)/leads/estimate', params: { id: id ?? "", share: share ? '1' : '0' } });
+  const estimate = (share = false) =>
+    router.push({ pathname: '/(app)/leads/estimate', params: { id: id ?? '', share: share ? '1' : '0' } });
   const [activityOpen, setActivityOpen] = useState(false);
   const [visitModalOpen, setVisitModalOpen] = useState(false);
 
-  // Activity form
   const [actChannel, setActChannel] = useState<'Call' | 'Meeting' | 'Email' | 'Visit'>('Call');
   const [actNote, setActNote] = useState('');
 
-  // Site visit simulation & checkout form
   const [simMode, setSimMode] = useState<'onsite' | 'away' | 'blocked'>('onsite');
   const [awayReason, setAwayReason] = useState('');
   const [awayReasonSheet, setAwayReasonSheet] = useState(false);
@@ -136,7 +1248,15 @@ export function LeadDetailView({ id }: { id?: string }) {
   const retCalc = lead.seg === 'retail' && lead.lines ? calcRetailLead(lead.lines) : null;
   const teaCalc =
     lead.seg === 'teaas' && lead.teq
-      ? calcTeaasLead({ teq: lead.teq, cur: lead.cur, tariff: lead.tariff, desig: lead.desig, contact: lead.contact, email: lead.email, st: lead.st })
+      ? calcTeaasLead({
+          teq: lead.teq,
+          cur: lead.cur,
+          tariff: lead.tariff,
+          desig: lead.desig,
+          contact: lead.contact,
+          email: lead.email,
+          st: lead.st,
+        })
       : null;
 
   const isHigh = lead.band === 'High';
@@ -154,10 +1274,7 @@ export function LeadDetailView({ id }: { id?: string }) {
 
   function handleCheckOutVisit() {
     const fuDays = /lost|not interested/i.test(visitNextStep) ? 0 : cadenceDays(lead.st);
-    completeFieldVisit(
-      { outcome: visitOutcome, nextStep: visitNextStep, met: visitMet, notes: visitNotes, fuDays },
-      me.n,
-    );
+    completeFieldVisit({ outcome: visitOutcome, nextStep: visitNextStep, met: visitMet, notes: visitNotes, fuDays }, me.n);
     setVisitNotes('');
     setVisitModalOpen(false);
     Alert.alert('Visit saved', `Visit logged on timeline${fuDays ? ` · follow-up updated (+${fuDays}d)` : ''}.`);
@@ -192,16 +1309,9 @@ export function LeadDetailView({ id }: { id?: string }) {
 
   return (
     <View style={styles.root}>
-      <V101Header
-        title={lead.id}
-        showBack
-        showBell={false}
-        showMore
-        onMore={() => setMoreMenuOpen(true)}
-      />
+      <V101Header title={lead.id} showBack showBell={false} showMore onMore={() => setMoreMenuOpen(true)} />
 
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        {/* Hero Block */}
         <View style={[styles.hero, { backgroundColor: heroBg }]}>
           <BreadcrumbBar parts={['Leads', lead.id, lead.n]} />
           <Text style={[styles.eyebrow, isHigh && { color: Colors.terracotta }]}>
@@ -220,7 +1330,6 @@ export function LeadDetailView({ id }: { id?: string }) {
           </View>
         </View>
 
-        {/* Comm + Check-in strip */}
         <CommunicationBar
           phone={lead.phone}
           email={lead.email}
@@ -237,7 +1346,6 @@ export function LeadDetailView({ id }: { id?: string }) {
           onFourth={() => setVisitModalOpen(true)}
         />
 
-        {/* Highlight Estimate Banner */}
         <Pressable style={styles.estBanner} onPress={() => estimate()}>
           <Text style={styles.estMain}>
             {lead.savN > 0
@@ -253,10 +1361,9 @@ export function LeadDetailView({ id }: { id?: string }) {
               ? `${retCalc?.cyl || 0} cylinders/mo · Commercial LPG`
               : 'TEaaS / SAAS thermal utility'}
           </Text>
-          <Text style={{fontFamily: FontFamily.bold, color: Colors.primary, marginTop:6}}>Estimate &amp; score detail ›</Text>
+          <Text style={{ fontFamily: FontFamily.bold, color: Colors.primary, marginTop: 6 }}>Estimate &amp; score detail ›</Text>
         </Pressable>
 
-        {/* Quick 2x2 KPIs */}
         <View style={styles.kpiGrid}>
           <View style={styles.kpiRow}>
             <KpiTile label="Owner" value={lead.owner || 'Unassigned'} sub="Tap to change" tone="default" onPress={isMgr ? () => setOwnerSheetOpen(true) : undefined} />
@@ -264,7 +1371,6 @@ export function LeadDetailView({ id }: { id?: string }) {
           </View>
         </View>
 
-        {/* Primary Action Strip */}
         <View style={styles.actionGrid}>
           <PrimaryButton label="Update stage" icon="flag" small variant="outline" onPress={() => setStageModalOpen(true)} style={{ flex: 1 }} />
           <PrimaryButton label="Log activity" icon="plus-circle" small variant="outline" onPress={() => setActivityOpen(true)} style={{ flex: 1 }} />
@@ -283,14 +1389,13 @@ export function LeadDetailView({ id }: { id?: string }) {
             small
             variant="outline"
             onPress={() => {
-              const t = createTask({ t: `${lead.n} – Follow up`, lead: lead.n, a: lead.owner || me.n, p: lead.band === 'High' ? 'High' : 'Medium' }, me.n);
+              const t = createPreviewTask({ t: `${lead.n} – Follow up`, lead: lead.n, a: lead.owner || me.n, p: lead.band === 'High' ? 'High' : 'Medium' }, me.n);
               Alert.alert('Task created', `${t.id} assigned to ${t.a}.`);
             }}
             style={{ flex: 1 }}
           />
         </View>
 
-        {/* Contact & Site */}
         <FoldableCard title="Contact & site" style={{ marginTop: 12 }}>
           <KvRow label="Contact" value={`${lead.contact}${lead.desig ? ` · ${lead.desig}` : ''}`} />
           <KvRow label="Mobile" value={lead.phone || '+91 98XXX XXXXX'} mono />
@@ -299,7 +1404,6 @@ export function LeadDetailView({ id }: { id?: string }) {
           <KvRow label="Source" value={lead.src || 'Field visit'} last />
         </FoldableCard>
 
-        {/* Plant & Fuel */}
         <FoldableCard title="Plant, equipment & current fuel">
           <KvRow label="Industry" value={lead.plant} />
           <KvRow label="Equipment" value={lead.equip} />
@@ -308,7 +1412,6 @@ export function LeadDetailView({ id }: { id?: string }) {
           {lead.note ? <KvRow label="Site note" value={lead.note} last /> : <KvRow label="Last updated" value={formatDM(lead.lu)} last />}
         </FoldableCard>
 
-        {/* Score Breakdown (100 pts) */}
         <FoldableCard title="Score breakdown" rightMeta={`${lead.score} / 100 · ${lead.band}`}>
           {(teaCalc ? teaCalc.parts : indEst.parts).map(([label, pts, max], idx, arr) => (
             <View key={label} style={[styles.scoreRow, idx === arr.length - 1 && { borderBottomWidth: 0 }]}>
@@ -321,7 +1424,6 @@ export function LeadDetailView({ id }: { id?: string }) {
           ))}
         </FoldableCard>
 
-        {/* Retail or TEaaS Breakdown */}
         {lead.seg === 'retail' && lead.lines ? (
           <FoldableCard title="Cylinder lines" rightMeta={`${retCalc?.cyl || 0} cyl/mo`}>
             {lead.lines.map((ln, idx) => (
@@ -348,7 +1450,6 @@ export function LeadDetailView({ id }: { id?: string }) {
           </FoldableCard>
         ) : null}
 
-        {/* Site Visits Log */}
         <FoldableCard title="Visit log & timeline" rightMeta={`${leadVisits.length} visits`}>
           {leadVisits.length === 0 ? (
             <Text style={styles.emptyTxt}>No visits logged yet. Tap Check in to record a visit.</Text>
@@ -366,7 +1467,6 @@ export function LeadDetailView({ id }: { id?: string }) {
           )}
         </FoldableCard>
 
-        {/* Reminders */}
         <V101Card>
           <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
             <Text style={styles.cardTitle}>Reminders ({lead.rm.length})</Text>
@@ -388,7 +1488,6 @@ export function LeadDetailView({ id }: { id?: string }) {
           )}
         </V101Card>
 
-        {/* Comments & Activity Thread */}
         <V101CommentSection
           comments={lead.cm}
           currentUser={me.n}
@@ -398,7 +1497,6 @@ export function LeadDetailView({ id }: { id?: string }) {
         />
       </ScrollView>
 
-      {/* Update Stage Modal */}
       <Modal visible={stageModalOpen} transparent animationType="slide" onRequestClose={() => setStageModalOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setStageModalOpen(false)} />
         <View style={styles.sheet}>
@@ -411,7 +1509,7 @@ export function LeadDetailView({ id }: { id?: string }) {
                 label={st}
                 active={lead.st === st}
                 onPress={() => {
-                  updateLeadStage(lead.id, st, me.n);
+                  updatePreviewStage(lead.id, st, me.n);
                   setStageModalOpen(false);
                 }}
               />
@@ -420,7 +1518,6 @@ export function LeadDetailView({ id }: { id?: string }) {
         </View>
       </Modal>
 
-      {/* Log Activity Modal */}
       <Modal visible={activityOpen} transparent animationType="slide" onRequestClose={() => setActivityOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setActivityOpen(false)} />
         <View style={styles.sheet}>
@@ -445,7 +1542,6 @@ export function LeadDetailView({ id }: { id?: string }) {
         </View>
       </Modal>
 
-      {/* Live Site Visit Modal */}
       <Modal visible={visitModalOpen} transparent animationType="slide" onRequestClose={() => setVisitModalOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setVisitModalOpen(false)} />
         <ScrollView style={[styles.sheet, { maxHeight: '90%' }]} keyboardShouldPersistTaps="handled">
@@ -536,7 +1632,6 @@ export function LeadDetailView({ id }: { id?: string }) {
         </ScrollView>
       </Modal>
 
-      {/* Three-dot action sheet */}
       <Modal visible={moreMenuOpen} transparent animationType="slide" onRequestClose={() => setMoreMenuOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setMoreMenuOpen(false)} />
         <View style={styles.sheet}>
@@ -570,7 +1665,7 @@ export function LeadDetailView({ id }: { id?: string }) {
         title="Reassign owner"
         options={V101_PEOPLE.slice(2, 10).map(p => ({ value: p.n, label: `${p.n} (${p.r})` }))}
         selected={lead.owner}
-        onSelect={v => updateLeadOwner(lead.id, v, me.n)}
+        onSelect={v => updatePreviewOwner(lead.id, v, me.n)}
         onClose={() => setOwnerSheetOpen(false)}
       />
 

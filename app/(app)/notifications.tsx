@@ -1,5 +1,5 @@
 /**
- * V101 Notifications Screen (`app/(app)/notifications.tsx`) — matches Phone #3 in Grid V101 - Mobile App.html.
+ * V101 Notifications Screen (`app/(app)/notifications.tsx`) — matches Phone #3 & HTML Mark All Read.
  */
 
 import React, { useMemo } from 'react';
@@ -11,7 +11,12 @@ import { Colors, FontFamily, formatDM } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import { personForRole, useV101Store } from '../../src/v101/store';
 import { usePreviewStore } from '../../src/mocks/preview-store';
-import { useMarkNotificationRead, useNotifications } from '../../src/hooks/useNotifications';
+import {
+  useMarkAllNotificationsRead,
+  useMarkNotificationRead,
+  useNotifications,
+} from '../../src/hooks/useNotifications';
+import type { NotificationRecord } from '../../src/services/notifications';
 
 const LEAVE_LABELS: Record<string, string> = {
   Casual: 'Casual Leave',
@@ -34,6 +39,33 @@ function truncateBody(text: string): string {
   return clean.length > 110 ? `${clean.slice(0, 108)}…` : clean;
 }
 
+function visualForNotification(n: NotificationRecord): {
+  icon: React.ComponentProps<typeof Feather>['name'];
+  bg: string;
+  fg: string;
+} {
+  const txt = `${n.title || ''} ${n.kind || ''} ${n.type || ''}`.toLowerCase();
+  if (/reject|declin|overdue|late/.test(txt)) {
+    return { icon: 'x', bg: '#F9E3E0', fg: Colors.text };
+  }
+  if (/approv/.test(txt)) {
+    return { icon: 'check', bg: '#E2F1E8', fg: Colors.primary };
+  }
+  if (/announce/.test(txt) || n.entityType === 'announcements') {
+    return { icon: 'volume-2', bg: '#E6EFEA', fg: Colors.primary };
+  }
+  return { icon: 'bell', bg: '#FBF3DD', fg: Colors.primary };
+}
+
+function openNotificationTarget(n: NotificationRecord) {
+  if (!n.entityId) return;
+  if (n.entityType === 'tasks') {
+    router.push({ pathname: '/(app)/task-detail', params: { id: n.entityId } } as never);
+  } else if (n.entityType === 'leads') {
+    router.push({ pathname: '/(app)/leads/industrial/[id]', params: { id: n.entityId } } as never);
+  }
+}
+
 export default function NotificationsScreen() {
   const preview = usePreviewStore(s => s.isPreview);
   return __DEV__ && preview ? <PreviewNotificationsScreen /> : <ServerNotificationsScreen />;
@@ -43,17 +75,92 @@ function ServerNotificationsScreen() {
   const user = useAuthStore(s => s.user);
   const notifications = useNotifications();
   const markRead = useMarkNotificationRead();
-  return <View style={styles.root}>
-    <V101Header title="Notifications" showBack showBell={false} showAvatar={false} />
-    <ScrollView contentContainerStyle={styles.content} refreshControl={<RefreshControl refreshing={notifications.isRefetching} onRefresh={() => void notifications.refetch()} />}>
-      <Text style={styles.sub}>Reminders, decisions and announcements for {user?.displayName}.</Text>
-      {notifications.isPending ? <ActivityIndicator color={Colors.primary} /> : notifications.isError ? <View style={styles.emptyCard}><Text style={styles.emptyTxt}>{notifications.error.message}</Text><Pressable onPress={() => void notifications.refetch()}><Text style={styles.title}>Try again</Text></Pressable></View> : !notifications.data?.length ? <View style={styles.emptyCard}><Text style={styles.emptyTxt}>Nothing new</Text></View> : notifications.data.map(n => <Pressable key={n.id} style={styles.card} disabled={!!n.readAt || markRead.isPending} onPress={() => markRead.mutate(n.id)} accessibilityLabel={`${n.title ?? 'Notification'}${n.readAt ? ', read' : ', mark as read'}`}>
-        <View style={[styles.iconBox, { backgroundColor: '#FBF3DD' }]}><Feather name="bell" size={14} color={Colors.primary} /></View>
-        <View style={styles.bodyWrap}><Text style={styles.title}>{n.title || 'Notification'}{n.readAt ? '' : ' · New'}</Text>{n.message ? <Text style={styles.body}>{n.message}</Text> : null}{n.createdAt ? <Text style={styles.meta}>{new Date(n.createdAt).toLocaleString()}</Text> : null}</View>
-      </Pressable>)}
-      {markRead.isError ? <Text style={styles.body}>{markRead.error.message}</Text> : null}
-    </ScrollView>
-  </View>;
+  const markAllRead = useMarkAllNotificationsRead();
+
+  const list = notifications.data || [];
+  const unreadCount = list.filter(n => !n.readAt).length;
+
+  return (
+    <View style={styles.root}>
+      <V101Header
+        title="Notifications"
+        showBack
+        showBell={false}
+        showAvatar={false}
+        rightText={unreadCount > 0 ? (markAllRead.isPending ? 'Marking…' : 'Mark all read') : list.length ? 'All read' : undefined}
+        onRightText={
+          unreadCount > 0 && !markAllRead.isPending
+            ? () => markAllRead.mutate(list)
+            : undefined
+        }
+      />
+      <ScrollView
+        contentContainerStyle={styles.content}
+        refreshControl={
+          <RefreshControl
+            refreshing={notifications.isRefetching}
+            onRefresh={() => void notifications.refetch()}
+            tintColor={Colors.primary}
+          />
+        }
+      >
+        <Text style={styles.sub}>
+          Reminders, decisions and announcements for {user?.displayName || 'you'}.
+        </Text>
+
+        {notifications.isPending ? (
+          <View style={styles.emptyCard}>
+            <ActivityIndicator color={Colors.primary} />
+            <Text style={[styles.emptyTxt, { marginTop: 8 }]}>Loading notifications…</Text>
+          </View>
+        ) : notifications.isError ? (
+          <View style={styles.emptyCard}>
+            <Text style={styles.emptyTxt}>{notifications.error.message}</Text>
+            <Pressable onPress={() => void notifications.refetch()} style={{ marginTop: 8 }}>
+              <Text style={[styles.title, { color: Colors.primary }]}>Try again</Text>
+            </Pressable>
+          </View>
+        ) : !list.length ? (
+          <View style={styles.emptyCard}>
+            <Text style={styles.emptyTxt}>Nothing new</Text>
+          </View>
+        ) : (
+          list.map(n => {
+            const vis = visualForNotification(n);
+            const unread = !n.readAt;
+            return (
+              <Pressable
+                key={n.id}
+                style={[styles.card, unread && styles.cardUnread]}
+                onPress={() => {
+                  if (unread && !markRead.isPending) markRead.mutate(n.id);
+                  openNotificationTarget(n);
+                }}
+                accessibilityLabel={`${n.title ?? 'Notification'}${n.readAt ? ', read' : ', mark as read'}`}
+              >
+                <View style={[styles.iconBox, { backgroundColor: vis.bg }]}>
+                  <Feather name={vis.icon} size={14} color={vis.fg} />
+                </View>
+                <View style={styles.bodyWrap}>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <Text style={[styles.title, { flex: 1 }]}>{n.title || 'Notification'}</Text>
+                    {unread ? <View style={styles.unreadDot} /> : null}
+                  </View>
+                  {n.message ? <Text style={styles.body}>{truncateBody(n.message)}</Text> : null}
+                  {n.createdAt ? (
+                    <Text style={styles.meta}>
+                      {`${formatDM(n.createdAt.slice(0, 10))} · ${new Date(n.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`}
+                    </Text>
+                  ) : null}
+                </View>
+              </Pressable>
+            );
+          })
+        )}
+        {markRead.isError ? <Text style={[styles.body, { color: Colors.red }]}>{markRead.error.message}</Text> : null}
+      </ScrollView>
+    </View>
+  );
 }
 
 function PreviewNotificationsScreen() {
@@ -74,7 +181,6 @@ function PreviewNotificationsScreen() {
       onPress: () => void;
     }> = [];
 
-    // 1. Reminders addressed to me (tasks first, then leads — matches notifs(ph) in mu-src.html)
     tasks.forEach(t => {
       (t.rm || []).forEach((r, i) => {
         if (r.to.includes(person.n)) {
@@ -110,7 +216,6 @@ function PreviewNotificationsScreen() {
       });
     });
 
-    // 2. Leave decisions for me
     leaves
       .filter(l => l.who === person.n)
       .forEach(l => {
@@ -132,7 +237,6 @@ function PreviewNotificationsScreen() {
         });
       });
 
-    // 3. Sent announcements matching my audience
     anns
       .filter(
         a =>
@@ -214,6 +318,16 @@ const styles = StyleSheet.create({
     paddingVertical: 10,
     marginBottom: 8,
     alignItems: 'flex-start',
+  },
+  cardUnread: {
+    borderWidth: 1,
+    borderColor: '#CFE0D6',
+  },
+  unreadDot: {
+    width: 7,
+    height: 7,
+    borderRadius: 3.5,
+    backgroundColor: Colors.primary,
   },
   emptyCard: {
     backgroundColor: Colors.cream,

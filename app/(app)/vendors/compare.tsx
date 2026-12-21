@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerVendorCompareScreen } from '../../../src/components/v101/ServerVendorsScreens';
 import { Alert, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { Colors, FontFamily, Radius } from '../../../src/components/theme';
 import { V101Header } from '../../../src/components/v101/V101Header';
@@ -13,6 +15,12 @@ import {
 import { V101_COMPARE_SEED } from '../../../src/v101/store';
 
 export default function VendorCompareScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewVendorCompareScreen />;
+  return <ServerVendorCompareScreen />;
+}
+
+function PreviewVendorCompareScreen() {
   const [view, setView] = useState<'item' | 'boq'>('item');
 
   return (

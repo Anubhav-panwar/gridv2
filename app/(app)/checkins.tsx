@@ -18,6 +18,8 @@ import {
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '../../src/auth/store';
+import { usePreviewStore } from '../../src/mocks/preview-store';
+import { ServerFieldActivityScreen } from '../../src/components/v101/ServerFieldActivityScreen';
 import { canManageTeam } from '../../src/auth/roles';
 import { Colors, FontFamily, Radius } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
@@ -81,6 +83,12 @@ function fmtTimer(sec: number) {
 }
 
 export default function FieldActivityScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewFieldActivityScreen />;
+  return <ServerFieldActivityScreen />;
+}
+
+function PreviewFieldActivityScreen() {
   const user = useAuthStore(s => s.user);
   const isManager = canManageTeam(user?.role?.key || 'MEMBER');
 

@@ -5,9 +5,10 @@
  */
 
 import React, { useMemo, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { ActivityIndicator, Pressable, RefreshControl, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
+import { useQuery } from '@tanstack/react-query';
 import { useAuthStore } from '../../src/auth/store';
 import { canManageTeam } from '../../src/auth/roles';
 import { Colors, FontFamily, Radius } from '../../src/components/theme';
@@ -16,6 +17,7 @@ import {
   AvatarCircle,
   BreadcrumbBar,
   FilterChip,
+  PrimaryButton,
   SectionLabel,
   V101Card,
 } from '../../src/components/v101/V101UI';
@@ -25,6 +27,17 @@ import {
   buildAnalyticsSnapshot,
   type AnalyticsRangeKey,
 } from '../../src/v101/analyticsEngine';
+import { usePreviewStore } from '../../src/mocks/preview-store';
+import {
+  DASHBOARD_RANGES,
+  formatPeriodDescription,
+  formatSavingCrore,
+  getDashboard,
+  sortTeamEngineers,
+  type DashboardRangeKey,
+  type TeamSortKey,
+  type TrendMetric,
+} from '../../src/services/dashboard';
 
 function DeltaLine({ cur, prev }: { cur: number; prev?: number }) {
   if (prev == null) return <Text style={styles.deltaMuted}>no earlier period</Text>;
@@ -38,9 +51,255 @@ function DeltaLine({ cur, prev }: { cur: number; prev?: number }) {
   );
 }
 
+function TrendDeltaLine({ metric }: { metric: TrendMetric }) {
+  if (metric.previous === 0) {
+    return <Text style={styles.deltaMuted}>{metric.value ? 'up from 0' : 'none before'}</Text>;
+  }
+  if (metric.percent == null) return <Text style={styles.deltaMuted}>no earlier period</Text>;
+  const up = metric.percent >= 0;
+  return (
+    <Text style={[styles.deltaText, { color: up ? Colors.green : Colors.red }]}>
+      {`${up ? '▲' : '▼'} ${Math.abs(metric.percent)} %`}
+    </Text>
+  );
+}
+
 const STAGES_BAR = ['New', 'Contacted', 'Qualified', 'Site survey', 'Proposal', 'Won'];
+const TEAM_SORTS: Array<[TeamSortKey, string]> = [
+  ['leads', 'Leads'],
+  ['won', 'Won'],
+  ['name', 'Name'],
+  ['state', 'State'],
+];
 
 export default function DashboardScreen() {
+  const preview = usePreviewStore(s => s.isPreview);
+  return __DEV__ && preview ? <PreviewDashboardScreen /> : <ServerDashboardScreen />;
+}
+
+function ServerDashboardScreen() {
+  const user = useAuthStore(s => s.user);
+  const roleKey = user?.role.key || 'MEMBER';
+  const isManager = canManageTeam(roleKey);
+
+  const [range, setRange] = useState<DashboardRangeKey>('6');
+  const [teamSort, setTeamSort] = useState<TeamSortKey>('leads');
+  const [pipeOpen, setPipeOpen] = useState(true);
+  const [teamOpen, setTeamOpen] = useState(true);
+
+  const query = useQuery({
+    queryKey: ['dashboard', user?.id, range],
+    queryFn: ({ signal }) => getDashboard(range, signal),
+    enabled: !!user?.id,
+  });
+
+  const data = query.data?.data;
+  const periodDesc = useMemo(
+    () => (data ? formatPeriodDescription(data.period) : null),
+    [data],
+  );
+
+  const stageRows = useMemo(() => {
+    if (!data) return [];
+    if (data.pipelineByStage.length > 0) return data.pipelineByStage;
+    return STAGES_BAR.map(label => ({ id: label, name: label, count: 0 }));
+  }, [data]);
+
+  const maxStage = useMemo(
+    () => Math.max(...stageRows.map(s => s.count), 1),
+    [stageRows],
+  );
+
+  const sortedTeam = useMemo(
+    () => (data ? sortTeamEngineers(data.team, teamSort) : []),
+    [data, teamSort],
+  );
+
+  return (
+    <View style={styles.screen}>
+      <V101Header title="Dashboard" showBack showBell showAvatar onBack={() => router.back()} />
+
+      <ScrollView
+        contentContainerStyle={styles.scrollContent}
+        refreshControl={
+          <RefreshControl
+            refreshing={query.isRefetching}
+            onRefresh={() => void query.refetch()}
+            tintColor={Colors.primary}
+          />
+        }
+      >
+        <BreadcrumbBar parts={['More', isManager ? 'Dashboard' : 'My numbers']} />
+
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
+          {DASHBOARD_RANGES.map(([key, lab]) => (
+            <FilterChip
+              key={key}
+              label={lab}
+              active={range === key}
+              onPress={() => setRange(key)}
+            />
+          ))}
+        </ScrollView>
+
+        {periodDesc ? (
+          <Text style={styles.rangeSub}>{`${periodDesc.title} · ${periodDesc.vs}`}</Text>
+        ) : null}
+
+        {query.isPending ? (
+          <View style={styles.stateCard}>
+            <ActivityIndicator color={Colors.primary} />
+            <Text style={[styles.deltaMuted, { marginTop: 8 }]}>Loading dashboard metrics…</Text>
+          </View>
+        ) : query.isError || !data ? (
+          <View style={styles.stateCard}>
+            <Text style={styles.engName}>Unable to load Dashboard</Text>
+            <Text style={[styles.deltaMuted, { textAlign: 'center', marginTop: 4 }]}>
+              {query.error instanceof Error ? query.error.message : 'Check your connection and try again.'}
+            </Text>
+            <View style={{ marginTop: 12, width: '100%' }}>
+              <PrimaryButton label="Try again" small onPress={() => void query.refetch()} />
+            </View>
+          </View>
+        ) : (
+          <>
+            {/* Sales KPI 2x2 Grid (matching Grid V101 view123) */}
+            <View style={styles.kpiGrid}>
+              <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/reports')}>
+                <Text style={styles.kpiLabelUpper}>LEADS CREATED</Text>
+                <Text style={styles.kpiVal}>{data.sales.leadsCreated.value}</Text>
+                <TrendDeltaLine metric={data.sales.leadsCreated} />
+              </Pressable>
+              <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/reports')}>
+                <Text style={styles.kpiLabelUpper}>PROPOSALS</Text>
+                <Text style={styles.kpiVal}>{data.sales.proposalsSent.value}</Text>
+                <TrendDeltaLine metric={data.sales.proposalsSent} />
+              </Pressable>
+              <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/reports')}>
+                <Text style={styles.kpiLabelUpper}>WON</Text>
+                <Text style={[styles.kpiVal, { color: Colors.primary }]}>{data.sales.won.value}</Text>
+                <TrendDeltaLine metric={data.sales.won} />
+              </Pressable>
+              <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/reports')}>
+                <Text style={styles.kpiLabelUpper}>SAVING / YR</Text>
+                <Text style={styles.kpiVal}>{formatSavingCrore(data.sales.annualSaving.value)}</Text>
+                <TrendDeltaLine metric={data.sales.annualSaving} />
+              </Pressable>
+            </View>
+
+            {/* Today Operations */}
+            <SectionLabel>Today</SectionLabel>
+            <View style={styles.kpiGrid}>
+              <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/tasks')}>
+                <Text style={styles.kpiLabelUpper}>TASKS OVERDUE</Text>
+                <Text style={[styles.kpiVal, data.operations.tasksOverdue.count > 0 && { color: Colors.red }]}>
+                  {data.operations.tasksOverdue.count}
+                </Text>
+                <Text style={styles.deltaMuted}>tap to see</Text>
+              </Pressable>
+              <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/followups')}>
+                <Text style={styles.kpiLabelUpper}>FOLLOW-UPS OVERDUE</Text>
+                <Text style={[styles.kpiVal, data.operations.followUpsOverdue.count > 0 && { color: Colors.red }]}>
+                  {data.operations.followUpsOverdue.count}
+                </Text>
+                <Text style={styles.deltaMuted}>tap to see</Text>
+              </Pressable>
+              <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/people')}>
+                <Text style={styles.kpiLabelUpper}>CHECKED IN</Text>
+                <Text style={styles.kpiVal}>
+                  {`${data.operations.attendance.checkedIn}/${data.operations.attendance.total}`}
+                </Text>
+                <Text style={styles.deltaMuted}>{`${data.operations.attendance.late} late`}</Text>
+              </Pressable>
+              <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/leaves')}>
+                <Text style={styles.kpiLabelUpper}>APPROVALS</Text>
+                <Text style={[styles.kpiVal, data.operations.approvals.total > 0 && { color: Colors.amber }]}>
+                  {data.operations.approvals.total}
+                </Text>
+                <Text style={styles.deltaMuted}>leave and appeals</Text>
+              </Pressable>
+            </View>
+
+            {/* Pipeline by stage */}
+            <Pressable style={styles.collapseHdr} onPress={() => setPipeOpen(v => !v)}>
+              <Text style={styles.collapseTxt}>PIPELINE BY STAGE</Text>
+              <Feather name={pipeOpen ? 'chevron-down' : 'chevron-right'} size={15} color={Colors.textMuted} />
+            </Pressable>
+            {pipeOpen ? (
+              <V101Card>
+                {stageRows.map(stage => {
+                  const pct = stage.count > 0 ? Math.max(4, Math.round((stage.count / maxStage) * 100)) : 2;
+                  return (
+                    <View key={stage.id} style={styles.funnelRow}>
+                      <Text style={styles.funnelLab} numberOfLines={1}>{stage.name}</Text>
+                      <View style={styles.funnelTrack}>
+                        <View style={[styles.funnelFill, { width: `${pct}%` }]} />
+                      </View>
+                      <Text style={styles.funnelVal}>{stage.count}</Text>
+                    </View>
+                  );
+                })}
+              </V101Card>
+            ) : null}
+
+            {/* Sales engineers (Manager / Admin only) */}
+            {isManager ? (
+              <>
+                <Pressable style={styles.collapseHdr} onPress={() => setTeamOpen(v => !v)}>
+                  <Text style={styles.collapseTxt}>SALES ENGINEERS</Text>
+                  <Feather name={teamOpen ? 'chevron-down' : 'chevron-right'} size={15} color={Colors.textMuted} />
+                </Pressable>
+                {teamOpen ? (
+                  <>
+                    <View style={styles.sortRow}>
+                      <Text style={styles.sortLbl}>Sort</Text>
+                      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+                        {TEAM_SORTS.map(([key, lab]) => (
+                          <FilterChip
+                            key={key}
+                            label={lab}
+                            active={teamSort === key}
+                            onPress={() => setTeamSort(key)}
+                          />
+                        ))}
+                      </ScrollView>
+                    </View>
+                    {sortedTeam.length === 0 ? (
+                      <V101Card>
+                        <Text style={styles.deltaMuted}>No sales engineer activity recorded in this period.</Text>
+                      </V101Card>
+                    ) : (
+                      <V101Card style={{ paddingVertical: 4 }}>
+                        {sortedTeam.map((eng, idx) => (
+                          <Pressable
+                            key={eng.id}
+                            style={[styles.engRow, idx === sortedTeam.length - 1 && { borderBottomWidth: 0 }]}
+                            onPress={() => router.push({ pathname: '/(app)/profile', params: { id: eng.id, name: eng.name } })}
+                          >
+                            <AvatarCircle name={eng.name} size={32} color={Colors.primary} />
+                            <View style={{ flex: 1 }}>
+                              <Text style={styles.engName}>{eng.name}</Text>
+                              <Text style={styles.engSub}>
+                                {`${eng.state} · ${eng.leads} leads · ${eng.won} won${eng.visits ? ` · ${eng.visits} visits` : ''}`}
+                              </Text>
+                            </View>
+                            <Feather name="chevron-right" size={16} color={Colors.textLight} />
+                          </Pressable>
+                        ))}
+                      </V101Card>
+                    )}
+                  </>
+                ) : null}
+              </>
+            ) : null}
+          </>
+        )}
+      </ScrollView>
+    </View>
+  );
+}
+
+function PreviewDashboardScreen() {
   const user = useAuthStore(s => s.user);
   const roleKey = user?.role.key || 'MEMBER';
   const isManager = canManageTeam(user?.role?.key || 'MEMBER');
@@ -141,7 +400,7 @@ export default function DashboardScreen() {
             <Text style={[styles.kpiVal, tasksOverdue > 0 && { color: Colors.red }]}>{tasksOverdue}</Text>
             <Text style={styles.deltaMuted}>tap to see</Text>
           </Pressable>
-          <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/leads')}>
+          <Pressable style={styles.kpiCard} onPress={() => router.push('/(app)/followups')}>
             <Text style={styles.kpiLabel}>Follow-ups overdue</Text>
             <Text style={[styles.kpiVal, followupsOverdue > 0 && { color: Colors.red }]}>{followupsOverdue}</Text>
             <Text style={styles.deltaMuted}>tap to see</Text>
@@ -218,7 +477,47 @@ const styles = StyleSheet.create({
     padding: 12,
   },
   kpiLabel: { fontFamily: FontFamily.semibold, fontSize: 11, color: Colors.textMuted },
+  kpiLabelUpper: {
+    fontFamily: FontFamily.bold,
+    fontSize: 9.5,
+    letterSpacing: 0.6,
+    textTransform: 'uppercase',
+    color: Colors.textMuted,
+  },
   kpiVal: { fontFamily: FontFamily.bold, fontSize: 22, color: Colors.text, marginTop: 4 },
+  stateCard: {
+    backgroundColor: Colors.cream,
+    borderRadius: Radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    padding: 18,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  collapseHdr: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 8,
+    marginBottom: 8,
+  },
+  collapseTxt: {
+    fontFamily: FontFamily.bold,
+    fontSize: 10.5,
+    letterSpacing: 0.7,
+    color: Colors.textMuted,
+  },
+  sortRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginBottom: 8,
+  },
+  sortLbl: {
+    fontFamily: FontFamily.medium,
+    fontSize: 11.5,
+    color: Colors.textMuted,
+  },
   deltaText: { fontFamily: FontFamily.bold, fontSize: 11, marginTop: 2 },
   deltaMuted: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textMuted, marginTop: 2 },
   funnelRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },

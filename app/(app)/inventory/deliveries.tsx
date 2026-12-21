@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerDeliveriesScreen } from '../../../src/components/v101/ServerInventoryScreens';
 import { Alert, Modal, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router } from 'expo-router';
 import { useAuthStore } from '../../../src/auth/store';
@@ -10,6 +12,12 @@ import { personForRole, useV101Store } from '../../../src/v101/store';
 import type { V101InventoryMove } from '../../../src/v101/types';
 
 export default function DeliveriesScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewDeliveriesScreen />;
+  return <ServerDeliveriesScreen />;
+}
+
+function PreviewDeliveriesScreen() {
   const user = useAuthStore(s => s.user);
   const isMgr = canManageTeam(user?.role.key || 'MEMBER');
   const me = personForRole(user?.role.key);

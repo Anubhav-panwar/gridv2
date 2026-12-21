@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerDispatchScreen } from '../../../src/components/v101/ServerInventoryScreens';
 import { Alert, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useAuthStore } from '../../../src/auth/store';
@@ -8,6 +10,12 @@ import { FilterChip, PrimaryButton, V101Card } from '../../../src/components/v10
 import { computeInventorySnapshot, personForRole, useV101Store } from '../../../src/v101/store';
 
 export default function DispatchScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewDispatchScreen />;
+  return <ServerDispatchScreen />;
+}
+
+function PreviewDispatchScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const user = useAuthStore(s => s.user);
   const me = personForRole(user?.role.key);

@@ -139,6 +139,7 @@ export function ReminderComposerSheet({
   subjectLabel,
   defaultTo,
   defaultMsg,
+  people,
   onSend,
   onClose,
 }: {
@@ -146,9 +147,14 @@ export function ReminderComposerSheet({
   subjectLabel: string;
   defaultTo: string[];
   defaultMsg: string;
+  people?: string[];
   onSend: (rem: ReminderRecord) => void;
   onClose: () => void;
 }) {
+  const peopleList = useMemo(
+    () => (people && people.length ? people : V101_PEOPLE.slice(0, 8).map(p => p.n)),
+    [people],
+  );
   const [to, setTo] = useState<string[]>(defaultTo);
   const [channels, setChannels] = useState<Array<'App' | 'Email' | 'WhatsApp'>>(['App', 'WhatsApp']);
   const [msg, setMsg] = useState(defaultMsg);
@@ -156,12 +162,12 @@ export function ReminderComposerSheet({
 
   React.useEffect(() => {
     if (visible) {
-      setTo(defaultTo.length ? defaultTo : ['Sneha Verma']);
+      setTo(defaultTo.length ? defaultTo : peopleList.slice(0, 1));
       setMsg(defaultMsg);
       setChannels(['App', 'WhatsApp']);
       setWhen('now');
     }
-  }, [visible, defaultMsg, defaultTo]);
+  }, [visible, defaultMsg, defaultTo, peopleList]);
 
   const toggleCh = (c: 'App' | 'Email' | 'WhatsApp') => {
     setChannels(cur => (cur.includes(c) ? cur.filter(x => x !== c) : [...cur, c]));
@@ -189,11 +195,11 @@ export function ReminderComposerSheet({
 
           <Text style={styles.fieldLbl}>To</Text>
           <View style={styles.wrapRow}>
-            {V101_PEOPLE.slice(0, 8).map(p => {
-              const on = to.includes(p.n);
+            {peopleList.map(name => {
+              const on = to.includes(name);
               return (
-                <Pressable key={p.n} style={[styles.pillToggle, on && styles.pillToggleOn]} onPress={() => togglePerson(p.n)}>
-                  <Text style={[styles.pillText, on && styles.pillTextOn]}>{p.n.split(' ')[0]}</Text>
+                <Pressable key={name} style={[styles.pillToggle, on && styles.pillToggleOn]} onPress={() => togglePerson(name)}>
+                  <Text style={[styles.pillText, on && styles.pillTextOn]}>{name.split(' ')[0]}</Text>
                 </Pressable>
               );
             })}

@@ -9,6 +9,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useAuthStore } from '../../src/auth/store';
+import { usePreviewStore } from '../../src/mocks/preview-store';
 import { Colors, FontFamily } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import {
@@ -39,6 +40,76 @@ const MPERM: Array<[string, number, number, number]> = [
 ];
 
 export default function PermissionsScreen() {
+  const preview = usePreviewStore(s => s.isPreview);
+  return __DEV__ && preview ? <PreviewPermissionsScreen /> : <ServerPermissionsScreen />;
+}
+
+function ServerPermissionsScreen() {
+  const user = useAuthStore(s => s.user);
+  const permissions = useAuthStore(s => s.permissions);
+  const roleKey = user?.role.key || 'MEMBER';
+  const roleName = user?.role.name || 'Member';
+  const isAdmin = roleKey === 'ADMIN';
+
+  return (
+    <View style={styles.screen}>
+      <V101Header title="Permissions" showBack onBack={() => router.back()} showBell={false} showAvatar={false} />
+
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <BreadcrumbBar parts={['More', 'Permissions']} />
+
+        <V101Card highlight>
+          <View style={styles.userRow}>
+            <AvatarCircle name={user?.displayName || ''} size={38} color={Colors.primary} />
+            <View style={{ flex: 1 }}>
+              <Text style={styles.name}>{user?.displayName || 'Signed-in user'}</Text>
+              <Text style={styles.sub}>{`Role · ${roleName}${user?.email ? ` · ${user.email}` : ''}`}</Text>
+            </View>
+            <TagPill label={roleName} tone={isAdmin ? 'ter' : roleKey === 'MANAGER' ? 'gld' : 'grn'} />
+          </View>
+        </V101Card>
+
+        <SectionLabel>Module access from server</SectionLabel>
+        <V101Card style={{ paddingVertical: 4 }}>
+          {isAdmin ? (
+            <View style={[styles.permRow, { borderBottomWidth: 0 }]}>
+              <Feather name="check" size={16} color={Colors.primary} />
+              <Text style={styles.permText}>Full administrator access across all modules, masters, roles, and settings.</Text>
+            </View>
+          ) : permissions.length === 0 ? (
+            <View style={[styles.permRow, { borderBottomWidth: 0 }]}>
+              <Feather name="info" size={16} color={Colors.textMuted} />
+              <Text style={[styles.permText, { color: Colors.textMuted }]}>
+                No explicit module grants were assigned to this role. Contact your administrator to enable module access.
+              </Text>
+            </View>
+          ) : (
+            permissions.map((grant, idx) => (
+              <View
+                key={grant.moduleCode}
+                style={[styles.permRow, idx === permissions.length - 1 && { borderBottomWidth: 0 }]}
+              >
+                <Feather
+                  name={grant.scope === 'none' || grant.actions.length === 0 ? 'x' : 'check'}
+                  size={16}
+                  color={grant.scope === 'none' || grant.actions.length === 0 ? Colors.textLight : Colors.primary}
+                />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.permText}>{grant.moduleCode.replace(/-/g, ' ')}</Text>
+                  <Text style={styles.sub}>
+                    {`Scope: ${grant.scope} · Actions: ${grant.actions.length ? grant.actions.join(', ') : 'none'}`}
+                  </Text>
+                </View>
+              </View>
+            ))
+          )}
+        </V101Card>
+      </ScrollView>
+    </View>
+  );
+}
+
+function PreviewPermissionsScreen() {
   const user = useAuthStore(s => s.user);
   const roleKey = user?.role.key || 'MEMBER';
   const me = personForRole(roleKey);

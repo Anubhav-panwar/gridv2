@@ -1,7 +1,15 @@
 jest.mock('expo-secure-store', () => ({ getItemAsync: jest.fn(), setItemAsync: jest.fn(), deleteItemAsync: jest.fn() }));
 import * as SecureStore from 'expo-secure-store';
 import { useAuthStore } from '../src/auth/store';
-import { CSRF_KEY, request, setCsrfToken } from '../src/lib/api';
+import { hasModuleAccess } from '../src/auth/roles';
+import {
+  changeCurrentPassword,
+  confirmPasswordReset,
+  listAuthSessions,
+  requestPasswordForgot,
+  revokeAuthSession,
+} from '../src/services/auth';
+import { CSRF_KEY, request, resolveApiBase, setCsrfToken } from '../src/lib/api';
 
 const user = { id: 'u1', email: 'admin@example.test', fullName: 'Admin User', roleCode: 'Admin' };
 const response = (body: unknown, status = 200) => ({ ok: status >= 200 && status < 300, status, json: async () => body } as Response);
@@ -11,7 +19,7 @@ beforeEach(async () => {
   (SecureStore.deleteItemAsync as jest.Mock).mockResolvedValue(undefined);
   (SecureStore.getItemAsync as jest.Mock).mockResolvedValue(null);
   await setCsrfToken(null);
-  useAuthStore.setState({ user: null, accessToken: null, isLoading: false, error: '' });
+  useAuthStore.setState({ user: null, permissions: [], accessToken: null, isLoading: false, error: '' });
 });
 test('login adapts the backend session response and sends cookie credentials', async () => {
   global.fetch = jest.fn().mockResolvedValueOnce(response({ data: { user, csrfToken: 'csrf-value' } })).mockResolvedValueOnce(response({ data: user }));
@@ -63,4 +71,60 @@ test('a failed password change does not sign out the current session', async () 
   global.fetch = jest.fn().mockResolvedValue(response({ error: { message: 'Current password is incorrect' } }, 401));
   await expect(request('/auth/password/change', { method: 'POST', body: '{}' })).rejects.toThrow('Current password is incorrect');
   expect(useAuthStore.getState().user?.id).toBe(user.id);
+});
+test('resolveApiBase preserves remote API URLs on localhost web and aligns local hosts', () => {
+  expect(resolveApiBase('https://gridv2api.clearenergy.ai/api/v1/', 'localhost')).toBe('https://gridv2api.clearenergy.ai/api/v1');
+  expect(resolveApiBase('http://127.0.0.1:4000/api/v1/', 'localhost')).toBe('http://localhost:4000/api/v1');
+});
+test('modulePermissions from /auth/me are stored and checked via hasModuleAccess', async () => {
+  const member = {
+    id: 'u2',
+    email: 'member@example.test',
+    fullName: 'Field Member',
+    roleCode: 'Member',
+    modulePermissions: [{ moduleCode: 'leads', actions: ['read', 'write'], scope: 'own' }],
+  };
+  global.fetch = jest.fn()
+    .mockResolvedValueOnce(response({ data: { user: member, csrfToken: 'csrf-2' } }))
+    .mockResolvedValueOnce(response({ data: member }));
+  await useAuthStore.getState().signIn(member.email, 'password1');
+  const state = useAuthStore.getState();
+  expect(state.permissions).toEqual(member.modulePermissions);
+  expect(hasModuleAccess(state.permissions, state.user!.role.key, 'leads', 'write')).toBe(true);
+  expect(hasModuleAccess(state.permissions, state.user!.role.key, 'leads', 'delete')).toBe(false);
+  expect(hasModuleAccess([], 'ADMIN', 'settings', 'write')).toBe(true);
+});
+test('forgot password, reset password, sessions, revoke, and change password call exact endpoints', async () => {
+  global.fetch = jest.fn().mockResolvedValue(response({ data: { accepted: true, message: 'Queued' } }));
+  const forgot = await requestPasswordForgot('user@example.test');
+  expect(forgot.data.accepted).toBe(true);
+  expect((global.fetch as jest.Mock).mock.calls[0][0]).toContain('/auth/password/forgot');
+
+  global.fetch = jest.fn().mockResolvedValue(response({ data: { reset: true } }));
+  await confirmPasswordReset('tok123', 'newpass123');
+  expect((global.fetch as jest.Mock).mock.calls[0][0]).toContain('/auth/password/reset');
+
+  await setCsrfToken('csrf-live');
+  global.fetch = jest.fn().mockResolvedValue(response({ data: [{ id: 's1', createdAt: '2026-12-15T10:00:00Z', expiresAt: '2026-12-15T18:00:00Z' }] }));
+  const sessions = await listAuthSessions();
+  expect(sessions.data).toHaveLength(1);
+  expect((global.fetch as jest.Mock).mock.calls[0][0]).toContain('/auth/sessions');
+
+  global.fetch = jest.fn().mockResolvedValue(response({ data: { revoked: true } }));
+  await revokeAuthSession('s1');
+  const revokeCall = (global.fetch as jest.Mock).mock.calls[0];
+  expect(revokeCall[0]).toContain('/auth/sessions/s1');
+  expect(revokeCall[1].method).toBe('DELETE');
+  expect(revokeCall[1].headers.get('X-CSRF-Token')).toBe('csrf-live');
+
+  global.fetch = jest.fn().mockResolvedValue(response({ data: { changed: true } }));
+  await changeCurrentPassword('oldpass123', 'newpass123');
+  const changeCall = (global.fetch as jest.Mock).mock.calls[0];
+  expect(changeCall[0]).toContain('/auth/password/change');
+  expect(changeCall[1].headers.get('X-CSRF-Token')).toBe('csrf-live');
+
+  await useAuthStore.getState().clearSessionAfterPasswordChange();
+  expect(useAuthStore.getState().user).toBeNull();
+  expect(useAuthStore.getState().permissions).toEqual([]);
+  expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith(CSRF_KEY);
 });

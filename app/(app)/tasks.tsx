@@ -1,7 +1,10 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Modal,
   ActivityIndicator,
+  Alert,
+  KeyboardAvoidingView,
+  Modal,
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -12,8 +15,9 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../src/auth/store';
-import { canManageTeam } from '../../src/auth/roles';
+import { canManageTeam, hasModuleAccess } from '../../src/auth/roles';
 import { Colors, FontFamily, Radius, formatDM } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import {
@@ -31,11 +35,18 @@ import {
   V101_PEOPLE,
   V101_TODAY,
 } from '../../src/v101/store';
-import type { TaskPriority, TaskStatusCol, V101Task } from '../../src/v101/types';
+import type { TaskPriority, TaskStatusCol } from '../../src/v101/types';
 import { usePreviewStore } from '../../src/mocks/preview-store';
-import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
-import { getMasterRecords } from '../../src/services/masters';
-import { createTask as createServerTask, listEmployees, listTasks } from '../../src/services/tasks';
+import { addDaysIso } from '../../src/services/leads';
+import { createReminder, listComments, listReminders } from '../../src/services/collaboration';
+import {
+  createTask as createServerTask,
+  getTaskReferenceLookups,
+  listAllTasks,
+  normalizePriorityName,
+  normalizeTaskStatusCol,
+  taskAgeDaysFrom,
+} from '../../src/services/tasks';
 
 type TaskSortKey = 'due' | 'pri' | 'age' | 'title' | 'assignee';
 
@@ -74,21 +85,30 @@ const AGE_OPTIONS = [
 const PRIS: TaskPriority[] = ['Urgent', 'High', 'Medium', 'Low'];
 const PRI_RANK: Record<TaskPriority, number> = { Urgent: 0, High: 1, Medium: 2, Low: 3 };
 
-function taskAgeDays(c: string): number {
-  const [y1, m1, d1] = c.split('-').map(Number);
-  const [y2, m2, d2] = V101_TODAY.split('-').map(Number);
-  return Math.max(
-    0,
-    Math.round((new Date(y2, m2 - 1, d2).getTime() - new Date(y1, m1 - 1, d1).getTime()) / 86400000),
-  );
-}
-
 function priPillStyle(p: TaskPriority) {
   if (p === 'Urgent') return { bg: '#FBE7E9', fg: '#C4122F', dot: '#C4122F' };
   if (p === 'High') return { bg: '#FBF2D6', fg: '#8A6414', dot: '#C9961A' };
   if (p === 'Medium') return { bg: '#E8F3ED', fg: '#0F4A3A', dot: '#0F4A3A' };
   return { bg: '#EFF2F0', fg: '#66756D', dot: '#66756D' };
 }
+
+type BoardTask = {
+  id: string;
+  code: string;
+  title: string;
+  leadName: string;
+  leadId?: string | null;
+  priority: TaskPriority;
+  col: TaskStatusCol;
+  dueDate: string;
+  ageDays: number;
+  assigneeName: string;
+  assigneeNames: string[];
+  assigneeIds: string[];
+  avatarColor?: string;
+  commentCount: number;
+  reminderCount: number;
+};
 
 export default function TasksScreen() {
   const preview = usePreviewStore(s => s.isPreview);
@@ -97,47 +117,386 @@ export default function TasksScreen() {
 
 function ServerTasksScreen() {
   const user = useAuthStore(s => s.user);
+  const permissions = useAuthStore(s => s.permissions);
+  const roleKey = user?.role.key || 'MEMBER';
+  const isMgr = canManageTeam(roleKey);
+  const canCreate = hasModuleAccess(permissions, roleKey, 'tasks', 'write');
+  const canComments = hasModuleAccess(permissions, roleKey, 'comments');
+  const canReminders = hasModuleAccess(permissions, roleKey, 'reminders');
   const client = useQueryClient();
-  const [col, setCol] = useState<TaskStatusCol>('todo');
-  const [query, setQuery] = useState('');
-  const [page, setPage] = useState(1);
+
+  const tasksQuery = useQuery({
+    queryKey: ['tasks-board', user?.id],
+    queryFn: ({ signal }) => listAllTasks({}, signal),
+    enabled: !!user?.id,
+  });
+
+  const lookupsQuery = useQuery({
+    queryKey: ['task-lookups', user?.id, roleKey],
+    queryFn: ({ signal }) => getTaskReferenceLookups(permissions, roleKey, signal),
+    enabled: !!user?.id,
+  });
+
+  const commentsCountQuery = useQuery({
+    queryKey: ['task-comments-counts', user?.id],
+    queryFn: ({ signal }) => listComments('tasks', '', 1, signal),
+    enabled: !!user?.id && canComments,
+  });
+
+  const remindersCountQuery = useQuery({
+    queryKey: ['task-reminders-counts', user?.id],
+    queryFn: ({ signal }) => listReminders('tasks', '', 1, signal),
+    enabled: !!user?.id && canReminders,
+  });
+
+  const lookups = lookupsQuery.data;
+  const todayIso = lookups?.todayDate || new Date().toISOString().slice(0, 10);
+
+  const maps = useMemo(() => {
+    const priMap = new Map<string, TaskPriority>();
+    for (const p of lookups?.priorities || []) {
+      priMap.set(p.id, normalizePriorityName(p.name || p.code));
+    }
+    const empMap = new Map<string, string>();
+    for (const e of lookups?.employees || []) empMap.set(e.id, e.fullName);
+    if (user?.id && user?.displayName && !empMap.has(user.id)) empMap.set(user.id, user.displayName);
+    if (user?.employeeId && user?.displayName && !empMap.has(user.employeeId)) empMap.set(user.employeeId, user.displayName);
+
+    const leadMap = new Map<string, string>();
+    for (const l of lookups?.leads || []) leadMap.set(l.id, l.companyName);
+
+    const cmtCountById = new Map<string, number>();
+    for (const c of commentsCountQuery.data?.data || []) {
+      if (c.entityType === 'tasks' && c.entityId) {
+        cmtCountById.set(c.entityId, (cmtCountById.get(c.entityId) || 0) + 1);
+      }
+    }
+
+    const remCountById = new Map<string, number>();
+    for (const r of remindersCountQuery.data?.data || []) {
+      if (r.entityType === 'tasks' && r.entityId) {
+        remCountById.set(r.entityId, (remCountById.get(r.entityId) || 0) + 1);
+      }
+    }
+    return { priMap, empMap, leadMap, cmtCountById, remCountById };
+  }, [lookups, user, commentsCountQuery.data, remindersCountQuery.data]);
+
+  const boardTasks = useMemo<BoardTask[]>(() => {
+    return (tasksQuery.data?.data || []).map(t => {
+      const names = (t.assigneeIds || []).map(id => maps.empMap.get(id)).filter((x): x is string => !!x);
+      const primaryName =
+        names[0] ||
+        (t.ownerId ? maps.empMap.get(t.ownerId) : undefined) ||
+        'Unassigned';
+      const pri = (t.priorityId ? maps.priMap.get(t.priorityId) : undefined) || normalizePriorityName(t.priorityBand);
+      return {
+        id: t.id,
+        code: t.code || t.id,
+        title: t.title,
+        leadName: t.leadId ? maps.leadMap.get(t.leadId) || '' : '',
+        leadId: t.leadId,
+        priority: pri,
+        col: normalizeTaskStatusCol(t.status),
+        dueDate: t.dueDate || '',
+        ageDays: taskAgeDaysFrom(t.createdAt, todayIso),
+        assigneeName: primaryName,
+        assigneeNames: names.length ? names : [primaryName],
+        assigneeIds: t.assigneeIds || [],
+        commentCount: maps.cmtCountById.get(t.id) || 0,
+        reminderCount: maps.remCountById.get(t.id) || 0,
+      };
+    });
+  }, [tasksQuery.data, maps, todayIso]);
+
   const [createOpen, setCreateOpen] = useState(false);
-  const [title, setTitle] = useState('');
-  const [description, setDescription] = useState('');
-  const [dueDate, setDueDate] = useState('');
-  const [priorityId, setPriorityId] = useState('');
-  const [assigneeId, setAssigneeId] = useState(user?.employeeId ?? '');
-  const [picker, setPicker] = useState<'priority' | 'assignee' | null>(null);
-  const [validation, setValidation] = useState('');
-  const tasks = useQuery({ queryKey: ['tasks', user?.id, col, query, page], queryFn: ({ signal }) => listTasks(col, query.trim(), page, signal) });
-  const priorities = useQuery({ queryKey: ['master', user?.id, 'task-priorities'], queryFn: ({ signal }) => getMasterRecords('task-priorities', '', 1, signal) });
-  const employees = useQuery({ queryKey: ['employees', user?.id], queryFn: ({ signal }) => listEmployees(signal), enabled: createOpen });
-  const create = useMutation({ mutationFn: createServerTask, onSuccess: async () => { await Promise.all([client.invalidateQueries({ queryKey: ['tasks', user?.id] }), client.invalidateQueries({ queryKey: ['today', user?.id] })]); setCreateOpen(false); setTitle(''); setDescription(''); setDueDate(''); setPriorityId(''); setValidation(''); } });
-  function save() {
-    if (title.trim().length < 4 || !priorityId || !assigneeId || !/^\d{4}-\d{2}-\d{2}$/.test(dueDate)) { setValidation('Enter a title of at least four characters, a priority, an assignee and a due date in YYYY-MM-DD format.'); return; }
-    setValidation(''); create.mutate({ title: title.trim(), description: description.trim() || undefined, priorityId, dueDate, assigneeIds: [assigneeId] });
+  const [newTitle, setNewTitle] = useState('');
+  const [newDesc, setNewDesc] = useState('');
+  const [newDue, setNewDue] = useState(todayIso);
+  const [newPriorityId, setNewPriorityId] = useState('');
+  const [newAssigneeId, setNewAssigneeId] = useState(user?.employeeId || '');
+  const [newLeadId, setNewLeadId] = useState('');
+  const [leadPickerOpen, setLeadPickerOpen] = useState(false);
+  const [savingTask, setSavingTask] = useState(false);
+
+  const [remindTask, setRemindTask] = useState<BoardTask | null>(null);
+
+  React.useEffect(() => {
+    if (!newDue) setNewDue(todayIso);
+    if (!newPriorityId && lookups?.priorities?.length) {
+      const med = lookups.priorities.find(p => /med/i.test(p.name || p.code || '')) || lookups.priorities[0];
+      if (med) setNewPriorityId(med.id);
+    }
+    if (!newAssigneeId && (user?.employeeId || lookups?.employees?.[0]?.id)) {
+      setNewAssigneeId(user?.employeeId || lookups?.employees?.[0]?.id || '');
+    }
+  }, [todayIso, lookups, newDue, newPriorityId, newAssigneeId, user?.employeeId]);
+
+  const onRefresh = () => {
+    void tasksQuery.refetch();
+    void lookupsQuery.refetch();
+    if (canComments) void commentsCountQuery.refetch();
+    if (canReminders) void remindersCountQuery.refetch();
+  };
+
+  async function handleSaveNewTask() {
+    if (newTitle.trim().length < 4) {
+      Alert.alert('Title too short', 'Task title needs at least 4 characters.');
+      return;
+    }
+    const cleanDue = newDue.trim();
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDue)) {
+      Alert.alert('Invalid due date', 'Enter the due date as YYYY-MM-DD.');
+      return;
+    }
+    if (cleanDue < todayIso) {
+      Alert.alert('Invalid due date', 'Due date for a new task cannot be in the past.');
+      return;
+    }
+    const assignee = isMgr ? newAssigneeId || user?.employeeId : user?.employeeId || newAssigneeId;
+    if (!assignee || !newPriorityId) {
+      Alert.alert('Missing fields', 'Please choose a priority and an assignee.');
+      return;
+    }
+
+    setSavingTask(true);
+    try {
+      await createServerTask({
+        title: newTitle.trim(),
+        description: newDesc.trim() || undefined,
+        priorityId: newPriorityId,
+        dueDate: cleanDue,
+        assigneeIds: [assignee],
+        leadId: newLeadId || undefined,
+      });
+      await Promise.all([
+        client.invalidateQueries({ queryKey: ['tasks-board'] }),
+        client.invalidateQueries({ queryKey: ['tasks'] }),
+        client.invalidateQueries({ queryKey: ['today'] }),
+        client.invalidateQueries({ queryKey: ['dashboard'] }),
+      ]);
+      setNewTitle('');
+      setNewDesc('');
+      setNewLeadId('');
+      setCreateOpen(false);
+    } catch (err) {
+      Alert.alert('Unable to create task', err instanceof Error ? err.message : 'Please try again.');
+    } finally {
+      setSavingTask(false);
+    }
   }
-  const choices = picker === 'priority' ? (priorities.data?.data ?? []).filter(x => x.active !== false).map(x => ({ value: x.id, label: x.name || x.code || x.id })) : (employees.data?.data ?? []).map(x => ({ value: x.id, label: x.fullName }));
-  return <View style={styles.root}><V101Header title="Tasks" showBell showAvatar />
-    <View style={styles.controlsWrap}><SearchBar value={query} onChangeText={value => { setQuery(value); setPage(1); }} placeholder="Search tasks or customers" /><View style={styles.statusTrack}>{STATUS_COLS.map(item => <Pressable key={item.key} style={[styles.statusTab, col === item.key && styles.statusTabActive]} onPress={() => { setCol(item.key); setPage(1); }}><Text style={[styles.statusLabel, col === item.key && styles.statusLabelActive]}>{item.label}</Text></Pressable>)}</View></View>
-    <ScrollView contentContainerStyle={styles.listContent} refreshControl={<RefreshControl refreshing={tasks.isRefetching} onRefresh={() => void tasks.refetch()} />}>
-      {tasks.isPending ? <ActivityIndicator color={Colors.primary} /> : tasks.isError ? <Text style={styles.emptyTxt} onPress={() => void tasks.refetch()}>{tasks.error.message} · Tap to retry</Text> : tasks.data.data.length ? <>
-        <Text style={styles.summaryTxt}>{tasks.data.meta.total} tasks</Text>
-        {tasks.data.data.map(task => <Pressable key={task.id} style={styles.taskCard} onPress={() => router.push({ pathname: '/(app)/task-detail', params: { id: task.id } } as never)}><View style={styles.cardTopRow}><Text style={[styles.taskTitle, task.status === 'done' && styles.taskDone]}>{task.title}</Text></View><View style={styles.metaRow}><Text style={styles.priTxt}>{priorities.data?.data.find(p => p.id === task.priorityId)?.name || ''}</Text></View><View style={styles.footRow}><Text style={styles.dueTxt}>{task.dueDate}</Text></View></Pressable>)}
-        <View style={styles.summaryRow}><Text style={styles.clearTxt} onPress={() => setPage(Math.max(1, page - 1))}>{page > 1 ? 'Previous' : ''}</Text><Text style={styles.summaryTxt}>Page {page}</Text><Text style={styles.clearTxt} onPress={() => { if (page * tasks.data.meta.pageSize < tasks.data.meta.total) setPage(page + 1); }}>{page * tasks.data.meta.pageSize < tasks.data.meta.total ? 'Next' : ''}</Text></View>
-      </> : <View style={styles.emptyBox}><Text style={styles.emptyTxt}>No tasks here match the filters.</Text></View>}
-    </ScrollView><FloatingFab onPress={() => { setCreateOpen(true); create.reset(); }} />
-    <Modal visible={createOpen} transparent animationType="slide" onRequestClose={() => setCreateOpen(false)}><Pressable style={styles.backdrop} onPress={() => setCreateOpen(false)} /><View style={styles.sheet}><View style={styles.grabber} /><View style={styles.sheetHeader}><Text style={styles.sheetTitle}>New task</Text><Pressable onPress={() => setCreateOpen(false)}><Feather name="x" size={20} color={Colors.textMuted} /></Pressable></View>
-      <Text style={styles.flHdr}>Task title *</Text><TextInput style={styles.input} value={title} onChangeText={setTitle} placeholder="Task title" />
-      <Text style={styles.flHdr}>Due date * · YYYY-MM-DD</Text><TextInput style={styles.input} value={dueDate} onChangeText={setDueDate} placeholder="YYYY-MM-DD" />
-      <Text style={styles.flHdr}>Priority *</Text><Pressable style={styles.input} onPress={() => setPicker('priority')}><Text>{priorities.data?.data.find(x => x.id === priorityId)?.name || 'Choose priority'}</Text></Pressable>
-      <Text style={styles.flHdr}>Assign to *</Text><Pressable style={styles.input} onPress={() => setPicker('assignee')}><Text>{employees.data?.data.find(x => x.id === assigneeId)?.fullName || 'Choose assignee'}</Text></Pressable>
-      <Text style={styles.flHdr}>Notes</Text><TextInput style={styles.input} value={description} onChangeText={setDescription} multiline placeholder="Details or checklist" />
-      {validation || create.isError || priorities.isError || employees.isError ? <Text style={styles.emptyTxt}>{validation || create.error?.message || priorities.error?.message || employees.error?.message}</Text> : null}
-      <View style={{ marginTop: 14 }}><PrimaryButton label={create.isPending ? 'Saving…' : 'Create task'} disabled={create.isPending} onPress={save} /></View>
-    </View></Modal>
-    <PickerSheet visible={!!picker} title={picker === 'priority' ? 'Priority' : 'Assignee'} options={choices} selected={picker === 'priority' ? priorityId : assigneeId} onSelect={value => { if (picker === 'priority') setPriorityId(value); else setAssigneeId(value); setPicker(null); }} onClose={() => setPicker(null)} />
-  </View>;
+
+  const memberOptions = useMemo(() => {
+    const names = Array.from(new Set(lookups?.employees.map(e => e.fullName).filter(Boolean) || []));
+    return names.length ? names : boardTasks.map(t => t.assigneeName).filter((x, i, a) => x && a.indexOf(x) === i);
+  }, [lookups?.employees, boardTasks]);
+
+  const errorMsg = tasksQuery.isError
+    ? tasksQuery.error instanceof Error
+      ? tasksQuery.error.message
+      : 'Unable to load tasks.'
+    : null;
+
+  return (
+    <>
+      <TasksBoardView
+        headerTitle={isMgr ? 'Tasks' : 'My tasks'}
+        isMgr={isMgr}
+        canCreate={canCreate}
+        canRemind={isMgr && canReminders}
+        todayIso={todayIso}
+        tasks={boardTasks}
+        memberOptions={memberOptions}
+        isLoading={tasksQuery.isPending && !tasksQuery.data}
+        errorMsg={errorMsg}
+        refreshing={tasksQuery.isRefetching}
+        onRefresh={onRefresh}
+        onOpenCreate={() => setCreateOpen(true)}
+        onOpenRemind={t => setRemindTask(t)}
+      />
+
+      {/* Server New Task Sheet */}
+      <Modal visible={createOpen} transparent animationType="slide" statusBarTranslucent onRequestClose={() => { setLeadPickerOpen(false); setCreateOpen(false); }}>
+        <View style={styles.modalOuter}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => { setLeadPickerOpen(false); setCreateOpen(false); }} />
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ width: '100%' }}>
+            <View style={styles.sheet}>
+              <View style={styles.grabber} />
+              {leadPickerOpen ? (
+                /* ── Inline lead picker (replaces stacked Modal) ── */
+                <>
+                  <View style={styles.sheetHeader}>
+                    <Pressable onPress={() => setLeadPickerOpen(false)} hitSlop={10} style={{ marginRight: 8 }}>
+                      <Feather name="arrow-left" size={18} color={Colors.textMuted} />
+                    </Pressable>
+                    <Text style={styles.sheetTitle}>Link customer / lead</Text>
+                    <Pressable onPress={() => setLeadPickerOpen(false)} style={styles.sheetClose} hitSlop={10}>
+                      <Feather name="x" size={18} color={Colors.textMuted} />
+                    </Pressable>
+                  </View>
+                  <ScrollView keyboardShouldPersistTaps="always" showsVerticalScrollIndicator={false} style={{ maxHeight: '80%' }}>
+                    {[{ id: '', companyName: 'None (general task)', code: '' }, ...(lookups?.leads || [])].map(l => {
+                      const selected = newLeadId === l.id;
+                      return (
+                        <Pressable
+                          key={l.id || '__none__'}
+                          style={[styles.leadPickRow, selected && styles.leadPickRowOn]}
+                          onPress={() => { setNewLeadId(l.id); setLeadPickerOpen(false); }}
+                        >
+                          <Text style={[styles.leadPickTxt, selected && styles.leadPickTxtOn]}>
+                            {l.companyName}{l.code ? ` (${l.code})` : ''}
+                          </Text>
+                          {selected && <Feather name="check" size={16} color={Colors.primary} />}
+                        </Pressable>
+                      );
+                    })}
+                  </ScrollView>
+                </>
+              ) : (
+                /* ── Main task form ── */
+                <>
+                  <View style={styles.sheetHeader}>
+                    <Text style={styles.sheetTitle}>New task</Text>
+                    <Pressable onPress={() => setCreateOpen(false)} style={styles.sheetClose} hitSlop={10}>
+                      <Feather name="x" size={18} color={Colors.textMuted} />
+                    </Pressable>
+                  </View>
+                  <ScrollView keyboardShouldPersistTaps="always" showsVerticalScrollIndicator={false} style={{ maxHeight: '85%' }}>
+                    <Text style={styles.flHdr}>Task title *</Text>
+                    <TextInput
+                      style={styles.input}
+                      value={newTitle}
+                      onChangeText={setNewTitle}
+                      placeholder="e.g. Share updated quotation with K2 Infragen"
+                      placeholderTextColor={Colors.textLight}
+                      returnKeyType="next"
+                      autoFocus
+                    />
+
+                    <Text style={styles.flHdr}>Due date</Text>
+                    <View style={styles.flWrap}>
+                      {[
+                        { label: 'Today', iso: todayIso },
+                        { label: 'Tomorrow', iso: addDaysIso(todayIso, 1) },
+                        { label: '+3 days', iso: addDaysIso(todayIso, 3) },
+                        { label: '+7 days', iso: addDaysIso(todayIso, 7) },
+                      ].map(d => (
+                        <FilterChip key={d.label} label={d.label} active={newDue === d.iso} onPress={() => setNewDue(d.iso)} />
+                      ))}
+                    </View>
+                    <TextInput
+                      style={[styles.input, { marginTop: 8 }]}
+                      value={newDue}
+                      onChangeText={setNewDue}
+                      placeholder={todayIso}
+                      placeholderTextColor={Colors.textLight}
+                      keyboardType="numeric"
+                    />
+
+                    <Text style={styles.flHdr}>Customer / lead</Text>
+                    <Pressable style={styles.inputPressable} onPress={() => setLeadPickerOpen(true)}>
+                      <Text style={{ fontFamily: FontFamily.regular, fontSize: 14, color: newLeadId ? Colors.text : Colors.textLight }}>
+                        {lookups?.leads.find(l => l.id === newLeadId)?.companyName || 'Optional — link to a lead'}
+                      </Text>
+                      <Feather name="chevron-right" size={16} color={Colors.textLight} />
+                    </Pressable>
+
+                    <Text style={styles.flHdr}>Priority</Text>
+                    <View style={styles.flWrap}>
+                      {(lookups?.priorities || []).map(p => (
+                        <FilterChip
+                          key={p.id}
+                          label={p.name || p.code || p.id}
+                          active={newPriorityId === p.id}
+                          onPress={() => setNewPriorityId(p.id)}
+                        />
+                      ))}
+                    </View>
+
+                    {isMgr && lookups?.employees?.length ? (
+                      <>
+                        <Text style={styles.flHdr}>Assign to</Text>
+                        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="always" style={{ marginBottom: 4 }}>
+                          <View style={[styles.flWrap, { flexWrap: 'nowrap' }]}>
+                            {lookups.employees.slice(0, 10).map(e => (
+                              <FilterChip
+                                key={e.id}
+                                label={e.fullName.split(' ')[0]}
+                                active={newAssigneeId === e.id}
+                                onPress={() => setNewAssigneeId(e.id)}
+                              />
+                            ))}
+                          </View>
+                        </ScrollView>
+                      </>
+                    ) : null}
+
+                    <Text style={styles.flHdr}>Notes</Text>
+                    <TextInput
+                      style={[styles.input, styles.inputMulti]}
+                      multiline
+                      value={newDesc}
+                      onChangeText={setNewDesc}
+                      placeholder="Details or checklist"
+                      placeholderTextColor={Colors.textLight}
+                      textAlignVertical="top"
+                    />
+                    <View style={styles.sheetFoot}>
+                      <PrimaryButton
+                        label={savingTask ? 'Creating…' : 'Create task'}
+                        disabled={savingTask || newTitle.trim().length < 4}
+                        onPress={() => void handleSaveNewTask()}
+                      />
+                    </View>
+                  </ScrollView>
+                </>
+              )}
+            </View>
+          </KeyboardAvoidingView>
+        </View>
+      </Modal>
+
+      <ReminderComposerSheet
+        visible={!!remindTask}
+        subjectLabel={remindTask?.title || ''}
+        people={(lookups?.employees || []).slice(0, 8).map(e => e.fullName)}
+        defaultTo={remindTask ? remindTask.assigneeNames : []}
+        defaultMsg={remindTask ? `Please close "${remindTask.title}" — due ${formatDM(remindTask.dueDate)}.` : ''}
+        onClose={() => setRemindTask(null)}
+        onSend={rem => {
+          if (!remindTask) return;
+          void (async () => {
+            try {
+              const recipientIds = rem.to
+                .map(name => lookups?.employees.find(e => e.fullName === name)?.id)
+                .filter((x): x is string => !!x);
+              if (!recipientIds.length && remindTask.assigneeIds.length) {
+                recipientIds.push(...remindTask.assigneeIds);
+              }
+              if (!recipientIds.length && user?.employeeId) {
+                recipientIds.push(user.employeeId);
+              }
+              const scheduleType = rem.when === 'sched' ? 'once' : rem.when === 'daily' ? 'daily' : 'now';
+              await createReminder({
+                entityType: 'tasks',
+                entityId: remindTask.id,
+                recipientIds,
+                channels: rem.ch,
+                message: rem.msg,
+                scheduleType,
+                scheduledAt: scheduleType === 'once' ? `${addDaysIso(todayIso, 1)}T10:00:00+05:30` : undefined,
+                repeatTime: scheduleType === 'daily' ? '10:00' : undefined,
+                repeatUntil: scheduleType === 'daily' ? addDaysIso(todayIso, 30) : undefined,
+              });
+              await client.invalidateQueries({ queryKey: ['task-reminders-counts'] });
+              Alert.alert('Reminder sent', `Reminder queued via ${rem.ch.join(', ')}.`);
+            } catch (err) {
+              Alert.alert('Unable to send reminder', err instanceof Error ? err.message : 'Please try again.');
+            }
+          })();
+        }}
+      />
+    </>
+  );
 }
 
 function PreviewTasksScreen() {
@@ -148,84 +507,34 @@ function PreviewTasksScreen() {
 
   const { tasks, createTask, addTaskReminder } = useV101Store();
 
-  const [col, setCol] = useState<TaskStatusCol>('todo');
-  const [query, setQuery] = useState('');
-  const [sortKey, setSortKey] = useState<TaskSortKey>('due');
-  const [sortAsc, setSortAsc] = useState(true);
-  const [dateFilter, setDateFilter] = useState<string>('any');
-  const [ageFilter, setAgeFilter] = useState<string>('any');
-  const [selectedMembers, setSelectedMembers] = useState<string[]>([]);
-  const [selectedPris, setSelectedPris] = useState<TaskPriority[]>([]);
-  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
-
-  // Create modal
   const [createOpen, setCreateOpen] = useState(false);
   const [newTitle, setNewTitle] = useState('');
   const [newLead, setNewLead] = useState('');
   const [newDesc, setNewDesc] = useState('');
   const [newPri, setNewPri] = useState<TaskPriority>('High');
   const [newAssignee, setNewAssignee] = useState(me.n);
+  const [remindTask, setRemindTask] = useState<BoardTask | null>(null);
 
-  // Quick Remind modal
-  const [remindTask, setRemindTask] = useState<V101Task | null>(null);
-
-  const liveBase = useMemo(
-    () =>
-      tasks.filter(
-        t => !t.del && (isMgr || t.a === me.n || t.as?.includes(me.n)),
-      ),
-    [tasks, isMgr, me.n],
-  );
-
-  const filteredAllCols = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return liveBase.filter(t => {
-      if (q && !`${t.t} ${t.lead} ${t.a}`.toLowerCase().includes(q)) return false;
-      if (dateFilter === 'overdue' && !(t.col !== 'done' && t.due < V101_TODAY)) return false;
-      if (dateFilter === 'today' && t.due !== V101_TODAY) return false;
-      if (dateFilter === 'next7' && (t.due < V101_TODAY || t.due > '2026-12-10')) return false;
-      if (dateFilter === 'week' && (t.due < '2026-11-30' || t.due > '2026-12-06')) return false;
-      if (dateFilter === 'month' && t.due.slice(0, 7) !== V101_TODAY.slice(0, 7)) return false;
-
-      const age = taskAgeDays(t.c);
-      if (ageFilter === '0-7' && age > 7) return false;
-      if (ageFilter === '8-15' && (age < 8 || age > 15)) return false;
-      if (ageFilter === '16-30' && (age < 16 || age > 30)) return false;
-      if (ageFilter === '30+' && age <= 30) return false;
-
-      const assignees = t.as?.length ? t.as : [t.a];
-      if (selectedMembers.length && !assignees.some(a => selectedMembers.includes(a))) return false;
-      if (selectedPris.length && !selectedPris.includes(t.p)) return false;
-      return true;
-    });
-  }, [liveBase, query, dateFilter, ageFilter, selectedMembers, selectedPris]);
-
-  const listForCol = useMemo(() => {
-    const dir = sortAsc ? 1 : -1;
-    return filteredAllCols
-      .filter(t => t.col === col)
-      .sort((a, b) => {
-        if (sortKey === 'pri') return (PRI_RANK[a.p] - PRI_RANK[b.p]) * dir;
-        if (sortKey === 'age') return (taskAgeDays(b.c) - taskAgeDays(a.c)) * dir;
-        if (sortKey === 'title') return a.t.localeCompare(b.t) * dir;
-        if (sortKey === 'assignee') return a.a.localeCompare(b.a) * dir;
-        return a.due.localeCompare(b.due) * dir;
-      });
-  }, [filteredAllCols, col, sortKey, sortAsc]);
-
-  const activeFilterCount =
-    (dateFilter !== 'any' ? 1 : 0) +
-    (ageFilter !== 'any' ? 1 : 0) +
-    (selectedMembers.length > 0 ? 1 : 0) +
-    (selectedPris.length > 0 ? 1 : 0);
-
-  function clearFilters() {
-    setDateFilter('any');
-    setAgeFilter('any');
-    setSelectedMembers([]);
-    setSelectedPris([]);
-    setQuery('');
-  }
+  const boardTasks = useMemo<BoardTask[]>(() => {
+    return tasks
+      .filter(t => !t.del && (isMgr || t.a === me.n || t.as?.includes(me.n)))
+      .map(t => ({
+        id: t.id,
+        code: t.id,
+        title: t.t,
+        leadName: t.lead || '',
+        priority: t.p,
+        col: t.col,
+        dueDate: t.due,
+        ageDays: taskAgeDaysFrom(t.c, V101_TODAY),
+        assigneeName: t.a,
+        assigneeNames: t.as?.length ? t.as : [t.a],
+        assigneeIds: t.as?.length ? t.as : [t.a],
+        avatarColor: personByName(t.a).c,
+        commentCount: t.cm.filter(c => !c.sys && !c.del).length,
+        reminderCount: t.rm.length,
+      }));
+  }, [tasks, isMgr, me.n]);
 
   function handleCreateTask() {
     if (!newTitle.trim()) return;
@@ -248,8 +557,210 @@ function PreviewTasksScreen() {
   }
 
   return (
+    <>
+      <TasksBoardView
+        headerTitle={isMgr ? 'Tasks' : 'My tasks'}
+        isMgr={isMgr}
+        canCreate
+        canRemind={isMgr}
+        todayIso={V101_TODAY}
+        tasks={boardTasks}
+        memberOptions={V101_PEOPLE.slice(0, 10).map(p => p.n)}
+        isLoading={false}
+        errorMsg={null}
+        refreshing={false}
+        onOpenCreate={() => setCreateOpen(true)}
+        onOpenRemind={t => setRemindTask(t)}
+      />
+
+      <Modal visible={createOpen} transparent animationType="slide" statusBarTranslucent onRequestClose={() => setCreateOpen(false)}>
+        <View style={styles.modalOuter}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setCreateOpen(false)} />
+          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
+            <View style={styles.sheet}>
+              <View style={styles.grabber} />
+              <View style={styles.sheetHeader}>
+                <Text style={styles.sheetTitle}>New task</Text>
+                <Pressable onPress={() => setCreateOpen(false)} style={styles.sheetClose} hitSlop={10}>
+                  <Feather name="x" size={18} color={Colors.textMuted} />
+                </Pressable>
+              </View>
+              <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} style={{ maxHeight: '85%' }}>
+                <Text style={styles.flHdr}>Task title</Text>
+                <TextInput
+                  style={styles.input}
+                  value={newTitle}
+                  onChangeText={setNewTitle}
+                  placeholder="e.g. Share updated quotation with K2 Infragen"
+                  placeholderTextColor={Colors.textLight}
+                  returnKeyType="next"
+                  autoFocus
+                />
+                <Text style={styles.flHdr}>Customer / lead</Text>
+                <TextInput
+                  style={styles.input}
+                  value={newLead}
+                  onChangeText={setNewLead}
+                  placeholder="Optional company name"
+                  placeholderTextColor={Colors.textLight}
+                />
+                <Text style={styles.flHdr}>Priority</Text>
+                <View style={styles.flWrap}>
+                  {PRIS.map(p => (
+                    <FilterChip key={p} label={p} active={newPri === p} onPress={() => setNewPri(p)} />
+                  ))}
+                </View>
+                {isMgr ? (
+                  <>
+                    <Text style={styles.flHdr}>Assign to</Text>
+                    <View style={styles.flWrap}>
+                      {V101_PEOPLE.slice(2, 9).map(p => (
+                        <FilterChip
+                          key={p.n}
+                          label={p.n.split(' ')[0]}
+                          active={newAssignee === p.n}
+                          onPress={() => setNewAssignee(p.n)}
+                        />
+                      ))}
+                    </View>
+                  </>
+                ) : null}
+                <Text style={styles.flHdr}>Notes</Text>
+                <TextInput
+                  style={[styles.input, styles.inputMulti]}
+                  multiline
+                  value={newDesc}
+                  onChangeText={setNewDesc}
+                  placeholder="Details or checklist"
+                  placeholderTextColor={Colors.textLight}
+                  textAlignVertical="top"
+                />
+                <View style={styles.sheetFoot}>
+                  <PrimaryButton label="Create task" disabled={!newTitle.trim()} onPress={handleCreateTask} />
+                </View>
+              </ScrollView>
+            </View>
+          </KeyboardAvoidingView>
+        </View>
+      </Modal>
+
+      <ReminderComposerSheet
+        visible={!!remindTask}
+        subjectLabel={remindTask?.title || ''}
+        defaultTo={remindTask ? [remindTask.assigneeName] : []}
+        defaultMsg={remindTask ? `Please close "${remindTask.title}" — due ${formatDM(remindTask.dueDate)}.` : ''}
+        onClose={() => setRemindTask(null)}
+        onSend={rem => {
+          if (remindTask) {
+            addTaskReminder(remindTask.id, { ...rem, by: me.n });
+          }
+        }}
+      />
+    </>
+  );
+}
+
+function TasksBoardView({
+  headerTitle,
+  isMgr,
+  canCreate,
+  canRemind,
+  todayIso,
+  tasks,
+  memberOptions,
+  isLoading,
+  errorMsg,
+  refreshing,
+  onRefresh,
+  onOpenCreate,
+  onOpenRemind,
+}: {
+  headerTitle: string;
+  isMgr: boolean;
+  canCreate: boolean;
+  canRemind: boolean;
+  todayIso: string;
+  tasks: BoardTask[];
+  memberOptions: string[];
+  isLoading: boolean;
+  errorMsg: string | null;
+  refreshing: boolean;
+  onRefresh?: () => void;
+  onOpenCreate: () => void;
+  onOpenRemind: (t: BoardTask) => void;
+}) {
+  const [col, setCol] = useState<TaskStatusCol>('todo');
+  const [query, setQuery] = useState('');
+  const [sortKey, setSortKey] = useState<TaskSortKey>('due');
+  const [sortAsc, setSortAsc] = useState(true);
+  const [dateFilter, setDateFilter] = useState<string>('any');
+  const [ageFilter, setAgeFilter] = useState<string>('any');
+  const [selectedMembers, setSelectedMembers] = useState<string[]>([]);
+  const [selectedPris, setSelectedPris] = useState<TaskPriority[]>([]);
+  const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+
+  const next7Iso = useMemo(() => addDaysIso(todayIso, 7), [todayIso]);
+  const weekBounds = useMemo(() => {
+    const [y, m, d] = todayIso.split('-').map(Number);
+    const dt = new Date(Date.UTC(y, m - 1, d));
+    const monOffset = dt.getUTCDay() === 0 ? -6 : 1 - dt.getUTCDay();
+    const mon = addDaysIso(todayIso, monOffset);
+    const sun = addDaysIso(mon, 6);
+    return { mon, sun };
+  }, [todayIso]);
+
+  const filteredAllCols = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return tasks.filter(t => {
+      if (q && !`${t.title} ${t.leadName} ${t.assigneeName} ${t.code}`.toLowerCase().includes(q)) return false;
+      if (dateFilter === 'overdue' && !(t.col !== 'done' && !!t.dueDate && t.dueDate < todayIso)) return false;
+      if (dateFilter === 'today' && t.dueDate !== todayIso) return false;
+      if (dateFilter === 'next7' && (!t.dueDate || t.dueDate < todayIso || t.dueDate > next7Iso)) return false;
+      if (dateFilter === 'week' && (!t.dueDate || t.dueDate < weekBounds.mon || t.dueDate > weekBounds.sun)) return false;
+      if (dateFilter === 'month' && t.dueDate.slice(0, 7) !== todayIso.slice(0, 7)) return false;
+
+      const age = t.ageDays;
+      if (ageFilter === '0-7' && age > 7) return false;
+      if (ageFilter === '8-15' && (age < 8 || age > 15)) return false;
+      if (ageFilter === '16-30' && (age < 16 || age > 30)) return false;
+      if (ageFilter === '30+' && age <= 30) return false;
+
+      if (selectedMembers.length && !t.assigneeNames.some(a => selectedMembers.includes(a))) return false;
+      if (selectedPris.length && !selectedPris.includes(t.priority)) return false;
+      return true;
+    });
+  }, [tasks, query, dateFilter, ageFilter, selectedMembers, selectedPris, todayIso, next7Iso, weekBounds]);
+
+  const listForCol = useMemo(() => {
+    const dir = sortAsc ? 1 : -1;
+    return filteredAllCols
+      .filter(t => t.col === col)
+      .sort((a, b) => {
+        if (sortKey === 'pri') return (PRI_RANK[a.priority] - PRI_RANK[b.priority]) * dir;
+        if (sortKey === 'age') return (b.ageDays - a.ageDays) * dir;
+        if (sortKey === 'title') return a.title.localeCompare(b.title) * dir;
+        if (sortKey === 'assignee') return a.assigneeName.localeCompare(b.assigneeName) * dir;
+        return a.dueDate.localeCompare(b.dueDate) * dir;
+      });
+  }, [filteredAllCols, col, sortKey, sortAsc]);
+
+  const activeFilterCount =
+    (dateFilter !== 'any' ? 1 : 0) +
+    (ageFilter !== 'any' ? 1 : 0) +
+    (selectedMembers.length > 0 ? 1 : 0) +
+    (selectedPris.length > 0 ? 1 : 0);
+
+  function clearFilters() {
+    setDateFilter('any');
+    setAgeFilter('any');
+    setSelectedMembers([]);
+    setSelectedPris([]);
+    setQuery('');
+  }
+
+  return (
     <View style={styles.root}>
-      <V101Header title={isMgr ? 'Tasks' : 'My tasks'} showBell showAvatar />
+      <V101Header title={headerTitle} showBell showAvatar />
 
       <View style={styles.controlsWrap}>
         <SearchBar value={query} onChangeText={setQuery} placeholder="Search tasks or customers" />
@@ -299,7 +810,7 @@ function PreviewTasksScreen() {
 
         <View style={styles.summaryRow}>
           <Text style={styles.summaryTxt}>
-            Showing <Text style={{ color: Colors.text, fontFamily: FontFamily.bold }}>{filteredAllCols.length}</Text> of {liveBase.length} tasks
+            Showing <Text style={{ color: Colors.text, fontFamily: FontFamily.bold }}>{listForCol.length}</Text> of {filteredAllCols.length} tasks
           </Text>
           {activeFilterCount > 0 || query.length > 0 ? (
             <Pressable onPress={clearFilters}>
@@ -308,7 +819,6 @@ function PreviewTasksScreen() {
           ) : null}
         </View>
 
-        {/* V101 Dark-Green Stacked Status Tabs with Count */}
         <View style={styles.statusTrack}>
           {STATUS_COLS.map(c => {
             const count = filteredAllCols.filter(t => t.col === c.key).length;
@@ -328,7 +838,6 @@ function PreviewTasksScreen() {
           })}
         </View>
 
-        {/* Sort Chips Row */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.sortRow}>
           <Text style={styles.sortPrefix}>Sort</Text>
           {SORT_OPTIONS.map(opt => {
@@ -354,18 +863,36 @@ function PreviewTasksScreen() {
         </ScrollView>
       </View>
 
-      <ScrollView contentContainerStyle={styles.listContent}>
-        {listForCol.length === 0 ? (
+      <ScrollView
+        contentContainerStyle={styles.listContent}
+        refreshControl={
+          onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} /> : undefined
+        }
+      >
+        {isLoading ? (
+          <View style={styles.emptyBox}>
+            <ActivityIndicator color={Colors.primary} />
+            <Text style={[styles.emptyTxt, { marginTop: 10 }]}>Loading tasks…</Text>
+          </View>
+        ) : errorMsg ? (
+          <View style={styles.emptyBox}>
+            <Text style={[styles.taskTitle, { textAlign: 'center', flex: 0 }]}>Unable to load tasks</Text>
+            <Text style={[styles.emptyTxt, { marginTop: 4, textAlign: 'center' }]}>{errorMsg}</Text>
+            {onRefresh ? (
+              <View style={{ marginTop: 12, width: '100%' }}>
+                <PrimaryButton label="Try again" small onPress={onRefresh} />
+              </View>
+            ) : null}
+          </View>
+        ) : listForCol.length === 0 ? (
           <View style={styles.emptyBox}>
             <Text style={styles.emptyTxt}>No tasks here match the filters.</Text>
           </View>
         ) : (
           listForCol.map(t => {
-            const age = taskAgeDays(t.c);
-            const over = t.col !== 'done' && t.due < V101_TODAY;
-            const asg = personByName(t.a);
-            const cmtCount = t.cm.filter(c => !c.sys && !c.del).length;
-            const ps = priPillStyle(t.p);
+            const over = t.col !== 'done' && !!t.dueDate && t.dueDate < todayIso;
+            const ps = priPillStyle(t.priority);
+            const avatarBg = t.avatarColor || personByName(t.assigneeName).c || Colors.primary;
 
             return (
               <Pressable
@@ -375,12 +902,12 @@ function PreviewTasksScreen() {
               >
                 <View style={styles.cardTopRow}>
                   <Text style={[styles.taskTitle, t.col === 'done' && styles.taskDone]} numberOfLines={2}>
-                    {t.t}
+                    {t.title}
                   </Text>
-                  {isMgr && t.col !== 'done' ? (
+                  {canRemind && t.col !== 'done' ? (
                     <Pressable
                       style={styles.quickRemindBtn}
-                      onPress={() => setRemindTask(t)}
+                      onPress={() => onOpenRemind(t)}
                       hitSlop={6}
                     >
                       <Feather name="bell" size={14} color={Colors.primary} />
@@ -391,14 +918,19 @@ function PreviewTasksScreen() {
                 <View style={styles.metaRow}>
                   <View style={[styles.priBadge, { backgroundColor: ps.bg }]}>
                     <View style={[styles.priDot, { backgroundColor: ps.dot }]} />
-                    <Text style={[styles.priTxt, { color: ps.fg }]}>{t.p}</Text>
+                    <Text style={[styles.priTxt, { color: ps.fg }]}>{t.priority}</Text>
                   </View>
                   {t.col !== 'done' ? (
-                    <View style={[styles.ageBadge, age > 30 ? styles.ageBadgeOld : styles.ageBadgeNorm]}>
-                      <Text style={[styles.ageTxt, age > 30 ? styles.ageTxtOld : styles.ageTxtNorm]}>
-                        {age} d old
+                    <View style={[styles.ageBadge, t.ageDays > 30 ? styles.ageBadgeOld : styles.ageBadgeNorm]}>
+                      <Text style={[styles.ageTxt, t.ageDays > 30 ? styles.ageTxtOld : styles.ageTxtNorm]}>
+                        {t.ageDays} d old
                       </Text>
                     </View>
+                  ) : null}
+                  {t.leadName ? (
+                    <Text style={styles.leadChipTxt} numberOfLines={1}>
+                      {t.leadName}
+                    </Text>
                   ) : null}
                 </View>
 
@@ -406,24 +938,24 @@ function PreviewTasksScreen() {
                   <View style={styles.dueWrap}>
                     <Feather name="calendar" size={12} color={over ? Colors.red : Colors.textMuted} />
                     <Text style={[styles.dueTxt, over && styles.dueOver]}>
-                      {formatDM(t.due)}
+                      {t.dueDate ? formatDM(t.dueDate) : '—'}
                       {over ? ' · late' : ''}
                     </Text>
                   </View>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
-                    {cmtCount > 0 ? (
+                    {t.commentCount > 0 ? (
                       <View style={styles.icoStat}>
                         <Feather name="message-square" size={12} color={Colors.textMuted} />
-                        <Text style={styles.icoStatTxt}>{cmtCount}</Text>
+                        <Text style={styles.icoStatTxt}>{t.commentCount}</Text>
                       </View>
                     ) : null}
-                    {t.rm.length > 0 ? (
+                    {t.reminderCount > 0 ? (
                       <View style={styles.icoStat}>
                         <Feather name="bell" size={12} color="#D48806" />
-                        <Text style={[styles.icoStatTxt, { color: '#D48806' }]}>{t.rm.length}</Text>
+                        <Text style={[styles.icoStatTxt, { color: '#D48806' }]}>{t.reminderCount}</Text>
                       </View>
                     ) : null}
-                    <AvatarCircle name={t.a} color={asg.c} size={24} />
+                    <AvatarCircle name={t.assigneeName} color={avatarBg} size={24} />
                   </View>
                 </View>
               </Pressable>
@@ -432,20 +964,20 @@ function PreviewTasksScreen() {
         )}
       </ScrollView>
 
-      <FloatingFab onPress={() => setCreateOpen(true)} />
+      {canCreate ? <FloatingFab onPress={onOpenCreate} /> : null}
 
-      {/* Filter Bottom Sheet */}
-      <Modal visible={filterSheetOpen} transparent animationType="slide" onRequestClose={() => setFilterSheetOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setFilterSheetOpen(false)} />
-        <View style={styles.sheet}>
-          <View style={styles.grabber} />
-          <View style={styles.sheetHeader}>
-            <Text style={styles.sheetTitle}>Filter tasks</Text>
-            <Pressable onPress={() => setFilterSheetOpen(false)}>
-              <Feather name="x" size={20} color={Colors.textMuted} />
-            </Pressable>
-          </View>
-          <ScrollView style={{ maxHeight: 430 }}>
+      <Modal visible={filterSheetOpen} transparent animationType="slide" statusBarTranslucent onRequestClose={() => setFilterSheetOpen(false)}>
+        <View style={styles.modalOuter}>
+          <Pressable style={StyleSheet.absoluteFill} onPress={() => setFilterSheetOpen(false)} />
+          <View style={styles.sheet}>
+            <View style={styles.grabber} />
+            <View style={styles.sheetHeader}>
+              <Text style={styles.sheetTitle}>Filter tasks</Text>
+              <Pressable onPress={() => setFilterSheetOpen(false)} style={styles.sheetClose} hitSlop={10}>
+                <Feather name="x" size={18} color={Colors.textMuted} />
+              </Pressable>
+            </View>
+          <ScrollView style={{ maxHeight: 420 }} showsVerticalScrollIndicator={false}>
             <Text style={styles.flHdr}>Date</Text>
             <View style={styles.flWrap}>
               {DATE_OPTIONS.map(d => (
@@ -470,19 +1002,19 @@ function PreviewTasksScreen() {
               ))}
             </View>
 
-            {isMgr ? (
+            {isMgr && memberOptions.length > 0 ? (
               <>
                 <Text style={styles.flHdr}>Member</Text>
                 <View style={styles.flWrap}>
-                  {V101_PEOPLE.slice(0, 10).map(p => {
-                    const on = selectedMembers.includes(p.n);
+                  {memberOptions.slice(0, 12).map(name => {
+                    const on = selectedMembers.includes(name);
                     return (
                       <FilterChip
-                        key={p.n}
-                        label={p.n.split(' ')[0]}
+                        key={name}
+                        label={name.split(' ')[0]}
                         active={on}
                         onPress={() =>
-                          setSelectedMembers(cur => (on ? cur.filter(x => x !== p.n) : [...cur, p.n]))
+                          setSelectedMembers(cur => (on ? cur.filter(x => x !== name) : [...cur, name]))
                         }
                       />
                     );
@@ -515,81 +1047,9 @@ function PreviewTasksScreen() {
               style={{ flex: 1 }}
             />
           </View>
-        </View>
-      </Modal>
-
-      {/* New Task Modal */}
-      <Modal visible={createOpen} transparent animationType="slide" onRequestClose={() => setCreateOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setCreateOpen(false)} />
-        <View style={styles.sheet}>
-          <View style={styles.grabber} />
-          <View style={styles.sheetHeader}>
-            <Text style={styles.sheetTitle}>New task</Text>
-            <Pressable onPress={() => setCreateOpen(false)}>
-              <Feather name="x" size={20} color={Colors.textMuted} />
-            </Pressable>
-          </View>
-          <Text style={styles.flHdr}>Task title *</Text>
-          <TextInput
-            style={styles.input}
-            value={newTitle}
-            onChangeText={setNewTitle}
-            placeholder="e.g. Share updated quotation with K2 Infragen"
-          />
-          <Text style={styles.flHdr}>Customer / lead</Text>
-          <TextInput
-            style={styles.input}
-            value={newLead}
-            onChangeText={setNewLead}
-            placeholder="Optional company name"
-          />
-          <Text style={styles.flHdr}>Priority</Text>
-          <View style={styles.flWrap}>
-            {PRIS.map(p => (
-              <FilterChip key={p} label={p} active={newPri === p} onPress={() => setNewPri(p)} />
-            ))}
-          </View>
-          {isMgr ? (
-            <>
-              <Text style={styles.flHdr}>Assign to</Text>
-              <View style={styles.flWrap}>
-                {V101_PEOPLE.slice(2, 9).map(p => (
-                  <FilterChip
-                    key={p.n}
-                    label={p.n.split(' ')[0]}
-                    active={newAssignee === p.n}
-                    onPress={() => setNewAssignee(p.n)}
-                  />
-                ))}
-              </View>
-            </>
-          ) : null}
-          <Text style={styles.flHdr}>Notes</Text>
-          <TextInput
-            style={[styles.input, { minHeight: 68, textAlignVertical: 'top' }]}
-            multiline
-            value={newDesc}
-            onChangeText={setNewDesc}
-            placeholder="Details or checklist"
-          />
-          <View style={{ marginTop: 14 }}>
-            <PrimaryButton label="Create task" disabled={!newTitle.trim()} onPress={handleCreateTask} />
           </View>
         </View>
       </Modal>
-
-      <ReminderComposerSheet
-        visible={!!remindTask}
-        subjectLabel={remindTask?.t || ''}
-        defaultTo={remindTask ? [remindTask.a] : []}
-        defaultMsg={remindTask ? `Please close "${remindTask.t}" — due ${formatDM(remindTask.due)}.` : ''}
-        onClose={() => setRemindTask(null)}
-        onSend={rem => {
-          if (remindTask) {
-            addTaskReminder(remindTask.id, { ...rem, by: me.n });
-          }
-        }}
-      />
     </View>
   );
 }
@@ -712,6 +1172,7 @@ const styles = StyleSheet.create({
   ageTxt: { fontFamily: FontFamily.semibold, fontSize: 11 },
   ageTxtOld: { color: '#9F3A38' },
   ageTxtNorm: { color: '#66756D' },
+  leadChipTxt: { fontFamily: FontFamily.medium, fontSize: 11, color: Colors.textMuted, maxWidth: 160 },
   footRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
@@ -726,13 +1187,92 @@ const styles = StyleSheet.create({
   emptyBox: { padding: 40, alignItems: 'center' },
   emptyTxt: { fontFamily: FontFamily.regular, fontSize: 13.5, color: Colors.textMuted },
 
-  backdrop: { flex: 1, backgroundColor: 'rgba(20,32,27,0.45)' },
-  sheet: { backgroundColor: '#FFF', borderTopLeftRadius: 22, borderTopRightRadius: 22, paddingHorizontal: 16, paddingTop: 10, paddingBottom: 24 },
-  grabber: { width: 38, height: 4, borderRadius: 2, backgroundColor: Colors.borderStrong, alignSelf: 'center', marginBottom: 10 },
-  sheetHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 },
-  sheetTitle: { fontFamily: FontFamily.bold, fontSize: 17, color: Colors.text },
-  flHdr: { fontFamily: FontFamily.bold, fontSize: 11, textTransform: 'uppercase', letterSpacing: 0.5, color: Colors.textMuted, marginTop: 12, marginBottom: 6 },
-  flWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  sheetFoot: { flexDirection: 'row', gap: 10, marginTop: 14 },
-  input: { borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.md, paddingHorizontal: 11, paddingVertical: 9, fontFamily: FontFamily.regular, fontSize: 13.5, color: Colors.text },
+  modalOuter: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(14,22,18,0.5)' },
+  sheet: {
+    backgroundColor: '#FFFFFF',
+    borderTopLeftRadius: 24,
+    borderTopRightRadius: 24,
+    paddingHorizontal: 18,
+    paddingTop: 8,
+    paddingBottom: 32,
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: -4 },
+    shadowOpacity: 0.08,
+    shadowRadius: 16,
+    elevation: 20,
+  },
+  grabber: {
+    width: 40, height: 4, borderRadius: 2,
+    backgroundColor: '#D1D5DB',
+    alignSelf: 'center',
+    marginBottom: 14,
+    marginTop: 4,
+  },
+  sheetHeader: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+    marginBottom: 16,
+  },
+  sheetTitle: { fontFamily: FontFamily.bold, fontSize: 18, color: Colors.text },
+  sheetClose: {
+    width: 30, height: 30, borderRadius: 15,
+    backgroundColor: Colors.surface,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  flHdr: {
+    fontFamily: FontFamily.semibold,
+    fontSize: 12,
+    color: Colors.textMuted,
+    marginTop: 16,
+    marginBottom: 8,
+  },
+  flWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  sheetFoot: { flexDirection: 'row', gap: 10, marginTop: 20, marginBottom: 4 },
+  input: {
+    borderWidth: 1.5,
+    borderColor: Colors.border,
+    borderRadius: Radius.md,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    fontFamily: FontFamily.regular,
+    fontSize: 14,
+    color: Colors.text,
+    backgroundColor: Colors.surface,
+  },
+  inputPressable: {
+    borderWidth: 1.5,
+    borderColor: Colors.border,
+    borderRadius: Radius.md,
+    paddingHorizontal: 12,
+    paddingVertical: 11,
+    backgroundColor: Colors.surface,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+  },
+  inputMulti: { minHeight: 72, textAlignVertical: 'top' },
+  leadPickRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingVertical: 14,
+    paddingHorizontal: 4,
+    borderBottomWidth: 1,
+    borderBottomColor: Colors.border,
+  },
+  leadPickRowOn: {
+    backgroundColor: '#E8F5E9',
+  },
+  leadPickTxt: {
+    fontFamily: FontFamily.regular,
+    fontSize: 14,
+    color: Colors.text,
+    flex: 1,
+  },
+  leadPickTxtOn: {
+    fontFamily: FontFamily.bold,
+    color: Colors.primary,
+  },
 });

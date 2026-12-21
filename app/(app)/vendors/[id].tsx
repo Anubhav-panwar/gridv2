@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerVendorDetailScreen } from '../../../src/components/v101/ServerVendorsScreens';
 import {
   Alert,
   Pressable,
@@ -28,6 +30,12 @@ import {
 import { useV101Store } from '../../../src/v101/store';
 
 export default function VendorDetailScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewVendorDetailScreen />;
+  return <ServerVendorDetailScreen />;
+}
+
+function PreviewVendorDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const user = useAuthStore(s => s.user);
   const isAdmin = canEditMasters(user?.role.key || 'MEMBER');

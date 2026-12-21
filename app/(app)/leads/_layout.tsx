@@ -1,13 +1,9 @@
 import { Stack } from 'expo-router';
 import { Colors } from '../../../src/components/theme';
-import { usePreviewStore } from '../../../src/mocks/preview-store';
-import { UnavailableScreen } from '../../../src/components/UnavailableScreen';
 
 export default function LeadsLayout() {
-  const preview = usePreviewStore(s => s.isPreview);
   return (
     <Stack
-      screenLayout={({ route, children }) => (__DEV__ && preview) || route.name === 'index' ? <>{children}</> : <UnavailableScreen route="leads" />}
       screenOptions={{
         headerShown: false,
         contentStyle: { backgroundColor: Colors.background },

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerAddQuotationScreen } from '../../../src/components/v101/ServerVendorsScreens';
 import {
   Alert,
   Modal,
@@ -19,6 +21,12 @@ import { PickerSheet } from '../../../src/components/v101/V101Sheets';
 import { useV101Store, V101_OPTIONS } from '../../../src/v101/store';
 
 export default function AddQuotationScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewAddQuotationScreen />;
+  return <ServerAddQuotationScreen />;
+}
+
+function PreviewAddQuotationScreen() {
   const { addVendorQuote } = useV101Store();
 
   const [vendor, setVendor] = useState('Gas-train dealer – Madas (Mumbai)');

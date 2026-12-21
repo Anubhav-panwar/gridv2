@@ -1,4 +1,6 @@
 import React from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerItemDetailScreen } from '../../../src/components/v101/ServerItemsScreens';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Colors, FontFamily, inr } from '../../../src/components/theme';
@@ -7,6 +9,12 @@ import { BreadcrumbBar, KvRow, PrimaryButton, TagPill, V101Card } from '../../..
 import { computeInventorySnapshot, useV101Store, V101_MASTER_ITEMS } from '../../../src/v101/store';
 
 export default function ItemDetailScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewItemDetailScreen />;
+  return <ServerItemDetailScreen />;
+}
+
+function PreviewItemDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { vendorItems, invMoves } = useV101Store();
 

@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerPodScreen } from '../../../src/components/v101/ServerInventoryScreens';
 import { Alert, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
@@ -9,6 +11,12 @@ import { PrimaryButton, V101Card } from '../../../src/components/v101/V101UI';
 import { personForRole, useV101Store } from '../../../src/v101/store';
 
 export default function ProofOfDeliveryScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewProofOfDeliveryScreen />;
+  return <ServerPodScreen />;
+}
+
+function PreviewProofOfDeliveryScreen() {
   const { id } = useLocalSearchParams<{ id?: string }>();
   const user = useAuthStore(s => s.user);
   const me = personForRole(user?.role.key);

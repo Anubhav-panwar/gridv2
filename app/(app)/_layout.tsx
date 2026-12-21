@@ -8,7 +8,6 @@ import { useAuthStore } from '../../src/auth/store';
 import { usePreviewStore } from '../../src/mocks/preview-store';
 import { Colors, FontFamily } from '../../src/components/theme';
 import { PreviewBanner } from '../../src/components/PreviewBanner';
-import { LiveToday } from '../../src/components/LiveToday';
 import { UnavailableScreen } from '../../src/components/UnavailableScreen';
 import { ActivityIndicator } from 'react-native';
 
@@ -50,8 +49,13 @@ export default function AppLayout() {
           tabBar={tabProps => <V101TabBar {...tabProps} bottomPad={bottomPad} />}
           screenLayout={({ route, children }) => {
             if (__DEV__ && isPreview) return <>{children}</>;
-            if (route.name === 'today') return <LiveToday />;
-            if (['index', 'more', 'notifications', 'search', 'profile', 'masters', 'leads', 'tasks', 'task-detail'].includes(route.name)) return <>{children}</>;
+            if ([
+              'index', 'today', 'dashboard', 'more', 'notifications', 'search',
+              'profile', 'permissions', 'masters', 'leads', 'tasks', 'task-detail',
+              'followups', 'checkins', 'vendors', 'items', 'inventory',
+              'reports', 'people', 'leaves', 'announcements', 'timings',
+              'proposal', 'drafts', 'sync', 'priority', 'trash', 'help',
+            ].includes(route.name)) return <>{children}</>;
             return <UnavailableScreen route={route.name} />;
           }}
           screenOptions={{

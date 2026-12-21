@@ -1,3 +1,6 @@
+import type { ModulePermission } from '../services/auth';
+export type { ModulePermission };
+
 /** Role key constants used throughout the app. */
 export const Role = {
   ADMIN: 'ADMIN',
@@ -25,4 +28,17 @@ export function canEditMasters(roleKey: string): boolean {
 /** Leave management and reporting times are for members. */
 export function hasMemberFeatures(roleKey: string): boolean {
   return roleKey === Role.MEMBER;
+}
+
+/** Checks whether the signed-in role or module permission grants access to a module/action. */
+export function hasModuleAccess(
+  permissions: ModulePermission[],
+  roleKey: string,
+  moduleCode: string,
+  action = 'read',
+): boolean {
+  if (roleKey.toUpperCase() === Role.ADMIN) return true;
+  const grant = permissions.find(p => p.moduleCode === moduleCode);
+  if (!grant || grant.scope === 'none') return false;
+  return grant.actions.includes(action);
 }

@@ -15,9 +15,11 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
+import { useQuery } from '@tanstack/react-query';
 import { useAuthStore } from '../../src/auth/store';
-import { canManageTeam } from '../../src/auth/roles';
+import { canEditMasters, canManageTeam, hasModuleAccess } from '../../src/auth/roles';
 import { usePreviewStore } from '../../src/mocks/preview-store';
+import { getToday } from '../../src/services/dashboard';
 import { Colors, FontFamily, Radius, formatTime12 } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import {
@@ -107,42 +109,217 @@ export default function MoreScreen() {
 }
 
 function ServerMoreScreen() {
-  const { user, signOut } = useAuthStore();
+  const { user, permissions, signOut } = useAuthStore();
   const [confirmSignOut, setConfirmSignOut] = useState(false);
-  const entries: Array<{ icon: React.ComponentProps<typeof Feather>['name']; title: string; sub: string; path: string }> = [
-    { icon: 'calendar', title: 'Leave', sub: 'Requests, appeals and balances', path: '/leaves' },
-    { icon: 'volume-2', title: 'Announcements', sub: 'Updates from your team', path: '/announcements' },
-    { icon: 'clock', title: 'Reporting timings', sub: 'Reporting time and grace period', path: '/timings' },
-    { icon: 'menu', title: 'Stock & deliveries', sub: 'Stock, material requests and deliveries', path: '/inventory' },
-    { icon: 'plus', title: 'New item requests', sub: 'Create and review item requests', path: '/items/new-request' },
-    { icon: 'bell', title: 'Notifications', sub: 'Reminders, decisions and announcements', path: '/notifications' },
-    { icon: 'map-pin', title: 'Field activity', sub: 'Check-ins and day report', path: '/checkins' },
-    { icon: 'grid', title: 'Dashboard', sub: 'Sales and today at a glance', path: '/dashboard' },
-    { icon: 'users', title: 'People', sub: 'Directory and profiles', path: '/people' },
-    { icon: 'user', title: 'My profile', sub: 'Your details', path: '/profile' },
-    { icon: 'file-text', title: 'Masters', sub: 'Plant types, equipment and fuels', path: '/masters' },
-    { icon: 'lock', title: 'Permissions', sub: 'Role access', path: '/permissions' },
-    { icon: 'trash-2', title: 'Trash', sub: 'Deleted records', path: '/trash' },
-    { icon: 'search', title: 'Global search', sub: 'Search available records', path: '/search' },
-    { icon: 'pie-chart', title: 'Reports & analytics', sub: 'Pipeline, field visits and reports', path: '/reports' },
-    { icon: 'file-text', title: 'Proposal Builder', sub: 'Customer proposals and calculations', path: '/proposal' },
-    { icon: 'box', title: 'Items master', sub: 'Item catalogue', path: '/items' },
-    { icon: 'repeat', title: 'Follow-ups', sub: 'Overdue and upcoming follow-ups', path: '/followups' },
-    { icon: 'refresh-cw', title: 'Offline drafts', sub: 'Drafts and synchronization', path: '/drafts' },
-    { icon: 'activity', title: 'Sync', sub: 'Synchronization status', path: '/sync' },
-    { icon: 'check', title: 'Priority parameters', sub: 'Lead score, bands, prices and cadence', path: '/priority' },
-    { icon: 'search', title: 'Help & shortcuts', sub: 'How-tos and support', path: '/help' },
-  ];
-  return <View style={styles.screen}><V101Header title="More" showBell showAvatar />
-    <ScrollView contentContainerStyle={styles.scrollContent}>
-      <Pressable style={styles.profileCard} onPress={() => router.push('/(app)/profile')}>
-        <AvatarCircle name={user?.displayName ?? ''} size={42} color={Colors.primary} /><View style={{ flex: 1 }}><Text style={styles.profileName}>{user?.displayName}</Text><Text style={styles.profileSub}>{user?.role.name}</Text></View><Feather name="chevron-right" size={15} color={Colors.textMuted} />
-      </Pressable>
-      {entries.map(entry => <MoreCardRow key={entry.path} icon={entry.icon} title={entry.title} sub={entry.sub} onPress={() => router.push(entry.path as never)} />)}
-      <MoreCardRow icon="log-out" title="Sign out" sub={`Signed in as ${user?.displayName ?? ''}`} danger onPress={() => setConfirmSignOut(true)} />
-    </ScrollView>
-    <Modal visible={confirmSignOut} transparent animationType="slide" onRequestClose={() => setConfirmSignOut(false)}><Pressable style={styles.backdrop} onPress={() => setConfirmSignOut(false)}><Pressable style={styles.sheet} onPress={e => e.stopPropagation()}><View style={styles.handle} /><Text style={styles.sheetTitle}>Sign out of Grid?</Text><View style={{ gap: 8 }}><PrimaryButton label="Sign out" variant="danger" onPress={() => { setConfirmSignOut(false); void signOut(); }} /><PrimaryButton label="Cancel" variant="outline" onPress={() => setConfirmSignOut(false)} /></View></Pressable></Pressable></Modal>
-  </View>;
+  const roleKey = user?.role.key || 'MEMBER';
+  const isAdmin = canEditMasters(roleKey);
+  const isManager = canManageTeam(roleKey);
+
+  const canReadToday = hasModuleAccess(permissions, roleKey, 'today');
+  const todayQuery = useQuery({
+    queryKey: ['today', user?.id],
+    queryFn: ({ signal }) => getToday(signal),
+    enabled: !!user?.id && canReadToday,
+  });
+  const todayData = todayQuery.data?.data;
+
+  const leavesWaiting = isManager && todayData
+    ? todayData.pendingLeaves.length + todayData.appeals.length
+    : 0;
+  const unreadAnns = todayData?.announcements.length ?? 0;
+  const stockBadge = todayData?.inventoryApprovals.length ?? 0;
+  const itemReqBadge = isAdmin ? (todayData?.pendingItemRequests.length ?? 0) : 0;
+
+  return (
+    <View style={styles.screen}>
+      <V101Header title="More" showBell showAvatar />
+
+      <ScrollView contentContainerStyle={styles.scrollContent}>
+        <Pressable style={styles.profileCard} onPress={() => router.push('/(app)/profile')}>
+          <AvatarCircle name={user?.displayName ?? ''} size={42} color={Colors.primary} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.profileName}>{user?.displayName}</Text>
+            <Text style={styles.profileSub}>{`${user?.role.name ?? 'Member'}${user?.email ? ` · ${user.email}` : ''}`}</Text>
+          </View>
+          <Feather name="chevron-right" size={15} color={Colors.textMuted} />
+        </Pressable>
+
+        <MoreCardRow
+          icon="calendar"
+          title="Leave"
+          sub={isManager ? 'Requests, appeals and balances' : 'Your leaves, balance and appeals'}
+          rightText={leavesWaiting ? `${leavesWaiting} to review` : 'Appeals'}
+          onPress={() => router.push('/(app)/leaves')}
+        />
+        <MoreCardRow
+          icon="volume-2"
+          title="Announcements"
+          sub={isAdmin ? 'Post to app, email and WhatsApp' : 'Updates from the admin team'}
+          rightText={unreadAnns > 0 ? `${unreadAnns} active` : undefined}
+          onPress={() => router.push('/(app)/announcements')}
+        />
+        <MoreCardRow
+          icon="clock"
+          title={isAdmin ? 'Reporting timings' : 'My reporting time'}
+          sub={isAdmin ? 'Each person’s reporting time, end time and grace' : 'Your timing and grace period'}
+          onPress={() => router.push('/(app)/timings')}
+        />
+        <MoreCardRow
+          icon="menu"
+          title="Stock & deliveries"
+          sub="Stock by warehouse, serial numbers, material requests, proof of delivery"
+          badgeCount={stockBadge}
+          onPress={() => router.push('/(app)/inventory')}
+        />
+        <MoreCardRow
+          icon="plus"
+          title="New item requests"
+          sub={isAdmin ? 'Review, edit, approve or reject new items' : 'Create an item · track Admin’s approval'}
+          badgeCount={itemReqBadge}
+          onPress={() => router.push('/(app)/items/new-request')}
+        />
+        <MoreCardRow
+          icon="bell"
+          title="Notifications"
+          sub="Reminders, decisions and announcements"
+          onPress={() => router.push('/(app)/notifications')}
+        />
+        <MoreCardRow
+          icon="map-pin"
+          title="Field activity"
+          sub="Live map, check-ins and day report"
+          live
+          onPress={() => router.push('/(app)/checkins')}
+        />
+        <MoreCardRow
+          icon="grid"
+          title="Dashboard"
+          sub="Sales and today at a glance"
+          onPress={() => router.push('/(app)/dashboard')}
+        />
+        <MoreCardRow
+          icon="users"
+          title="People"
+          sub="Directory, who is in, profiles"
+          onPress={() => router.push('/(app)/people')}
+        />
+        <MoreCardRow
+          icon="user"
+          title="My profile"
+          sub="Your details, security and sessions"
+          onPress={() => router.push('/(app)/profile')}
+        />
+
+        <Text style={styles.sectionLbl}>ON THIS PHONE</Text>
+        <MoreCardRow
+          icon="refresh-cw"
+          title="Offline drafts"
+          sub="Saved here, sent when you are back online"
+          onPress={() => router.push('/(app)/drafts')}
+        />
+        <MoreCardRow
+          icon="activity"
+          title="Sync"
+          sub="Leads, tasks, vendors and masters"
+          onPress={() => router.push('/(app)/sync')}
+        />
+
+        <Text style={styles.sectionLbl}>RULES AND ACCESS</Text>
+        {isManager ? (
+          <MoreCardRow
+            icon="check"
+            title="Priority parameters"
+            sub="Lead score, bands, prices and cadence"
+            rightText={isAdmin ? 'edit' : 'read-only'}
+            onPress={() => router.push('/(app)/priority')}
+          />
+        ) : null}
+        <MoreCardRow
+          icon="file-text"
+          title="Masters"
+          sub="Plant types, equipment and fuels"
+          rightText={isAdmin ? 'edit' : 'read-only'}
+          onPress={() => router.push('/(app)/masters')}
+        />
+        <MoreCardRow
+          icon="lock"
+          title="Permissions"
+          sub="What your role can see and do"
+          rightText={user?.role.name}
+          onPress={() => router.push('/(app)/permissions')}
+        />
+        <MoreCardRow
+          icon="trash-2"
+          title="Trash"
+          sub={isAdmin ? 'Deleted leads, tasks, vendors, items · 30 days' : 'What you deleted · restore within 30 days'}
+          onPress={() => router.push('/(app)/trash')}
+        />
+
+        <Text style={styles.sectionLbl}>TOOLS</Text>
+        <MoreCardRow
+          icon="search"
+          title="Global search"
+          sub="Search items, vendors, leads and people"
+          onPress={() => router.push('/(app)/search')}
+        />
+        <MoreCardRow
+          icon="pie-chart"
+          title="Reports & analytics"
+          sub="Pipeline, field visits and reports"
+          onPress={() => router.push('/(app)/reports')}
+        />
+        <MoreCardRow
+          icon="file-text"
+          title="Proposal Builder"
+          sub="Customer proposals and calculations"
+          onPress={() => router.push('/(app)/proposal')}
+        />
+        <MoreCardRow
+          icon="box"
+          title="Items master"
+          sub="Item catalogue"
+          onPress={() => router.push('/(app)/items')}
+        />
+        <MoreCardRow
+          icon="repeat"
+          title="Follow-ups"
+          sub="Overdue and upcoming lead follow-ups"
+          onPress={() => router.push('/(app)/followups')}
+        />
+
+        <Text style={styles.sectionLbl}>HELP</Text>
+        <MoreCardRow
+          icon="search"
+          title="Help & shortcuts"
+          sub="How-tos and support"
+          onPress={() => router.push('/(app)/help')}
+        />
+        <MoreCardRow
+          icon="log-out"
+          title="Sign out"
+          sub={`Signed in as ${user?.displayName ?? ''}`}
+          danger
+          onPress={() => setConfirmSignOut(true)}
+        />
+      </ScrollView>
+
+      <Modal visible={confirmSignOut} transparent animationType="slide" onRequestClose={() => setConfirmSignOut(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setConfirmSignOut(false)}>
+          <Pressable style={styles.sheet} onPress={e => e.stopPropagation()}>
+            <View style={styles.handle} />
+            <Text style={styles.sheetTitle}>Sign out of Grid?</Text>
+            <Text style={[styles.rowSub, { marginBottom: 12 }]}>
+              You can sign in again with your work email and password.
+            </Text>
+            <View style={{ gap: 8 }}>
+              <PrimaryButton label="Sign out" variant="danger" onPress={() => { setConfirmSignOut(false); void signOut(); }} />
+              <PrimaryButton label="Cancel" variant="outline" onPress={() => setConfirmSignOut(false)} />
+            </View>
+          </Pressable>
+        </Pressable>
+      </Modal>
+    </View>
+  );
 }
 
 function PreviewMoreScreen() {

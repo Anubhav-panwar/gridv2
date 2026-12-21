@@ -1,14 +1,30 @@
 import * as SecureStore from 'expo-secure-store';
 
-const configuredBase = process.env.EXPO_PUBLIC_API_URL ?? 'http://10.0.2.2:4000/api/v1';
-// Local web development needs the same host as the page for the backend's SameSite cookie.
-export const API_BASE = (() => {
-  if (typeof document === 'undefined' || !['localhost', '127.0.0.1'].includes(window.location.hostname)) return configuredBase;
-  try { const url = new URL(configuredBase); url.hostname = window.location.hostname; return url.toString().replace(/\/$/, ''); }
-  catch { return configuredBase; }
-})();
+const DEFAULT_API_BASE = 'https://gridv2api.clearenergy.ai/api/v1';
+
+// Local web development needs the same host as the page for a local backend's SameSite cookie.
+// Never rewrite a remote API host such as gridv2api.clearenergy.ai.
+export function resolveApiBase(
+  configured = process.env.EXPO_PUBLIC_API_URL ?? DEFAULT_API_BASE,
+  webHostname = typeof document !== 'undefined' ? window.location.hostname : undefined,
+): string {
+  const normalized = configured.replace(/\/$/, '');
+  if (!webHostname || !['localhost', '127.0.0.1'].includes(webHostname)) return normalized;
+  try {
+    const url = new URL(normalized);
+    if (['localhost', '127.0.0.1', '10.0.2.2'].includes(url.hostname)) {
+      url.hostname = webHostname;
+      return url.toString().replace(/\/$/, '');
+    }
+    return normalized;
+  } catch { return normalized; }
+}
+
+export const API_BASE = resolveApiBase();
 export const CSRF_KEY = 'grid_session_csrf';
+export const SESSION_TOKEN_KEY = 'grid_session_token';
 let csrfToken: string | null = null;
+let bearerToken: string | null = null;
 let onUnauthorized: (() => void) | null = null;
 
 export function setUnauthorizedHandler(handler: () => void) { onUnauthorized = handler; }
@@ -31,8 +47,27 @@ export async function restoreCsrfToken() {
   return csrfToken;
 }
 
+export async function setBearerToken(value: string | null) {
+  bearerToken = value;
+  try {
+    if (typeof document !== 'undefined') return; // web uses cookies only
+    if (value) await SecureStore.setItemAsync(SESSION_TOKEN_KEY, value);
+    else await SecureStore.deleteItemAsync(SESSION_TOKEN_KEY);
+  } catch {}
+}
+
+export async function restoreBearerToken() {
+  try { bearerToken = typeof document !== 'undefined' ? null : await SecureStore.getItemAsync(SESSION_TOKEN_KEY); } catch { bearerToken = null; }
+  return bearerToken;
+}
+
 export class ApiError extends Error {
-  constructor(message: string, public readonly status: number) { super(message); }
+  constructor(
+    message: string,
+    public readonly status: number,
+    public readonly code?: string,
+    public readonly fields?: unknown,
+  ) { super(message); }
 }
 
 export async function request<T>(path: string, options: RequestInit = {}, _legacyToken?: string): Promise<T> {
@@ -47,6 +82,7 @@ export async function request<T>(path: string, options: RequestInit = {}, _legac
   const sessionAtStart = csrfToken;
   if (options.body && !(typeof FormData !== 'undefined' && options.body instanceof FormData) && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
   const method = (options.method ?? 'GET').toUpperCase();
+  if (bearerToken && !headers.has('Authorization')) headers.set('Authorization', `Bearer ${bearerToken}`);
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && csrfToken) headers.set('X-CSRF-Token', csrfToken);
   const controller = new AbortController();
   const onAbort = () => controller.abort();
@@ -56,14 +92,24 @@ export async function request<T>(path: string, options: RequestInit = {}, _legac
   try {
     const response = await fetch(`${API_BASE}${path}`, { ...options, headers, credentials: 'include', signal: controller.signal });
     if (!response.ok) {
-      const body = await response.json().catch(() => null) as { message?: string; error?: { message?: string | string[] } } | null;
+      const body = await response.json().catch(() => null) as { message?: string; error?: { code?: string; message?: string | string[]; fields?: unknown } } | null;
       const message = body?.error?.message ?? body?.message;
       // Public login and password endpoints may return 401 for bad credentials, not an expired session.
       if (response.status === 401 && sessionAtStart && sessionAtStart === csrfToken && !path.startsWith('/auth/password/') && path !== '/auth/login' && path !== '/auth/logout') onUnauthorized?.();
-      throw new ApiError(Array.isArray(message) ? message.join(', ') : message ?? `Request failed (${response.status}).`, response.status);
+      throw new ApiError(
+        Array.isArray(message) ? message.join(', ') : message ?? `Request failed (${response.status}).`,
+        response.status,
+        body?.error?.code,
+        body?.error?.fields,
+      );
     }
     if (response.status === 204) return undefined as T;
     return await response.json() as T;
+  } catch (error) {
+    if (error instanceof Error && error.name === 'AbortError' && !options.signal?.aborted) {
+      throw new Error('Request timed out. Check your internet connection and try again.');
+    }
+    throw error;
   } finally {
     clearTimeout(timer);
     options.signal?.removeEventListener('abort', onAbort);

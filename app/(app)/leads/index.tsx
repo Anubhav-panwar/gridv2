@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import {
-  Modal,
   ActivityIndicator,
+  Modal,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -12,8 +12,9 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
+import { useQuery } from '@tanstack/react-query';
 import { useAuthStore } from '../../../src/auth/store';
-import { canEditMasters, canManageTeam } from '../../../src/auth/roles';
+import { canEditMasters, hasModuleAccess } from '../../../src/auth/roles';
 import {
   Colors,
   FontFamily,
@@ -35,8 +36,15 @@ import { personForRole, useV101Store, V101_OPTIONS, V101_TODAY } from '../../../
 import { calcRetailLead, calcTeaasLead } from '../../../src/v101/calcs';
 import type { LeadSegment } from '../../../src/v101/types';
 import { usePreviewStore } from '../../../src/mocks/preview-store';
-import { useQuery } from '@tanstack/react-query';
-import { getLeadOptions, getLeadSummary, listLeads } from '../../../src/services/leads';
+import { getToday } from '../../../src/services/dashboard';
+import {
+  formatEquipSummary,
+  getLeadReferenceLookups,
+  isClosedStage,
+  listAllSegmentLeads,
+  resolveLeadTypeId,
+  toNumber,
+} from '../../../src/services/leads';
 
 type SortKey = 'score' | 'fu' | 'sav' | 'kg' | 'monthlyL' | 'stage' | 'name' | 'owner';
 type PriorityChip = 'All' | 'High' | 'Medium' | 'Low' | 'Won';
@@ -58,7 +66,47 @@ const SORT_PILLS: Array<{ key: SortKey; label: string }> = [
   { key: 'owner', label: 'Owner' },
 ];
 
-const STATE_CHIPS = ['All states', 'Telangana', 'Andhra Pradesh', 'Karnataka', 'Odisha', 'Maharashtra'];
+const STATE_CHIPS_DEFAULT = ['All states', 'Telangana', 'Andhra Pradesh', 'Karnataka', 'Odisha', 'Maharashtra'];
+
+type BoardLead = {
+  id: string;
+  code: string;
+  seg: LeadSegment;
+  name: string;
+  equip: string;
+  city: string;
+  state: string;
+  plant: string;
+  contact: string;
+  desig: string;
+  fuel: string;
+  stage: string;
+  isClosed: boolean;
+  isWon: boolean;
+  followUpDate: string;
+  owner: string;
+  isMine: boolean;
+  score: number;
+  band: string;
+  kgMo: number;
+  savMo: number;
+  wonKgMo: number;
+  dailyL: number;
+  monthlyL: number;
+  hrs: number;
+  lph: number;
+  kph: number;
+  hasOpenTask: boolean;
+  cylMo: number;
+  dealMo: number;
+  dealYr: number;
+  marginMo: number;
+  linesSummary: string;
+  kcal: number;
+  steamKgHr: number;
+  tBill: number;
+  tSav: number | null;
+};
 
 export default function LeadsIndexScreen() {
   const preview = usePreviewStore(s => s.isPreview);
@@ -67,52 +115,419 @@ export default function LeadsIndexScreen() {
 
 function ServerLeadsIndexScreen() {
   const user = useAuthStore(s => s.user);
+  const permissions = useAuthStore(s => s.permissions);
+  const roleKey = user?.role.key || 'MEMBER';
+  const isAdmin = roleKey === 'ADMIN';
+  const canWrite = hasModuleAccess(permissions, roleKey, 'leads', 'write');
+
   const [seg, setSeg] = useState<LeadSegment>('ind');
-  const [query, setQuery] = useState('');
-  const [page, setPage] = useState(1);
-  const options = useQuery({ queryKey: ['lead-options', user?.id], queryFn: ({ signal }) => getLeadOptions(signal) });
-  const leadTypeId = options.data?.data['lead-types'].find(option => option.code === seg)?.id;
-  const leads = useQuery({ queryKey: ['leads', user?.id, leadTypeId, query, page], queryFn: ({ signal }) => listLeads(leadTypeId!, query.trim(), page, signal), enabled: !!leadTypeId });
-  const summary = useQuery({ queryKey: ['lead-summary', user?.id, leadTypeId, query], queryFn: ({ signal }) => getLeadSummary(leadTypeId!, query.trim(), signal), enabled: !!leadTypeId });
-  const refresh = () => { void options.refetch(); if (leadTypeId) { void leads.refetch(); void summary.refetch(); } };
-  return <View style={styles.root}><V101Header title="Leads" showSearch showBell={false} showAvatar={false} />
-    <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled" refreshControl={<RefreshControl refreshing={leads.isRefetching || summary.isRefetching || options.isRefetching} onRefresh={refresh} />}>
-      <View style={styles.segTrack}>{SEGMENTS.map(item => <Pressable key={item.key} style={[styles.segTab, seg === item.key && styles.segTabActive]} onPress={() => { setSeg(item.key); setPage(1); }}><Text style={[styles.segLabel, seg === item.key && styles.segLabelActive]}>{item.label}</Text></Pressable>)}</View>
-      {summary.data ? <View style={styles.kpiGrid6}>{[['OPEN LEADS', summary.data.data.open], ['HIGH PRIORITY', summary.data.data.highPriority], ['FOLLOW-UPS DUE', summary.data.data.followUpsDue]].map(([label, value]) => <View style={styles.kpiTile} key={label}><Text style={styles.kpiNum}>{value}</Text><Text style={styles.kpiHead}>{label}</Text></View>)}</View> : null}
-      <View style={styles.searchBox}><Feather name="search" size={14} color={Colors.textLight} /><TextInput style={styles.searchInput} value={query} onChangeText={value => { setQuery(value); setPage(1); }} placeholder="Search company, city, contact…" placeholderTextColor={Colors.textLight} /></View>
-      {options.isPending || (!!leadTypeId && leads.isPending) ? <ActivityIndicator color={Colors.primary} /> : options.isError || leads.isError ? <Text style={styles.mutedMeta} onPress={refresh}>{options.error?.message || leads.error?.message} · Tap to retry</Text> : !leadTypeId ? <Text style={styles.mutedMeta}>This lead type is not configured in master data.</Text> : leads.data && leads.data.data.length ? <>
-        <Text style={styles.sortSummaryTxt}>{leads.data.meta.total} leads</Text>
-        {leads.data.data.map(lead => <Pressable key={lead.id} style={styles.leadCard} onPress={() => router.push({ pathname: `/(app)/leads/${seg === 'ind' ? 'industrial' : seg}/[id]`, params: { id: lead.id } } as never)}>
-          <View style={styles.cardRowBetween}><Text style={styles.leadTitle} numberOfLines={2}>{lead.companyName}</Text>{lead.priorityBand ? <TagPill label={`${lead.priorityBand}${lead.score != null ? ` ${lead.score}` : ''}`} tone={toneForBand(lead.priorityBand)} /> : null}</View>
-          <Text style={styles.equipLine}>{lead.code || ''}</Text>{lead.city ? <Text style={styles.locLine}>{lead.city}</Text> : null}
-          <View style={styles.cardRowBetween}><Text style={styles.contactLine}>{lead.contactName || ''}</Text>{lead.stageId ? <TagPill label={options.data?.data['lead-stages'].find(x => x.id === lead.stageId)?.name || 'Stage'} tone="grn" /> : null}</View>
-          {lead.followUpDate ? <Text style={styles.fuRight}>Follow-up · {lead.followUpDate}</Text> : null}
-        </Pressable>)}
-        <View style={styles.cardRowBetween}><Text style={styles.sortSummaryTxt} onPress={() => setPage(Math.max(1, page - 1))}>{page > 1 ? 'Previous' : ''}</Text><Text style={styles.sortSummaryTxt}>Page {page}</Text><Text style={styles.sortSummaryTxt} onPress={() => { if (page * leads.data.meta.pageSize < leads.data.meta.total) setPage(page + 1); }}>{page * leads.data.meta.pageSize < leads.data.meta.total ? 'Next' : ''}</Text></View>
-      </> : <Text style={styles.mutedMeta}>No leads found.</Text>}
-    </ScrollView><FloatingFab onPress={() => router.push('/(app)/leads/create' as never)} /></View>;
+
+  const lookupsQuery = useQuery({
+    queryKey: ['lead-lookups', user?.id, roleKey],
+    queryFn: ({ signal }) => getLeadReferenceLookups(permissions, roleKey, signal),
+    enabled: !!user?.id,
+  });
+
+  const lookups = lookupsQuery.data;
+  const options = lookups?.options;
+  const leadTypeId = resolveLeadTypeId(options, seg);
+
+  const leadsQuery = useQuery({
+    queryKey: ['leads-board', user?.id, leadTypeId],
+    queryFn: ({ signal }) => listAllSegmentLeads(leadTypeId!, signal),
+    enabled: !!user?.id && !!leadTypeId,
+  });
+
+  const canReadToday = hasModuleAccess(permissions, roleKey, 'today');
+  const todayQuery = useQuery({
+    queryKey: ['today', user?.id],
+    queryFn: ({ signal }) => getToday(signal),
+    enabled: !!user?.id && canReadToday,
+  });
+
+  const todayIso = lookups?.todayDate || todayQuery.data?.data?.date || new Date().toISOString().slice(0, 10);
+
+  const maps = useMemo(() => {
+    const stateMap = new Map<string, string>();
+    for (const s of lookups?.states || []) {
+      if (s.name) stateMap.set(s.id, s.name);
+    }
+    const empMap = new Map<string, string>();
+    for (const e of lookups?.employees || []) {
+      empMap.set(e.id, e.fullName);
+    }
+    if (user?.employeeId && user?.displayName && !empMap.has(user.employeeId)) {
+      empMap.set(user.employeeId, user.displayName);
+    }
+    if (user?.id && user?.displayName && !empMap.has(user.id)) {
+      empMap.set(user.id, user.displayName);
+    }
+    const plantMap = new Map<string, string>();
+    for (const p of options?.['plant-types'] || []) {
+      if (p.name) plantMap.set(p.id, p.name);
+    }
+    const retailBizMap = new Map<string, string>();
+    for (const b of options?.['retail-business-types'] || []) {
+      if (b.name) retailBizMap.set(b.id, b.name);
+    }
+    const fuelMap = new Map<string, string>();
+    for (const f of options?.fuels || []) {
+      if (f.name) fuelMap.set(f.id, f.name);
+    }
+    const stageMap = new Map<string, string>();
+    for (const st of options?.['lead-stages'] || []) {
+      stageMap.set(st.id, st.name || st.code || 'New');
+    }
+    const unitMap = new Map<string, number>();
+    for (const u of options?.units || []) {
+      unitMap.set(u.id, Number(u.conversionMultiplier || 1));
+    }
+    return { stateMap, empMap, plantMap, retailBizMap, fuelMap, stageMap, unitMap };
+  }, [lookups, options, user]);
+
+  const openTaskLeadIds = useMemo(() => {
+    const set = new Set<string>();
+    for (const t of todayQuery.data?.data?.dueTasks || []) {
+      if (t.status !== 'done' && t.leadId) set.add(t.leadId);
+    }
+    return set;
+  }, [todayQuery.data]);
+
+  const boardLeads = useMemo<BoardLead[]>(() => {
+    const raw = leadsQuery.data?.data || [];
+    const actorIds = new Set([user?.id, user?.employeeId].filter(Boolean) as string[]);
+    return raw.map(l => {
+      const calc = l.calculation || undefined;
+      const stageName = (l.stageId ? maps.stageMap.get(l.stageId) : undefined) || 'New';
+      const stState = isClosedStage(options, l.stageId);
+      const stateName = (l.stateId ? maps.stateMap.get(l.stateId) : undefined) || 'India';
+      const plantName =
+        seg === 'retail'
+          ? (l.retailBusinessTypeId ? maps.retailBizMap.get(l.retailBusinessTypeId) : undefined) || 'Retail'
+          : (l.plantTypeId ? maps.plantMap.get(l.plantTypeId) : undefined) || l.otherPlantType || 'Industrial';
+      const fuelName =
+        (l.fuelId ? maps.fuelMap.get(l.fuelId) : undefined) ||
+        l.otherFuel ||
+        (l.proposedFuelIds?.length
+          ? l.proposedFuelIds.map(id => maps.fuelMap.get(id)).filter(Boolean).join(', ')
+          : '') ||
+        '—';
+      const ownerName = (l.ownerId ? maps.empMap.get(l.ownerId) : undefined) || 'Unassigned';
+      const score = Math.round(toNumber(l.score ?? calc?.score, 0));
+      const band = l.priorityBand || calc?.priorityBand || 'Low';
+
+      const dailyMult = l.dailyUnitId ? maps.unitMap.get(l.dailyUnitId) || 1 : 1;
+      const workDays = toNumber(l.workingDaysPerMonth, 30) || 30;
+      const hrs = toNumber(l.operatingHoursPerDay, 10) || 10;
+      const dailyL =
+        toNumber(calc?.liquidFuelPerDay, 0) ||
+        toNumber(l.dailyConsumption, 0) * dailyMult;
+      const kgMo = Math.round(toNumber(calc?.lpgKgPerMonth, 0));
+      const monthlyL =
+        Math.round(toNumber(calc?.monthlyConsumptionBase, 0)) ||
+        Math.round(dailyL * workDays) ||
+        (l.monthlyConsumption ? Math.round(toNumber(l.monthlyConsumption)) : 0) ||
+        (kgMo > 0 ? Math.round(kgMo / 0.68) : 0);
+      const lph = monthlyL > 0 ? Math.round(monthlyL / (workDays * hrs)) : 0;
+      const kph = kgMo > 0 ? Math.round(kgMo / (workDays * hrs)) : 0;
+      const savMo = Math.round(toNumber(calc?.monthlySavings, 0));
+
+      const cylMo = Math.round(
+        toNumber(
+          calc?.cylinderQuantity,
+          (l.cylinderLines || []).reduce((sum, x) => sum + toNumber(x.quantityPerMonth, 0), 0),
+        ),
+      );
+      const dealMo = toNumber(calc?.monthlyRevenue, 0);
+      const dealYr = toNumber(calc?.annualRevenue, dealMo * 12);
+      const marginMo = isAdmin ? toNumber(calc?.monthlyMargin, 0) : 0;
+      const linesSummary = l.cylinderLines?.length
+        ? formatEquipSummary(l, options)
+        : 'LPG cylinders';
+
+      const kcal = toNumber(calc?.heatKcalPerHour, 0);
+      const steamKgHr = (l.thermalEquipment || []).reduce((sum, te) => sum + toNumber(te.steamKgPerHour, 0), 0);
+      const tBill = toNumber(calc?.monthlyBill, 0);
+      const tSav = calc?.monthlySavings != null ? toNumber(calc.monthlySavings, 0) : null;
+
+      return {
+        id: l.id,
+        code: l.code || l.id,
+        seg,
+        name: l.companyName,
+        equip: formatEquipSummary(l, options),
+        city: l.city || '',
+        state: stateName,
+        plant: plantName,
+        contact: l.contactName || '',
+        desig: l.designation || '',
+        fuel: fuelName,
+        stage: stageName,
+        isClosed: stState.closed,
+        isWon: stState.won,
+        followUpDate: l.followUpDate || '',
+        owner: ownerName,
+        isMine: !!l.ownerId && actorIds.has(l.ownerId),
+        score,
+        band,
+        kgMo,
+        savMo,
+        wonKgMo: stState.won ? kgMo : 0,
+        dailyL,
+        monthlyL,
+        hrs,
+        lph,
+        kph,
+        hasOpenTask: openTaskLeadIds.has(l.id),
+        cylMo,
+        dealMo,
+        dealYr,
+        marginMo,
+        linesSummary,
+        kcal,
+        steamKgHr,
+        tBill,
+        tSav,
+      };
+    });
+  }, [leadsQuery.data, user, maps, options, seg, isAdmin, openTaskLeadIds]);
+
+  const stateOptions = useMemo(() => {
+    const names = Array.from(
+      new Set([
+        ...(lookups?.states || []).map(s => s.name).filter((x): x is string => !!x),
+        ...boardLeads.map(l => l.state).filter(s => s && s !== 'India'),
+      ]),
+    ).sort();
+    return ['All states', ...(names.length ? names : STATE_CHIPS_DEFAULT.slice(1))];
+  }, [lookups?.states, boardLeads]);
+
+  const stateQuickChips = useMemo(() => {
+    const counts: Record<string, number> = {};
+    for (const l of boardLeads) {
+      if (l.state && l.state !== 'India') counts[l.state] = (counts[l.state] || 0) + 1;
+    }
+    const topStates = Object.keys(counts).sort((a, b) => (counts[b] || 0) - (counts[a] || 0)).slice(0, 5);
+    return ['All states', ...(topStates.length ? topStates : stateOptions.slice(1, 6))];
+  }, [boardLeads, stateOptions]);
+
+  const stageOptions = useMemo(() => {
+    const names = (options?.['lead-stages'] || []).map(s => s.name || s.code || '').filter(Boolean);
+    return ['All stages', ...Array.from(new Set(names))];
+  }, [options]);
+
+  const fuelOptions = useMemo(() => {
+    const names = (options?.fuels || []).map(f => f.name || f.code || '').filter(Boolean);
+    return ['All fuels', ...Array.from(new Set(names))];
+  }, [options]);
+
+  const plantOptions = useMemo(() => {
+    const list =
+      seg === 'retail'
+        ? (options?.['retail-business-types'] || []).map(x => x.name || '')
+        : (options?.['plant-types'] || []).map(x => x.name || '');
+    return ['All plant types', ...Array.from(new Set(list.filter(Boolean)))];
+  }, [options, seg]);
+
+  const ownerOptions = useMemo(() => {
+    const fromLeads = boardLeads.map(l => l.owner).filter(Boolean);
+    const fromEmps = (lookups?.employees || []).map(e => e.fullName).filter(Boolean);
+    const merged = Array.from(new Set([...fromEmps, ...fromLeads])).filter(n => n !== 'Unassigned').sort();
+    return ['All sales engineers', ...merged, 'Unassigned'];
+  }, [boardLeads, lookups?.employees]);
+
+  const isLoading = lookupsQuery.isPending || (!!leadTypeId && leadsQuery.isPending && !leadsQuery.data);
+  const errorMsg = lookupsQuery.isError
+    ? lookupsQuery.error instanceof Error
+      ? lookupsQuery.error.message
+      : 'Unable to load lead options.'
+    : leadsQuery.isError
+    ? leadsQuery.error instanceof Error
+      ? leadsQuery.error.message
+      : 'Unable to load leads.'
+    : !lookupsQuery.isPending && !leadTypeId
+    ? `No "${seg}" lead type found in master data.`
+    : null;
+
+  const onRefresh = () => {
+    void lookupsQuery.refetch();
+    if (leadTypeId) void leadsQuery.refetch();
+    if (canReadToday) void todayQuery.refetch();
+  };
+
+  return (
+    <LeadsBoard
+      seg={seg}
+      onChangeSeg={setSeg}
+      segLeads={boardLeads}
+      todayIso={todayIso}
+      isAdmin={isAdmin}
+      canCreate={canWrite}
+      stateOptions={stateOptions}
+      stateQuickChips={stateQuickChips}
+      ownerOptions={ownerOptions}
+      stageOptions={stageOptions}
+      fuelOptions={fuelOptions}
+      plantOptions={plantOptions}
+      isLoading={isLoading}
+      errorMsg={errorMsg}
+      refreshing={lookupsQuery.isRefetching || leadsQuery.isRefetching}
+      onRefresh={onRefresh}
+    />
+  );
 }
 
 function PreviewLeadsIndexScreen() {
   const user = useAuthStore(s => s.user);
   const roleKey = user?.role.key || 'MEMBER';
-  const isMgr = canManageTeam(roleKey);
   const isAdmin = canEditMasters(roleKey);
   const me = personForRole(roleKey);
 
   const leads = useV101Store(s => s.leads);
   const tasks = useV101Store(s => s.tasks);
-
   const [seg, setSeg] = useState<LeadSegment>('ind');
-  const [query, setQuery] = useState('');
 
-  // Quick toggles matching Phones #5-#8
+  const openTaskByLead = useMemo(() => {
+    const map: Record<string, boolean> = {};
+    tasks.forEach(t => {
+      if (!t.del && t.col !== 'done' && t.lead) map[t.lead] = true;
+    });
+    return map;
+  }, [tasks]);
+
+  const boardLeads = useMemo<BoardLead[]>(() => {
+    return leads
+      .filter(l => l.seg === seg)
+      .map(l => {
+        const parsedCellHrs = l.cells?.[6] ? parseInt(l.cells[6].replace(/<[^>]+>/g, '').trim(), 10) : 0;
+        const hrs = l.hours || (Number.isFinite(parsedCellHrs) && parsedCellHrs > 0 ? parsedCellHrs : 10);
+        const parsedQ = l.q ? parseInt(String(l.q).replace(/[^0-9]/g, ''), 10) : 0;
+        const monthlyL =
+          (l.dailyUse ? l.dailyUse * 30 : 0) ||
+          (Number.isFinite(parsedQ) && parsedQ > 0 ? parsedQ : 0) ||
+          Math.round((l.kgN || 0) / 0.68);
+        const lph = monthlyL ? Math.round(monthlyL / (30 * hrs)) : 0;
+        const kph = l.kgN ? Math.round(l.kgN / (30 * hrs)) : 0;
+        const rc = l.lines?.length ? calcRetailLead(l.lines) : null;
+        const tc = l.teq?.length
+          ? calcTeaasLead({
+              teq: l.teq,
+              cur: l.cur,
+              tariff: l.tariff,
+              desig: l.desig,
+              contact: l.contact,
+              email: l.email,
+              st: l.st,
+            })
+          : null;
+        const linesSummary = l.lines?.length
+          ? l.lines.map(x => `${x.type} ${x.brand === 'Others' ? x.bo || 'Other' : x.brand} × ${x.qty}`).join(' + ')
+          : l.q || 'LPG cylinders';
+
+        return {
+          id: l.id,
+          code: l.id,
+          seg: l.seg,
+          name: l.n,
+          equip: l.equip,
+          city: l.city,
+          state: l.state,
+          plant: l.plant,
+          contact: l.contact,
+          desig: l.desig || '',
+          fuel: l.cur?.fuel || l.fuel,
+          stage: l.st,
+          isClosed: l.st === 'Won' || l.st === 'Lost',
+          isWon: l.st === 'Won',
+          followUpDate: l.fu,
+          owner: l.owner || 'Unassigned',
+          isMine: l.owner === me.n,
+          score: l.score,
+          band: l.band,
+          kgMo: l.kgN || 0,
+          savMo: l.savN || 0,
+          wonKgMo: l.st === 'Won' ? (l.wonT || 0) * 1000 || l.kgN || 0 : 0,
+          dailyL: l.dailyUse || 0,
+          monthlyL,
+          hrs,
+          lph,
+          kph,
+          hasOpenTask: !!(openTaskByLead[l.n] || openTaskByLead[l.id]),
+          cylMo: rc?.cyl ?? l.cylMo ?? 0,
+          dealMo: rc?.dealMo ?? l.dealMo ?? 0,
+          dealYr: rc?.dealYr ?? l.dealYr ?? (l.dealMo ? l.dealMo * 12 : 0),
+          marginMo: isAdmin ? rc?.mMo ?? 0 : 0,
+          linesSummary,
+          kcal: tc?.kcal ?? l.kcal ?? 0,
+          steamKgHr: tc?.steam ?? 0,
+          tBill: tc?.bill ?? 0,
+          tSav: tc?.saving ?? (l.savN > 0 ? l.savN : null),
+        };
+      });
+  }, [leads, seg, me.n, openTaskByLead, isAdmin]);
+
+  return (
+    <LeadsBoard
+      seg={seg}
+      onChangeSeg={setSeg}
+      segLeads={boardLeads}
+      todayIso={V101_TODAY}
+      isAdmin={isAdmin}
+      canCreate
+      stateOptions={V101_OPTIONS.lists.state.map(o => o.t)}
+      stateQuickChips={STATE_CHIPS_DEFAULT}
+      ownerOptions={V101_OPTIONS.lists.engineer.map(o => o.t)}
+      stageOptions={V101_OPTIONS.lists.stage.map(o => o.t)}
+      fuelOptions={V101_OPTIONS.lists.fuelF.map(o => o.t)}
+      plantOptions={['All plant types', ...V101_OPTIONS.lists.plantF.map(o => o.t)]}
+      isLoading={false}
+      errorMsg={null}
+      refreshing={false}
+    />
+  );
+}
+
+function LeadsBoard({
+  seg,
+  onChangeSeg,
+  segLeads,
+  todayIso,
+  isAdmin,
+  canCreate,
+  stateOptions,
+  stateQuickChips,
+  ownerOptions,
+  stageOptions,
+  fuelOptions,
+  plantOptions,
+  isLoading,
+  errorMsg,
+  refreshing,
+  onRefresh,
+}: {
+  seg: LeadSegment;
+  onChangeSeg: (seg: LeadSegment) => void;
+  segLeads: BoardLead[];
+  todayIso: string;
+  isAdmin: boolean;
+  canCreate: boolean;
+  stateOptions: string[];
+  stateQuickChips: string[];
+  ownerOptions: string[];
+  stageOptions: string[];
+  fuelOptions: string[];
+  plantOptions: string[];
+  isLoading: boolean;
+  errorMsg: string | null;
+  refreshing: boolean;
+  onRefresh?: () => void;
+}) {
+  const [query, setQuery] = useState('');
   const [myLeadsOnly, setMyLeadsOnly] = useState(false);
   const [followupsDueOnly, setFollowupsDueOnly] = useState(false);
   const [openOnly, setOpenOnly] = useState(false);
   const [subChip, setSubChip] = useState<'all' | 'due' | 'high'>('all');
 
-  // Filter values
   const [stateFilter, setStateFilter] = useState('All states');
   const [ownerFilter, setOwnerFilter] = useState('All sales engineers');
   const [stageFilter, setStageFilter] = useState('All stages');
@@ -123,18 +538,11 @@ function PreviewLeadsIndexScreen() {
   const [sortBy, setSortBy] = useState<SortKey>('score');
   const [sortAsc, setSortAsc] = useState(false);
 
-  // Sheets & modals
   const [stateEngSheetOpen, setStateEngSheetOpen] = useState(false);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [pickerKind, setPickerKind] = useState<'state' | 'owner' | 'stage' | 'fuel' | 'plant' | 'priority' | null>(null);
 
-  const segLeads = useMemo(
-    () => leads.filter(l => l.seg === seg),
-    [leads, seg],
-  );
-
-  // Narrowed by State & Engineer for top KPI grid & banners
   const scopeBase = useMemo(() => {
     return segLeads.filter(l => {
       if (stateFilter !== 'All states' && l.state !== stateFilter) return false;
@@ -144,76 +552,34 @@ function PreviewLeadsIndexScreen() {
   }, [segLeads, stateFilter, ownerFilter]);
 
   const kpis = useMemo(() => {
-    const open = scopeBase.filter(l => l.st !== 'Won' && l.st !== 'Lost');
-    const won = scopeBase.filter(l => l.st === 'Won');
+    const open = scopeBase.filter(l => !l.isClosed);
+    const won = scopeBase.filter(l => l.isWon);
     const high = open.filter(l => l.band === 'High');
     const med = open.filter(l => l.band === 'Medium');
     const low = open.filter(l => l.band === 'Low');
-    const overdue = open.filter(l => !!l.fu && l.fu < V101_TODAY);
-    const todayDue = open.filter(l => l.fu === V101_TODAY);
+    const overdue = open.filter(l => !!l.followUpDate && l.followUpDate < todayIso);
+    const todayDue = open.filter(l => l.followUpDate === todayIso);
     const due = [...overdue, ...todayDue];
 
-    const pipeKg = open.reduce((s, l) => s + (l.kgN || 0), 0);
+    const pipeKg = open.reduce((s, l) => s + l.kgMo, 0);
     const pipeTon = Math.round(pipeKg / 1000);
     const cylPerDay = Math.round(pipeKg / 30 / 425);
-    const savMoTotal = open.reduce((s, l) => s + (l.savN || 0), 0);
-    const wonTon = Math.round(
-      won.reduce((s, l) => s + ((l.wonT || 0) * 1000 || l.kgN || 0), 0) / 1000,
-    );
+    const savMoTotal = open.reduce((s, l) => s + l.savMo, 0);
+    const wonTon = Math.round(won.reduce((s, l) => s + l.wonKgMo, 0) / 1000);
 
-    const dealMo = open.reduce((s, l) => {
-      if (l.lines?.length) return s + calcRetailLead(l.lines).dealMo;
-      return s + (l.dealMo || 0);
-    }, 0);
-    const dealYr = dealMo * 12;
-    const mMo = open.reduce((s, l) => {
-      if (l.lines?.length) return s + calcRetailLead(l.lines).mMo;
-      return s;
-    }, 0);
-    const cylMo = open.reduce((s, l) => {
-      if (l.lines?.length) return s + calcRetailLead(l.lines).cyl;
-      return s + (l.cylMo || 0);
-    }, 0);
-    const wonCyl = won.reduce((s, l) => {
-      if (l.lines?.length) return s + calcRetailLead(l.lines).cyl;
-      return s + (l.cylMo || 0);
-    }, 0);
-    const wonDealMo = won.reduce((s, l) => {
-      if (l.lines?.length) return s + calcRetailLead(l.lines).dealMo;
-      return s + (l.dealMo || 0);
-    }, 0);
-    const wonMMo = won.reduce((s, l) => {
-      if (l.lines?.length) return s + calcRetailLead(l.lines).mMo;
-      return s;
-    }, 0);
+    const dealMo = open.reduce((s, l) => s + l.dealMo, 0);
+    const dealYr = open.reduce((s, l) => s + (l.dealYr || l.dealMo * 12), 0);
+    const mMo = isAdmin ? open.reduce((s, l) => s + l.marginMo, 0) : 0;
+    const cylMo = open.reduce((s, l) => s + l.cylMo, 0);
+    const wonCyl = won.reduce((s, l) => s + l.cylMo, 0);
+    const wonDealMo = won.reduce((s, l) => s + l.dealMo, 0);
+    const wonMMo = isAdmin ? won.reduce((s, l) => s + l.marginMo, 0) : 0;
 
-    let tKcal = 0;
-    let tSteam = 0;
-    let tBill = 0;
-    let tSaving = 0;
-    open.forEach(l => {
-      if (l.teq?.length) {
-        const tc = calcTeaasLead({
-          teq: l.teq,
-          cur: l.cur,
-          tariff: l.tariff,
-          desig: l.desig,
-          contact: l.contact,
-          email: l.email,
-          st: l.st,
-        });
-        tKcal += tc.kcal;
-        tSteam += tc.steam;
-        tBill += tc.bill;
-        if (tc.saving && tc.saving > 0) tSaving += tc.saving;
-      } else {
-        tKcal += l.kcal || 0;
-        if (l.savN && l.savN > 0) tSaving += l.savN;
-      }
-    });
-
-    const kcalText =
-      tKcal >= 1e5 ? `${(tKcal / 1e5).toFixed(1)} lakh` : inr(Math.round(tKcal));
+    const tKcal = open.reduce((s, l) => s + l.kcal, 0);
+    const tSteam = open.reduce((s, l) => s + l.steamKgHr, 0);
+    const tBill = open.reduce((s, l) => s + l.tBill, 0);
+    const tSaving = open.reduce((s, l) => s + (l.tSav && l.tSav > 0 ? l.tSav : 0), 0);
+    const kcalText = tKcal >= 1e5 ? `${(tKcal / 1e5).toFixed(1)} lakh` : inr(Math.round(tKcal));
 
     return {
       total: scopeBase.length,
@@ -241,29 +607,29 @@ function PreviewLeadsIndexScreen() {
       tBillText: formatLakhCrore(tBill),
       tSavText: formatLakhCrore(tSaving),
     };
-  }, [scopeBase]);
+  }, [scopeBase, todayIso, isAdmin]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = scopeBase.filter(l => {
-      const isOpen = l.st !== 'Won' && l.st !== 'Lost';
+      const isOpen = !l.isClosed;
       if (
         q &&
-        !`${l.id} ${l.n} ${l.city} ${l.state} ${l.fuel} ${l.plant} ${l.equip} ${l.contact} ${l.owner}`
+        !`${l.code} ${l.name} ${l.city} ${l.state} ${l.fuel} ${l.plant} ${l.equip} ${l.contact} ${l.owner}`
           .toLowerCase()
           .includes(q)
       ) {
         return false;
       }
-      if (myLeadsOnly && l.owner !== me.n) return false;
+      if (myLeadsOnly && !l.isMine) return false;
       if (openOnly && !isOpen) return false;
-      if ((followupsDueOnly || subChip === 'due') && !(isOpen && !!l.fu && l.fu <= V101_TODAY)) return false;
+      if ((followupsDueOnly || subChip === 'due') && !(isOpen && !!l.followUpDate && l.followUpDate <= todayIso)) return false;
       if (subChip === 'high' && !(isOpen && l.band === 'High')) return false;
 
-      if (priorityFilter === 'Won' && l.st !== 'Won') return false;
+      if (priorityFilter === 'Won' && !l.isWon) return false;
       if (priorityFilter !== 'All' && priorityFilter !== 'Won' && l.band !== priorityFilter) return false;
 
-      if (stageFilter !== 'All stages' && l.st !== stageFilter) return false;
+      if (stageFilter !== 'All stages' && l.stage !== stageFilter) return false;
       if (fuelFilter !== 'All fuels' && !l.fuel.toLowerCase().includes(fuelFilter.toLowerCase().slice(0, 8))) return false;
       if (plantFilter !== 'All plant types' && !l.plant.toLowerCase().includes(plantFilter.toLowerCase().slice(0, 8))) return false;
       return true;
@@ -272,17 +638,13 @@ function PreviewLeadsIndexScreen() {
     const dir = sortAsc ? 1 : -1;
     return [...list].sort((a, b) => {
       if (sortBy === 'score') return (a.score - b.score) * dir;
-      if (sortBy === 'sav') return ((a.savN || 0) - (b.savN || 0)) * dir;
-      if (sortBy === 'kg') return ((a.kgN || 0) - (b.kgN || 0)) * dir;
-      if (sortBy === 'monthlyL') {
-        const mA = (a.dailyUse || 0) * 30;
-        const mB = (b.dailyUse || 0) * 30;
-        return (mA - mB) * dir;
-      }
-      if (sortBy === 'stage') return a.st.localeCompare(b.st) * dir;
-      if (sortBy === 'name') return a.n.localeCompare(b.n) * dir;
+      if (sortBy === 'sav') return (a.savMo - b.savMo) * dir;
+      if (sortBy === 'kg') return (a.kgMo - b.kgMo) * dir;
+      if (sortBy === 'monthlyL') return (a.monthlyL - b.monthlyL) * dir;
+      if (sortBy === 'stage') return a.stage.localeCompare(b.stage) * dir;
+      if (sortBy === 'name') return a.name.localeCompare(b.name) * dir;
       if (sortBy === 'owner') return a.owner.localeCompare(b.owner) * dir;
-      return (a.fu || '9999').localeCompare(b.fu || '9999') * (sortAsc ? 1 : -1);
+      return (a.followUpDate || '9999').localeCompare(b.followUpDate || '9999') * (sortAsc ? 1 : -1);
     });
   }, [
     scopeBase,
@@ -295,7 +657,7 @@ function PreviewLeadsIndexScreen() {
     stageFilter,
     fuelFilter,
     plantFilter,
-    me.n,
+    todayIso,
     sortBy,
     sortAsc,
   ]);
@@ -325,7 +687,6 @@ function PreviewLeadsIndexScreen() {
     setQuery('');
   }
 
-  // Engineers filtered dynamically by selected state (Phone #6 behavior)
   const sheetEngineers = useMemo(() => {
     const baseState = stateFilter === 'All states' ? segLeads : segLeads.filter(l => l.state === stateFilter);
     const counts: Record<string, number> = {};
@@ -333,60 +694,36 @@ function PreviewLeadsIndexScreen() {
     baseState.forEach(l => {
       const ow = l.owner || 'Unassigned';
       counts[ow] = (counts[ow] || 0) + 1;
-      if (!stateOfEng[ow] && l.state) stateOfEng[ow] = l.state;
+      if (!stateOfEng[ow] && l.state && l.state !== 'India') stateOfEng[ow] = l.state;
     });
-    const rows = [
+    return [
       { label: 'All sales engineers', sub: '', stateVal: '', count: baseState.length },
       ...Object.keys(counts)
         .filter(n => n !== 'Unassigned')
         .sort()
-        .map(n => ({ label: n, sub: `${stateOfEng[n] || ''} · `, stateVal: stateOfEng[n] || '', count: counts[n] })),
+        .map(n => ({ label: n, sub: stateOfEng[n] ? `${stateOfEng[n]} · ` : '', stateVal: stateOfEng[n] || '', count: counts[n] })),
       { label: 'Unassigned', sub: '', stateVal: '', count: counts.Unassigned || 0 },
     ];
-    return rows;
   }, [segLeads, stateFilter]);
 
-  const openTaskByLead = useMemo(() => {
-    const map: Record<string, boolean> = {};
-    tasks.forEach(t => {
-      if (!t.del && t.col !== 'done' && t.lead) map[t.lead] = true;
-    });
-    return map;
-  }, [tasks]);
-
   const pickerOpts: SheetOption[] = useMemo(() => {
-    if (pickerKind === 'state') {
-      return V101_OPTIONS.lists.state.map(o => ({ value: o.t, label: o.t }));
-    }
-    if (pickerKind === 'owner') {
-      return V101_OPTIONS.lists.engineer.map(o => ({ value: o.t, label: o.t }));
-    }
-    if (pickerKind === 'stage') {
-      return V101_OPTIONS.lists.stage.map(o => ({ value: o.t, label: o.t }));
-    }
-    if (pickerKind === 'fuel') {
-      return V101_OPTIONS.lists.fuelF.map(o => ({ value: o.t, label: o.t }));
-    }
-    if (pickerKind === 'plant') {
-      return [
-        { value: 'All plant types', label: 'All plant types' },
-        ...V101_OPTIONS.lists.plantF.map(o => ({ value: o.t, label: o.t })),
-      ];
-    }
+    if (pickerKind === 'state') return stateOptions.map(o => ({ value: o, label: o }));
+    if (pickerKind === 'owner') return ownerOptions.map(o => ({ value: o, label: o }));
+    if (pickerKind === 'stage') return stageOptions.map(o => ({ value: o, label: o }));
+    if (pickerKind === 'fuel') return fuelOptions.map(o => ({ value: o, label: o }));
+    if (pickerKind === 'plant') return plantOptions.map(o => ({ value: o, label: o }));
     if (pickerKind === 'priority') {
-      return ['All', 'High', 'Medium', 'Low', 'Won'].map(x => ({ value: x, label: x === 'All' ? 'All priorities' : x }));
+      return ['All', 'High', 'Medium', 'Low', 'Won'].map(x => ({
+        value: x,
+        label: x === 'All' ? 'All priorities' : x,
+      }));
     }
     return [];
-  }, [pickerKind]);
+  }, [pickerKind, stateOptions, ownerOptions, stageOptions, fuelOptions, plantOptions]);
 
   function openLeadDetail(id: string, segment: LeadSegment) {
-    if (segment === 'retail') {
-      router.push({ pathname: '/(app)/leads/retail/[id]', params: { id } } as never);
-    } else if (segment === 'teaas') {
-      router.push({ pathname: '/(app)/leads/teaas/[id]', params: { id } } as never);
-    } else {
-      router.push({ pathname: '/(app)/leads/industrial/[id]', params: { id } } as never);
-    }
+    const folder = segment === 'retail' ? 'retail' : segment === 'teaas' ? 'teaas' : 'industrial';
+    router.push({ pathname: `/(app)/leads/${folder}/[id]`, params: { id } } as never);
   }
 
   const sortLabelText = useMemo(() => {
@@ -413,8 +750,14 @@ function PreviewLeadsIndexScreen() {
         onMore={() => setMoreMenuOpen(true)}
       />
 
-      <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        {/* 3 Segment Tabs: Industrial | Retail | TEaaS (matches Phones #5–#8) */}
+      <ScrollView
+        contentContainerStyle={styles.content}
+        keyboardShouldPersistTaps="always"
+        refreshControl={
+          onRefresh ? <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={Colors.primary} /> : undefined
+        }
+      >
+        {/* 3 Segment Tabs: Industrial | Retail | TEaaS */}
         <View style={styles.segTrack}>
           {SEGMENTS.map(s => {
             const active = seg === s.key;
@@ -422,7 +765,7 @@ function PreviewLeadsIndexScreen() {
               <Pressable
                 key={s.key}
                 style={[styles.segTab, active && styles.segTabActive]}
-                onPress={() => setSeg(s.key)}
+                onPress={() => onChangeSeg(s.key)}
               >
                 <Text style={[styles.segLabel, active && styles.segLabelActive]}>{s.label}</Text>
               </Pressable>
@@ -430,7 +773,6 @@ function PreviewLeadsIndexScreen() {
           })}
         </View>
 
-        {/* Filtered Warm-Cream Banner (Phone #7) */}
         {showFilterBanner ? (
           <View style={styles.bannerBar}>
             <Text style={styles.bannerText} numberOfLines={1}>
@@ -456,7 +798,7 @@ function PreviewLeadsIndexScreen() {
           </View>
         ) : null}
 
-        {/* 6-Tile Rich KPI Grid (3 cols x 2 rows) matching Phones #5 & #7 */}
+        {/* 6-Tile Rich KPI Grid */}
         <View style={styles.kpiGrid6}>
           <Pressable style={styles.kpiTile} onPress={() => setOpenOnly(v => !v)}>
             <Text style={styles.kpiNum}>{kpis.open}</Text>
@@ -526,7 +868,7 @@ function PreviewLeadsIndexScreen() {
                   : 'at our price list'
                 : seg === 'teaas'
                 ? 'at the tariffs on each lead'
-                : 'open leads at Dec-2026 prices'}
+                : 'open leads'}
             </Text>
           </View>
 
@@ -555,7 +897,6 @@ function PreviewLeadsIndexScreen() {
           </Pressable>
         </View>
 
-        {/* Search Input (below KPI grid as in Phone #5; collapsed on Phone #7 scoped view) */}
         {!showFilterBanner || query.length > 0 ? (
           <View style={styles.searchBox}>
             <Feather name="search" size={14} color={Colors.textLight} />
@@ -574,7 +915,6 @@ function PreviewLeadsIndexScreen() {
           </View>
         ) : null}
 
-        {/* STATE & SALES ENGINEER Dropdown Selectors (Phone #5) */}
         {!showFilterBanner ? (
           <View style={styles.ddRow}>
             <Pressable style={styles.ddCol} onPress={() => setStateEngSheetOpen(true)}>
@@ -594,7 +934,6 @@ function PreviewLeadsIndexScreen() {
           </View>
         ) : null}
 
-        {/* Quick Toggle Pills Row */}
         {showFilterBanner ? (
           <View style={styles.quickRow}>
             <Pressable
@@ -652,179 +991,178 @@ function PreviewLeadsIndexScreen() {
           </View>
         )}
 
-        {/* Sorted by status + reverse toggle */}
-        <Pressable
-          style={styles.sortSummaryRow}
-          onPress={() => setSortAsc(v => !v)}
-        >
+        <Pressable style={styles.sortSummaryRow} onPress={() => setSortAsc(v => !v)}>
           <Text style={styles.sortSummaryTxt}>{sortLabelText}</Text>
           <Feather name="repeat" size={14} color={Colors.textMuted} />
         </Pressable>
 
-        {/* Lead Cards (Numbered & Rich — matching Phones #5 & #7) */}
-        {filtered.map((l, idx) => {
-          const isOpen = l.st !== 'Won' && l.st !== 'Lost';
-          const over = isOpen && !!l.fu && l.fu < V101_TODAY;
-          const todayFu = isOpen && l.fu === V101_TODAY;
-          const hasOpenTask = openTaskByLead[l.n] || openTaskByLead[l.id];
-          const fuText = l.fu
-            ? over
-              ? `overdue · ${hasOpenTask ? 'task open' : 'no task'} · ${formatDMY(l.fu).slice(0, 6)}`
-              : todayFu
-              ? `today · ${formatDMY(l.fu).slice(0, 6)}`
-              : `follow-up ${formatDMY(l.fu).slice(0, 6)}`
-            : l.st;
-          const parsedCellHrs = l.cells?.[6] ? parseInt(l.cells[6].replace(/<[^>]+>/g, '').trim(), 10) : 0;
-          const hrs = l.hours || (Number.isFinite(parsedCellHrs) && parsedCellHrs > 0 ? parsedCellHrs : 10);
-          const parsedQ = l.q ? parseInt(String(l.q).replace(/[^0-9]/g, ''), 10) : 0;
-          const monthlyL =
-            (l.dailyUse ? l.dailyUse * 30 : 0) ||
-            (Number.isFinite(parsedQ) && parsedQ > 0 ? parsedQ : 0) ||
-            Math.round((l.kgN || 0) / 0.68);
-          const lph = monthlyL ? Math.round(monthlyL / (30 * hrs)) : 0;
-          const kph = l.kgN ? Math.round(l.kgN / (30 * hrs)) : 0;
+        {isLoading ? (
+          <View style={styles.stateCard}>
+            <ActivityIndicator color={Colors.primary} />
+            <Text style={styles.stateTxt}>Loading leads…</Text>
+          </View>
+        ) : errorMsg ? (
+          <View style={styles.stateCard}>
+            <Text style={[styles.leadTitle, { textAlign: 'center' }]}>Unable to load leads</Text>
+            <Text style={[styles.stateTxt, { textAlign: 'center' }]}>{errorMsg}</Text>
+            {onRefresh ? (
+              <View style={{ marginTop: 10, width: '100%' }}>
+                <PrimaryButton label="Try again" small onPress={onRefresh} />
+              </View>
+            ) : null}
+          </View>
+        ) : filtered.length === 0 ? (
+          <View style={styles.stateCard}>
+            <Text style={styles.stateTxt}>
+              {segLeads.length === 0 ? 'No leads in this segment yet.' : 'No leads match your filters.'}
+            </Text>
+            {activeFiltersCount > 0 || query ? (
+              <View style={{ marginTop: 10, width: '100%' }}>
+                <PrimaryButton label="Clear filters" small variant="outline" onPress={resetAllFilters} />
+              </View>
+            ) : null}
+          </View>
+        ) : (
+          filtered.map((l, idx) => {
+            const isOpen = !l.isClosed;
+            const over = isOpen && !!l.followUpDate && l.followUpDate < todayIso;
+            const todayFu = isOpen && l.followUpDate === todayIso;
+            const fuText = l.followUpDate
+              ? over
+                ? `overdue · ${l.hasOpenTask ? 'task open' : 'no task'} · ${formatDMY(l.followUpDate).slice(0, 6)}`
+                : todayFu
+                ? `today · ${formatDMY(l.followUpDate).slice(0, 6)}`
+                : `follow-up ${formatDMY(l.followUpDate).slice(0, 6)}`
+              : l.stage;
+            const locText = [l.city, l.state !== 'India' ? l.state : ''].filter(Boolean).join(', ');
+            const kcalTxt =
+              l.kcal >= 1e5
+                ? `${(l.kcal / 1e5).toFixed(1)} lakh kcal/hr`
+                : l.kcal > 0
+                ? `${inr(Math.round(l.kcal))} kcal/hr`
+                : '—';
 
-          return (
-            <Pressable
-              key={l.id}
-              style={({ pressed }) => [styles.leadCard, pressed && { borderColor: Colors.primary }]}
-              onPress={() => openLeadDetail(l.id, l.seg)}
-            >
-              <View style={styles.cardRowBetween}>
-                <Text style={styles.leadTitle} numberOfLines={1}>
-                  {`${idx + 1}. ${l.n}`}
+            return (
+              <Pressable
+                key={l.id}
+                style={({ pressed }) => [styles.leadCard, pressed && { borderColor: Colors.primary }]}
+                onPress={() => openLeadDetail(l.id, l.seg)}
+              >
+                <View style={styles.cardRowBetween}>
+                  <Text style={styles.leadTitle} numberOfLines={1}>
+                    {`${idx + 1}. ${l.name}`}
+                  </Text>
+                  <TagPill label={`${l.band} ${l.score}`} tone={toneForBand(l.band)} />
+                </View>
+
+                <Text style={styles.equipLine} numberOfLines={2}>
+                  {`${l.equip} · ${l.code}`}
                 </Text>
-                <TagPill label={`${l.band} ${l.score}`} tone={toneForBand(l.band)} />
-              </View>
-
-              <Text style={styles.equipLine} numberOfLines={2}>
-                {`${l.equip} · ${l.id}`}
-              </Text>
-              <Text style={styles.locLine} numberOfLines={1}>
-                {`${l.city}, ${l.state} · ${l.plant}`}
-              </Text>
-
-              <View style={[styles.cardRowBetween, { marginTop: 4 }]}>
-                <Text style={styles.contactLine} numberOfLines={1}>
-                  {`${l.contact}${l.desig ? ` · ${l.desig}` : ''}`}
+                <Text style={styles.locLine} numberOfLines={1}>
+                  {[locText, l.plant].filter(Boolean).join(' · ')}
                 </Text>
-                <TagPill label={l.st} tone={toneForStage(l.st)} />
-              </View>
 
-              {seg === 'ind' ? (
-                <>
-                  <View style={[styles.cardRowBetween, { marginTop: 6 }]}>
-                    <Text style={styles.fuelBold} numberOfLines={1}>
-                      {l.fuel || '—'}
+                <View style={[styles.cardRowBetween, { marginTop: 4 }]}>
+                  <Text style={styles.contactLine} numberOfLines={1}>
+                    {[l.contact, l.desig].filter(Boolean).join(' · ') || '—'}
+                  </Text>
+                  <TagPill label={l.stage} tone={toneForStage(l.stage)} />
+                </View>
+
+                {seg === 'ind' ? (
+                  <>
+                    <View style={[styles.cardRowBetween, { marginTop: 6 }]}>
+                      <Text style={styles.fuelBold} numberOfLines={1}>
+                        {l.fuel || '—'}
+                      </Text>
+                      {l.monthlyL > 0 ? (
+                        <Text style={styles.metricRight}>
+                          {`${inr(l.monthlyL)} L/mo · ${inr(l.lph)} L/hr`}
+                        </Text>
+                      ) : null}
+                    </View>
+
+                    <View style={[styles.cardRowBetween, { marginTop: 2 }]}>
+                      <Text style={styles.mutedMeta}>{`Hrs/day ${l.hrs}`}</Text>
+                      {l.kgMo > 0 ? (
+                        <Text style={styles.metricRight}>
+                          LPG <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{inr(l.kgMo)}</Text>
+                          {` kg/mo · ${inr(l.kph)} kg/hr`}
+                        </Text>
+                      ) : null}
+                    </View>
+
+                    <View style={[styles.cardRowBetween, { marginTop: 3 }]}>
+                      <Text style={styles.savText}>
+                        {l.savMo > 0 ? (
+                          <>
+                            Saving <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{`₹${inr(l.savMo)}/mo`}</Text>
+                          </>
+                        ) : (
+                          'Estimate pending'
+                        )}
+                      </Text>
+                      <Text style={[styles.fuRight, over && styles.fuOverdue, todayFu && { color: Colors.amber }]} numberOfLines={1}>
+                        {fuText}
+                      </Text>
+                    </View>
+                  </>
+                ) : seg === 'retail' ? (
+                  <>
+                    <Text style={[styles.mutedMeta, { marginTop: 6 }]} numberOfLines={1}>
+                      <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{inr(l.cylMo)}</Text>
+                      {` cyl/month · ${l.linesSummary}`}
                     </Text>
-                    {monthlyL > 0 ? (
-                      <Text style={styles.metricRight}>
-                        {`${inr(monthlyL)} L/mo · ${inr(lph)} L/hr`}
+                    <View style={[styles.cardRowBetween, { marginTop: 3 }]}>
+                      <Text style={styles.savText} numberOfLines={1}>
+                        {isAdmin && l.marginMo > 0 ? (
+                          <>
+                            Margin <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{`₹${inr(Math.round(l.marginMo))}`}</Text>/mo ·{' '}
+                          </>
+                        ) : null}
+                        Deal <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{formatLakhCrore(l.dealYr)}</Text>/yr
                       </Text>
-                    ) : null}
-                  </View>
-
-                  <View style={[styles.cardRowBetween, { marginTop: 2 }]}>
-                    <Text style={styles.mutedMeta}>{`Hrs/day ${hrs}`}</Text>
-                    {l.kgN > 0 ? (
-                      <Text style={styles.metricRight}>
-                        LPG <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{inr(l.kgN)}</Text>{` kg/mo · ${inr(kph)} kg/hr`}
+                      <Text style={[styles.fuRight, over && styles.fuOverdue]} numberOfLines={1}>
+                        {fuText}
                       </Text>
-                    ) : null}
-                  </View>
-
-                  <View style={[styles.cardRowBetween, { marginTop: 3 }]}>
-                    <Text style={styles.savText}>
-                      {l.savN > 0 ? (
-                        <>
-                          Saving <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{`₹${inr(l.savN)}/mo`}</Text>
-                        </>
-                      ) : (
-                        'Estimate pending'
-                      )}
+                    </View>
+                  </>
+                ) : (
+                  <>
+                    <Text style={[styles.mutedMeta, { marginTop: 6 }]} numberOfLines={1}>
+                      {l.equip || '—'}
                     </Text>
-                    <Text style={[styles.fuRight, over && styles.fuOverdue, todayFu && { color: Colors.amber }]} numberOfLines={1}>
-                      {fuText}
-                    </Text>
-                  </View>
-                </>
-              ) : seg === 'retail' ? (
-                (() => {
-                  const rc = l.lines?.length ? calcRetailLead(l.lines) : null;
-                  const cyl = rc?.cyl ?? l.cylMo ?? 0;
-                  const dealYr = rc?.dealYr ?? l.dealYr ?? (l.dealMo ? l.dealMo * 12 : 0);
-                  const mMo = rc?.mMo ?? 0;
-                  const linesSummary = l.lines?.length
-                    ? l.lines.map(x => `${x.type} ${x.brand === 'Others' ? x.bo || 'Other' : x.brand} × ${x.qty}`).join(' + ')
-                    : l.q || 'LPG cylinders';
-                  return (
-                    <>
-                      <Text style={[styles.mutedMeta, { marginTop: 6 }]} numberOfLines={1}>
-                        <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{inr(cyl)}</Text>
-                        {` cyl/month · ${linesSummary}`}
+                    <View style={[styles.cardRowBetween, { marginTop: 2 }]}>
+                      <Text style={styles.savText}>
+                        Heat <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{kcalTxt}</Text>
                       </Text>
-                      <View style={[styles.cardRowBetween, { marginTop: 3 }]}>
-                        <Text style={styles.savText} numberOfLines={1}>
-                          {isAdmin && mMo > 0 ? (
-                            <>
-                              Margin <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{`₹${inr(Math.round(mMo))}`}</Text>/mo ·{' '}
-                            </>
-                          ) : null}
-                          Deal <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{formatLakhCrore(dealYr)}</Text>/yr
-                        </Text>
-                        <Text style={[styles.fuRight, over && styles.fuOverdue]} numberOfLines={1}>
-                          {fuText}
-                        </Text>
-                      </View>
-                    </>
-                  );
-                })()
-              ) : (
-                (() => {
-                  const tc = l.teq?.length
-                    ? calcTeaasLead({ teq: l.teq, cur: l.cur, tariff: l.tariff, desig: l.desig, contact: l.contact, email: l.email, st: l.st })
-                    : null;
-                  const kcalVal = tc?.kcal ?? l.kcal ?? 0;
-                  const kcalTxt = kcalVal >= 1e5 ? `${(kcalVal / 1e5).toFixed(1)} lakh kcal/hr` : kcalVal > 0 ? `${inr(Math.round(kcalVal))} kcal/hr` : '—';
-                  const savVal = tc?.saving ?? (l.savN > 0 ? l.savN : null);
-                  return (
-                    <>
-                      <Text style={[styles.mutedMeta, { marginTop: 6 }]} numberOfLines={1}>
-                        {l.equip || '—'}
+                      <Text style={styles.metricRight} numberOfLines={1}>
+                        {l.fuel}
                       </Text>
-                      <View style={[styles.cardRowBetween, { marginTop: 2 }]}>
-                        <Text style={styles.savText}>
-                          Heat <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{kcalTxt}</Text>
-                        </Text>
-                        <Text style={styles.metricRight} numberOfLines={1}>
-                          {l.cur?.fuel || l.fuel || ''}
-                        </Text>
-                      </View>
-                      <View style={[styles.cardRowBetween, { marginTop: 3 }]}>
-                        <Text style={styles.savText}>
-                          Saving <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{savVal != null ? formatLakhCrore(savVal) : '—'}</Text>/mo
-                        </Text>
-                        <Text style={[styles.fuRight, over && styles.fuOverdue, todayFu && { color: Colors.amber }]} numberOfLines={1}>
-                          {fuText}
-                        </Text>
-                      </View>
-                    </>
-                  );
-                })()
-              )}
+                    </View>
+                    <View style={[styles.cardRowBetween, { marginTop: 3 }]}>
+                      <Text style={styles.savText}>
+                        Saving <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{l.tSav != null ? formatLakhCrore(l.tSav) : '—'}</Text>/mo
+                      </Text>
+                      <Text style={[styles.fuRight, over && styles.fuOverdue, todayFu && { color: Colors.amber }]} numberOfLines={1}>
+                        {fuText}
+                      </Text>
+                    </View>
+                  </>
+                )}
 
-              <View style={styles.ownerRow}>
-                <Feather name="user" size={11} color={Colors.textMuted} />
-                <Text style={styles.ownerTxt}>{`${l.owner || 'Unassigned'} · ${l.state}`}</Text>
-              </View>
-            </Pressable>
-          );
-        })}
+                <View style={styles.ownerRow}>
+                  <Feather name="user" size={11} color={Colors.textMuted} />
+                  <Text style={styles.ownerTxt}>{`${l.owner || 'Unassigned'}${l.state && l.state !== 'India' ? ` · ${l.state}` : ''}`}</Text>
+                </View>
+              </Pressable>
+            );
+          })
+        )}
       </ScrollView>
 
-      <FloatingFab onPress={() => router.push('/(app)/leads/create' as never)} />
+      {canCreate ? <FloatingFab onPress={() => router.push('/(app)/leads/create' as never)} /> : null}
 
-      {/* Quick Overflow Menu */}
       <Modal visible={moreMenuOpen} transparent animationType="fade" onRequestClose={() => setMoreMenuOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setMoreMenuOpen(false)} />
         <View style={styles.menuPop}>
@@ -849,7 +1187,6 @@ function PreviewLeadsIndexScreen() {
         </View>
       </Modal>
 
-      {/* Phone #6: State & Sales Engineer Sheet */}
       <Modal
         visible={stateEngSheetOpen}
         transparent
@@ -868,7 +1205,7 @@ function PreviewLeadsIndexScreen() {
 
           <Text style={styles.flHdr}>State</Text>
           <View style={styles.flWrap}>
-            {STATE_CHIPS.map(st => {
+            {stateQuickChips.map(st => {
               const on = stateFilter === st;
               return (
                 <Pressable
@@ -934,7 +1271,6 @@ function PreviewLeadsIndexScreen() {
         </View>
       </Modal>
 
-      {/* Phone #8: Full Filter & Sort Bottom Sheet */}
       <Modal
         visible={filterSheetOpen}
         transparent
@@ -1255,6 +1591,20 @@ const styles = StyleSheet.create({
     paddingHorizontal: 2,
   },
   sortSummaryTxt: { fontFamily: FontFamily.semibold, fontSize: 12, color: Colors.textMuted },
+
+  stateCard: {
+    backgroundColor: Colors.cream,
+    borderRadius: 16,
+    padding: 20,
+    alignItems: 'center',
+    marginTop: 4,
+  },
+  stateTxt: {
+    fontFamily: FontFamily.medium,
+    fontSize: 12.5,
+    color: Colors.textMuted,
+    marginTop: 8,
+  },
 
   leadCard: {
     backgroundColor: Colors.cream,

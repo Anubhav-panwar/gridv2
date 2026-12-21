@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerNewItemRequestsScreen } from '../../../src/components/v101/ServerItemsScreens';
 import {
   Alert,
   Modal,
@@ -27,6 +29,12 @@ import { personForRole, useV101Store, V101_OPTIONS } from '../../../src/v101/sto
 import type { V101NewItemRequest } from '../../../src/v101/types';
 
 export default function NewItemRequestsScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewNewItemRequestsScreen />;
+  return <ServerNewItemRequestsScreen />;
+}
+
+function PreviewNewItemRequestsScreen() {
   const user = useAuthStore(s => s.user);
   const roleKey = user?.role.key || 'MEMBER';
   const isAdmin = canEditMasters(roleKey);

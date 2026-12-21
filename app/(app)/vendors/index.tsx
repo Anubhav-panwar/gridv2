@@ -1,4 +1,6 @@
 import React, { useMemo, useState } from 'react';
+import { usePreviewStore } from '../../../src/mocks/preview-store';
+import { ServerVendorsIndexScreen } from '../../../src/components/v101/ServerVendorsScreens';
 import {
   Alert,
   Modal,
@@ -30,6 +32,12 @@ import { PickerSheet } from '../../../src/components/v101/V101Sheets';
 import { useV101Store, V101_OPTIONS } from '../../../src/v101/store';
 
 export default function VendorsIndexScreen() {
+  const isPreview = usePreviewStore(s => s.isPreview);
+  if (__DEV__ && isPreview) return <PreviewVendorsIndexScreen />;
+  return <ServerVendorsIndexScreen />;
+}
+
+function PreviewVendorsIndexScreen() {
   const { vendorItems, vendorsDir } = useV101Store();
 
   const [tab, setTab] = useState<'items' | 'vendors' | 'compare'>('items');

@@ -12,12 +12,14 @@ export function V101CommentSection({
   comments,
   currentUser,
   canInternal,
+  mentionPeople,
   onAddComment,
   onToggleReaction,
 }: {
   comments: CommentItem[];
   currentUser: string;
   canInternal: boolean;
+  mentionPeople?: Array<{ n: string; r: string; c?: string }>;
   onAddComment: (text: string, opts?: { files?: string[]; internal?: boolean; parentId?: string }) => void;
   onToggleReaction: (commentId: string, emoji: string) => void;
 }) {
@@ -173,7 +175,7 @@ export function V101CommentSection({
 
         {showMentionList ? (
           <View style={styles.mentionBox}>
-            {V101_PEOPLE.slice(0, 5).map(mp => (
+            {(mentionPeople && mentionPeople.length ? mentionPeople : V101_PEOPLE).slice(0, 5).map(mp => (
               <Pressable
                 key={mp.n}
                 style={styles.mentionRow}
@@ -182,7 +184,7 @@ export function V101CommentSection({
                   setShowMentionList(false);
                 }}
               >
-                <AvatarCircle name={mp.n} color={mp.c} size={20} />
+                <AvatarCircle name={mp.n} color={mp.c || Colors.primary} size={20} />
                 <Text style={styles.mentionName}>{mp.n}</Text>
                 <Text style={styles.mentionRole}>{mp.r}</Text>
               </Pressable>
