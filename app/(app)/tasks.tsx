@@ -72,6 +72,7 @@ const DATE_OPTIONS = [
   { key: 'week', label: 'Due this week' },
   { key: 'next7', label: 'Next 7 days' },
   { key: 'month', label: 'This month' },
+  { key: 'custom', label: 'Custom range' },
 ] as const;
 
 const AGE_OPTIONS = [
@@ -198,6 +199,8 @@ function ServerTasksScreen() {
         priority: pri,
         col: normalizeTaskStatusCol(t.status),
         dueDate: t.dueDate || '',
+        createdDate: t.createdAt?.slice(0, 10) || '',
+        updatedDate: t.updatedAt?.slice(0, 10) || '',
         ageDays: taskAgeDaysFrom(t.createdAt, todayIso),
         assigneeName: primaryName,
         assigneeNames: names.length ? names : [primaryName],
@@ -314,144 +317,158 @@ function ServerTasksScreen() {
         onOpenRemind={t => setRemindTask(t)}
       />
 
-      {/* Server New Task Sheet */}
-      <Modal visible={createOpen} transparent animationType="slide" statusBarTranslucent onRequestClose={() => { setLeadPickerOpen(false); setCreateOpen(false); }}>
-        <View style={styles.modalOuter}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => { setLeadPickerOpen(false); setCreateOpen(false); }} />
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : 'height'} style={{ width: '100%' }}>
-            <View style={styles.sheet}>
-              <View style={styles.grabber} />
-              {leadPickerOpen ? (
-                /* ── Inline lead picker (replaces stacked Modal) ── */
-                <>
-                  <View style={styles.sheetHeader}>
-                    <Pressable onPress={() => setLeadPickerOpen(false)} hitSlop={10} style={{ marginRight: 8 }}>
-                      <Feather name="arrow-left" size={18} color={Colors.textMuted} />
-                    </Pressable>
-                    <Text style={styles.sheetTitle}>Link customer / lead</Text>
-                    <Pressable onPress={() => setLeadPickerOpen(false)} style={styles.sheetClose} hitSlop={10}>
-                      <Feather name="x" size={18} color={Colors.textMuted} />
-                    </Pressable>
-                  </View>
-                  <ScrollView keyboardShouldPersistTaps="always" showsVerticalScrollIndicator={false} style={{ maxHeight: '80%' }}>
-                    {[{ id: '', companyName: 'None (general task)', code: '' }, ...(lookups?.leads || [])].map(l => {
-                      const selected = newLeadId === l.id;
-                      return (
-                        <Pressable
-                          key={l.id || '__none__'}
-                          style={[styles.leadPickRow, selected && styles.leadPickRowOn]}
-                          onPress={() => { setNewLeadId(l.id); setLeadPickerOpen(false); }}
-                        >
-                          <Text style={[styles.leadPickTxt, selected && styles.leadPickTxtOn]}>
-                            {l.companyName}{l.code ? ` (${l.code})` : ''}
-                          </Text>
-                          {selected && <Feather name="check" size={16} color={Colors.primary} />}
-                        </Pressable>
-                      );
-                    })}
-                  </ScrollView>
-                </>
-              ) : (
-                /* ── Main task form ── */
-                <>
-                  <View style={styles.sheetHeader}>
-                    <Text style={styles.sheetTitle}>New task</Text>
-                    <Pressable onPress={() => setCreateOpen(false)} style={styles.sheetClose} hitSlop={10}>
-                      <Feather name="x" size={18} color={Colors.textMuted} />
-                    </Pressable>
-                  </View>
-                  <ScrollView keyboardShouldPersistTaps="always" showsVerticalScrollIndicator={false} style={{ maxHeight: '85%' }}>
-                    <Text style={styles.flHdr}>Task title *</Text>
-                    <TextInput
-                      style={styles.input}
-                      value={newTitle}
-                      onChangeText={setNewTitle}
-                      placeholder="e.g. Share updated quotation with K2 Infragen"
-                      placeholderTextColor={Colors.textLight}
-                      returnKeyType="next"
-                      autoFocus
+      {/* Server New Task Full-Screen Modal */}
+      <Modal
+        visible={createOpen}
+        animationType="slide"
+        presentationStyle="fullScreen"
+        onRequestClose={() => {
+          if (leadPickerOpen) {
+            setLeadPickerOpen(false);
+          } else {
+            setCreateOpen(false);
+          }
+        }}
+      >
+        <View style={styles.fullModalRoot}>
+          <V101Header
+            title={leadPickerOpen ? 'Link customer / lead' : 'New task'}
+            showBack
+            onBack={() => (leadPickerOpen ? setLeadPickerOpen(false) : setCreateOpen(false))}
+            showBell={false}
+          />
+          {leadPickerOpen ? (
+            <ScrollView
+              style={{ flex: 1 }}
+              contentContainerStyle={styles.fullFormContent}
+              keyboardShouldPersistTaps="always"
+            >
+              {[{ id: '', companyName: 'None (general task)', code: '' }, ...(lookups?.leads || [])].map(l => {
+                const selected = newLeadId === l.id;
+                return (
+                  <Pressable
+                    key={l.id || '__none__'}
+                    style={[styles.leadPickRow, selected && styles.leadPickRowOn]}
+                    onPress={() => { setNewLeadId(l.id); setLeadPickerOpen(false); }}
+                  >
+                    <Text style={[styles.leadPickTxt, selected && styles.leadPickTxtOn]}>
+                      {l.companyName}{l.code ? ` (${l.code})` : ''}
+                    </Text>
+                    {selected && <Feather name="check" size={16} color={Colors.primary} />}
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+          ) : (
+            <>
+              <ScrollView
+                style={{ flex: 1 }}
+                contentContainerStyle={styles.fullFormContent}
+                keyboardShouldPersistTaps="handled"
+                keyboardDismissMode="interactive"
+                automaticallyAdjustKeyboardInsets
+              >
+                <Text style={styles.breadcrumbTxt}>
+                  Tasks  ›  <Text style={{ color: Colors.text, fontFamily: FontFamily.semibold }}>New task</Text>
+                </Text>
+
+                <Text style={styles.v101Lbl}>WHAT NEEDS DOING *</Text>
+                <TextInput
+                  style={styles.input}
+                  value={newTitle}
+                  onChangeText={setNewTitle}
+                  placeholder="e.g. Share updated quotation with K2 Infragen"
+                  placeholderTextColor={Colors.textLight}
+                  returnKeyType="next"
+                  autoFocus
+                />
+
+                {isMgr && lookups?.employees?.length ? (
+                  <>
+                    <Text style={styles.v101Lbl}>ASSIGN TO</Text>
+                    <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="always" style={{ marginBottom: 4 }}>
+                      <View style={[styles.flWrap, { flexWrap: 'nowrap' }]}>
+                        {lookups.employees.slice(0, 10).map(e => (
+                          <FilterChip
+                            key={e.id}
+                            label={e.fullName.split(' ')[0]}
+                            active={newAssigneeId === e.id}
+                            onPress={() => setNewAssigneeId(e.id)}
+                          />
+                        ))}
+                      </View>
+                    </ScrollView>
+                  </>
+                ) : null}
+
+                <Text style={styles.v101Lbl}>PRIORITY</Text>
+                <View style={styles.flWrap}>
+                  {(lookups?.priorities || []).map(p => (
+                    <FilterChip
+                      key={p.id}
+                      label={p.name || p.code || p.id}
+                      active={newPriorityId === p.id}
+                      onPress={() => setNewPriorityId(p.id)}
                     />
+                  ))}
+                </View>
 
-                    <Text style={styles.flHdr}>Due date</Text>
-                    <View style={styles.flWrap}>
-                      {[
-                        { label: 'Today', iso: todayIso },
-                        { label: 'Tomorrow', iso: addDaysIso(todayIso, 1) },
-                        { label: '+3 days', iso: addDaysIso(todayIso, 3) },
-                        { label: '+7 days', iso: addDaysIso(todayIso, 7) },
-                      ].map(d => (
-                        <FilterChip key={d.label} label={d.label} active={newDue === d.iso} onPress={() => setNewDue(d.iso)} />
-                      ))}
-                    </View>
-                    <TextInput
-                      style={[styles.input, { marginTop: 8 }]}
-                      value={newDue}
-                      onChangeText={setNewDue}
-                      placeholder={todayIso}
-                      placeholderTextColor={Colors.textLight}
-                      keyboardType="numeric"
-                    />
+                <Text style={styles.v101Lbl}>DUE DATE</Text>
+                <View style={styles.flWrap}>
+                  {[
+                    { label: 'Today', iso: todayIso },
+                    { label: 'Tomorrow', iso: addDaysIso(todayIso, 1) },
+                    { label: '+3 days', iso: addDaysIso(todayIso, 3) },
+                    { label: '+7 days', iso: addDaysIso(todayIso, 7) },
+                  ].map(d => (
+                    <FilterChip key={d.label} label={d.label} active={newDue === d.iso} onPress={() => setNewDue(d.iso)} />
+                  ))}
+                </View>
+                <TextInput
+                  style={[styles.input, { marginTop: 8 }]}
+                  value={newDue}
+                  onChangeText={setNewDue}
+                  placeholder={todayIso}
+                  placeholderTextColor={Colors.textLight}
+                  keyboardType="numeric"
+                />
 
-                    <Text style={styles.flHdr}>Customer / lead</Text>
-                    <Pressable style={styles.inputPressable} onPress={() => setLeadPickerOpen(true)}>
-                      <Text style={{ fontFamily: FontFamily.regular, fontSize: 14, color: newLeadId ? Colors.text : Colors.textLight }}>
-                        {lookups?.leads.find(l => l.id === newLeadId)?.companyName || 'Optional — link to a lead'}
-                      </Text>
-                      <Feather name="chevron-right" size={16} color={Colors.textLight} />
-                    </Pressable>
+                <Text style={styles.v101Lbl}>CUSTOMER / LEAD</Text>
+                <Pressable style={styles.inputPressable} onPress={() => setLeadPickerOpen(true)}>
+                  <Text style={{ fontFamily: FontFamily.regular, fontSize: 14, color: newLeadId ? Colors.text : Colors.textLight }}>
+                    {lookups?.leads.find(l => l.id === newLeadId)?.companyName || 'Optional — link to a lead'}
+                  </Text>
+                  <Feather name="chevron-right" size={16} color={Colors.textLight} />
+                </Pressable>
 
-                    <Text style={styles.flHdr}>Priority</Text>
-                    <View style={styles.flWrap}>
-                      {(lookups?.priorities || []).map(p => (
-                        <FilterChip
-                          key={p.id}
-                          label={p.name || p.code || p.id}
-                          active={newPriorityId === p.id}
-                          onPress={() => setNewPriorityId(p.id)}
-                        />
-                      ))}
-                    </View>
+                <Text style={styles.v101Lbl}>DETAILS</Text>
+                <TextInput
+                  style={[styles.input, styles.inputMulti]}
+                  multiline
+                  value={newDesc}
+                  onChangeText={setNewDesc}
+                  placeholder="Details or checklist"
+                  placeholderTextColor={Colors.textLight}
+                  textAlignVertical="top"
+                />
+              </ScrollView>
 
-                    {isMgr && lookups?.employees?.length ? (
-                      <>
-                        <Text style={styles.flHdr}>Assign to</Text>
-                        <ScrollView horizontal showsHorizontalScrollIndicator={false} keyboardShouldPersistTaps="always" style={{ marginBottom: 4 }}>
-                          <View style={[styles.flWrap, { flexWrap: 'nowrap' }]}>
-                            {lookups.employees.slice(0, 10).map(e => (
-                              <FilterChip
-                                key={e.id}
-                                label={e.fullName.split(' ')[0]}
-                                active={newAssigneeId === e.id}
-                                onPress={() => setNewAssigneeId(e.id)}
-                              />
-                            ))}
-                          </View>
-                        </ScrollView>
-                      </>
-                    ) : null}
-
-                    <Text style={styles.flHdr}>Notes</Text>
-                    <TextInput
-                      style={[styles.input, styles.inputMulti]}
-                      multiline
-                      value={newDesc}
-                      onChangeText={setNewDesc}
-                      placeholder="Details or checklist"
-                      placeholderTextColor={Colors.textLight}
-                      textAlignVertical="top"
-                    />
-                    <View style={styles.sheetFoot}>
-                      <PrimaryButton
-                        label={savingTask ? 'Creating…' : 'Create task'}
-                        disabled={savingTask || newTitle.trim().length < 4}
-                        onPress={() => void handleSaveNewTask()}
-                      />
-                    </View>
-                  </ScrollView>
-                </>
-              )}
-            </View>
-          </KeyboardAvoidingView>
+              <View style={styles.stickyFoot}>
+                <PrimaryButton
+                  label="Cancel"
+                  variant="outline"
+                  onPress={() => setCreateOpen(false)}
+                  style={{ flex: 1 }}
+                />
+                <PrimaryButton
+                  label={savingTask ? 'Creating…' : 'Create task'}
+                  disabled={savingTask || newTitle.trim().length < 4}
+                  onPress={() => void handleSaveNewTask()}
+                  style={{ flex: 2 }}
+                />
+              </View>
+            </>
+          )}
         </View>
       </Modal>
 
@@ -573,74 +590,73 @@ function PreviewTasksScreen() {
         onOpenRemind={t => setRemindTask(t)}
       />
 
-      <Modal visible={createOpen} transparent animationType="slide" statusBarTranslucent onRequestClose={() => setCreateOpen(false)}>
-        <View style={styles.modalOuter}>
-          <Pressable style={StyleSheet.absoluteFill} onPress={() => setCreateOpen(false)} />
-          <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
-            <View style={styles.sheet}>
-              <View style={styles.grabber} />
-              <View style={styles.sheetHeader}>
-                <Text style={styles.sheetTitle}>New task</Text>
-                <Pressable onPress={() => setCreateOpen(false)} style={styles.sheetClose} hitSlop={10}>
-                  <Feather name="x" size={18} color={Colors.textMuted} />
-                </Pressable>
-              </View>
-              <ScrollView keyboardShouldPersistTaps="handled" showsVerticalScrollIndicator={false} style={{ maxHeight: '85%' }}>
-                <Text style={styles.flHdr}>Task title</Text>
-                <TextInput
-                  style={styles.input}
-                  value={newTitle}
-                  onChangeText={setNewTitle}
-                  placeholder="e.g. Share updated quotation with K2 Infragen"
-                  placeholderTextColor={Colors.textLight}
-                  returnKeyType="next"
-                  autoFocus
-                />
-                <Text style={styles.flHdr}>Customer / lead</Text>
-                <TextInput
-                  style={styles.input}
-                  value={newLead}
-                  onChangeText={setNewLead}
-                  placeholder="Optional company name"
-                  placeholderTextColor={Colors.textLight}
-                />
-                <Text style={styles.flHdr}>Priority</Text>
+      <Modal visible={createOpen} animationType="slide" presentationStyle="fullScreen" onRequestClose={() => setCreateOpen(false)}>
+        <View style={styles.fullModalRoot}>
+          <V101Header title="New task" showBack onBack={() => setCreateOpen(false)} showBell={false} />
+          <ScrollView
+            style={{ flex: 1 }}
+            contentContainerStyle={styles.fullFormContent}
+            keyboardShouldPersistTaps="handled"
+            keyboardDismissMode="interactive"
+            automaticallyAdjustKeyboardInsets
+          >
+            <Text style={styles.breadcrumbTxt}>
+              Tasks  ›  <Text style={{ color: Colors.text, fontFamily: FontFamily.semibold }}>New task</Text>
+            </Text>
+            <Text style={styles.v101Lbl}>WHAT NEEDS DOING *</Text>
+            <TextInput
+              style={styles.input}
+              value={newTitle}
+              onChangeText={setNewTitle}
+              placeholder="e.g. Share updated quotation with K2 Infragen"
+              placeholderTextColor={Colors.textLight}
+              returnKeyType="next"
+              autoFocus
+            />
+            {isMgr ? (
+              <>
+                <Text style={styles.v101Lbl}>ASSIGN TO</Text>
                 <View style={styles.flWrap}>
-                  {PRIS.map(p => (
-                    <FilterChip key={p} label={p} active={newPri === p} onPress={() => setNewPri(p)} />
+                  {V101_PEOPLE.slice(2, 9).map(p => (
+                    <FilterChip
+                      key={p.n}
+                      label={p.n.split(' ')[0]}
+                      active={newAssignee === p.n}
+                      onPress={() => setNewAssignee(p.n)}
+                    />
                   ))}
                 </View>
-                {isMgr ? (
-                  <>
-                    <Text style={styles.flHdr}>Assign to</Text>
-                    <View style={styles.flWrap}>
-                      {V101_PEOPLE.slice(2, 9).map(p => (
-                        <FilterChip
-                          key={p.n}
-                          label={p.n.split(' ')[0]}
-                          active={newAssignee === p.n}
-                          onPress={() => setNewAssignee(p.n)}
-                        />
-                      ))}
-                    </View>
-                  </>
-                ) : null}
-                <Text style={styles.flHdr}>Notes</Text>
-                <TextInput
-                  style={[styles.input, styles.inputMulti]}
-                  multiline
-                  value={newDesc}
-                  onChangeText={setNewDesc}
-                  placeholder="Details or checklist"
-                  placeholderTextColor={Colors.textLight}
-                  textAlignVertical="top"
-                />
-                <View style={styles.sheetFoot}>
-                  <PrimaryButton label="Create task" disabled={!newTitle.trim()} onPress={handleCreateTask} />
-                </View>
-              </ScrollView>
+              </>
+            ) : null}
+            <Text style={styles.v101Lbl}>PRIORITY</Text>
+            <View style={styles.flWrap}>
+              {PRIS.map(p => (
+                <FilterChip key={p} label={p} active={newPri === p} onPress={() => setNewPri(p)} />
+              ))}
             </View>
-          </KeyboardAvoidingView>
+            <Text style={styles.v101Lbl}>CUSTOMER / LEAD</Text>
+            <TextInput
+              style={styles.input}
+              value={newLead}
+              onChangeText={setNewLead}
+              placeholder="Optional company name"
+              placeholderTextColor={Colors.textLight}
+            />
+            <Text style={styles.v101Lbl}>DETAILS</Text>
+            <TextInput
+              style={[styles.input, styles.inputMulti]}
+              multiline
+              value={newDesc}
+              onChangeText={setNewDesc}
+              placeholder="Details or checklist"
+              placeholderTextColor={Colors.textLight}
+              textAlignVertical="top"
+            />
+          </ScrollView>
+          <View style={styles.stickyFoot}>
+            <PrimaryButton label="Cancel" variant="outline" onPress={() => setCreateOpen(false)} style={{ flex: 1 }} />
+            <PrimaryButton label="Create task" disabled={!newTitle.trim()} onPress={handleCreateTask} style={{ flex: 2 }} />
+          </View>
         </View>
       </Modal>
 
@@ -693,11 +709,26 @@ function TasksBoardView({
   const [query, setQuery] = useState('');
   const [sortKey, setSortKey] = useState<TaskSortKey>('due');
   const [sortAsc, setSortAsc] = useState(true);
+  const [dateMode, setDateMode] = useState<'due' | 'created' | 'modified'>('due');
   const [dateFilter, setDateFilter] = useState<string>('any');
+  const [customFrom, setCustomFrom] = useState('');
+  const [customTo, setCustomTo] = useState('');
   const [ageFilter, setAgeFilter] = useState<string>('any');
   const [selectedMembers, setSelectedMembers] = useState<string[]>([]);
+  const [memberSearch, setMemberSearch] = useState('');
   const [selectedPris, setSelectedPris] = useState<TaskPriority[]>([]);
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
+
+  const openCountsByMember = useMemo(() => {
+    const counts = new Map<string, number>();
+    for (const t of tasks) {
+      if (t.col === 'done') continue;
+      for (const m of t.assigneeNames) {
+        counts.set(m, (counts.get(m) || 0) + 1);
+      }
+    }
+    return counts;
+  }, [tasks]);
 
   const next7Iso = useMemo(() => addDaysIso(todayIso, 7), [todayIso]);
   const weekBounds = useMemo(() => {
@@ -713,11 +744,21 @@ function TasksBoardView({
     const q = query.trim().toLowerCase();
     return tasks.filter(t => {
       if (q && !`${t.title} ${t.leadName} ${t.assigneeName} ${t.code}`.toLowerCase().includes(q)) return false;
+      const targetDate =
+        dateMode === 'created'
+          ? ((t as BoardTask & { createdDate?: string }).createdDate || '')
+          : dateMode === 'modified'
+            ? ((t as BoardTask & { updatedDate?: string }).updatedDate || '')
+            : t.dueDate;
       if (dateFilter === 'overdue' && !(t.col !== 'done' && !!t.dueDate && t.dueDate < todayIso)) return false;
-      if (dateFilter === 'today' && t.dueDate !== todayIso) return false;
-      if (dateFilter === 'next7' && (!t.dueDate || t.dueDate < todayIso || t.dueDate > next7Iso)) return false;
-      if (dateFilter === 'week' && (!t.dueDate || t.dueDate < weekBounds.mon || t.dueDate > weekBounds.sun)) return false;
-      if (dateFilter === 'month' && t.dueDate.slice(0, 7) !== todayIso.slice(0, 7)) return false;
+      if (dateFilter === 'today' && targetDate !== todayIso) return false;
+      if (dateFilter === 'next7' && (!targetDate || targetDate < todayIso || targetDate > next7Iso)) return false;
+      if (dateFilter === 'week' && (!targetDate || targetDate < weekBounds.mon || targetDate > weekBounds.sun)) return false;
+      if (dateFilter === 'month' && targetDate.slice(0, 7) !== todayIso.slice(0, 7)) return false;
+      if (dateFilter === 'custom') {
+        if (customFrom.trim() && (!targetDate || targetDate < customFrom.trim())) return false;
+        if (customTo.trim() && (!targetDate || targetDate > customTo.trim())) return false;
+      }
 
       const age = t.ageDays;
       if (ageFilter === '0-7' && age > 7) return false;
@@ -729,7 +770,7 @@ function TasksBoardView({
       if (selectedPris.length && !selectedPris.includes(t.priority)) return false;
       return true;
     });
-  }, [tasks, query, dateFilter, ageFilter, selectedMembers, selectedPris, todayIso, next7Iso, weekBounds]);
+  }, [tasks, query, dateMode, dateFilter, customFrom, customTo, ageFilter, selectedMembers, selectedPris, todayIso, next7Iso, weekBounds]);
 
   const listForCol = useMemo(() => {
     const dir = sortAsc ? 1 : -1;
@@ -751,9 +792,13 @@ function TasksBoardView({
     (selectedPris.length > 0 ? 1 : 0);
 
   function clearFilters() {
+    setDateMode('due');
     setDateFilter('any');
+    setCustomFrom('');
+    setCustomTo('');
     setAgeFilter('any');
     setSelectedMembers([]);
+    setMemberSearch('');
     setSelectedPris([]);
     setQuery('');
   }
@@ -977,8 +1022,28 @@ function TasksBoardView({
                 <Feather name="x" size={18} color={Colors.textMuted} />
               </Pressable>
             </View>
-          <ScrollView style={{ maxHeight: 420 }} showsVerticalScrollIndicator={false}>
-            <Text style={styles.flHdr}>Date</Text>
+          <ScrollView style={{ maxHeight: 440 }} showsVerticalScrollIndicator={false}>
+            <Text style={styles.flHdr}>DATE</Text>
+            <View style={styles.dateModeRow}>
+              {(
+                [
+                  ['due', 'Due'],
+                  ['created', 'Created'],
+                  ['modified', 'Modified'],
+                ] as const
+              ).map(([mKey, mLabel]) => {
+                const on = dateMode === mKey;
+                return (
+                  <Pressable
+                    key={mKey}
+                    style={[styles.dateModeBtn, on && styles.dateModeBtnOn]}
+                    onPress={() => setDateMode(mKey)}
+                  >
+                    <Text style={[styles.dateModeTxt, on && styles.dateModeTxtOn]}>{mLabel}</Text>
+                  </Pressable>
+                );
+              })}
+            </View>
             <View style={styles.flWrap}>
               {DATE_OPTIONS.map(d => (
                 <FilterChip
@@ -989,8 +1054,26 @@ function TasksBoardView({
                 />
               ))}
             </View>
+            {dateFilter === 'custom' ? (
+              <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                <TextInput
+                  style={[styles.input, { flex: 1 }]}
+                  value={customFrom}
+                  onChangeText={setCustomFrom}
+                  placeholder="From YYYY-MM-DD"
+                  placeholderTextColor={Colors.textLight}
+                />
+                <TextInput
+                  style={[styles.input, { flex: 1 }]}
+                  value={customTo}
+                  onChangeText={setCustomTo}
+                  placeholder="To YYYY-MM-DD"
+                  placeholderTextColor={Colors.textLight}
+                />
+              </View>
+            ) : null}
 
-            <Text style={styles.flHdr}>Age · days since created</Text>
+            <Text style={styles.flHdr}>AGE · DAYS SINCE CREATED</Text>
             <View style={styles.flWrap}>
               {AGE_OPTIONS.map(a => (
                 <FilterChip
@@ -1004,26 +1087,37 @@ function TasksBoardView({
 
             {isMgr && memberOptions.length > 0 ? (
               <>
-                <Text style={styles.flHdr}>Member</Text>
+                <Text style={styles.flHdr}>MEMBER NAME</Text>
+                <TextInput
+                  style={[styles.input, { marginBottom: 8 }]}
+                  value={memberSearch}
+                  onChangeText={setMemberSearch}
+                  placeholder="Search member…"
+                  placeholderTextColor={Colors.textLight}
+                />
                 <View style={styles.flWrap}>
-                  {memberOptions.slice(0, 12).map(name => {
-                    const on = selectedMembers.includes(name);
-                    return (
-                      <FilterChip
-                        key={name}
-                        label={name.split(' ')[0]}
-                        active={on}
-                        onPress={() =>
-                          setSelectedMembers(cur => (on ? cur.filter(x => x !== name) : [...cur, name]))
-                        }
-                      />
-                    );
-                  })}
+                  {memberOptions
+                    .filter(name => !memberSearch.trim() || name.toLowerCase().includes(memberSearch.trim().toLowerCase()))
+                    .slice(0, 15)
+                    .map(name => {
+                      const on = selectedMembers.includes(name);
+                      const openCnt = openCountsByMember.get(name) || 0;
+                      return (
+                        <FilterChip
+                          key={name}
+                          label={`${name.split(' ')[0]} · ${openCnt}`}
+                          active={on}
+                          onPress={() =>
+                            setSelectedMembers(cur => (on ? cur.filter(x => x !== name) : [...cur, name]))
+                          }
+                        />
+                      );
+                    })}
                 </View>
               </>
             ) : null}
 
-            <Text style={styles.flHdr}>Priority</Text>
+            <Text style={styles.flHdr}>PRIORITY</Text>
             <View style={styles.flWrap}>
               {PRIS.map(p => {
                 const on = selectedPris.includes(p);
@@ -1187,6 +1281,11 @@ const styles = StyleSheet.create({
   emptyBox: { padding: 40, alignItems: 'center' },
   emptyTxt: { fontFamily: FontFamily.regular, fontSize: 13.5, color: Colors.textMuted },
 
+  fullModalRoot: { flex: 1, backgroundColor: Colors.background },
+  fullFormContent: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 32 },
+  breadcrumbTxt: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted, marginBottom: 4 },
+  v101Lbl: { fontFamily: FontFamily.bold, fontSize: 10.5, letterSpacing: 0.6, color: Colors.textMuted, marginTop: 14, marginBottom: 6 },
+  stickyFoot: { flexDirection: 'row', gap: 10, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 26, backgroundColor: '#FFFFFF', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: Colors.border },
   modalOuter: { flex: 1, justifyContent: 'flex-end', backgroundColor: 'rgba(14,22,18,0.5)' },
   sheet: {
     backgroundColor: '#FFFFFF',
@@ -1229,6 +1328,11 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   flWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  dateModeRow: { flexDirection: 'row', borderRadius: Radius.md, overflow: 'hidden', borderWidth: 1, borderColor: Colors.border, backgroundColor: '#F5F6F4', marginBottom: 10 },
+  dateModeBtn: { flex: 1, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
+  dateModeBtnOn: { backgroundColor: Colors.primary },
+  dateModeTxt: { fontFamily: FontFamily.semibold, fontSize: 12.5, color: Colors.text },
+  dateModeTxtOn: { color: '#FFFFFF' },
   sheetFoot: { flexDirection: 'row', gap: 10, marginTop: 20, marginBottom: 4 },
   input: {
     borderWidth: 1.5,

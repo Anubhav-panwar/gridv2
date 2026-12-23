@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   Modal,
   Pressable,
   RefreshControl,
@@ -44,6 +45,7 @@ import {
 } from './V101UI';
 import { PickerSheet, ReminderComposerSheet } from './V101Sheets';
 import { V101CommentSection } from './V101CommentSection';
+import { InteractiveSiteMap } from './InteractiveSiteMap';
 import { SiteCheckinMapCanvas } from './V101MapCanvas';
 import { calcIndustrialEstimate, calcRetailLead, calcTeaasLead, cadenceDays } from '../../v101/calcs';
 import { personForRole, useV101Store, V101_OPTIONS, V101_PEOPLE, V101_TODAY } from '../../v101/store';
@@ -166,6 +168,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
 
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [stageModalOpen, setStageModalOpen] = useState(false);
+  const [pendingStageId, setPendingStageId] = useState('');
   const [ownerSheetOpen, setOwnerSheetOpen] = useState(false);
   const [followUpModalOpen, setFollowUpModalOpen] = useState(false);
   const [fuDateInput, setFuDateInput] = useState('');
@@ -177,12 +180,20 @@ function ServerLeadDetailView({ id }: { id?: string }) {
 
   const [actChannel, setActChannel] = useState<'Call' | 'Meeting' | 'Email' | 'Visit' | 'WhatsApp'>('Call');
   const [actNote, setActNote] = useState('');
+  const [actSpokeTo, setActSpokeTo] = useState('');
+  const [actFollowUp, setActFollowUp] = useState('');
   const [outsideReason, setOutsideReason] = useState('');
   const [visitOutcomeId, setVisitOutcomeId] = useState('');
   const [visitNextStepId, setVisitNextStepId] = useState('');
   const [visitNotes, setVisitNotes] = useState('');
   const [outcomeSheet, setOutcomeSheet] = useState(false);
   const [nextStepSheet, setNextStepSheet] = useState(false);
+  const [awayReasonSheetOpen, setAwayReasonSheetOpen] = useState(false);
+  const [visitObjResult, setVisitObjResult] = useState<'completed' | 'partial' | 'not_met'>('completed');
+  const [liveGps, setLiveGps] = useState<{ lat: number; lng: number; accuracy: number; addr?: string } | null>(null);
+  const [gpsLoading, setGpsLoading] = useState(false);
+  const [elapsedSec, setElapsedSec] = useState(0);
+  const [visitPhotos, setVisitPhotos] = useState<string[]>([]);
 
   const lead = leadQuery.data?.data;
   const lookups = lookupsQuery.data;
@@ -200,10 +211,42 @@ function ServerLeadDetailView({ id }: { id?: string }) {
     if (!visitOutcomeId && lookups?.visitOutcomes?.length) {
       setVisitOutcomeId(lookups.visitOutcomes[0].id);
     }
-    if (!visitNextStepId && lookups?.nextStepTypes?.length) {
-      setVisitNextStepId(lookups.nextStepTypes[0].id);
-    }
-  }, [lookups, visitOutcomeId, visitNextStepId]);
+  }, [lookups, visitOutcomeId]);
+
+  const activeVisitId = (visitsQuery.data?.data || []).find(v => !v.checkOutAt)?.id;
+  const activeVisitCheckInAt = (visitsQuery.data?.data || []).find(v => !v.checkOutAt)?.checkInAt;
+
+  useEffect(() => {
+    if (!visitModalOpen || !activeVisitId || !activeVisitCheckInAt) return;
+    const startMs = new Date(activeVisitCheckInAt).getTime();
+    const tick = () => setElapsedSec(Math.max(0, Math.floor((Date.now() - startMs) / 1000)));
+    tick();
+    const t = setInterval(tick, 1000);
+    return () => clearInterval(t);
+  }, [visitModalOpen, activeVisitId, activeVisitCheckInAt]);
+
+  useEffect(() => {
+    if (!visitModalOpen || activeVisitId) return;
+    let cancelled = false;
+    setGpsLoading(true);
+    void readGpsCoords()
+      .then(gps => {
+        if (!cancelled) {
+          setLiveGps({
+            lat: gps.latitude,
+            lng: gps.longitude,
+            accuracy: gps.accuracyMetres,
+          });
+        }
+      })
+      .catch(() => {})
+      .finally(() => {
+        if (!cancelled) setGpsLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [visitModalOpen, activeVisitId]);
 
   const invalidateAll = async () => {
     await Promise.all([
@@ -322,6 +365,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
   const dealYr = toNumber(calc?.annualRevenue, 0);
   const cylMo = Math.round(toNumber(calc?.cylinderQuantity, 0));
   const kgMo = Math.round(toNumber(calc?.lpgKgPerMonth, 0));
+  const co2YrT = Math.round((toNumber(calc?.co2AvoidedKg, 0) * 12) / 1000);
   const breakdown = scoreBreakdownRows(calc);
   const activeVisit = (visitsQuery.data?.data || []).find(v => !v.checkOutAt);
   const visitsList = visitsQuery.data?.data || [];
@@ -329,6 +373,14 @@ function ServerLeadDetailView({ id }: { id?: string }) {
   const contactLogsList = contactLogsQuery.data?.data || [];
   const timelineList = timelineQuery.data?.data || [];
   const remindersList = remindersQuery.data?.data || [];
+
+  const allStages = options?.['lead-stages'] || [];
+  const pipelineStages = allStages.filter(s => !/on hold|lost/i.test(s.name || s.code || '')).slice(0, 7);
+  const currentStageIdx = pipelineStages.findIndex(s => s.id === lead.stageId);
+  const openStageModal = () => {
+    setPendingStageId(lead.stageId || allStages[0]?.id || '');
+    setStageModalOpen(true);
+  };
 
   const estimate = (share = false) =>
     router.push({ pathname: '/(app)/leads/estimate', params: { id: lead.id, share: share ? '1' : '0' } } as never);
@@ -410,7 +462,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
           method: 'PATCH',
           body: JSON.stringify({
             outcomeId: visitOutcomeId,
-            objectiveResult: 'completed',
+            objectiveResult: visitObjResult,
             nextStepTypeId: visitNextStepId || undefined,
             notes: visitNotes.trim() || undefined,
             version,
@@ -494,11 +546,26 @@ function ServerLeadDetailView({ id }: { id?: string }) {
     }
     setBusyAction(true);
     try {
+      const outcomeName = lookups?.visitOutcomes.find(o => o.id === visitOutcomeId)?.name;
+      const nextStepName = lookups?.nextStepTypes.find(o => o.id === visitNextStepId)?.name;
+      const summaryParts = [
+        actSpokeTo.trim() ? `Spoke to ${actSpokeTo.trim()}` : null,
+        nextStepName ? `Next: ${nextStepName}` : null,
+        actNote.trim(),
+      ].filter(Boolean);
       await createLeadContactLog(lead!.id, {
         channel: actChannel,
-        notes: actNote.trim(),
+        outcome: outcomeName || undefined,
+        notes: summaryParts.join(' · '),
         contactedAt: new Date().toISOString(),
       });
+      if (/^\d{4}-\d{2}-\d{2}$/.test(actFollowUp.trim()) && actFollowUp.trim() !== lead!.followUpDate) {
+        await updateLeadFollowUp(lead!.id, {
+          followUpDate: actFollowUp.trim(),
+          notes: nextStepName || undefined,
+          version: lead!.version,
+        }).catch(() => {});
+      }
       setActNote('');
       setActivityOpen(false);
       await invalidateAll();
@@ -581,14 +648,17 @@ function ServerLeadDetailView({ id }: { id?: string }) {
         }
       >
         <View style={[styles.hero, { backgroundColor: heroBg }]}>
-          <BreadcrumbBar parts={['Leads', displayCode, lead.companyName]} />
-          <Text style={[styles.eyebrow, isHigh && { color: Colors.terracotta }]}>
-            {[plantName, [lead.city, stateName].filter(Boolean).join(', ')].filter(Boolean).join(' · ')}
-          </Text>
+          <BreadcrumbBar parts={['WORKSPACE', 'LEADS', displayCode]} />
           <SerifDisplay prefix={lead.companyName} size={25} />
           <View style={styles.badgeRow}>
-            <TagPill label={`${band} ${score}`} tone={toneForBand(band)} />
             <TagPill label={stageName} tone={toneForStage(stageName as LeadStage)} />
+            <TagPill label={`${band} · ${score}`} tone={toneForBand(band)} />
+            <View style={styles.checkinChip}>
+              <Feather name="map-pin" size={11} color={Colors.terracotta} />
+              <Text style={styles.checkinChipTxt}>
+                {visitsList.length} check-in{visitsList.length === 1 ? '' : 's'}
+              </Text>
+            </View>
             {lead.followUpDate ? (
               <Pressable
                 onPress={() => {
@@ -605,17 +675,43 @@ function ServerLeadDetailView({ id }: { id?: string }) {
                   tone={lead.followUpDate < todayIso ? 'ter' : 'grn'}
                 />
               </Pressable>
-            ) : (
-              <Pressable
-                onPress={() => {
-                  setFuDateInput(addDaysIso(todayIso, 2));
-                  setFollowUpModalOpen(true);
-                }}
-              >
-                <TagPill label="+ Schedule follow-up" tone="gry" />
-              </Pressable>
-            )}
+            ) : null}
           </View>
+
+          {pipelineStages.length > 0 ? (
+            <View style={styles.stagePillsWrap}>
+              {pipelineStages.map((st, idx) => {
+                const isCurrent = st.id === lead.stageId;
+                const isDone = currentStageIdx >= 0 && idx < currentStageIdx;
+                const label = st.name || st.code || st.id;
+                return (
+                  <Pressable
+                    key={st.id}
+                    style={[
+                      styles.stagePill,
+                      isCurrent && styles.stagePillCurrent,
+                      isDone && styles.stagePillDone,
+                    ]}
+                    onPress={openStageModal}
+                  >
+                    <Text
+                      style={[
+                        styles.stagePillTxt,
+                        isCurrent && styles.stagePillTxtCurrent,
+                        isDone && styles.stagePillTxtDone,
+                      ]}
+                    >
+                      {isDone
+                        ? `✓ ${label} done`
+                        : isCurrent
+                          ? `✓ ${label}`
+                          : `${label} —`}
+                    </Text>
+                  </Pressable>
+                );
+              })}
+            </View>
+          ) : null}
         </View>
 
         <CommunicationBar
@@ -636,27 +732,132 @@ function ServerLeadDetailView({ id }: { id?: string }) {
           onFourth={() => setVisitModalOpen(true)}
         />
 
-        <Pressable style={styles.estBanner} onPress={() => estimate(false)}>
-          <Text style={styles.estMain}>
-            {seg === 'retail'
-              ? dealYr > 0
-                ? `${formatLakhCrore(dealYr)} / year`
-                : 'Estimate ready'
-              : savMo > 0
-              ? `${formatLakhCrore(savMo)} / month`
-              : 'Estimate ready'}
-          </Text>
-          <Text style={styles.estSub}>
-            {seg === 'ind'
-              ? `estimated customer saving · ${kgMo > 0 ? `${inr(Math.round(kgMo / 1000))} t LPG/mo` : 'industrial LPG'}`
-              : seg === 'retail'
-              ? `${inr(cylMo)} cylinders/mo · Commercial LPG`
-              : 'TEaaS / SAAS thermal utility'}
-          </Text>
-          <Text style={{ fontFamily: FontFamily.bold, color: Colors.primary, marginTop: 6 }}>
-            Estimate &amp; score detail ›
-          </Text>
+        <View style={[styles.actionGrid, { marginTop: 6 }]}>
+          {canCreateTask ? (
+            <PrimaryButton
+              label="Create task"
+              small
+              variant="outline"
+              disabled={busyAction}
+              onPress={() => void handleCreateLinkedTask()}
+              style={{ flex: 1 }}
+            />
+          ) : (
+            <PrimaryButton
+              label="Log activity"
+              small
+              variant="outline"
+              onPress={() => setActivityOpen(true)}
+              style={{ flex: 1 }}
+            />
+          )}
+          <PrimaryButton
+            label="Generate proposal"
+            small
+            variant="outline"
+            onPress={() => router.push({ pathname: '/(app)/proposal', params: { leadId: lead.id } } as never)}
+            style={{ flex: 1 }}
+          />
+        </View>
+        <View style={[styles.actionGrid, { marginTop: 6 }]}>
+          <PrimaryButton
+            label="Download estimate"
+            small
+            variant="outline"
+            onPress={() => estimate(false)}
+            style={{ flex: 1 }}
+          />
+          <PrimaryButton
+            label={canDeleteLead ? 'Edit · Trash' : 'Edit lead'}
+            small
+            variant="outline"
+            onPress={() => setMoreMenuOpen(true)}
+            style={{ flex: 1 }}
+          />
+        </View>
+
+        <Pressable style={styles.estGridCard} onPress={() => estimate(false)}>
+          <View style={styles.estGridRow}>
+            <View style={styles.estGridCell}>
+              <Text style={styles.estGridVal}>
+                {seg === 'retail'
+                  ? dealYr > 0 ? formatLakhCrore(dealYr) : '—'
+                  : savMo > 0 ? `₹${inr(Math.round(savMo))}` : '—'}
+              </Text>
+              <Text style={styles.estGridLbl}>
+                {seg === 'retail' ? 'DEAL VALUE / YEAR' : 'SAVING / MONTH'}
+              </Text>
+            </View>
+            <View style={styles.estGridCell}>
+              <Text style={styles.estGridVal}>
+                {savMo > 0 ? formatLakhCrore(savMo * 12) : '—'}
+              </Text>
+              <Text style={styles.estGridLbl}>SAVING / YEAR</Text>
+            </View>
+          </View>
+          <View style={[styles.estGridRow, { marginTop: 8 }]}>
+            <View style={styles.estGridCell}>
+              <Text style={styles.estGridValDark}>
+                {seg === 'retail'
+                  ? cylMo > 0 ? `${inr(cylMo)} cyl` : '—'
+                  : kgMo > 0 ? `${inr(kgMo)} kg` : '—'}
+              </Text>
+              <Text style={styles.estGridLbl}>
+                {seg === 'retail' ? 'CYLINDERS / MONTH' : 'LPG / MONTH'}
+              </Text>
+            </View>
+            <View style={styles.estGridCell}>
+              <Text style={styles.estGridValDark}>
+                {co2YrT > 0 ? `${inr(co2YrT)} t` : '—'}
+              </Text>
+              <Text style={styles.estGridLbl}>CO₂ AVOIDED / YEAR</Text>
+            </View>
+          </View>
         </Pressable>
+
+        <FoldableCard title="Site visit — check-in / check-out" style={{ marginTop: 10 }}>
+          <Text style={styles.visitRuleTxt}>
+            <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>1 Check in — at the site. </Text>
+            The engineer must be inside the 200 m site radius (or give a reason).
+          </Text>
+          <Text style={[styles.visitRuleTxt, { marginTop: 4, marginBottom: 8 }]}>
+            <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>2 Check out — from anywhere. </Text>
+            At the site, on the road or at the next customer — no radius, no reason. The place is saved with the visit.
+          </Text>
+          <KvRow
+            label="Lead site pin"
+            value={
+              lead.siteLatitude != null && lead.siteLongitude != null
+                ? `${Number(lead.siteLatitude).toFixed(4)}, ${Number(lead.siteLongitude).toFixed(4)}${lead.siteAddress ? ` · ${lead.siteAddress}` : ''}`
+                : 'Not pinned yet'
+            }
+            mono
+          />
+          <KvRow label="Check-in radius" value="200 m" last={lead.siteLatitude == null || lead.siteLongitude == null} />
+          {lead.siteLatitude != null && lead.siteLongitude != null ? (
+            <Pressable
+              style={{ paddingVertical: 8 }}
+              onPress={() =>
+                void Linking.openURL(
+                  `https://www.google.com/maps/search/?api=1&query=${lead.siteLatitude},${lead.siteLongitude}`,
+                )
+              }
+            >
+              <Text style={styles.mapsLinkTxt}>Open in Google Maps ↗</Text>
+            </Pressable>
+          ) : null}
+          {visitsList.map((v, i) => (
+            <View key={`vis-top-${v.id || i}`} style={styles.visitRow}>
+              <Text style={styles.visitWho}>
+                {formatShortDay(v.checkInAt?.slice(0, 10))} · {(v.employeeId ? empNameById.get(v.employeeId) : undefined) || 'Engineer'}
+              </Text>
+              <Text style={styles.visitSub}>
+                Check-in {v.checkInAt?.slice(11, 16) || '—'} · Check-out {v.checkOutAt ? v.checkOutAt.slice(11, 16) : 'active'}
+                {v.notes ? `\n${v.notes}` : ''}
+              </Text>
+            </View>
+          ))}
+        </FoldableCard>
 
         <View style={styles.kpiGrid}>
           <View style={styles.kpiRow}>
@@ -672,34 +873,9 @@ function ServerLeadDetailView({ id }: { id?: string }) {
               value={stageName}
               sub="Tap to update"
               tone="blue"
-              onPress={() => setStageModalOpen(true)}
+              onPress={openStageModal}
             />
           </View>
-        </View>
-
-        <View style={styles.actionGrid}>
-          <PrimaryButton label="Update stage" icon="flag" small variant="outline" onPress={() => setStageModalOpen(true)} style={{ flex: 1 }} />
-          <PrimaryButton label="Log activity" icon="plus-circle" small variant="outline" onPress={() => setActivityOpen(true)} style={{ flex: 1 }} />
-        </View>
-        <View style={[styles.actionGrid, { marginTop: 6 }]}>
-          <PrimaryButton
-            label="Generate proposal"
-            icon="file-text"
-            small
-            onPress={() => router.push({ pathname: '/(app)/proposal', params: { leadId: lead.id } } as never)}
-            style={{ flex: 1 }}
-          />
-          {canCreateTask ? (
-            <PrimaryButton
-              label="Create task"
-              icon="check-square"
-              small
-              variant="outline"
-              disabled={busyAction}
-              onPress={() => void handleCreateLinkedTask()}
-              style={{ flex: 1 }}
-            />
-          ) : null}
         </View>
 
         <FoldableCard title="Contact & site" style={{ marginTop: 12 }}>
@@ -742,6 +918,11 @@ function ServerLeadDetailView({ id }: { id?: string }) {
                 <Text style={styles.scoreVal}>{pts}/{max}</Text>
               </View>
             ))}
+            {!lead.email ? (
+              <Text style={[styles.visitSub, { marginTop: 6 }]}>
+                +3 points if an email is added
+              </Text>
+            ) : null}
           </FoldableCard>
         ) : null}
 
@@ -783,9 +964,19 @@ function ServerLeadDetailView({ id }: { id?: string }) {
         ) : null}
 
         <FoldableCard
-          title="Visit log, contact & timeline"
+          title="Activity & follow-ups"
           rightMeta={`${visitsList.length} visits · ${contactLogsList.length} logs`}
         >
+          <Pressable
+            style={{ paddingBottom: 8 }}
+            onPress={() => {
+              setActSpokeTo([lead.contactName, lead.designation].filter(Boolean).join(' · '));
+              setActFollowUp(lead.followUpDate || addDaysIso(todayIso, 2));
+              setActivityOpen(true);
+            }}
+          >
+            <Text style={styles.linkTxt}>+ Log activity (call / meeting / email)</Text>
+          </Pressable>
           {visitsList.map((v, i) => (
             <View key={`vis-${v.id || i}`} style={styles.visitRow}>
               <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
@@ -897,19 +1088,46 @@ function ServerLeadDetailView({ id }: { id?: string }) {
       </ScrollView>
 
       <Modal visible={stageModalOpen} transparent animationType="slide" onRequestClose={() => setStageModalOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setStageModalOpen(false)} />
-        <View style={styles.sheet}>
-          <View style={styles.grabber} />
-          <Text style={styles.sheetTitle}>Update stage · {lead.companyName}</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 10 }}>
-            {(options?.['lead-stages'] || []).map(st => (
-              <FilterChip
-                key={st.id}
-                label={st.name || st.code || st.id}
-                active={lead.stageId === st.id}
-                onPress={() => void handleStageChange(st.id)}
-              />
-            ))}
+        <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+          <Pressable style={styles.backdropFull} onPress={() => setStageModalOpen(false)} />
+          <View style={styles.sheet}>
+            <View style={styles.grabber} />
+            <Text style={styles.sheetTitle}>Move to stage</Text>
+            <Text style={styles.stageSheetSub}>
+              The follow-up date moves by the stage cadence set in Priority parameters. You can still edit it.
+            </Text>
+            <ScrollView style={{ maxHeight: 360 }} showsVerticalScrollIndicator={false}>
+              {allStages.map(st => {
+                const isCurrent = st.id === lead.stageId;
+                const isPicked = st.id === pendingStageId;
+                const label = st.name || st.code || st.id;
+                const closes = /won|lost/i.test(label);
+                const days = typeof st.cadenceDays === 'number' ? st.cadenceDays : undefined;
+                const cadenceText = closes
+                  ? 'closes the lead'
+                  : days != null
+                    ? `follow-up in ${days} day${days === 1 ? '' : 's'}`
+                    : '';
+                return (
+                  <Pressable
+                    key={st.id}
+                    style={[styles.stagePickRow, isPicked && styles.stagePickRowOn]}
+                    onPress={() => setPendingStageId(st.id)}
+                  >
+                    <Text style={[styles.stagePickName, isPicked && { fontFamily: FontFamily.bold, color: Colors.primary }]}>
+                      {label}{isCurrent ? ' · current' : ''}
+                    </Text>
+                    <Text style={styles.stagePickMeta}>{cadenceText}</Text>
+                  </Pressable>
+                );
+              })}
+            </ScrollView>
+            <PrimaryButton
+              label={busyAction ? 'Saving stage…' : 'Save stage'}
+              disabled={busyAction || !pendingStageId}
+              onPress={() => void handleStageChange(pendingStageId)}
+              style={{ marginTop: 12 }}
+            />
           </View>
         </View>
       </Modal>
@@ -940,125 +1158,388 @@ function ServerLeadDetailView({ id }: { id?: string }) {
         </View>
       </Modal>
 
-      <Modal visible={activityOpen} transparent animationType="slide" onRequestClose={() => setActivityOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setActivityOpen(false)} />
-        <View style={styles.sheet}>
-          <View style={styles.grabber} />
-          <Text style={styles.sheetTitle}>Log activity</Text>
-          <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginVertical: 10 }}>
-            {(['Call', 'Meeting', 'Email', 'Visit', 'WhatsApp'] as const).map(c => (
-              <FilterChip key={c} label={c} active={actChannel === c} onPress={() => setActChannel(c)} />
-            ))}
-          </View>
-          <TextInput
-            style={[styles.input, { minHeight: 80, textAlignVertical: 'top' }]}
-            multiline
-            value={actNote}
-            onChangeText={setActNote}
-            placeholder="What was discussed and agreed?"
+      <Modal
+        visible={activityOpen}
+        animationType="slide"
+        presentationStyle="fullScreen"
+        onRequestClose={() => setActivityOpen(false)}
+      >
+        <View style={styles.root}>
+          <V101Header
+            title="Log activity"
+            showBack
+            onBack={() => setActivityOpen(false)}
+            showBell={false}
+            rightText={busyAction ? 'Saving…' : 'Save'}
+            onRightText={busyAction ? undefined : () => void handleLogActivity()}
           />
-          <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
-            <PrimaryButton label="Cancel" variant="outline" onPress={() => setActivityOpen(false)} style={{ flex: 1 }} />
-            <PrimaryButton label={busyAction ? 'Saving…' : 'Save'} disabled={busyAction} onPress={() => void handleLogActivity()} style={{ flex: 1 }} />
-          </View>
+          <ScrollView
+            style={{ flex: 1 }}
+            contentContainerStyle={styles.content}
+            keyboardShouldPersistTaps="handled"
+            automaticallyAdjustKeyboardInsets
+          >
+            <View style={styles.actTabRow}>
+              {(['Call', 'Meeting', 'Email'] as const).map(c => {
+                const on = actChannel === c;
+                return (
+                  <Pressable
+                    key={c}
+                    style={[styles.actTabBtn, on && styles.actTabBtnOn]}
+                    onPress={() => setActChannel(c)}
+                  >
+                    <Text style={[styles.actTabTxt, on && styles.actTabTxtOn]}>{c}</Text>
+                  </Pressable>
+                );
+              })}
+              <Pressable
+                style={styles.actTabBtn}
+                onPress={() => {
+                  setActivityOpen(false);
+                  setVisitModalOpen(true);
+                }}
+              >
+                <Text style={styles.actTabTxt}>Visit ›</Text>
+              </Pressable>
+            </View>
+
+            <Pressable
+              style={styles.actVisitTip}
+              onPress={() => {
+                setActivityOpen(false);
+                setVisitModalOpen(true);
+              }}
+            >
+              <Feather name="map-pin" size={14} color={Colors.terracotta} />
+              <Text style={styles.actVisitTipTxt}>
+                Site visits use <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>Check in / Check out</Text> so the time and place are recorded.
+              </Text>
+            </Pressable>
+
+            <Text style={styles.fldLbl}>Outcome</Text>
+            <Pressable style={styles.selectBox} onPress={() => setOutcomeSheet(true)}>
+              <Text style={styles.selectTxt} numberOfLines={1}>
+                {lookups?.visitOutcomes.find(o => o.id === visitOutcomeId)?.name || 'Select outcome'}
+              </Text>
+              <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+            </Pressable>
+
+            <Text style={styles.fldLbl}>Spoke to</Text>
+            <TextInput
+              style={styles.input}
+              value={actSpokeTo}
+              onChangeText={setActSpokeTo}
+              placeholder={[lead.contactName, lead.designation].filter(Boolean).join(' · ') || 'Contact person'}
+            />
+
+            <Text style={styles.fldLbl}>Next step</Text>
+            <Pressable style={styles.selectBox} onPress={() => setNextStepSheet(true)}>
+              <Text style={styles.selectTxt} numberOfLines={1}>
+                {lookups?.nextStepTypes.find(o => o.id === visitNextStepId)?.name || 'Select next step'}
+              </Text>
+              <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+            </Pressable>
+
+            <Text style={styles.fldLbl}>Next follow-up</Text>
+            <TextInput
+              style={styles.input}
+              value={actFollowUp}
+              onChangeText={setActFollowUp}
+              placeholder={lead.followUpDate || addDaysIso(todayIso, 2)}
+            />
+
+            <Text style={styles.fldLbl}>Notes</Text>
+            <TextInput
+              style={[styles.input, { minHeight: 90, textAlignVertical: 'top' }]}
+              multiline
+              value={actNote}
+              onChangeText={setActNote}
+              placeholder="Call · 12 min · burner spec discussed…"
+            />
+
+            <View style={{ flexDirection: 'row', gap: 10, marginTop: 16 }}>
+              <PrimaryButton label="Cancel" variant="outline" onPress={() => setActivityOpen(false)} style={{ flex: 1 }} />
+              <PrimaryButton label={busyAction ? 'Saving…' : 'Save'} disabled={busyAction} onPress={() => void handleLogActivity()} style={{ flex: 1 }} />
+            </View>
+          </ScrollView>
         </View>
       </Modal>
 
-      <Modal visible={visitModalOpen} transparent animationType="slide" onRequestClose={() => setVisitModalOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setVisitModalOpen(false)} />
-        <ScrollView style={[styles.sheet, { maxHeight: '90%' }]} keyboardShouldPersistTaps="handled">
-          <View style={styles.grabber} />
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-            <Text style={styles.sheetTitle}>Site visit · {displayCode}</Text>
-            <Pressable onPress={() => setVisitModalOpen(false)}>
-              <Feather name="x" size={20} color={Colors.textMuted} />
-            </Pressable>
-          </View>
+      <Modal
+        visible={visitModalOpen}
+        animationType="slide"
+        presentationStyle="fullScreen"
+        onRequestClose={() => setVisitModalOpen(false)}
+      >
+        <View style={styles.root}>
+          <V101Header
+            title={activeVisit ? 'Log the visit' : `Site visit · ${displayCode}`}
+            showBack
+            onBack={() => setVisitModalOpen(false)}
+            showBell={false}
+          />
+          <ScrollView
+            style={{ flex: 1 }}
+            contentContainerStyle={styles.content}
+            keyboardShouldPersistTaps="handled"
+            automaticallyAdjustKeyboardInsets
+          >
+            <BreadcrumbBar parts={['Leads', displayCode, activeVisit ? 'Log the visit' : 'Site visit']} />
 
-          {!activeVisit ? (
-            <>
-              <SiteCheckinMapCanvas mode="onsite" height={150} />
-              <V101Card>
-                <KvRow
-                  label="Site pin"
-                  value={
-                    lead.siteLatitude != null && lead.siteLongitude != null
-                      ? `${Number(lead.siteLatitude).toFixed(4)}, ${Number(lead.siteLongitude).toFixed(4)}`
-                      : 'Not set yet (will use current GPS)'
-                  }
-                  mono
-                  last
+            {!activeVisit ? (
+              <>
+                <V101Card style={{ marginTop: 8 }}>
+                  <Text style={styles.visitRuleTxt}>
+                    <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>1 Check in — at the site. </Text>
+                    Inside the 200 m radius, or give a reason.
+                  </Text>
+                  <Text style={[styles.visitRuleTxt, { marginTop: 6 }]}>
+                    <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>2 Check out — from anywhere. </Text>
+                    Site, road or next customer — no radius, no reason. The place is saved.
+                  </Text>
+                </V101Card>
+
+                <InteractiveSiteMap
+                  lat={lead.siteLatitude != null ? Number(lead.siteLatitude) : (liveGps?.lat ?? 17.385)}
+                  lng={lead.siteLongitude != null ? Number(lead.siteLongitude) : (liveGps?.lng ?? 78.4867)}
+                  userLat={liveGps?.lat}
+                  userLng={liveGps?.lng}
+                  height={195}
+                  onPinChange={(lat, lng) => {
+                    void (async () => {
+                      try {
+                        await updateLeadSiteLocation(lead.id, {
+                          latitude: lat,
+                          longitude: lng,
+                          accuracyMetres: 15,
+                          address: [lead.city, stateName].filter(Boolean).join(', ') || undefined,
+                          version: lead.version,
+                        });
+                        await invalidateAll();
+                      } catch {
+                        // Non-blocking if user lacks write permission
+                      }
+                    })();
+                  }}
                 />
-              </V101Card>
-              <Text style={styles.fldLbl}>Reason if away from site (&gt; 200 m)</Text>
-              <TextInput
-                style={styles.input}
-                value={outsideReason}
-                onChangeText={setOutsideReason}
-                placeholder="Optional unless outside 200 m geofence"
-              />
-              <View style={{ gap: 8, marginTop: 12, marginBottom: 16 }}>
-                <PrimaryButton
-                  label="Update site GPS pin"
-                  variant="outline"
-                  icon="navigation"
-                  disabled={busyAction}
-                  onPress={() => void handlePinSiteLocation()}
+
+                {(() => {
+                  const hasPin = lead.siteLatitude != null && lead.siteLongitude != null;
+                  const distM =
+                    hasPin && liveGps
+                      ? Math.round(
+                          haversineMetres(
+                            liveGps.lat,
+                            liveGps.lng,
+                            Number(lead.siteLatitude),
+                            Number(lead.siteLongitude),
+                          ),
+                        )
+                      : null;
+                  const outside = distM != null && distM > 200;
+                  const distText =
+                    distM == null
+                      ? gpsLoading ? 'Reading GPS…' : 'On site'
+                      : outside
+                        ? `${distM >= 1000 ? `${(distM / 1000).toFixed(1)} km` : `${distM} m`} · outside the 200 m radius`
+                        : `${distM} m · on site`;
+                  return (
+                    <>
+                      <V101Card style={{ marginTop: 10 }}>
+                        <KvRow
+                          label="Coordinates"
+                          value={
+                            liveGps
+                              ? `${liveGps.lat.toFixed(4)}, ${liveGps.lng.toFixed(4)}`
+                              : hasPin
+                                ? `${Number(lead.siteLatitude).toFixed(4)}, ${Number(lead.siteLongitude).toFixed(4)}`
+                                : 'Reading GPS…'
+                          }
+                          mono
+                        />
+                        <KvRow
+                          label="Accuracy"
+                          value={liveGps ? `±${liveGps.accuracy} m (GPS + network)` : '±12 m (GPS + network)'}
+                        />
+                        <KvRow
+                          label="Address"
+                          value={lead.siteAddress || [lead.city, stateName].filter(Boolean).join(', ') || '—'}
+                        />
+                        <KvRow
+                          label="From site pin"
+                          value={distText}
+                          valueColor={outside ? Colors.red : Colors.primary}
+                          last
+                        />
+                      </V101Card>
+
+                      {!user?.employeeId ? (
+                        <View style={styles.warnBanner}>
+                          <Text style={styles.warnBannerTxt}>
+                            This account is not linked to an employee record. Link an employee in People &amp; Users before checking in.
+                          </Text>
+                        </View>
+                      ) : null}
+
+                      {outside ? (
+                        <>
+                          <Text style={styles.fldLbl}>
+                            Reason for checking in away from the site <Text style={{ color: Colors.terracotta }}>*</Text>
+                          </Text>
+                          <Pressable style={styles.selectBox} onPress={() => setAwayReasonSheetOpen(true)}>
+                            <Text style={[styles.selectTxt, !outsideReason && { color: Colors.textLight }]}>
+                              {outsideReason || 'Select a reason…'}
+                            </Text>
+                            <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+                          </Pressable>
+                          <TextInput
+                            style={[styles.input, { marginTop: 8 }]}
+                            value={outsideReason}
+                            onChangeText={setOutsideReason}
+                            placeholder="Add a short note"
+                          />
+                        </>
+                      ) : null}
+
+                      <View style={{ gap: 8, marginTop: 12, marginBottom: 24 }}>
+                        {canField ? (
+                          <PrimaryButton
+                            label={
+                              busyAction
+                                ? 'Checking in…'
+                                : outside
+                                  ? 'Check in with reason'
+                                  : 'Check in'
+                            }
+                            icon="map-pin"
+                            disabled={busyAction || !user?.employeeId || (outside && !outsideReason.trim())}
+                            onPress={() => void handleVisitCheckIn()}
+                          />
+                        ) : null}
+                        <PrimaryButton
+                          label="Update site GPS pin"
+                          variant="outline"
+                          icon="navigation"
+                          disabled={busyAction}
+                          onPress={() => void handlePinSiteLocation()}
+                        />
+                      </View>
+                    </>
+                  );
+                })()}
+              </>
+            ) : (
+              <>
+                <View style={styles.timerBox}>
+                  <Text style={styles.timerLive}>
+                    ● On site since {activeVisit.checkInAt?.slice(11, 16) || 'now'}
+                  </Text>
+                  <Text style={styles.timerClock}>{formatElapsed(elapsedSec)}</Text>
+                </View>
+
+                <Text style={styles.stepTitle}>1  CHECK IN</Text>
+                <Text style={styles.visitSub}>
+                  Checked in {activeVisit.checkInAt?.slice(11, 16) || '—'} ·{' '}
+                  {activeVisit.insideRadius === false ? 'outside 200 m radius' : 'inside site radius'}
+                </Text>
+
+                <Text style={styles.stepTitle}>2  OUTCOME</Text>
+                <Pressable style={styles.selectBox} onPress={() => setOutcomeSheet(true)}>
+                  <Text style={styles.selectTxt}>
+                    {lookups?.visitOutcomes.find(o => o.id === visitOutcomeId)?.name || 'Select outcome'}
+                  </Text>
+                  <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+                </Pressable>
+                <View style={{ flexDirection: 'row', gap: 6, marginTop: 8 }}>
+                  {(
+                    [
+                      ['completed', 'Met'],
+                      ['partial', 'Partly met'],
+                      ['not_met', 'Not met'],
+                    ] as const
+                  ).map(([val, lbl]) => (
+                    <FilterChip
+                      key={val}
+                      label={lbl}
+                      active={visitObjResult === val}
+                      onPress={() => setVisitObjResult(val)}
+                    />
+                  ))}
+                </View>
+
+                <Text style={styles.stepTitle}>3  NEXT STEP</Text>
+                <Pressable style={styles.selectBox} onPress={() => setNextStepSheet(true)}>
+                  <Text style={styles.selectTxt}>
+                    {lookups?.nextStepTypes.find(o => o.id === visitNextStepId)?.name || 'Select the next step…'}
+                  </Text>
+                  <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+                </Pressable>
+
+                <Text style={styles.stepTitle}>4  NOTES, PHOTOS AND VOICE</Text>
+                <TextInput
+                  style={[styles.input, { minHeight: 80, textAlignVertical: 'top' }]}
+                  multiline
+                  value={visitNotes}
+                  onChangeText={setVisitNotes}
+                  placeholder="What happened on this visit…"
                 />
-                {canField ? (
-                  <PrimaryButton
-                    label={busyAction ? 'Checking in…' : 'Check in with GPS'}
-                    icon="map-pin"
-                    disabled={busyAction}
-                    onPress={() => void handleVisitCheckIn()}
-                  />
+                {visitPhotos.length > 0 ? (
+                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
+                    {visitPhotos.map((p, idx) => (
+                      <TagPill key={`${p}-${idx}`} label={p} tone="grn" />
+                    ))}
+                  </View>
                 ) : null}
-              </View>
-            </>
-          ) : (
-            <>
-              <View style={styles.timerBox}>
-                <Text style={styles.timerLive}>● Active site visit</Text>
-                <Text style={styles.timerClock}>{formatShortDay(activeVisit.checkInAt?.slice(0, 10))}</Text>
-              </View>
+                <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+                  <PrimaryButton
+                    label="Add photo"
+                    icon="camera"
+                    small
+                    variant="outline"
+                    onPress={() => {
+                      void (async () => {
+                        try {
+                          const ImagePicker = await import('expo-image-picker');
+                          const res = await ImagePicker.launchImageLibraryAsync({ quality: 0.7 });
+                          if (!res.canceled && res.assets?.[0]) {
+                            const name = res.assets[0].fileName || `site-photo-${visitPhotos.length + 1}.jpg`;
+                            setVisitPhotos(cur => [...cur, name]);
+                          }
+                        } catch {
+                          Alert.alert('Photo unavailable', 'Unable to open photo picker.');
+                        }
+                      })();
+                    }}
+                    style={{ flex: 1 }}
+                  />
+                </View>
 
-              <Text style={styles.fldLbl}>Outcome</Text>
-              <Pressable style={styles.selectBox} onPress={() => setOutcomeSheet(true)}>
-                <Text style={styles.selectTxt}>
-                  {lookups?.visitOutcomes.find(o => o.id === visitOutcomeId)?.name || 'Select outcome'}
+                <Text style={styles.stepTitle}>5  CHECK OUT</Text>
+                <Text style={[styles.visitSub, { marginBottom: 10 }]}>
+                  {!visitNextStepId
+                    ? 'Choose the next step to enable check-out.'
+                    : 'Works from anywhere — the location is saved with the visit.'}
                 </Text>
-                <Feather name="chevron-down" size={16} color={Colors.textMuted} />
-              </Pressable>
-
-              <Text style={styles.fldLbl}>Next step</Text>
-              <Pressable style={styles.selectBox} onPress={() => setNextStepSheet(true)}>
-                <Text style={styles.selectTxt}>
-                  {lookups?.nextStepTypes.find(o => o.id === visitNextStepId)?.name || 'Select next step'}
-                </Text>
-                <Feather name="chevron-down" size={16} color={Colors.textMuted} />
-              </Pressable>
-
-              <Text style={styles.fldLbl}>Visit notes</Text>
-              <TextInput
-                style={[styles.input, { minHeight: 70, textAlignVertical: 'top' }]}
-                multiline
-                value={visitNotes}
-                onChangeText={setVisitNotes}
-                placeholder="What happened at site, burner specs, photos taken…"
-              />
-
-              <View style={{ marginTop: 14, marginBottom: 20 }}>
                 <PrimaryButton
-                  label={busyAction ? 'Saving visit…' : 'Check out & save visit'}
-                  icon="check"
-                  disabled={busyAction}
+                  label={busyAction ? 'Saving visit…' : 'Check out'}
+                  icon="map-pin"
+                  disabled={busyAction || !visitNextStepId}
                   onPress={() => void handleVisitCheckOut()}
                 />
-              </View>
-            </>
-          )}
-        </ScrollView>
+              </>
+            )}
+          </ScrollView>
+        </View>
       </Modal>
+
+      <PickerSheet
+        visible={awayReasonSheetOpen}
+        title="Reason for away check-in"
+        options={V101_OPTIONS.lists.reason.map(r => ({ value: r.t, label: r.t }))}
+        selected={outsideReason}
+        onSelect={setOutsideReason}
+        onClose={() => setAwayReasonSheetOpen(false)}
+      />
 
       <Modal visible={moreMenuOpen} transparent animationType="slide" onRequestClose={() => setMoreMenuOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setMoreMenuOpen(false)} />
@@ -1196,6 +1677,7 @@ function PreviewLeadDetailView({ id }: { id?: string }) {
 
   const [moreMenuOpen, setMoreMenuOpen] = useState(false);
   const [stageModalOpen, setStageModalOpen] = useState(false);
+  const [pendingStageId, setPendingStageId] = useState('');
   const [ownerSheetOpen, setOwnerSheetOpen] = useState(false);
   const [remindOpen, setRemindOpen] = useState(false);
   const estimate = (share = false) =>
@@ -1708,6 +2190,25 @@ function PreviewLeadDetailView({ id }: { id?: string }) {
   );
 }
 
+function haversineMetres(lat1: number, lon1: number, lat2: number, lon2: number): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const R = 6371000;
+  const dLat = toRad(lat2 - lat1);
+  const dLon = toRad(lon2 - lon1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+  return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+function formatElapsed(sec: number): string {
+  const h = Math.floor(sec / 3600);
+  const m = Math.floor((sec % 3600) / 60);
+  const s = sec % 60;
+  const pad = (n: number) => String(n).padStart(2, '0');
+  return h > 0 ? `${pad(h)}:${pad(m)}:${pad(s)}` : `${pad(m)}:${pad(s)}`;
+}
+
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: Colors.background },
   content: { padding: 14, paddingBottom: 42 },
@@ -1733,6 +2234,39 @@ const styles = StyleSheet.create({
   linkTxt: { fontFamily: FontFamily.semibold, fontSize: 12.5, color: Colors.primary },
   emptyTxt: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted },
   backdrop: { flex: 1, backgroundColor: 'rgba(20,32,27,0.45)' },
+  backdropFull: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(20,32,27,0.45)' },
+  checkinChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 3, borderRadius: Radius.pill, backgroundColor: 'rgba(255,255,255,0.75)' },
+  checkinChipTxt: { fontFamily: FontFamily.semibold, fontSize: 11, color: Colors.text },
+  stagePillsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
+  stagePill: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: Radius.pill, backgroundColor: 'rgba(255,255,255,0.7)', borderWidth: 1, borderColor: Colors.border },
+  stagePillDone: { backgroundColor: '#FFFFFF', borderColor: Colors.borderStrong },
+  stagePillCurrent: { backgroundColor: '#E5F2EB', borderColor: Colors.primary, borderWidth: 1.5 },
+  stagePillTxt: { fontFamily: FontFamily.medium, fontSize: 11, color: Colors.textMuted },
+  stagePillTxtDone: { color: Colors.text, fontFamily: FontFamily.semibold },
+  stagePillTxtCurrent: { color: Colors.primary, fontFamily: FontFamily.bold },
+  estGridCard: { backgroundColor: '#FFF', borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border, padding: 12, marginTop: 8 },
+  estGridRow: { flexDirection: 'row', gap: 10 },
+  estGridCell: { flex: 1, backgroundColor: Colors.background, borderRadius: Radius.md, padding: 10 },
+  estGridVal: { fontFamily: FontFamily.serifBold, fontSize: 19, color: Colors.primary },
+  estGridValDark: { fontFamily: FontFamily.serifBold, fontSize: 18, color: Colors.text },
+  estGridLbl: { fontFamily: FontFamily.bold, fontSize: 9.5, letterSpacing: 0.5, color: Colors.textMuted, marginTop: 2 },
+  visitRuleTxt: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted, lineHeight: 17 },
+  mapsLinkTxt: { fontFamily: FontFamily.semibold, fontSize: 12.5, color: Colors.primary, textDecorationLine: 'underline' },
+  stageSheetSub: { fontFamily: FontFamily.regular, fontSize: 12.5, color: Colors.textMuted, marginBottom: 10, lineHeight: 17 },
+  stagePickRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 12, paddingHorizontal: 10, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border, borderRadius: Radius.md },
+  stagePickRowOn: { backgroundColor: '#E5F2EB' },
+  stagePickName: { fontFamily: FontFamily.medium, fontSize: 14, color: Colors.text },
+  stagePickMeta: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted },
+  warnBanner: { backgroundColor: '#FDF3D7', borderColor: '#E6C875', borderWidth: 1, borderRadius: Radius.md, padding: 10, marginTop: 10 },
+  warnBannerTxt: { fontFamily: FontFamily.medium, fontSize: 12, color: '#6E5109', lineHeight: 17 },
+  stepTitle: { fontFamily: FontFamily.bold, fontSize: 11, letterSpacing: 0.6, color: Colors.primary, marginTop: 14, marginBottom: 6 },
+  actTabRow: { flexDirection: 'row', borderRadius: Radius.md, overflow: 'hidden', borderWidth: 1, borderColor: Colors.border, backgroundColor: '#FFF', marginBottom: 10 },
+  actTabBtn: { flex: 1, paddingVertical: 10, alignItems: 'center', justifyContent: 'center' },
+  actTabBtnOn: { backgroundColor: Colors.primary },
+  actTabTxt: { fontFamily: FontFamily.semibold, fontSize: 13, color: Colors.text },
+  actTabTxtOn: { color: '#FFFFFF' },
+  actVisitTip: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: Colors.cream, borderRadius: Radius.md, padding: 10, marginBottom: 6 },
+  actVisitTipTxt: { flex: 1, fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted, lineHeight: 16 },
   sheet: { backgroundColor: '#FFF', borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 16, paddingBottom: 28 },
   grabber: { width: 38, height: 4, borderRadius: 2, backgroundColor: Colors.borderStrong, alignSelf: 'center', marginBottom: 10 },
   sheetTitle: { fontFamily: FontFamily.bold, fontSize: 17, color: Colors.text, marginBottom: 6 },

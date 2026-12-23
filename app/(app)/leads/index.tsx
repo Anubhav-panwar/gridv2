@@ -812,10 +812,10 @@ function LeadsBoard({
             <Text style={styles.kpiSub}>{`score ≥ 70 · ${kpis.med} medium · ${kpis.low} low`}</Text>
           </Pressable>
 
-          <Pressable style={styles.kpiTile} onPress={() => setSubChip(c => (c === 'due' ? 'all' : 'due'))}>
+          <Pressable style={styles.kpiTile} onPress={() => router.push('/(app)/followups' as never)}>
             <Text style={[styles.kpiNum, { color: Colors.red }]}>{kpis.due}</Text>
             <Text style={styles.kpiHead}>FOLLOW-UPS DUE</Text>
-            <Text style={styles.kpiSub}>{`${kpis.overdue} overdue · ${kpis.todayDue} today`}</Text>
+            <Text style={styles.kpiSub}>{`${kpis.overdue} overdue · ${kpis.todayDue} today ›`}</Text>
           </Pressable>
 
           <View style={styles.kpiTile}>

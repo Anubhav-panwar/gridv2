@@ -65,7 +65,11 @@ export function PickerSheet({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} />
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.sheetOuter}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.sheetOuter}
+        pointerEvents="box-none"
+      >
         <View style={styles.sheet}>
           <View style={styles.grabber} />
           <View style={styles.sheetHeader}>
@@ -181,7 +185,11 @@ export function ReminderComposerSheet({
   return (
     <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
       <Pressable style={styles.backdrop} onPress={onClose} />
-      <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.sheetOuter}>
+      <KeyboardAvoidingView
+        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
+        style={styles.sheetOuter}
+        pointerEvents="box-none"
+      >
         <ScrollView style={styles.sheet} keyboardShouldPersistTaps="handled">
           <View style={styles.grabber} />
           <View style={styles.sheetHeader}>
@@ -279,10 +287,15 @@ export function ReminderComposerSheet({
 
 const styles = StyleSheet.create({
   backdrop: {
-    flex: 1,
+    position: 'absolute',
+    top: 0,
+    right: 0,
+    bottom: 0,
+    left: 0,
     backgroundColor: 'rgba(20, 32, 27, 0.45)',
   },
   sheetOuter: {
+    flex: 1,
     justifyContent: 'flex-end',
   },
   sheet: {

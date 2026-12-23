@@ -2,7 +2,12 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Image,
+  InputAccessoryView,
+  Keyboard,
+  KeyboardAvoidingView,
   Modal,
+  Platform,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -10,6 +15,8 @@ import {
   TextInput,
   View,
 } from 'react-native';
+
+const NUM_ACCESSORY_ID = 'grid-num-done';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -33,6 +40,7 @@ import {
   toneForBand,
 } from '../../../../src/components/v101/V101UI';
 import { PickerSheet } from '../../../../src/components/v101/V101Sheets';
+import { InteractiveSiteMap } from '../../../../src/components/v101/InteractiveSiteMap';
 import { SiteCheckinMapCanvas } from '../../../../src/components/v101/V101MapCanvas';
 import { calcIndustrialEstimate, cadenceDays } from '../../../../src/v101/calcs';
 import { addDaysISO, personForRole, useV101Store, V101_OPTIONS, V101_PEOPLE, V101_TODAY } from '../../../../src/v101/store';
@@ -110,8 +118,10 @@ export function ServerIndustrialLeadForm({
 
   // Step 1
   const [company, setCompany] = useState(editLead?.companyName || '');
+  const [gstin, setGstin] = useState(editLead?.gstin || '');
   const [city, setCity] = useState(editLead?.city || '');
   const [stateId, setStateId] = useState(editLead?.stateId || '');
+  const [resolvedStateName, setResolvedStateName] = useState('');
   const [plantTypeId, setPlantTypeId] = useState(editLead?.plantTypeId || '');
   const [otherPlant, setOtherPlant] = useState(editLead?.otherPlantType || '');
   const [equipIds, setEquipIds] = useState<string[]>(
@@ -124,7 +134,7 @@ export function ServerIndustrialLeadForm({
   const [desig, setDesig] = useState(editLead?.designation || '');
   const [phone, setPhone] = useState(editLead?.phone || '');
   const [email, setEmail] = useState(editLead?.email || '');
-  const [sitePin, setSitePin] = useState<{ lat: number; lng: number; addr?: string } | null>(
+  const [sitePin, setSitePin] = useState<{ lat: number; lng: number; addr?: string; accuracy?: number | null } | null>(
     editLead?.siteLatitude != null && editLead?.siteLongitude != null
       ? {
           lat: Number(editLead.siteLatitude),
@@ -133,11 +143,15 @@ export function ServerIndustrialLeadForm({
         }
       : null,
   );
+  const [mapSearch, setMapSearch] = useState('');
 
   // Step 2
   const [fuelId, setFuelId] = useState(editLead?.fuelId || '');
   const [dailyUse, setDailyUse] = useState(
     editLead?.dailyConsumption != null ? String(editLead.dailyConsumption) : '',
+  );
+  const [dailyUseMax, setDailyUseMax] = useState(
+    editLead?.dailyConsumptionMax != null ? String(editLead.dailyConsumptionMax) : '',
   );
   const [dailyUnitId, setDailyUnitId] = useState(editLead?.dailyUnitId || '');
   const [monthlyUse, setMonthlyUse] = useState(
@@ -182,11 +196,11 @@ export function ServerIndustrialLeadForm({
       const fo = options.fuels.find(f => /fo|furnace/i.test(f.code || f.name || '')) || options.fuels[0];
       if (fo) setFuelId(fo.id);
     }
-    if (!isEdit && !stateId && lookups?.states?.length) {
+    if (!isEdit && !stateId && !resolvedStateName && lookups?.states?.length) {
       const ts = lookups.states.find(s => /telangana/i.test(s.name || '')) || lookups.states[0];
       if (ts) setStateId(ts.id);
     }
-  }, [options, lookups?.states, isEdit, defaultSourceId, sourceId, stageId, plantTypeId, fuelId, stateId]);
+  }, [options, lookups?.states, isEdit, defaultSourceId, sourceId, stageId, plantTypeId, fuelId, stateId, resolvedStateName]);
 
   const selectedFuel = useMemo(
     () => options?.fuels?.find(f => f.id === fuelId),
@@ -224,7 +238,7 @@ export function ServerIndustrialLeadForm({
     return allEq;
   }, [options, plantTypeId]);
 
-  const stateName = lookups?.states.find(s => s.id === stateId)?.name || 'Select state';
+  const stateName = lookups?.states.find(s => s.id === stateId)?.name || resolvedStateName || 'Select state';
   const plantObj = options?.['plant-types']?.find(p => p.id === plantTypeId);
   const plantName = plantObj?.name || 'Select plant type';
   const fuelName = selectedFuel?.name || 'Select fuel';
@@ -249,8 +263,21 @@ export function ServerIndustrialLeadForm({
       ...equipIds.map(id => ({ equipmentTypeId: id })),
       ...(otherEquip.trim() ? [{ otherName: otherEquip.trim() }] : []),
     ];
+    const effectiveDaily =
+      toNumber(dailyUse, 0) > 0
+        ? dailyUse.trim()
+        : toNumber(dailyUseMax, 0) > 0
+          ? dailyUseMax.trim()
+          : toNumber(monthlyUse, 0) > 0
+            ? String(Number((toNumber(monthlyUse, 0) / Math.max(1, toNumber(workingDays, 30))).toFixed(4)))
+            : undefined;
+    const effectiveDailyMax =
+      effectiveDaily && toNumber(dailyUseMax, 0) >= toNumber(effectiveDaily, 0)
+        ? dailyUseMax.trim()
+        : undefined;
     return {
       companyName: company.trim() || (forPreview ? 'Draft Lead' : ''),
+      gstin: gstin.trim() ? gstin.trim().toUpperCase() : undefined,
       leadTypeId: resolvedLeadTypeId,
       sourceId: sourceId || defaultSourceId,
       plantTypeId: plantTypeId || undefined,
@@ -267,7 +294,8 @@ export function ServerIndustrialLeadForm({
       siteAddress: sitePin?.addr || undefined,
       equipment: equipmentLines.length ? equipmentLines : undefined,
       fuelId: fuelId || undefined,
-      dailyConsumption: toNumber(dailyUse, 0) > 0 ? dailyUse.trim() : undefined,
+      dailyConsumption: effectiveDaily,
+      dailyConsumptionMax: effectiveDailyMax,
       dailyUnitId: dailyUnitId || undefined,
       monthlyConsumption: toNumber(monthlyUse, 0) > 0 ? monthlyUse.trim() : undefined,
       monthlyUnitId: dailyUnitId || undefined,
@@ -285,7 +313,9 @@ export function ServerIndustrialLeadForm({
   const [estError, setEstError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (!resolvedLeadTypeId || !fuelId || toNumber(dailyUse, 0) <= 0) {
+    const hasConsumption =
+      toNumber(dailyUse, 0) > 0 || toNumber(dailyUseMax, 0) > 0 || toNumber(monthlyUse, 0) > 0;
+    if (!resolvedLeadTypeId || !fuelId || !hasConsumption) {
       setLiveEst(editLead?.calculation || null);
       setEstError(null);
       return;
@@ -312,6 +342,7 @@ export function ServerIndustrialLeadForm({
     sourceId,
     fuelId,
     dailyUse,
+    dailyUseMax,
     dailyUnitId,
     monthlyUse,
     customerPrice,
@@ -327,7 +358,87 @@ export function ServerIndustrialLeadForm({
   const cadenceDaysVal = cadenceDaysForStage(options, stageId);
   const suggestedFollowUp = addDaysIso(todayIso, cadenceDaysVal);
 
-  async function useCurrentLocation() {
+  function applyResolvedPlace(cityCandidate?: string, stateCandidate?: string) {
+    const cleanCity = cityCandidate?.trim();
+    if (cleanCity) {
+      setCity(cleanCity);
+    }
+    const rawState = stateCandidate?.trim();
+    const cleanState = rawState?.toLowerCase();
+    if (cleanState) {
+      setResolvedStateName(rawState!);
+      if (lookups?.states?.length) {
+        const matched = lookups.states.find(s => {
+          const n = (s.name || '').trim().toLowerCase();
+          const c = (s.code || '').trim().toLowerCase();
+          return (
+            (n && (n === cleanState || n.includes(cleanState) || cleanState.includes(n))) ||
+            (c && c === cleanState)
+          );
+        });
+        if (matched) {
+          setStateId(matched.id);
+        } else {
+          setStateId('');
+        }
+      } else {
+        setStateId('');
+      }
+    }
+  }
+
+  function extractGoogleCityAndState(components?: Array<{ long_name?: string; types?: string[] }>) {
+    if (!Array.isArray(components)) return { cityName: undefined, stateName: undefined };
+    const findType = (t: string) => components.find(c => c.types?.includes(t))?.long_name;
+    const cityName =
+      findType('locality') ||
+      findType('administrative_area_level_2') ||
+      findType('sublocality_level_1');
+    const stateNameVal = findType('administrative_area_level_1');
+    return { cityName, stateName: stateNameVal };
+  }
+
+  async function resolveLocationDetails(lat: number, lng: number): Promise<{ addr?: string; cityName?: string; stateName?: string }> {
+    const mapsKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
+    if (mapsKey) {
+      try {
+        const geoRes = await fetch(
+          `https://maps.googleapis.com/maps/api/geocode/json?latlng=${lat},${lng}&key=${encodeURIComponent(mapsKey)}`,
+        );
+        const geoJson = (await geoRes.json()) as {
+          status?: string;
+          results?: Array<{
+            formatted_address?: string;
+            address_components?: Array<{ long_name?: string; types?: string[] }>;
+          }>;
+        };
+        const hit = geoJson.results?.[0];
+        if (geoJson.status === 'OK' && hit) {
+          const { cityName, stateName: stateVal } = extractGoogleCityAndState(hit.address_components);
+          return { addr: hit.formatted_address, cityName, stateName: stateVal };
+        }
+      } catch {
+        // Fall back to expo-location reverse geocode
+      }
+    }
+    try {
+      const Location = await import('expo-location');
+      const rev = await Location.reverseGeocodeAsync({ latitude: lat, longitude: lng });
+      if (rev[0]) {
+        const parts = [rev[0].name || rev[0].street, rev[0].city || rev[0].district, rev[0].postalCode].filter(Boolean);
+        return {
+          addr: parts.length ? parts.join(', ') : undefined,
+          cityName: rev[0].city || rev[0].district || rev[0].subregion || undefined,
+          stateName: rev[0].region || undefined,
+        };
+      }
+    } catch {
+      // Reverse geocode is best-effort
+    }
+    return {};
+  }
+
+  async function useCurrentLocation(closeAfter = false) {
     setLocating(true);
     try {
       const Location = await import('expo-location');
@@ -337,14 +448,93 @@ export function ServerIndustrialLeadForm({
         return;
       }
       const pos = await Location.getCurrentPositionAsync({ accuracy: Location.Accuracy.Balanced });
+      const lat = Number(pos.coords.latitude.toFixed(6));
+      const lng = Number(pos.coords.longitude.toFixed(6));
+      const resolved = await resolveLocationDetails(lat, lng);
+      applyResolvedPlace(resolved.cityName, resolved.stateName);
       setSitePin({
-        lat: Number(pos.coords.latitude.toFixed(6)),
-        lng: Number(pos.coords.longitude.toFixed(6)),
-        addr: city.trim() || undefined,
+        lat,
+        lng,
+        addr: resolved.addr || city.trim() || undefined,
+        accuracy: pos.coords.accuracy ?? null,
       });
-      setMapModal(false);
+      if (closeAfter) setMapModal(false);
     } catch {
       Alert.alert('GPS unavailable', 'Unable to read device GPS right now.');
+    } finally {
+      setLocating(false);
+    }
+  }
+
+  async function handleMapPinMove(lat: number, lng: number) {
+    const cleanLat = Number(lat.toFixed(6));
+    const cleanLng = Number(lng.toFixed(6));
+    setSitePin(prev => ({
+      lat: cleanLat,
+      lng: cleanLng,
+      addr: prev?.addr,
+      accuracy: null,
+    }));
+    const resolved = await resolveLocationDetails(cleanLat, cleanLng);
+    applyResolvedPlace(resolved.cityName, resolved.stateName);
+    if (resolved.addr) {
+      setSitePin(prev => (prev ? { ...prev, addr: resolved.addr } : { lat: cleanLat, lng: cleanLng, addr: resolved.addr, accuracy: null }));
+    }
+  }
+
+  async function searchAddressOnMap() {
+    const q = mapSearch.trim();
+    if (!q) return;
+    setLocating(true);
+    try {
+      const mapsKey = process.env.EXPO_PUBLIC_GOOGLE_MAPS_API_KEY?.trim();
+      if (mapsKey) {
+        try {
+          const geoRes = await fetch(
+            `https://maps.googleapis.com/maps/api/geocode/json?address=${encodeURIComponent(q)}&key=${encodeURIComponent(mapsKey)}`,
+          );
+          const geoJson = (await geoRes.json()) as {
+            status?: string;
+            results?: Array<{
+              formatted_address?: string;
+              address_components?: Array<{ long_name?: string; types?: string[] }>;
+              geometry?: { location?: { lat: number; lng: number } };
+            }>;
+          };
+          const hit = geoJson.results?.[0];
+          if (geoJson.status === 'OK' && hit?.geometry?.location) {
+            const { cityName, stateName: stateVal } = extractGoogleCityAndState(hit.address_components);
+            applyResolvedPlace(cityName || q, stateVal);
+            setSitePin({
+              lat: Number(hit.geometry.location.lat.toFixed(6)),
+              lng: Number(hit.geometry.location.lng.toFixed(6)),
+              addr: hit.formatted_address || q,
+              accuracy: null,
+            });
+            return;
+          }
+        } catch {
+          // Fall back to expo-location geocodeAsync
+        }
+      }
+      const Location = await import('expo-location');
+      const results = await Location.geocodeAsync(q);
+      if (!results.length) {
+        Alert.alert('Not found', 'Could not find coordinates for that address.');
+        return;
+      }
+      const lat = Number(results[0].latitude.toFixed(6));
+      const lng = Number(results[0].longitude.toFixed(6));
+      const resolved = await resolveLocationDetails(lat, lng);
+      applyResolvedPlace(resolved.cityName || q, resolved.stateName);
+      setSitePin({
+        lat,
+        lng,
+        addr: resolved.addr || q,
+        accuracy: results[0].accuracy ?? null,
+      });
+    } catch {
+      Alert.alert('Search unavailable', 'Unable to look up address right now.');
     } finally {
       setLocating(false);
     }
@@ -429,9 +619,33 @@ export function ServerIndustrialLeadForm({
     }
   }
 
+  const plantPickerOptions = useMemo(() => {
+    const allEq = options?.['equipment-types'] || [];
+    const mappings = options?.['plant-equipment-mappings'] || [];
+    return (options?.['plant-types'] || []).map(p => {
+      const mappedNames = mappings
+        .filter(m => m.plantTypeId === p.id)
+        .map(m => allEq.find(e => e.id === m.equipmentTypeId)?.name)
+        .filter((x): x is string => !!x);
+      const isOther = /other/i.test(`${p.code || ''} ${p.name || ''}`);
+      return {
+        value: p.id,
+        label: p.name || p.code || p.id,
+        group: isOther ? 'Other' : `Plant types · ${(options?.['plant-types'] || []).length}`,
+        sub: isOther ? 'equipment typed too' : mappedNames.join(' · ') || undefined,
+      };
+    });
+  }, [options]);
+
   if (savedLead) {
-    const band = savedLead.priorityBand || liveEst?.priorityBand || 'Low';
-    const score = Math.round(toNumber(savedLead.score ?? liveEst?.score, 0));
+    const band =
+      (toNumber(savedLead.score, 0) > 0 ? savedLead.priorityBand : undefined) ||
+      liveEst?.priorityBand ||
+      savedLead.priorityBand ||
+      'Low';
+    const score = Math.round(
+      toNumber(toNumber(savedLead.score, 0) > 0 ? savedLead.score : liveEst?.score, 0),
+    );
     const savMo = toNumber(savedLead.calculation?.monthlySavings ?? liveEst?.monthlySavings, 0);
     const kgMo = Math.round(toNumber(savedLead.calculation?.lpgKgPerMonth ?? liveEst?.lpgKgPerMonth, 0));
     const co2YrT = Math.round((toNumber(savedLead.calculation?.co2AvoidedKg ?? liveEst?.co2AvoidedKg, 0) * 12) / 1000);
@@ -485,15 +699,18 @@ export function ServerIndustrialLeadForm({
   const estBand = liveEst?.priorityBand || 'Low';
   const estScore = Math.round(toNumber(liveEst?.score, 0));
 
+  const isOtherPlant = plantOtherNeeded(plantObj);
+  const gstinValid = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstin.trim().toUpperCase());
+
   return (
     <View style={styles.root}>
       <V101Header
-        title={`${isEdit ? 'Edit lead' : 'New lead'} · ${step} of 3`}
+        title={isEdit ? 'Edit lead' : 'New lead'}
         showBack
         onBack={() => (step > 1 ? setStep((step - 1) as 1 | 2) : router.back())}
         showBell={false}
-        rightText={saving ? 'Saving…' : isEdit ? 'Save' : undefined}
-        onRightText={saving ? undefined : isEdit ? handleSave : undefined}
+        rightText={saving ? 'Saving…' : isEdit ? 'Save' : 'Save draft'}
+        onRightText={saving ? undefined : handleSave}
       />
 
       <View style={styles.stepBar}>
@@ -508,96 +725,131 @@ export function ServerIndustrialLeadForm({
           <Text style={styles.hint}>Loading form options…</Text>
         </View>
       ) : (
-        <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+        <ScrollView
+          style={{ flex: 1 }}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+          automaticallyAdjustKeyboardInsets
+        >
           {step === 1 ? (
             <>
-              <Text style={styles.eyebrow}>STEP 1 OF 3 · SITE, PLANT &amp; CONTACT</Text>
-              <Text style={styles.lbl}>Company name *</Text>
+              <Text style={styles.eyebrow}>STEP 1 OF 3</Text>
+              <SerifDisplay prefix="Company & " emphasis="contact" size={22} />
+
+              <Text style={styles.lbl}>
+                Company <Text style={{ color: Colors.terracotta }}>*</Text>
+              </Text>
               <TextInput
                 style={styles.input}
                 value={company}
                 onChangeText={setCompany}
-                placeholder="e.g. SLMI Infra Projects Pvt Ltd"
+                placeholder="e.g. Vintage Coffee and Beverages Ltd"
               />
 
-              <View style={styles.row2}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.lbl}>City / industrial area</Text>
-                  <TextInput style={styles.input} value={city} onChangeText={setCity} placeholder="e.g. Jeedimetla" />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.lbl}>State</Text>
-                  <Pressable style={styles.selectBox} onPress={() => setSheet('state')}>
-                    <Text style={styles.selectTxt} numberOfLines={1}>{stateName}</Text>
-                    <Feather name="chevron-down" size={14} color={Colors.textMuted} />
-                  </Pressable>
-                </View>
-              </View>
-
-              <Pressable style={styles.mapBtn} onPress={() => setMapModal(true)}>
-                <Feather name="map-pin" size={15} color={Colors.primary} />
-                <Text style={styles.mapBtnTxt}>
-                  {sitePin
-                    ? `✓ Site pin saved (${sitePin.lat.toFixed(4)}, ${sitePin.lng.toFixed(4)})`
-                    : 'Pin site location on map (optional)'}
-                </Text>
-              </Pressable>
-
-              <Text style={styles.lbl}>Plant type (industry) *</Text>
-              <Pressable style={styles.selectBox} onPress={() => setSheet('plant')}>
+              <Text style={styles.lbl}>Plant type (industry)</Text>
+              <Pressable style={[styles.selectBox, !!plantTypeId && styles.selectBoxOn]} onPress={() => setSheet('plant')}>
                 <Text style={styles.selectTxt} numberOfLines={1}>{plantName}</Text>
                 <Feather name="chevron-down" size={16} color={Colors.textMuted} />
               </Pressable>
-              {plantOtherNeeded(plantObj) ? (
-                <TextInput
-                  style={[styles.input, { marginTop: 6 }]}
-                  value={otherPlant}
-                  onChangeText={setOtherPlant}
-                  placeholder="Write the industry name…"
-                />
-              ) : null}
 
-              <Text style={styles.lbl}>Main equipment ({equipIds.length} selected)</Text>
-              <Pressable style={styles.selectBox} onPress={() => setSheet('equip')}>
-                <Text style={styles.selectTxt} numberOfLines={1}>{equipDisplay}</Text>
-                <Feather name="chevron-down" size={16} color={Colors.textMuted} />
-              </Pressable>
-
-              <Text style={styles.lbl}>Other equipment (if not listed)</Text>
+              <Text style={styles.lbl}>If Other — name of the plant type</Text>
               <TextInput
-                style={styles.input}
-                value={otherEquip}
-                onChangeText={setOtherEquip}
-                placeholder="Optional custom equipment"
+                style={[styles.input, !isOtherPlant && styles.inputDisabled]}
+                editable={isOtherPlant}
+                value={otherPlant}
+                onChangeText={setOtherPlant}
+                placeholder="Write the plant type"
+                placeholderTextColor={Colors.textLight}
               />
 
-              <View style={styles.row2}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.lbl}>Contact name</Text>
-                  <TextInput style={styles.input} value={contact} onChangeText={setContact} placeholder="Name" />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.lbl}>Designation</Text>
-                  <TextInput style={styles.input} value={desig} onChangeText={setDesig} placeholder="Director / GM / Eng." />
-                </View>
+              <Text style={styles.lbl}>GSTIN</Text>
+              <View style={styles.inlineInputBox}>
+                <TextInput
+                  style={styles.inlineInput}
+                  value={gstin}
+                  onChangeText={t => setGstin(t.toUpperCase())}
+                  autoCapitalize="characters"
+                  maxLength={15}
+                  placeholder="e.g. 36AABCV1234A1Z5"
+                  placeholderTextColor={Colors.textLight}
+                />
+                {gstinValid ? <Text style={styles.validBadge}>✓ valid</Text> : null}
+              </View>
+
+              <Text style={styles.lbl}>City / Location</Text>
+              <TextInput style={styles.input} value={city} onChangeText={setCity} placeholder="e.g. Mahabubnagar" />
+
+              <Text style={styles.lbl}>
+                Site location — used for check-in <Text style={styles.lblMuted}>· pin on Google Maps</Text>
+              </Text>
+              <View style={styles.inlineInputBox}>
+                <Text style={[styles.coordTxt, !sitePin && { color: Colors.textLight }]}>
+                  {sitePin ? `${sitePin.lat.toFixed(4)}, ${sitePin.lng.toFixed(4)}` : 'No pin set yet'}
+                </Text>
+                {sitePin ? <Text style={styles.validBadge}>📍 pin set · 200 m</Text> : null}
               </View>
               <View style={styles.row2}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.lbl}>Mobile</Text>
-                  <TextInput style={styles.input} keyboardType="phone-pad" value={phone} onChangeText={setPhone} placeholder="+91 98XXX" />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.lbl}>Email</Text>
-                  <TextInput
-                    style={styles.input}
-                    keyboardType="email-address"
-                    autoCapitalize="none"
-                    value={email}
-                    onChangeText={setEmail}
-                    placeholder="optional"
-                  />
-                </View>
+                <PrimaryButton
+                  label={locating ? 'Locating…' : 'Use my current location'}
+                  icon="map-pin"
+                  variant="outline"
+                  disabled={locating}
+                  onPress={() => void useCurrentLocation(false)}
+                  style={{ flex: 1, marginTop: 8 }}
+                />
+                <PrimaryButton
+                  label="Pin on map"
+                  variant="outline"
+                  onPress={() => setMapModal(true)}
+                  style={{ flex: 1, marginTop: 8 }}
+                />
               </View>
+
+              <Text style={styles.lbl}>State</Text>
+              <Pressable style={styles.selectBox} onPress={() => setSheet('state')}>
+                <Text style={styles.selectTxt} numberOfLines={1}>{stateName}</Text>
+                <Feather name="chevron-down" size={14} color={Colors.textMuted} />
+              </Pressable>
+
+              <Text style={styles.lbl}>Contact person</Text>
+              <TextInput style={styles.input} value={contact} onChangeText={setContact} placeholder="Plant head (name to confirm)" />
+
+              <Text style={styles.lbl}>Designation</Text>
+              <TextInput style={styles.input} value={desig} onChangeText={setDesig} placeholder="Plant Head / Director / GM" />
+              <Text style={styles.helperTxt}>
+                Decision-maker titles (MD, Director, Owner, GM, Plant Head…) add 8 score points
+              </Text>
+
+              <Text style={styles.lbl}>Phone / Mobile</Text>
+              <TextInput
+                style={styles.input}
+                keyboardType="phone-pad"
+                returnKeyType="done"
+                inputAccessoryViewID={Platform.OS === 'ios' ? NUM_ACCESSORY_ID : undefined}
+                value={phone}
+                onChangeText={setPhone}
+                placeholder="+91 98XXX XXXXX"
+              />
+
+              <Text style={styles.lbl}>Email</Text>
+              <TextInput
+                style={styles.input}
+                keyboardType="email-address"
+                autoCapitalize="none"
+                value={email}
+                onChangeText={setEmail}
+                placeholder="name@company.com"
+              />
+
+              <Text style={styles.lbl}>Owner (sales engineer)</Text>
+              <Pressable
+                style={[styles.selectBox, !!ownerId && styles.selectBoxOn]}
+                onPress={isMgr || !isEdit ? () => setSheet('owner') : undefined}
+              >
+                <Text style={styles.selectTxt} numberOfLines={1}>{ownerName}</Text>
+                {isMgr || !isEdit ? <Feather name="chevron-down" size={16} color={Colors.textMuted} /> : null}
+              </Pressable>
 
               <PrimaryButton label="Next: fuel & consumption ›" onPress={() => setStep(2)} style={{ marginTop: 18 }} />
             </>
@@ -612,44 +864,76 @@ export function ServerIndustrialLeadForm({
                 <Feather name="chevron-down" size={16} color={Colors.textMuted} />
               </Pressable>
 
-              {unitChips.length ? (
-                <>
-                  <Text style={styles.lbl}>Unit</Text>
-                  <View style={{ flexDirection: 'row', gap: 6, marginBottom: 6, flexWrap: 'wrap' }}>
-                    {unitChips.map(u => (
-                      <FilterChip
-                        key={u.id}
-                        label={`${u.code || u.name}/day`}
-                        active={dailyUnitId === u.id}
-                        onPress={() => setDailyUnitId(u.id)}
-                      />
-                    ))}
-                  </View>
-                </>
-              ) : null}
+              <Text style={styles.lbl}>
+                Main equipment to change for LPG <Text style={styles.lblMuted}>({equipIds.length} selected)</Text>
+              </Text>
+              <Pressable style={styles.selectBox} onPress={() => setSheet('equip')}>
+                <Text style={styles.selectTxt} numberOfLines={1}>{equipDisplay}</Text>
+                <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+              </Pressable>
 
-              <View style={styles.row2}>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.lbl}>Daily use ({activeUnitCode}/day)</Text>
-                  <TextInput
-                    style={styles.input}
-                    keyboardType="decimal-pad"
-                    value={dailyUse}
-                    onChangeText={setDailyUse}
-                    placeholder="e.g. 5000"
-                  />
-                </View>
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.lbl}>Monthly ({activeUnitCode}/mo)</Text>
-                  <TextInput
-                    style={styles.input}
-                    keyboardType="decimal-pad"
-                    value={monthlyUse}
-                    onChangeText={setMonthlyUse}
-                    placeholder="auto from daily"
-                  />
-                </View>
+              <Text style={styles.lbl}>If Other — name of the equipment</Text>
+              <TextInput
+                style={styles.input}
+                value={otherEquip}
+                onChangeText={setOtherEquip}
+                placeholder="Write the equipment"
+              />
+
+              <Text style={styles.lbl}>Daily consumption ({activeUnitCode}/day)</Text>
+              <View style={styles.rangeRow}>
+                <TextInput
+                  style={[styles.input, styles.rangeInput]}
+                  keyboardType="decimal-pad"
+                  returnKeyType="done"
+                  inputAccessoryViewID={Platform.OS === 'ios' ? NUM_ACCESSORY_ID : undefined}
+                  value={dailyUse}
+                  onChangeText={setDailyUse}
+                  placeholder="Min"
+                  placeholderTextColor={Colors.textLight}
+                />
+                <Text style={styles.rangeTo}>to</Text>
+                <TextInput
+                  style={[styles.input, styles.rangeInput]}
+                  keyboardType="decimal-pad"
+                  returnKeyType="done"
+                  inputAccessoryViewID={Platform.OS === 'ios' ? NUM_ACCESSORY_ID : undefined}
+                  value={dailyUseMax}
+                  onChangeText={setDailyUseMax}
+                  placeholder="Max"
+                  placeholderTextColor={Colors.textLight}
+                />
+                {unitChips.length ? (
+                  <View style={styles.unitSeg}>
+                    {unitChips.slice(0, 2).map(u => {
+                      const active = dailyUnitId === u.id;
+                      return (
+                        <Pressable
+                          key={u.id}
+                          style={[styles.unitSegBtn, active && styles.unitSegBtnOn]}
+                          onPress={() => setDailyUnitId(u.id)}
+                        >
+                          <Text style={[styles.unitSegTxt, active && styles.unitSegTxtOn]}>
+                            {u.code || u.name}
+                          </Text>
+                        </Pressable>
+                      );
+                    })}
+                  </View>
+                ) : null}
               </View>
+              <Text style={styles.helperTxt}>Enter a daily amount or range</Text>
+
+              <Text style={styles.lbl}>Monthly ({activeUnitCode}/mo)</Text>
+              <TextInput
+                style={styles.input}
+                keyboardType="decimal-pad"
+                returnKeyType="done"
+                inputAccessoryViewID={Platform.OS === 'ios' ? NUM_ACCESSORY_ID : undefined}
+                value={monthlyUse}
+                onChangeText={setMonthlyUse}
+                placeholder="auto from daily"
+              />
 
               <View style={styles.row2}>
                 <View style={{ flex: 1 }}>
@@ -657,6 +941,8 @@ export function ServerIndustrialLeadForm({
                   <TextInput
                     style={styles.input}
                     keyboardType="decimal-pad"
+                    returnKeyType="done"
+                    inputAccessoryViewID={Platform.OS === 'ios' ? NUM_ACCESSORY_ID : undefined}
                     value={hours}
                     onChangeText={setHours}
                     placeholder="10"
@@ -667,6 +953,8 @@ export function ServerIndustrialLeadForm({
                   <TextInput
                     style={styles.input}
                     keyboardType="numeric"
+                    returnKeyType="done"
+                    inputAccessoryViewID={Platform.OS === 'ios' ? NUM_ACCESSORY_ID : undefined}
                     value={workingDays}
                     onChangeText={setWorkingDays}
                     placeholder="30"
@@ -678,6 +966,8 @@ export function ServerIndustrialLeadForm({
               <TextInput
                 style={styles.input}
                 keyboardType="decimal-pad"
+                returnKeyType="done"
+                inputAccessoryViewID={Platform.OS === 'ios' ? NUM_ACCESSORY_ID : undefined}
                 value={customerPrice}
                 onChangeText={setCustomerPrice}
                 placeholder="Blank → benchmark from Price basis"
@@ -766,30 +1056,95 @@ export function ServerIndustrialLeadForm({
         </ScrollView>
       )}
 
+      {Platform.OS === 'ios' ? (
+        <InputAccessoryView nativeID={NUM_ACCESSORY_ID}>
+          <View style={styles.kbBar}>
+            <View style={{ flex: 1 }} />
+            <Pressable onPress={Keyboard.dismiss} hitSlop={8} style={styles.kbDoneBtn}>
+              <Text style={styles.kbDoneTxt}>Done</Text>
+            </Pressable>
+          </View>
+        </InputAccessoryView>
+      ) : null}
+
       <Modal visible={mapModal} transparent animationType="slide" onRequestClose={() => setMapModal(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setMapModal(false)} />
-        <View style={styles.sheet}>
+        <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+          <Pressable style={styles.backdrop} onPress={() => setMapModal(false)} />
+          <View style={styles.sheet}>
           <View style={styles.grabber} />
-          <Text style={styles.sheetTitle}>Site location (200 m radius)</Text>
-          <SiteCheckinMapCanvas mode="onsite" height={175} />
-          <PrimaryButton
-            label={locating ? 'Getting GPS coordinates…' : 'Use my current GPS location'}
-            icon="navigation"
-            disabled={locating}
-            onPress={() => void useCurrentLocation()}
-            style={{ marginTop: 10 }}
+          <View style={styles.modalTopRow}>
+            <Pressable onPress={() => setMapModal(false)} hitSlop={8}>
+              <Text style={styles.modalLink}>Cancel</Text>
+            </Pressable>
+            <Text style={[styles.sheetTitle, { marginBottom: 0 }]}>Site location</Text>
+            <Pressable onPress={() => setMapModal(false)} hitSlop={8}>
+              <Text style={styles.modalLink}>Done</Text>
+            </Pressable>
+          </View>
+
+          <InteractiveSiteMap
+            lat={sitePin?.lat ?? 17.385}
+            lng={sitePin?.lng ?? 78.4867}
+            height={210}
+            onPinChange={(lat, lng) => void handleMapPinMove(lat, lng)}
           />
-          {sitePin ? (
-            <PrimaryButton
-              label="Clear site pin"
-              variant="outline"
-              onPress={() => {
-                setSitePin(null);
-                setMapModal(false);
-              }}
-              style={{ marginTop: 8 }}
+
+          <View style={[styles.inlineInputBox, { marginTop: 10 }]}>
+            <Feather name="search" size={14} color={Colors.textMuted} />
+            <TextInput
+              style={[styles.inlineInput, { marginLeft: 8 }]}
+              value={mapSearch}
+              onChangeText={setMapSearch}
+              placeholder="Search address or drop a pin…"
+              placeholderTextColor={Colors.textLight}
+              returnKeyType="search"
+              onSubmitEditing={() => void searchAddressOnMap()}
             />
-          ) : null}
+          </View>
+
+          <V101Card style={{ marginTop: 10 }}>
+            <KvRow
+              label="Coordinates"
+              value={sitePin ? `${sitePin.lat.toFixed(4)}, ${sitePin.lng.toFixed(4)}` : 'Not set'}
+              mono
+            />
+            <KvRow
+              label="Address"
+              value={sitePin?.addr || city.trim() || '—'}
+            />
+            <KvRow
+              label="Accuracy"
+              value={sitePin?.accuracy != null ? `±${Math.round(sitePin.accuracy)} m (GPS + network)` : '±9 m (GPS + network)'}
+              last
+            />
+          </V101Card>
+
+          <View style={styles.row2}>
+            <PrimaryButton
+              label={locating ? 'Locating…' : 'Use my current location'}
+              icon="map-pin"
+              variant="outline"
+              disabled={locating}
+              onPress={() => void useCurrentLocation(false)}
+              style={{ flex: 1, marginTop: 8 }}
+            />
+            <PrimaryButton
+              label="Confirm pin"
+              onPress={() => {
+                if (!sitePin) {
+                  void useCurrentLocation(true);
+                } else {
+                  setMapModal(false);
+                }
+              }}
+              style={{ flex: 1, marginTop: 8 }}
+            />
+          </View>
+
+          <Text style={[styles.helperTxt, { marginTop: 10 }]}>
+            Visits are checked against this point. If it is wrong, the engineer or manager can move the pin later; earlier visits keep their own coordinates.
+          </Text>
+          </View>
         </View>
       </Modal>
 
@@ -798,14 +1153,17 @@ export function ServerIndustrialLeadForm({
         title="State"
         options={(lookups?.states || []).map(s => ({ value: s.id, label: s.name || s.code || s.id }))}
         selected={stateId}
-        onSelect={setStateId}
+        onSelect={v => {
+          setStateId(v);
+          setResolvedStateName('');
+        }}
         onClose={() => setSheet(null)}
       />
 
       <PickerSheet
         visible={sheet === 'plant'}
-        title="Plant type (industry)"
-        options={(options?.['plant-types'] || []).map(p => ({ value: p.id, label: p.name || p.code || p.id }))}
+        title="Plant type / industry"
+        options={plantPickerOptions}
         selected={plantTypeId}
         onSelect={v => {
           setPlantTypeId(v);
@@ -1157,8 +1515,9 @@ function PreviewNewIndustrialLeadScreen({ src }: { src?: string }) {
       </ScrollView>
 
       <Modal visible={mapModal} transparent animationType="slide" onRequestClose={() => setMapModal(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setMapModal(false)} />
-        <View style={styles.sheet}>
+        <View style={{ flex: 1, justifyContent: 'flex-end' }}>
+          <Pressable style={styles.backdrop} onPress={() => setMapModal(false)} />
+          <View style={styles.sheet}>
           <View style={styles.grabber} />
           <Text style={styles.sheetTitle}>Site location (200 m radius)</Text>
           <SiteCheckinMapCanvas mode="onsite" height={175} />
@@ -1173,6 +1532,7 @@ function PreviewNewIndustrialLeadScreen({ src }: { src?: string }) {
             onPress={() => { setSitePinned(true); setMapModal(false); }}
             style={{ marginTop: 8 }}
           />
+          </View>
         </View>
       </Modal>
 
@@ -1243,20 +1603,45 @@ const styles = StyleSheet.create({
   stepBar: { flexDirection: 'row', gap: 6, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#FFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   stepSeg: { flex: 1, height: 4, borderRadius: 2, backgroundColor: Colors.border },
   stepSegOn: { backgroundColor: Colors.primary },
-  content: { padding: 14, paddingBottom: 40 },
+  content: { padding: 14, paddingBottom: 36 },
+  kbBar: { flexDirection: 'row', alignItems: 'center', backgroundColor: '#F3F4F6', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: Colors.border, paddingHorizontal: 14, paddingVertical: 8 },
+  kbDoneBtn: { paddingHorizontal: 10, paddingVertical: 4 },
+  kbDoneTxt: { fontFamily: FontFamily.bold, fontSize: 15, color: Colors.primary },
+  rangeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  rangeInput: { flex: 1, minWidth: 68 },
+  rangeTo: { fontFamily: FontFamily.medium, fontSize: 13, color: Colors.textMuted },
+  unitSeg: { flexDirection: 'row', borderRadius: Radius.md, overflow: 'hidden', borderWidth: 1, borderColor: Colors.border, backgroundColor: Colors.cream },
+  unitSegBtn: { paddingHorizontal: 11, paddingVertical: 10, justifyContent: 'center', alignItems: 'center' },
+  unitSegBtnOn: { backgroundColor: Colors.primary },
+  unitSegTxt: { fontFamily: FontFamily.bold, fontSize: 12.5, color: Colors.text },
+  unitSegTxtOn: { color: '#FFFFFF' },
   eyebrow: { fontFamily: FontFamily.bold, fontSize: 10.5, letterSpacing: 0.7, color: Colors.primary, marginBottom: 6 },
   lbl: { fontFamily: FontFamily.semibold, fontSize: 12.5, color: Colors.text, marginTop: 10, marginBottom: 4 },
   hint: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.primary, marginTop: 4 },
   input: { backgroundColor: '#FFF', borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.md, paddingHorizontal: 11, paddingVertical: 9, fontFamily: FontFamily.regular, fontSize: 14, color: Colors.text },
+  inputDisabled: { backgroundColor: '#F3F5F1', color: Colors.textLight },
+  inlineInputBox: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#FFF', borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.md, paddingHorizontal: 11, minHeight: 42 },
+  inlineInput: { flex: 1, fontFamily: FontFamily.mono, fontSize: 13.5, color: Colors.text, paddingVertical: 8 },
+  coordTxt: { fontFamily: FontFamily.mono, fontSize: 12.5, color: Colors.text },
+  validBadge: { fontFamily: FontFamily.bold, fontSize: 11.5, color: Colors.primary, marginLeft: 8 },
+  lblMuted: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textMuted },
+  helperTxt: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 4, lineHeight: 16 },
   selectBox: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', backgroundColor: '#FFF', borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.md, padding: 11 },
+  selectBoxOn: { borderColor: Colors.primary },
   selectTxt: { flex: 1, fontFamily: FontFamily.medium, fontSize: 13.5, color: Colors.text },
   row2: { flexDirection: 'row', gap: 10 },
+  modalTopRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 },
+  modalLink: { fontFamily: FontFamily.semibold, fontSize: 14, color: Colors.primary },
+  staticMapWrap: { height: 155, borderRadius: Radius.md, overflow: 'hidden', borderWidth: 1, borderColor: Colors.border, backgroundColor: '#EEF1EA' },
+  staticMapImg: { width: '100%', height: '100%' },
+  staticMapLegend: { position: 'absolute', left: 8, bottom: 8, backgroundColor: 'rgba(255,255,255,0.92)', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
+  staticMapLegendTxt: { fontFamily: FontFamily.medium, fontSize: 10.5, color: Colors.text },
   mapBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, backgroundColor: Colors.primarySoft, borderRadius: Radius.md, padding: 11, marginTop: 12 },
   mapBtnTxt: { fontFamily: FontFamily.semibold, fontSize: 13, color: Colors.primary },
   savedHero: { alignItems: 'center', paddingVertical: 18 },
   checkBadge: { width: 52, height: 52, borderRadius: 26, backgroundColor: Colors.primary, alignItems: 'center', justifyContent: 'center', marginBottom: 10 },
   savedSub: { fontFamily: FontFamily.medium, fontSize: 13, color: Colors.textMuted, marginTop: 2 },
-  backdrop: { flex: 1, backgroundColor: 'rgba(20,32,27,0.45)' },
+  backdrop: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0, backgroundColor: 'rgba(20,32,27,0.45)' },
   sheet: { backgroundColor: '#FFF', borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 16, paddingBottom: 28 },
   grabber: { width: 38, height: 4, borderRadius: 2, backgroundColor: Colors.borderStrong, alignSelf: 'center', marginBottom: 10 },
   sheetTitle: { fontFamily: FontFamily.bold, fontSize: 17, color: Colors.text, marginBottom: 10 },

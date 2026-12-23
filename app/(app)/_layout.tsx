@@ -1,5 +1,5 @@
-import React, { useMemo } from 'react';
-import { Redirect, Tabs } from 'expo-router';
+import React, { useEffect, useMemo } from 'react';
+import { Redirect, Tabs, router } from 'expo-router';
 import { StyleSheet, Text, View, type ColorValue } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -10,6 +10,7 @@ import { Colors, FontFamily } from '../../src/components/theme';
 import { PreviewBanner } from '../../src/components/PreviewBanner';
 import { UnavailableScreen } from '../../src/components/UnavailableScreen';
 import { ActivityIndicator } from 'react-native';
+import { registerExpoPushToken, subscribeNotificationTap } from '../../src/lib/notificationsBridge';
 
 function makeTabLabel(label: string) {
   return ({ color, focused }: { color: ColorValue; focused: boolean }) => (
@@ -27,6 +28,20 @@ export default function AppLayout() {
   const { user, isLoading } = useAuthStore();
   const isPreview = usePreviewStore(s => s.isPreview);
   const insets = useSafeAreaInsets();
+
+  useEffect(() => {
+    if (!user || isPreview) return;
+    void registerExpoPushToken();
+    return subscribeNotificationTap(data => {
+      if (data.entityType === 'tasks' && data.entityId) {
+        router.push({ pathname: '/(app)/task-detail', params: { id: data.entityId } } as never);
+      } else if (data.entityType === 'leads' && data.entityId) {
+        router.push({ pathname: '/(app)/leads/industrial/[id]', params: { id: data.entityId } } as never);
+      } else {
+        router.push('/(app)/notifications' as never);
+      }
+    });
+  }, [user, isPreview]);
 
   const childInsets = useMemo(
     () => (__DEV__ && isPreview ? { ...insets, top: 0 } : insets),
