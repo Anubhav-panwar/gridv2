@@ -309,7 +309,7 @@ function ServerMoreScreen() {
             <View style={styles.handle} />
             <Text style={styles.sheetTitle}>Sign out of Grid?</Text>
             <Text style={[styles.rowSub, { marginBottom: 12 }]}>
-              You can sign in again with your work email and password.
+              You can sign in again with your Zoho account.
             </Text>
             <View style={{ gap: 8 }}>
               <PrimaryButton label="Sign out" variant="danger" onPress={() => { setConfirmSignOut(false); void signOut(); }} />

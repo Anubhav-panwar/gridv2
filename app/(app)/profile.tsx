@@ -9,13 +9,11 @@ import React, { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
-  Modal,
   Pressable,
   RefreshControl,
   ScrollView,
   StyleSheet,
   Text,
-  TextInput,
   View,
 } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
@@ -44,7 +42,7 @@ import { PX_META, getTodayAtt } from './people';
 import { usePreviewStore } from '../../src/mocks/preview-store';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { getEmployeeProfile } from '../../src/services/directory';
-import { changeCurrentPassword, listAuthSessions, revokeAuthSession } from '../../src/services/auth';
+import { listAuthSessions, revokeAuthSession } from '../../src/services/auth';
 
 export default function ProfileScreen() {
   const preview = usePreviewStore(s => s.isPreview);
@@ -63,19 +61,12 @@ function ServerProfileScreen() {
   const permissions = useAuthStore(s => s.permissions);
   const signOut = useAuthStore(s => s.signOut);
   const refreshCurrentUser = useAuthStore(s => s.refreshCurrentUser);
-  const clearSessionAfterPasswordChange = useAuthStore(s => s.clearSessionAfterPasswordChange);
   const client = useQueryClient();
 
   const paramId = typeof params.id === 'string' && params.id ? params.id : undefined;
   const paramName = typeof params.name === 'string' && params.name ? params.name : undefined;
   const targetEmployeeId = paramId ?? user?.employeeId ?? undefined;
   const isMe = !paramId || paramId === user?.employeeId;
-
-  const [changePwOpen, setChangePwOpen] = useState(false);
-  const [currentPassword, setCurrentPassword] = useState('');
-  const [newPassword, setNewPassword] = useState('');
-  const [confirmPassword, setConfirmPassword] = useState('');
-  const [pwError, setPwError] = useState('');
 
   const profile = useQuery({
     queryKey: ['employee-profile', user?.id, targetEmployeeId],
@@ -87,23 +78,6 @@ function ServerProfileScreen() {
     queryKey: ['auth-sessions', user?.id],
     queryFn: ({ signal }) => listAuthSessions(signal),
     enabled: !!user?.id && isMe,
-  });
-
-  const changePwMutation = useMutation({
-    mutationFn: () => changeCurrentPassword(currentPassword, newPassword),
-    onSuccess: async () => {
-      setChangePwOpen(false);
-      setCurrentPassword('');
-      setNewPassword('');
-      setConfirmPassword('');
-      setPwError('');
-      await clearSessionAfterPasswordChange();
-      Alert.alert('Password updated', 'All active sessions were closed. Sign in again with your new password.');
-      router.replace('/(auth)/login');
-    },
-    onError: error => {
-      setPwError(error instanceof Error ? error.message : 'Unable to change password.');
-    },
   });
 
   const revokeMutation = useMutation({
@@ -120,23 +94,6 @@ function ServerProfileScreen() {
       Alert.alert('Unable to revoke session', error instanceof Error ? error.message : 'Please try again.');
     },
   });
-
-  function handleSavePassword() {
-    if (!currentPassword) {
-      setPwError('Enter your current password.');
-      return;
-    }
-    if (newPassword.length < 8) {
-      setPwError('New password must be at least 8 characters.');
-      return;
-    }
-    if (newPassword !== confirmPassword) {
-      setPwError('New passwords do not match.');
-      return;
-    }
-    setPwError('');
-    changePwMutation.mutate();
-  }
 
   function confirmRevoke(sessionId: string) {
     Alert.alert(
@@ -205,20 +162,6 @@ function ServerProfileScreen() {
             <SectionLabel>Security & sessions</SectionLabel>
             <V101Card style={{ paddingVertical: 4 }}>
               <Pressable
-                style={styles.linkRow}
-                onPress={() => {
-                  setPwError('');
-                  setChangePwOpen(true);
-                }}
-              >
-                <Feather name="key" size={16} color={Colors.primary} />
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.linkTitle}>Change password</Text>
-                  <Text style={styles.sub}>Updates password and closes all sessions</Text>
-                </View>
-                <Feather name="chevron-right" size={16} color={Colors.textLight} />
-              </Pressable>
-              <Pressable
                 style={[styles.linkRow, { borderBottomWidth: 0 }]}
                 onPress={() => router.push('/(app)/permissions')}
               >
@@ -272,69 +215,6 @@ function ServerProfileScreen() {
           </>
         ) : null}
       </ScrollView>
-
-      <Modal
-        visible={changePwOpen}
-        transparent
-        animationType="slide"
-        onRequestClose={() => setChangePwOpen(false)}
-      >
-        <Pressable style={styles.backdrop} onPress={() => setChangePwOpen(false)}>
-          <Pressable style={styles.sheet} onPress={e => e.stopPropagation()}>
-            <View style={styles.handle} />
-            <Text style={styles.sheetTitle}>Change password</Text>
-            <Text style={styles.sub}>After changing your password, you will be signed out of all devices.</Text>
-
-            <Text style={styles.inputLbl}>Current password</Text>
-            <TextInput
-              style={styles.input}
-              secureTextEntry
-              autoCapitalize="none"
-              value={currentPassword}
-              onChangeText={v => { setCurrentPassword(v); setPwError(''); }}
-              placeholder="Current password"
-              placeholderTextColor={Colors.textLight}
-            />
-
-            <Text style={styles.inputLbl}>New password</Text>
-            <TextInput
-              style={styles.input}
-              secureTextEntry
-              autoCapitalize="none"
-              value={newPassword}
-              onChangeText={v => { setNewPassword(v); setPwError(''); }}
-              placeholder="At least 8 characters"
-              placeholderTextColor={Colors.textLight}
-            />
-
-            <Text style={styles.inputLbl}>Confirm new password</Text>
-            <TextInput
-              style={styles.input}
-              secureTextEntry
-              autoCapitalize="none"
-              value={confirmPassword}
-              onChangeText={v => { setConfirmPassword(v); setPwError(''); }}
-              placeholder="Re-enter new password"
-              placeholderTextColor={Colors.textLight}
-            />
-
-            {!!pwError && <Text style={styles.errTxt}>{pwError}</Text>}
-
-            <View style={{ gap: 8, marginTop: 14 }}>
-              <PrimaryButton
-                label={changePwMutation.isPending ? 'Updating…' : 'Update password'}
-                disabled={changePwMutation.isPending}
-                onPress={handleSavePassword}
-              />
-              <PrimaryButton
-                label="Cancel"
-                variant="outline"
-                onPress={() => setChangePwOpen(false)}
-              />
-            </View>
-          </Pressable>
-        </Pressable>
-      </Modal>
     </View>
   );
 }

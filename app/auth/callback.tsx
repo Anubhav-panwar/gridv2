@@ -22,6 +22,8 @@ export default function AuthCallback() {
         error === 'cancelled' ? 'Sign-in was cancelled.' :
         error === 'wrong_domain' ? 'Your account domain is not allowed.' :
         error === 'not_added' ? 'Your account has not been added to this workspace.' :
+        error === 'turned_off' ? 'Your Grid access is turned off. Contact your administrator.' :
+        error === 'unverified' ? 'Your Zoho email is not verified or organization membership could not be verified.' :
         error === 'expired' ? 'Sign-in session expired. Please try again.' :
         'Zoho sign-in failed. Please try again.';
       setErrorMsg(msg);

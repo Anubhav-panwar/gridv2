@@ -48,6 +48,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         if (usePreviewStore.getState().isPreview) usePreviewStore.getState().exitPreview();
       }
       queryClient.clear();
+      await setBearerToken(null);
       const { data } = await loginWithPassword(email, password);
       if (!data?.user?.id || !data.csrfToken) throw new Error('Invalid login response.');
       await setCsrfToken(data.csrfToken);
@@ -68,6 +69,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         accessToken: 'cookie-session',
       });
     } catch (cause) {
+      await setBearerToken(null);
       await setCsrfToken(null);
       set({ user: null, permissions: [], accessToken: null });
       set({ error: cause instanceof Error ? cause.message : 'Unable to sign in.' });
@@ -98,7 +100,14 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     } finally { set({ isLoading: false }); }
   },
   signOut: async () => {
-    try { if (get().accessToken) await logoutSession(); }
+    try {
+      const tracking = await import('../field-activity/tracking').catch(() => null);
+      if (tracking) {
+        if (get().accessToken) await tracking.stopFieldTrackingLifecycle().catch(() => tracking.stopLocalTrackingOnly());
+        else await tracking.stopLocalTrackingOnly();
+      }
+      if (get().accessToken) await logoutSession();
+    }
     catch { /* Local logout remains available offline. */ }
     finally {
       await setBearerToken(null);
@@ -110,17 +119,28 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   restoreSession: async () => {
     set({ isLoading: true });
     try {
-      await restoreBearerToken(); // loads Bearer token into memory (may be null)
-      if (!await restoreCsrfToken()) return;
+      let restoredBearer = await restoreBearerToken(); // loads Bearer token into memory (may be null)
+      const restoredCsrf = await restoreCsrfToken();
+      if (restoredBearer && restoredCsrf && restoredBearer === restoredCsrf) {
+        // Never treat a CSRF token as a Bearer token.
+        await setBearerToken(null);
+        restoredBearer = null;
+      }
+      if (!restoredCsrf && !restoredBearer) return;
       const { data } = await fetchCurrentUser();
       if (!data?.id) throw new Error('Invalid session response.');
       set({
         user: adaptUser(data),
         permissions: data.modulePermissions ?? [],
-        accessToken: 'cookie-session',
+        accessToken: restoredBearer || 'cookie-session',
       });
     } catch (error) {
-      if (error instanceof ApiError && error.status === 401) await setCsrfToken(null);
+      if (error instanceof ApiError && error.status === 401) {
+        await setBearerToken(null);
+        await setCsrfToken(null);
+        const tracking = await import('../field-activity/tracking').catch(() => null);
+        if (tracking) await tracking.stopLocalTrackingOnly().catch(() => undefined);
+      }
       set({
         user: null,
         permissions: [],
@@ -135,7 +155,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     set({
       user: adaptUser(data),
       permissions: data.modulePermissions ?? [],
-      accessToken: 'cookie-session',
+      accessToken: get().accessToken || 'cookie-session',
     });
   },
   clearSessionAfterPasswordChange: async () => {
@@ -151,5 +171,9 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
 setUnauthorizedHandler(() => {
   useAuthStore.setState({ user: null, permissions: [], accessToken: null, isLoading: false, error: 'Your session has expired. Please sign in again.' });
   queryClient.clear();
+  void setBearerToken(null);
   void setCsrfToken(null);
+  void import('../field-activity/tracking')
+    .then(t => t.stopLocalTrackingOnly())
+    .catch(() => undefined);
 });

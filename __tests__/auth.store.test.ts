@@ -5,11 +5,13 @@ import { hasModuleAccess } from '../src/auth/roles';
 import {
   changeCurrentPassword,
   confirmPasswordReset,
+  getAuthConfig,
+  getZohoStartUrl,
   listAuthSessions,
   requestPasswordForgot,
   revokeAuthSession,
 } from '../src/services/auth';
-import { CSRF_KEY, request, resolveApiBase, setCsrfToken } from '../src/lib/api';
+import { CSRF_KEY, SESSION_TOKEN_KEY, request, resolveApiBase, setBearerToken, setCsrfToken } from '../src/lib/api';
 
 const user = { id: 'u1', email: 'admin@example.test', fullName: 'Admin User', roleCode: 'Admin' };
 const response = (body: unknown, status = 200) => ({ ok: status >= 200 && status < 300, status, json: async () => body } as Response);
@@ -18,6 +20,7 @@ beforeEach(async () => {
   (SecureStore.setItemAsync as jest.Mock).mockResolvedValue(undefined);
   (SecureStore.deleteItemAsync as jest.Mock).mockResolvedValue(undefined);
   (SecureStore.getItemAsync as jest.Mock).mockResolvedValue(null);
+  await setBearerToken(null);
   await setCsrfToken(null);
   useAuthStore.setState({ user: null, permissions: [], accessToken: null, isLoading: false, error: '' });
 });
@@ -127,4 +130,45 @@ test('forgot password, reset password, sessions, revoke, and change password cal
   expect(useAuthStore.getState().user).toBeNull();
   expect(useAuthStore.getState().permissions).toEqual([]);
   expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith(CSRF_KEY);
+});
+
+test('Zoho ticket sign-in isolates Bearer token, restores cleanly, and clears both tokens on 401/logout', async () => {
+  global.fetch = jest.fn()
+    .mockResolvedValueOnce(response({ data: { token: 'zoho-bearer-1', csrfToken: 'zoho-csrf-1' } }))
+    .mockResolvedValueOnce(response({ data: user }));
+  await useAuthStore.getState().signInWithZohoTicket('ticket-123');
+  expect(useAuthStore.getState().user?.id).toBe(user.id);
+  expect(useAuthStore.getState().accessToken).toBe('zoho-bearer-1');
+  expect(SecureStore.setItemAsync).toHaveBeenCalledWith(SESSION_TOKEN_KEY, 'zoho-bearer-1');
+  expect(SecureStore.setItemAsync).toHaveBeenCalledWith(CSRF_KEY, 'zoho-csrf-1');
+
+  // Verify Bearer + CSRF are sent on write
+  global.fetch = jest.fn().mockResolvedValue(response({ data: {} }));
+  await request('/tasks', { method: 'POST', body: '{}' });
+  const writeOpts = (global.fetch as jest.Mock).mock.calls[0][1];
+  expect(writeOpts.headers.get('Authorization')).toBe('Bearer zoho-bearer-1');
+  expect(writeOpts.headers.get('X-CSRF-Token')).toBe('zoho-csrf-1');
+
+  // 401 clears both Bearer and CSRF tokens
+  global.fetch = jest.fn().mockResolvedValue(response({ error: { message: 'Unauthorized' } }, 401));
+  await expect(request('/today')).rejects.toThrow('Unauthorized');
+  expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith(SESSION_TOKEN_KEY);
+  expect(SecureStore.deleteItemAsync).toHaveBeenCalledWith(CSRF_KEY);
+  expect(useAuthStore.getState().accessToken).toBeNull();
+});
+
+test('restoreSession never sends CSRF token as Bearer token and defaults offline authConfig to zoho_only', async () => {
+  (SecureStore.getItemAsync as jest.Mock).mockImplementation(async (key: string) =>
+    key === CSRF_KEY ? 'same-csrf-val' : key === SESSION_TOKEN_KEY ? 'same-csrf-val' : null,
+  );
+  global.fetch = jest.fn().mockResolvedValue(response({ data: user }));
+  await useAuthStore.getState().restoreSession();
+  expect(useAuthStore.getState().accessToken).toBe('cookie-session');
+  const meCallOpts = (global.fetch as jest.Mock).mock.calls[0][1];
+  expect(meCallOpts.headers.get('Authorization')).toBeNull();
+
+  global.fetch = jest.fn().mockRejectedValue(new Error('network down'));
+  const cfg = await getAuthConfig();
+  expect(cfg.data.authMode).toBe('zoho_only');
+  expect(getZohoStartUrl()).toContain('/auth/zoho/start?platform=app');
 });

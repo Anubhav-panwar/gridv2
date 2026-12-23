@@ -80,9 +80,10 @@ export async function request<T>(path: string, options: RequestInit = {}, _legac
   }
   const headers = new Headers(options.headers);
   const sessionAtStart = csrfToken;
+  const bearerAtStart = bearerToken;
   if (options.body && !(typeof FormData !== 'undefined' && options.body instanceof FormData) && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');
   const method = (options.method ?? 'GET').toUpperCase();
-  if (bearerToken && !headers.has('Authorization')) headers.set('Authorization', `Bearer ${bearerToken}`);
+  if (bearerToken && bearerToken !== csrfToken && !headers.has('Authorization')) headers.set('Authorization', `Bearer ${bearerToken}`);
   if (!['GET', 'HEAD', 'OPTIONS'].includes(method) && csrfToken) headers.set('X-CSRF-Token', csrfToken);
   const controller = new AbortController();
   const onAbort = () => controller.abort();
@@ -95,7 +96,8 @@ export async function request<T>(path: string, options: RequestInit = {}, _legac
       const body = await response.json().catch(() => null) as { message?: string; error?: { code?: string; message?: string | string[]; fields?: unknown } } | null;
       const message = body?.error?.message ?? body?.message;
       // Public login and password endpoints may return 401 for bad credentials, not an expired session.
-      if (response.status === 401 && sessionAtStart && sessionAtStart === csrfToken && !path.startsWith('/auth/password/') && path !== '/auth/login' && path !== '/auth/logout') onUnauthorized?.();
+      const hadActiveSession = (sessionAtStart && sessionAtStart === csrfToken) || (bearerAtStart && bearerAtStart === bearerToken);
+      if (response.status === 401 && hadActiveSession && !path.startsWith('/auth/password/') && path !== '/auth/login' && path !== '/auth/logout') onUnauthorized?.();
       throw new ApiError(
         Array.isArray(message) ? message.join(', ') : message ?? `Request failed (${response.status}).`,
         response.status,

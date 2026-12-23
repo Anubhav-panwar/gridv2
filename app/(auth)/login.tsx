@@ -30,15 +30,10 @@ const PREVIEW_ROLES: { label: string; role: PreviewRole }[] = [
 
 export default function LoginScreen() {
   const router = useRouter();
-  const { signIn, signInWithZohoTicket, isLoading, error, clearError, _setPreviewUser } = useAuthStore();
+  const { signInWithZohoTicket, isLoading, error, clearError, _setPreviewUser } = useAuthStore();
   const { enterPreview } = usePreviewStore();
 
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
-  const [showPassword, setShowPassword] = useState(false);
   const [showPreviewRoles, setShowPreviewRoles] = useState(false);
-  const [emailFocused, setEmailFocused] = useState(false);
-  const [passwordFocused, setPasswordFocused] = useState(false);
   const [authConfig, setAuthConfig] = useState<AuthConfig | null>(null);
   const [zohoLoading, setZohoLoading] = useState(false);
   const [zohoError, setZohoError] = useState('');
@@ -49,7 +44,6 @@ export default function LoginScreen() {
   const logoScale = useRef(new Animated.Value(0.88)).current;
   const formOpacity = useRef(new Animated.Value(0)).current;
   const formTranslateY = useRef(new Animated.Value(36)).current;
-  const btnScale = useRef(new Animated.Value(1)).current;
 
   // Load auth config (shows/hides Zoho button based on server config)
   useEffect(() => {
@@ -96,13 +90,6 @@ export default function LoginScreen() {
     ]).start();
   }, []);
 
-  function handlePressIn() {
-    Animated.spring(btnScale, { toValue: 0.96, friction: 8, useNativeDriver: true }).start();
-  }
-  function handlePressOut() {
-    Animated.spring(btnScale, { toValue: 1, friction: 8, useNativeDriver: true }).start();
-  }
-
   function handleEnterPreview(role: PreviewRole) {
     if (!__DEV__) return;
     enterPreview(role);
@@ -112,15 +99,13 @@ export default function LoginScreen() {
     router.replace('/(app)');
   }
 
-  const canSubmit = !isLoading && email.trim().length > 0 && password.length >= 8;
-
-  const showZohoBtn = authConfig?.authMode !== 'password';
-  const showPasswordForm = authConfig?.authMode !== 'zoho_only';
+  const allowedDomain = authConfig?.allowedDomains?.[0] || 'clearenergy.ai';
 
   async function handleZohoSignIn() {
+    clearError();
     setZohoError('');
-    if (!authConfig?.zohoConfigured) {
-      setZohoError('Zoho OAuth is not configured on the server. Use email/password below.');
+    if (authConfig && !authConfig.zohoConfigured) {
+      setZohoError('Zoho OAuth is not configured on the server. Contact your administrator.');
       return;
     }
     setZohoLoading(true);
@@ -138,8 +123,11 @@ export default function LoginScreen() {
         if (!ticket) {
           setZohoError(
             errParam === 'cancelled' ? 'Sign-in was cancelled.' :
-            errParam === 'wrong_domain' ? 'Your account domain is not allowed.' :
-            errParam === 'not_added' ? 'Your account has not been added to this workspace.' :
+            errParam === 'wrong_domain' ? `Only @${allowedDomain} Zoho accounts are allowed.` :
+            errParam === 'not_added' ? 'Your account has not been added to this workspace yet.' :
+            errParam === 'turned_off' ? 'Your Grid access is turned off. Contact your administrator.' :
+            errParam === 'unverified' ? 'Your Zoho email is not verified or organization membership could not be verified.' :
+            errParam === 'expired' ? 'Sign-in session expired. Try again.' :
             'Zoho sign-in failed. Try again.'
           );
           return;
@@ -149,20 +137,10 @@ export default function LoginScreen() {
       } else if (result.type === 'cancel') {
         setZohoError('Sign-in was cancelled.');
       }
-    } catch (e) {
+    } catch {
       setZohoError('Something went wrong with Zoho sign-in. Try again.');
     } finally {
       setZohoLoading(false);
-    }
-  }
-
-  async function handleSignIn() {
-    clearError();
-    try {
-      await signIn(email.trim(), password);
-      router.replace('/(app)');
-    } catch {
-      // error is already set in the store
     }
   }
 
@@ -198,135 +176,36 @@ export default function LoginScreen() {
           style={{ opacity: formOpacity, transform: [{ translateY: formTranslateY }] }}
         >
           <Text style={styles.heading}>Welcome back</Text>
-          <Text style={styles.sub}>Sign in to your work account to continue.</Text>
+          <Text style={styles.sub}>
+            {`Sign in with your @${allowedDomain} Zoho account. Authorized organization members are provisioned automatically.`}
+          </Text>
 
           {/* ── Zoho Sign-in button ─────────────────────────────────────── */}
-          {showZohoBtn && (
-            <Pressable
-              style={[styles.zohoBtn, zohoLoading && { opacity: 0.65 }]}
-              onPress={() => void handleZohoSignIn()}
-              disabled={zohoLoading}
-              accessibilityRole="button"
-              accessibilityLabel="Sign in with Zoho"
-            >
-              {zohoLoading ? (
-                <ActivityIndicator color="#E05A2B" size="small" />
-              ) : (
-                <>
-                  <View style={styles.zohoIconBox}>
-                    <Text style={styles.zohoIconZ}>Z</Text>
-                  </View>
-                  <Text style={styles.zohoBtnText}>Sign in with Zoho</Text>
-                </>
-              )}
-            </Pressable>
-          )}
-
-          {!!zohoError && (
-            <View style={[styles.errorBox, { marginTop: 10 }]} accessibilityRole="alert">
-              <Text style={styles.errorIcon}>!</Text>
-              <Text style={styles.errorText}>{zohoError}</Text>
-            </View>
-          )}
-
-          {showZohoBtn && showPasswordForm && (
-            <View style={[styles.dividerRow, { marginTop: 20, marginBottom: 20 }]}>
-              <View style={styles.dividerLine} />
-              <Text style={styles.dividerText}>or workspace credentials</Text>
-              <View style={styles.dividerLine} />
-            </View>
-          )}
-
-          {/* Email */}
-          {showPasswordForm && (
-            <>
-              <Text style={styles.label}>Email address</Text>
-              <View style={[styles.inputWrap, emailFocused && styles.inputWrapFocused]}>
-                <TextInput
-                  accessibilityLabel="Email"
-                  autoCapitalize="none"
-                  autoComplete="email"
-                  autoCorrect={false}
-                  keyboardType="email-address"
-                  returnKeyType="next"
-                  value={email}
-                  onChangeText={v => { setEmail(v); clearError(); }}
-                  onFocus={() => setEmailFocused(true)}
-                  onBlur={() => setEmailFocused(false)}
-                  style={styles.inputField}
-                  placeholderTextColor="#B6AFA3"
-                  placeholder="your@clearenergy.ai"
-                />
-              </View>
-
-              <Text style={[styles.label, { marginTop: 16 }]}>Password</Text>
-              <View style={[styles.inputWrap, passwordFocused && styles.inputWrapFocused]}>
-                <TextInput
-                  accessibilityLabel="Password"
-                  autoCapitalize="none"
-                  autoComplete="current-password"
-                  autoCorrect={false}
-                  returnKeyType="go"
-                  secureTextEntry={!showPassword}
-                  value={password}
-                  onChangeText={v => { setPassword(v); clearError(); }}
-                  onFocus={() => setPasswordFocused(true)}
-                  onBlur={() => setPasswordFocused(false)}
-                  onSubmitEditing={canSubmit ? () => void handleSignIn() : undefined}
-                  style={[styles.inputField, styles.passwordField]}
-                  placeholderTextColor="#B6AFA3"
-                  placeholder="••••••••"
-                />
-                <Pressable
-                  onPress={() => setShowPassword(v => !v)}
-                  style={styles.eyeButton}
-                  accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-                >
-                  <Text style={styles.eyeText}>{showPassword ? 'Hide' : 'Show'}</Text>
-                </Pressable>
-              </View>
-
-              {password.length > 0 && password.length < 8 && (
-                <Text style={styles.hint}>Minimum 8 characters required.</Text>
-              )}
-
-              {!!error && (
-                <View style={styles.errorBox} accessibilityRole="alert">
-                  <Text style={styles.errorIcon}>!</Text>
-                  <Text style={styles.errorText}>{error}</Text>
+          <Pressable
+            style={[styles.zohoBtn, (zohoLoading || isLoading) && { opacity: 0.65 }]}
+            onPress={() => void handleZohoSignIn()}
+            disabled={zohoLoading || isLoading}
+            accessibilityRole="button"
+            accessibilityLabel="Sign in with Zoho"
+          >
+            {zohoLoading || isLoading ? (
+              <ActivityIndicator color="#E05A2B" size="small" />
+            ) : (
+              <>
+                <View style={styles.zohoIconBox}>
+                  <Text style={styles.zohoIconZ}>Z</Text>
                 </View>
-              )}
+                <Text style={styles.zohoBtnText}>Sign in with Zoho</Text>
+              </>
+            )}
+          </Pressable>
 
-              <Pressable
-                onPress={() => { clearError(); router.push('/(auth)/forgot-password' as never); }}
-                style={styles.forgotLinkWrap}
-                accessibilityRole="link"
-                accessibilityLabel="Forgot password"
-              >
-                <Text style={styles.forgotLinkText}>Forgot password? / Have a reset token?</Text>
-              </Pressable>
-            </>
+          {!!(zohoError || error) && (
+            <View style={[styles.errorBox, { marginTop: 12 }]} accessibilityRole="alert">
+              <Text style={styles.errorIcon}>!</Text>
+              <Text style={styles.errorText}>{zohoError || error}</Text>
+            </View>
           )}
-
-          {/* Sign-in button (password mode) */}
-          {showPasswordForm && <Animated.View style={{ transform: [{ scale: btnScale }] }}>
-            <Pressable
-              disabled={!canSubmit}
-              onPress={() => void handleSignIn()}
-              onPressIn={handlePressIn}
-              onPressOut={handlePressOut}
-              style={[styles.button, !canSubmit && styles.buttonDisabled]}
-              accessibilityRole="button"
-              accessibilityLabel="Sign in"
-              accessibilityState={{ disabled: !canSubmit }}
-            >
-              {isLoading ? (
-                <ActivityIndicator color="#fff" />
-              ) : (
-                <Text style={styles.buttonText}>Sign in  →</Text>
-              )}
-            </Pressable>
-          </Animated.View>}
         </Animated.View>
 
         {/* Push bottom section down */}

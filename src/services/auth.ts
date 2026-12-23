@@ -109,7 +109,7 @@ export function getAuthConfig(signal?: AbortSignal) {
   return request<{ data: AuthConfig }>('/auth/config', { signal }).catch(
     () => ({
       data: {
-        authMode: 'hybrid' as const,
+        authMode: 'zoho_only' as const,
         zohoConfigured: false,
         allowedDomains: ['clearenergy.ai'],
         webIdleMinutes: 480,

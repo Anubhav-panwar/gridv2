@@ -66,6 +66,17 @@ import {
   type FieldLeadOption,
   type MappedFieldRep,
 } from '../../services/fieldActivity';
+import {
+  getFieldLocationPermissionStatus,
+  getLocalTrackingState,
+  reconcileTrackingOnResume,
+  requestFieldLocationPermissions,
+  startFieldTrackingLifecycle,
+  stopFieldTrackingLifecycle,
+  stopLocalTrackingOnly,
+  syncPendingGps,
+  type LocalTrackingState,
+} from '../../field-activity/tracking';
 
 type MgrTab = 'live' | 'checkins' | 'report' | 'perf';
 type MemberTab = 'duty' | 'myday' | 'setup';
@@ -193,6 +204,8 @@ export function ServerFieldActivityScreen() {
 
   const [busyMsg, setBusyMsg] = useState<string | null>(null);
   const [refreshing, setRefreshing] = useState(false);
+  const [trackingState, setTrackingState] = useState<LocalTrackingState | null>(null);
+  const [trackingNotice, setTrackingNotice] = useState<string | null>(null);
 
   // Performance date range computation
   const perfRange = useMemo(() => {
@@ -295,16 +308,11 @@ export function ServerFieldActivityScreen() {
   // Location permissions check for Member setup tab
   const refreshLocationPermissions = async () => {
     try {
-      const Location = await import('expo-location');
-      const [fg, bg, services] = await Promise.all([
-        Location.getForegroundPermissionsAsync(),
-        Location.getBackgroundPermissionsAsync(),
-        Location.hasServicesEnabledAsync(),
-      ]);
+      const status = await getFieldLocationPermissionStatus();
       setPermState({
-        fg: fg.status === 'granted',
-        bg: bg.status === 'granted',
-        services,
+        fg: status.foreground,
+        bg: status.background,
+        services: status.servicesEnabled,
         checked: true,
       });
     } catch {
@@ -312,9 +320,17 @@ export function ServerFieldActivityScreen() {
     }
   };
 
+  const refreshTrackingState = async () => {
+    try {
+      setTrackingState(await getLocalTrackingState());
+    } catch {
+      // Non-fatal in environments without SQLite/TaskManager
+    }
+  };
+
   useEffect(() => {
     if (!isManager && memberTab === 'setup') {
-      refreshLocationPermissions();
+      void refreshLocationPermissions();
     }
   }, [isManager, memberTab]);
 
@@ -379,6 +395,30 @@ export function ServerFieldActivityScreen() {
     [todayReps, myEmployeeId],
   );
 
+  useEffect(() => {
+    if (isManager || !myRep?.attendance) return;
+    const isCheckedIn = Boolean(myRep.attendance.checkInAt);
+    const isCheckedOut = Boolean(myRep.attendance.checkOutAt);
+    if (isCheckedIn && !isCheckedOut) {
+      reconcileTrackingOnResume()
+        .then(state => {
+          setTrackingState(state);
+          if (!state.isTaskRunning) {
+            setTrackingNotice('Background route tracking is paused. Enable "Allow all the time" / "Always" location under Setup.');
+          } else {
+            setTrackingNotice(null);
+          }
+        })
+        .catch(() => {
+          void refreshTrackingState();
+        });
+    } else if (isCheckedOut) {
+      void stopLocalTrackingOnly()
+        .then(() => refreshTrackingState())
+        .catch(() => undefined);
+    }
+  }, [isManager, myRep?.attendance?.checkInAt, myRep?.attendance?.checkOutAt]);
+
   const invalidateField = async () => {
     await queryClient.invalidateQueries({ queryKey: ['field-activity'] });
     await queryClient.invalidateQueries({ queryKey: ['today'] });
@@ -429,6 +469,17 @@ export function ServerFieldActivityScreen() {
           accuracyMetres: gps?.accuracyMetres,
           locationUnavailableReason: gps ? undefined : 'Location permission unavailable on device',
         });
+        try {
+          await startFieldTrackingLifecycle(Platform.OS);
+          setTrackingNotice(null);
+        } catch (trackErr) {
+          setTrackingNotice(
+            trackErr instanceof Error
+              ? trackErr.message
+              : 'Background route tracking could not start. Check location permissions under Setup.',
+          );
+        }
+        await refreshTrackingState();
         await invalidateField();
       } catch (err) {
         if (err instanceof ApiError && /outside|reason/i.test(err.message) && gps) {
@@ -464,6 +515,9 @@ export function ServerFieldActivityScreen() {
           deviceId: Platform.OS,
         }).catch(() => undefined);
       }
+      await stopFieldTrackingLifecycle().catch(() => undefined);
+      setTrackingNotice(null);
+      await refreshTrackingState();
       setConfirmEndDay(false);
       await invalidateField();
     });
@@ -471,8 +525,15 @@ export function ServerFieldActivityScreen() {
 
   const handlePingLocation = () => {
     runAction('Recording live GPS point…', async () => {
+      const pendingSync = await syncPendingGps().catch(() => null);
       const gps = await readDeviceGps();
       if (!gps) {
+        await refreshTrackingState();
+        if (pendingSync && pendingSync.synchronized > 0) {
+          await invalidateField();
+          Alert.alert('GPS synced', `Uploaded ${pendingSync.synchronized} queued GPS point(s).`);
+          return;
+        }
         Alert.alert('GPS unavailable', 'Enable location access under Setup to send a live location sample.');
         return;
       }
@@ -489,8 +550,11 @@ export function ServerFieldActivityScreen() {
         ],
         deviceId: Platform.OS,
       });
+      await refreshTrackingState();
       await invalidateField();
-      Alert.alert('GPS synced', `Accepted ${res.data?.accepted ?? 1} location sample.`);
+      const totalAccepted = (res.data?.accepted ?? 1) + (pendingSync?.synchronized ?? 0);
+      const pendingSuffix = pendingSync && pendingSync.pending > 0 ? ` (${pendingSync.pending} still queued)` : '';
+      Alert.alert('GPS synced', `Accepted ${totalAccepted} location sample(s).${pendingSuffix}`);
     });
   };
 
@@ -560,6 +624,17 @@ export function ServerFieldActivityScreen() {
           accuracyMetres: pending.coords.accuracyMetres,
           outsideRadiusReason: reason,
         });
+        try {
+          await startFieldTrackingLifecycle(Platform.OS);
+          setTrackingNotice(null);
+        } catch (trackErr) {
+          setTrackingNotice(
+            trackErr instanceof Error
+              ? trackErr.message
+              : 'Background route tracking could not start. Check location permissions under Setup.',
+          );
+        }
+        await refreshTrackingState();
       } else if (pending.lead) {
         await visitCheckIn({
           leadId: pending.lead.id,
@@ -1486,8 +1561,16 @@ export function ServerFieldActivityScreen() {
                 value={permState.bg}
                 trackColor={{ true: Colors.primary }}
                 onValueChange={async () => {
-                  const Location = await import('expo-location');
-                  await Location.requestBackgroundPermissionsAsync();
+                  try {
+                    await requestFieldLocationPermissions();
+                    if (myRep?.attendance?.checkInAt && !myRep?.attendance?.checkOutAt) {
+                      await startFieldTrackingLifecycle(Platform.OS);
+                      setTrackingNotice(null);
+                      await refreshTrackingState();
+                    }
+                  } catch (err) {
+                    Alert.alert('Permission needed', err instanceof Error ? err.message : 'Allow background location in settings.');
+                  }
                   await refreshLocationPermissions();
                 }}
               />
@@ -1590,6 +1673,36 @@ export function ServerFieldActivityScreen() {
                   <Text style={styles.miniMetricLbl}>At sites</Text>
                 </View>
               </View>
+
+              <View style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
+                <TagPill
+                  label={
+                    trackingState?.isTaskRunning
+                      ? `Route tracking active${trackingState.pendingCount ? ` · ${trackingState.pendingCount} queued` : ''}`
+                      : trackingState?.pendingCount
+                        ? `Tracking paused · ${trackingState.pendingCount} queued`
+                        : 'Route tracking paused'
+                  }
+                  tone={trackingState?.isTaskRunning ? 'grn' : 'gld'}
+                />
+                {!trackingState?.isTaskRunning && (
+                  <Pressable
+                    onPress={() =>
+                      runAction('Starting route tracking…', async () => {
+                        await startFieldTrackingLifecycle(Platform.OS);
+                        setTrackingNotice(null);
+                        await refreshTrackingState();
+                      })
+                    }
+                  >
+                    <Text style={styles.linkText}>Resume ›</Text>
+                  </Pressable>
+                )}
+              </View>
+
+              {trackingNotice ? (
+                <Text style={[styles.cardSub, { color: Colors.amber, marginTop: 6 }]}>{trackingNotice}</Text>
+              ) : null}
 
               {!confirmEndDay ? (
                 <View style={[styles.btnRow, { marginTop: 10 }]}>
