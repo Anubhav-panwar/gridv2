@@ -5,6 +5,7 @@
     "scheme": "gridv2",
     "version": "0.1.0",
     "orientation": "portrait",
+    "icon": "./assets/images/app-icon.png",
     "plugins": [
       "expo-router",
       "expo-secure-store",
@@ -53,11 +54,13 @@
     "ios": {
       "bundleIdentifier": "com.clearenergy.gridv2",
       "googleServicesFile": "./GoogleService-Info.plist",
+      "supportsTablet": false,
       "infoPlist": {
         "UIBackgroundModes": [
           "location",
           "remote-notification"
-        ]
+        ],
+        "ITSAppUsesNonExemptEncryption": false
       }
     },
     "extra": {
