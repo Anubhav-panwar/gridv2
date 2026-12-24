@@ -17,4 +17,46 @@ backend/uploads/
 **/.env.*
 !**/.env.example
 *.log
+npm-debug.*
+yarn-debug.*
+yarn-error.*
 .DS_Store
+Thumbs.db
+
+# Expo / Metro / TypeScript build artifacts
+web-build/
+*.tsbuildinfo
+*.orig.*
+
+# Native binaries & symbols
+*.ipa
+*.apk
+*.aab
+*.dSYM.zip
+*.dSYM
+
+# Signing keys, certificates & provisioning profiles
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.mobileprovision
+
+# iOS generated / local artifacts
+ios/Pods/
+ios/build/
+ios/DerivedData/
+ios/.xcode.env.local
+
+# Android generated / local artifacts
+android/.gradle/
+android/app/build/
+android/build/
+android/local.properties
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*.swo

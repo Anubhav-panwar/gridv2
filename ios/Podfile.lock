@@ -32,6 +32,8 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
+  - ExpoApplication (58.1.2):
+    - ExpoModulesCore
   - ExpoAsset (58.0.21):
     - ExpoModulesCore
   - ExpoAudio (58.0.12):
@@ -94,6 +96,8 @@ PODS:
     - ExpoModulesJSI
     - ExpoModulesWorklets
     - RNWorklets
+  - ExpoNotifications (58.1.12):
+    - ExpoModulesCore
   - ExpoPrint (58.0.9):
     - ExpoModulesCore
   - ExpoRouter (58.1.0):
@@ -1530,6 +1534,29 @@ PODS:
     - ReactCommon/turbomodule/core
     - ReactNativeDependencies
     - Yoga
+  - react-native-webview (14.0.1):
+    - hermes-engine
+    - RCTRequired
+    - RCTTypeSafety
+    - React-bridging
+    - React-Core
+    - React-Core-prebuilt
+    - React-cxxstableapi
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/core
+    - ReactNativeDependencies
+    - Yoga
   - React-NativeModulesApple (0.88.2):
     - hermes-engine
     - React-bridging
@@ -2231,6 +2258,7 @@ DEPENDENCIES:
   - DoubleConversion (from `build/rndeps-facades/DoubleConversion`)
   - EXConstants (from `../node_modules/expo-constants/ios`)
   - Expo (from `../node_modules/expo`)
+  - ExpoApplication (from `../node_modules/expo-application/ios`)
   - ExpoAsset (from `../node_modules/expo-asset/ios`)
   - ExpoAudio (from `../node_modules/expo-audio/ios`)
   - ExpoCamera (from `../node_modules/expo-camera/ios/ExpoCamera.podspec`)
@@ -2248,6 +2276,7 @@ DEPENDENCIES:
   - ExpoModulesJSI (from `../node_modules/expo-modules-jsi/apple`)
   - ExpoModulesWorklets (from `../node_modules/expo-modules-core/ExpoModulesWorklets.podspec`)
   - ExpoModulesWorkletsAdapter (from `../node_modules/expo-modules-core`)
+  - ExpoNotifications (from `../node_modules/expo-notifications/ios`)
   - ExpoPrint (from `../node_modules/expo-print/ios/ExpoPrint.podspec`)
   - ExpoRouter (from `../node_modules/expo-router/ios`)
   - ExpoSecureStore (from `../node_modules/expo-secure-store/ios`)
@@ -2303,6 +2332,7 @@ DEPENDENCIES:
   - React-microtasksnativemodule (from `../node_modules/react-native/ReactCommon/react/nativemodule/microtasks`)
   - React-mutationobservernativemodule (from `../node_modules/react-native/ReactCommon/react/nativemodule/mutationobserver`)
   - react-native-safe-area-context (from `../node_modules/react-native-safe-area-context`)
+  - react-native-webview (from `../node_modules/react-native-webview`)
   - React-NativeModulesApple (from `../node_modules/react-native/ReactCommon/react/nativemodule/core/platform/ios`)
   - React-networking (from `../node_modules/react-native/ReactCommon/react/networking`)
   - React-oscompat (from `../node_modules/react-native/ReactCommon/oscompat`)
@@ -2358,6 +2388,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/expo-constants/ios"
   Expo:
     :path: "../node_modules/expo"
+  ExpoApplication:
+    :path: "../node_modules/expo-application/ios"
   ExpoAsset:
     :path: "../node_modules/expo-asset/ios"
   ExpoAudio:
@@ -2392,6 +2424,8 @@ EXTERNAL SOURCES:
     :podspec: "../node_modules/expo-modules-core/ExpoModulesWorklets.podspec"
   ExpoModulesWorkletsAdapter:
     :path: "../node_modules/expo-modules-core"
+  ExpoNotifications:
+    :path: "../node_modules/expo-notifications/ios"
   ExpoPrint:
     :podspec: "../node_modules/expo-print/ios/ExpoPrint.podspec"
   ExpoRouter:
@@ -2501,6 +2535,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native/ReactCommon/react/nativemodule/mutationobserver"
   react-native-safe-area-context:
     :path: "../node_modules/react-native-safe-area-context"
+  react-native-webview:
+    :path: "../node_modules/react-native-webview"
   React-NativeModulesApple:
     :path: "../node_modules/react-native/ReactCommon/react/nativemodule/core/platform/ios"
   React-networking:
@@ -2597,6 +2633,7 @@ SPEC CHECKSUMS:
   DoubleConversion: e85e4faac763226bfd1cc4c6a98d8355149b27a5
   EXConstants: ceb37cba5719d97c5262d7618cd47280a0033646
   Expo: 388dac20c6732d16974a4793181230fdf07ec8ef
+  ExpoApplication: 0f358e306bea681cbf806219f1753d05c3702a5e
   ExpoAsset: 8b26eba004d9fad6bf15eff338af18143fecda94
   ExpoAudio: 6917d81a9bfd7bcea44ce420dd56f71bd32a4d78
   ExpoCamera: c67f1792b4e5596b8882c00264f45f4f116b05e8
@@ -2614,6 +2651,7 @@ SPEC CHECKSUMS:
   ExpoModulesJSI: d0d31882f40bee81c09546fe1760602b2a058069
   ExpoModulesWorklets: 0fb69e0b7f7c14ab79573331467c1b03d9e21ae3
   ExpoModulesWorkletsAdapter: 2dfc32dabf76ce8533fe97280149a8480e4c6c2a
+  ExpoNotifications: 8777fdb8b7dca2f64624db2e3228e34114e1211c
   ExpoPrint: 52b1fd12a8a8e4fe22ebd9c7bdf2523cf6e1c671
   ExpoRouter: 63a58d436b1de64030f3f050755a9d035481f288
   ExpoSecureStore: 6cbcde08ea3453cb014ee87d3a22c2ca77440e71
@@ -2668,6 +2706,7 @@ SPEC CHECKSUMS:
   React-microtasksnativemodule: efcb0bb8791065be32df308a85a84ffff6ac5d99
   React-mutationobservernativemodule: 20621ea54ce4c0995301e23a7c7fbef5087ec3f9
   react-native-safe-area-context: f0a72873520949c9284ae231bc5237ad5bf38c1a
+  react-native-webview: c1eb57403c0a615393401eef759c483a469997e8
   React-NativeModulesApple: 0fc4fa2428af6e363d39be3db0f18080e35904e7
   React-networking: 105c6b3e50d60d4af83f6554b32e51d83ad3cbe4
   React-oscompat: 119f5bf0fe5943eaaad85b8862b95c786a99a335
