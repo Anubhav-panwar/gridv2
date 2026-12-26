@@ -833,7 +833,12 @@ export function ServerVendorDetailScreen() {
             variant="outline"
             label={stLabel === 'Active' ? 'Status' : 'Resume'}
             onPress={() => {
-              setStatusChoice(stLabel === 'Active' ? 'On Hold' : 'Active');
+              const currentChoice: 'Active' | 'On Hold' | 'Blacklisted' = /black/i.test(stLabel)
+                ? 'Blacklisted'
+                : /hold/i.test(stLabel)
+                  ? 'On Hold'
+                  : 'Active';
+              setStatusChoice(currentChoice);
               setStatusReason('');
               setStatusModalOpen(true);
             }}
@@ -1188,6 +1193,7 @@ export function ServerVendorDetailScreen() {
         <Pressable style={styles.backdrop} onPress={() => setStatusModalOpen(false)} />
         <View style={styles.sheet}>
           <Text style={styles.sheetTitle}>Update vendor status</Text>
+          <Text style={[styles.lineMeta, { marginBottom: 8 }]}>Current status: {stLabel}</Text>
           <View style={{ flexDirection: 'row', gap: 8, marginBottom: 10 }}>
             {(['Active', 'On Hold', 'Blacklisted'] as const).map(s => (
               <FilterChip key={s} label={s} active={statusChoice === s} onPress={() => setStatusChoice(s)} />
@@ -1201,6 +1207,10 @@ export function ServerVendorDetailScreen() {
               label="Save"
               style={{ flex: 1 }}
               onPress={async () => {
+                if (statusChoice.toLowerCase() === stLabel.toLowerCase() && !statusReason.trim()) {
+                  setStatusModalOpen(false);
+                  return;
+                }
                 if (statusChoice === 'Blacklisted' && !statusReason.trim()) {
                   Alert.alert('Reason required', 'Enter a reason before blacklisting.');
                   return;

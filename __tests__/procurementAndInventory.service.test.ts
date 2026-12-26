@@ -197,6 +197,37 @@ describe('procurement service', () => {
       }),
     );
 
+    // When expo-file-system File.bytes() is available, buildUploadFormData reads real bytes instead of `{ uri }`
+    jest.doMock('expo-file-system', () => ({
+      File: class MockFile {
+        async bytes() {
+          return new Uint8Array([1, 2, 3, 4]);
+        }
+      },
+    }));
+    jest.resetModules();
+    const { buildUploadFormData } = await import('../src/services/files');
+    const fd = await buildUploadFormData({
+      uri: 'file:///cache/20412.jpg',
+      name: '20412.jpg',
+      mimeType: 'image/jpg',
+      purpose: 'vendor-document',
+      entityType: 'vendors',
+      entityId: 'v-1',
+    });
+    const part = fd.get('file') as unknown as {
+      name?: string;
+      type?: string;
+      arrayBuffer?: () => Promise<ArrayBuffer>;
+      bytes?: () => Promise<Uint8Array>;
+    };
+    expect(part.name).toBe('20412.jpg');
+    expect(part.type).toBe('image/jpeg');
+    const raw = part.bytes ? await part.bytes() : new Uint8Array(await part.arrayBuffer!());
+    expect(raw).toEqual(new Uint8Array([1, 2, 3, 4]));
+    jest.dontMock('expo-file-system');
+    jest.resetModules();
+
     const landed = landedUnitPrice(
       { id: 'q1', vendorId: 'v1', itemId: 'i1', unitPrice: 1000, gstRateId: 't18', version: 1 },
       [{ id: 't18', code: 'GST18', name: '18% GST', percent: 18 }],

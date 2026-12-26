@@ -176,8 +176,8 @@ function ServerLeavesScreen() {
   }, [routeParams.leaveId, routeParams.tab]);
 
   const lookupsQuery = useQuery({
-    queryKey: ['leaves-lookups', user?.id],
-    queryFn: ({ signal }) => getLeaveLookups(signal),
+    queryKey: ['leaves-lookups', user?.id, myEmpId],
+    queryFn: ({ signal }) => getLeaveLookups(signal, myEmpId),
     enabled: !!user?.id,
   });
 
@@ -266,6 +266,7 @@ function ServerLeavesScreen() {
 
   async function invalidateLeaveWorkspace() {
     await Promise.all([
+      queryClient.invalidateQueries({ queryKey: ['leaves-lookups'] }),
       queryClient.invalidateQueries({ queryKey: ['leaves-requests'] }),
       queryClient.invalidateQueries({ queryKey: ['leaves-balances'] }),
       queryClient.invalidateQueries({ queryKey: ['leaves-comp-off'] }),
@@ -1102,20 +1103,39 @@ function ServerLeavesScreen() {
             ) : null}
 
             <SectionLabel>Leave type *</SectionLabel>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-              {leaveTypes.map(ty => {
-                const bal = myBalances.find(b => b.leaveTypeId === ty.id);
-                const balSuffix = ty.balanceTracked !== false && bal ? ` (${bal.remaining})` : '';
-                return (
-                  <FilterChip
-                    key={ty.id}
-                    label={`${ty.name || ty.code}${balSuffix}`}
-                    active={nlTypeId === ty.id}
-                    onPress={() => setNlTypeId(ty.id)}
-                  />
-                );
-              })}
-            </ScrollView>
+            {lookupsQuery.isLoading && leaveTypes.length === 0 ? (
+              <Text style={[styles.sub, { marginBottom: 10 }]}>Loading leave types…</Text>
+            ) : leaveTypes.length === 0 ? (
+              <Pressable
+                style={[styles.pickerBtn, { marginBottom: 10 }]}
+                onPress={() => void lookupsQuery.refetch()}
+              >
+                <View style={{ flex: 1, marginRight: 8 }}>
+                  <Text style={styles.sub}>No leave types loaded — tap to retry</Text>
+                  {lookups?.leaveTypesDiagnostic ? (
+                    <Text style={[styles.sub, { fontSize: 10.5, marginTop: 2 }]} numberOfLines={2}>
+                      {lookups.leaveTypesDiagnostic}
+                    </Text>
+                  ) : null}
+                </View>
+                <Feather name="refresh-cw" size={14} color={Colors.primary} />
+              </Pressable>
+            ) : (
+              <View style={[styles.chipRow, { flexWrap: 'wrap' }]}>
+                {leaveTypes.map(ty => {
+                  const bal = myBalances.find(b => b.leaveTypeId === ty.id);
+                  const balSuffix = ty.balanceTracked !== false && bal ? ` (${bal.remaining})` : '';
+                  return (
+                    <FilterChip
+                      key={ty.id}
+                      label={`${ty.name || ty.code || 'Leave'}${balSuffix}`}
+                      active={nlTypeId === ty.id}
+                      onPress={() => setNlTypeId(ty.id)}
+                    />
+                  );
+                })}
+              </View>
+            )}
 
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <View style={{ flex: 1 }}>

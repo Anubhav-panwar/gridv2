@@ -87,6 +87,81 @@ export const uploadFile = (formData: FormData) =>
     body: formData,
   });
 
+async function readNativeFileBytes(uri: string): Promise<Uint8Array | null> {
+  try {
+    const fs = await import('expo-file-system');
+    if (typeof fs?.File === 'function') {
+      const localFile = new fs.File(uri);
+      if (typeof localFile.bytes === 'function') {
+        const bytes = await localFile.bytes();
+        if (bytes instanceof Uint8Array) return bytes;
+      }
+    }
+  } catch {
+    // URI may be an Android content:// URI or mock string; try fetch fallback below
+  }
+  try {
+    if (typeof fetch === 'function' && /^(?:content|file|data):/i.test(uri)) {
+      const res = await fetch(uri);
+      if (res && res.ok && typeof res.arrayBuffer === 'function') {
+        return new Uint8Array(await res.arrayBuffer());
+      }
+    }
+  } catch {
+    // Fall back to URI part when running in mocked test environments
+  }
+  return null;
+}
+
+export async function buildUploadFormData(input: {
+  uri: string;
+  name: string;
+  mimeType?: string;
+  purpose: string;
+  entityType?: string;
+  entityId?: string;
+}): Promise<FormData> {
+  const resolvedMime = normalizeUploadMimeType(input.name, input.mimeType);
+  const fd = new FormData();
+  const isReactNativeFormData = Array.isArray((fd as unknown as { _parts?: unknown[] })._parts);
+
+  if (typeof document !== 'undefined') {
+    const res = await fetch(input.uri);
+    const blob = await res.blob();
+    fd.append('file', blob, input.name);
+  } else {
+    // Expo SDK 55/58 winter fetch rejects plain `{ uri }` FormData parts (`Unsupported FormDataPart implementation`),
+    // requiring an entry with `name`, `type`, and `bytes()` on RN FormData (or a Blob on Web/Node FormData).
+    const fileBytes = await readNativeFileBytes(input.uri);
+    if (fileBytes) {
+      if (!isReactNativeFormData && typeof Blob !== 'undefined') {
+        const ab = fileBytes.buffer.slice(
+          fileBytes.byteOffset,
+          fileBytes.byteOffset + fileBytes.byteLength,
+        ) as ArrayBuffer;
+        fd.append('file', new Blob([ab], { type: resolvedMime }), input.name);
+      } else {
+        fd.append('file', {
+          name: input.name,
+          type: resolvedMime,
+          bytes: async () => fileBytes,
+        } as unknown as Blob);
+      }
+    } else {
+      fd.append('file', {
+        uri: input.uri,
+        name: input.name,
+        type: resolvedMime,
+      } as unknown as Blob);
+    }
+  }
+
+  fd.append('purpose', input.purpose);
+  if (input.entityType) fd.append('entityType', input.entityType);
+  if (input.entityId) fd.append('entityId', input.entityId);
+  return fd;
+}
+
 export async function uploadUploadedFile(input: {
   uri: string;
   name: string;
@@ -95,16 +170,7 @@ export async function uploadUploadedFile(input: {
   entityType?: string;
   entityId?: string;
 }) {
-  const resolvedMime = normalizeUploadMimeType(input.name, input.mimeType);
-  const fd = new FormData();
-  fd.append('file', {
-    uri: input.uri,
-    name: input.name,
-    type: resolvedMime,
-  } as unknown as Blob);
-  fd.append('purpose', input.purpose);
-  if (input.entityType) fd.append('entityType', input.entityType);
-  if (input.entityId) fd.append('entityId', input.entityId);
+  const fd = await buildUploadFormData(input);
   return request<{
     data: { id: string; originalName: string; mimeType: string; sizeBytes: number };
   }>('/files', {

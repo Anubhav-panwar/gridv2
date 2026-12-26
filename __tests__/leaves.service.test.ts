@@ -313,4 +313,66 @@ describe('Leave & Leave Appeals end-to-end service', () => {
     expect(calls[2].url).toContain('/comp-off/claims/co-1/reject');
     expect(calls[2].body).toMatchObject({ reason: 'Hours not logged', version: 2 });
   });
+
+  test('getLeaveLookups falls back to /today leaveTypes when /masters/leave-types returns 403 for non-admin users', async () => {
+    const { getLeaveLookups } = await import('../src/services/leaves');
+    global.fetch = jest.fn(async (url: RequestInfo | URL) => {
+      const s = String(url);
+      if (s.includes('/masters/leave-types')) {
+        return jsonRes({ error: { message: 'Forbidden' } }, 403);
+      }
+      if (s.includes('/today')) {
+        return jsonRes({
+          data: {
+            leaveTypes: [
+              { id: 'lt-cl', code: 'CL', name: 'Casual Leave', balanceTracked: true },
+              { id: 'lt-sl', code: 'SL', name: 'Sick Leave', balanceTracked: true },
+            ],
+            employees: [{ id: 'emp-1', fullName: 'J D' }],
+          },
+        });
+      }
+      return jsonRes({ data: [] });
+    }) as unknown as typeof fetch;
+
+    const lookups = await getLeaveLookups();
+    expect(lookups.leaveTypes).toHaveLength(2);
+    expect(lookups.leaveTypes[0]).toMatchObject({ id: 'lt-cl', name: 'Casual Leave' });
+    expect(lookups.employees).toHaveLength(1);
+  });
+
+  test('getLeaveLookups falls back to /leave/balances and reports diagnostic when both masters and today fail', async () => {
+    const { getLeaveLookups } = await import('../src/services/leaves');
+    global.fetch = jest.fn(async (url: RequestInfo | URL) => {
+      const s = String(url);
+      if (s.includes('/masters/leave-types') || s.includes('/today')) {
+        return jsonRes({ error: { message: 'Forbidden' } }, 403);
+      }
+      if (s.includes('/leave/balances')) {
+        return jsonRes({
+          data: [
+            { leaveTypeId: 'lt-1', entitlement: 6, carryForward: 0, credit: 0, used: 1, remaining: 5 },
+          ],
+        });
+      }
+      return jsonRes({ data: [] });
+    }) as unknown as typeof fetch;
+
+    const lookups = await getLeaveLookups(undefined, 'emp-1');
+    expect(lookups.leaveTypes).toHaveLength(1);
+    expect(lookups.leaveTypes[0].id).toBe('lt-1');
+
+    // When all return empty/403, diagnostic explains why
+    global.fetch = jest.fn(async (url: RequestInfo | URL) => {
+      const s = String(url);
+      if (s.includes('/masters/leave-types') || s.includes('/today')) {
+        return jsonRes({ error: { message: 'Forbidden' } }, 403);
+      }
+      return jsonRes({ data: [] });
+    }) as unknown as typeof fetch;
+    const emptyLookups = await getLeaveLookups(undefined, 'emp-1');
+    expect(emptyLookups.leaveTypes).toHaveLength(0);
+    expect(emptyLookups.leaveTypesDiagnostic).toContain('Masters: 403');
+    expect(emptyLookups.leaveTypesDiagnostic).toContain('Today: 403');
+  });
 });

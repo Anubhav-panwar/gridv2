@@ -65,9 +65,11 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         .catch(() => undefined);
       await setBearerToken(null);
       await setCsrfToken(null);
-      const { data } = await loginWithPassword(cleanEmail, password);
-      const returnedToken = data?.token || data?.accessToken || data?.sessionToken || null;
-      if (!data || (!data.user?.id && !returnedToken) || (!returnedToken && !data.csrfToken)) {
+      const { data, sessionCookieToken } = await loginWithPassword(cleanEmail, password);
+      const loginUser = data?.user ?? (data?.id ? data : null);
+      const returnedToken =
+        data?.token || data?.accessToken || data?.sessionToken || sessionCookieToken || null;
+      if (!data || (!loginUser?.id && !returnedToken) || (!returnedToken && !data.csrfToken)) {
         throw new Error('Invalid login response.');
       }
       if (returnedToken) {
@@ -91,7 +93,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         }
         throw verifyError;
       }
-      if (!current.data?.id || (data.user?.id && current.data.id !== data.user.id)) {
+      if (!current.data?.id || (loginUser?.id && current.data.id !== loginUser.id)) {
         await setBearerToken(null);
         await setCsrfToken(null);
         throw new Error('Unable to verify the signed-in session.');
@@ -99,7 +101,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
       // Compatibility flag for existing screens when the server session uses an HTTP-only cookie.
       set({
         user: adaptUser(current.data),
-        permissions: current.data.modulePermissions ?? data.user?.modulePermissions ?? [],
+        permissions: current.data.modulePermissions ?? loginUser?.modulePermissions ?? [],
         accessToken: returnedToken || 'cookie-session',
       });
     } catch (cause) {

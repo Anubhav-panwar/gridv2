@@ -74,12 +74,49 @@ export class ApiError extends Error {
   ) { super(message); }
 }
 
-export async function request<T>(path: string, options: RequestInit = {}, _legacyToken?: string): Promise<T> {
+export function extractSessionCookieFromHeaders(
+  headers?: Headers | null,
+  cookieName = 'grid_session',
+): string | null {
+  if (!headers) return null;
+  const extended = headers as Headers & {
+    getSetCookie?: () => string[];
+    map?: Record<string, string | string[]>;
+  };
+  const parts: string[] = [];
+  if (typeof extended.getSetCookie === 'function') {
+    parts.push(...extended.getSetCookie());
+  }
+  if (typeof headers.get === 'function') {
+    const h = headers.get('set-cookie');
+    if (h) parts.push(h);
+  }
+  const mapVal = extended.map?.['set-cookie'] ?? extended.map?.['Set-Cookie'];
+  if (Array.isArray(mapVal)) parts.push(...mapVal);
+  else if (typeof mapVal === 'string') parts.push(mapVal);
+
+  const raw = parts.filter(Boolean).join(', ');
+  if (!raw) return null;
+  const escaped = cookieName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const match = raw.match(new RegExp(`(?:^|[,;\\s])${escaped}=([^;\\s,]+)`, 'i'));
+  if (!match?.[1]) return null;
+  const val = match[1].trim();
+  try {
+    return decodeURIComponent(val) || null;
+  } catch {
+    return val || null;
+  }
+}
+
+export async function requestWithMeta<T>(
+  path: string,
+  options: RequestInit = {},
+): Promise<{ body: T; headers?: Headers }> {
   if (__DEV__) {
     const { usePreviewStore } = await import('../mocks/preview-store');
     if (usePreviewStore.getState().isPreview) {
       const { mockRequest } = await import('../mocks/handlers');
-      return mockRequest(path, options) as Promise<T>;
+      return { body: (await mockRequest(path, options)) as T };
     }
   }
   const headers = new Headers(options.headers);
@@ -109,8 +146,8 @@ export async function request<T>(path: string, options: RequestInit = {}, _legac
         body?.error?.fields,
       );
     }
-    if (response.status === 204) return undefined as T;
-    return await response.json() as T;
+    if (response.status === 204) return { body: undefined as T, headers: response.headers };
+    return { body: (await response.json()) as T, headers: response.headers };
   } catch (error) {
     if (error instanceof Error && error.name === 'AbortError' && !options.signal?.aborted) {
       throw new Error('Request timed out. Check your internet connection and try again.');
@@ -120,4 +157,9 @@ export async function request<T>(path: string, options: RequestInit = {}, _legac
     clearTimeout(timer);
     options.signal?.removeEventListener('abort', onAbort);
   }
+}
+
+export async function request<T>(path: string, options: RequestInit = {}, _legacyToken?: string): Promise<T> {
+  const { body } = await requestWithMeta<T>(path, options);
+  return body;
 }

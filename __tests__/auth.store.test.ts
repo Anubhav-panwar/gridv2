@@ -349,3 +349,60 @@ test('signIn handles Bearer token responses and surfaces clear failure messages'
   );
   expect(useAuthStore.getState().error).toBe('Password sign-in is disabled; use Sign in with Zoho');
 });
+
+test('signIn accepts flat backend /auth/login response and extracts grid_session Set-Cookie on native mobile', async () => {
+  const flatMember = {
+    id: 'u-flat-1',
+    email: 'member@clearenergy.ai',
+    fullName: 'Field Member',
+    roleCode: 'Member',
+    employeeId: 'emp-77',
+    modulePermissions: [{ moduleCode: 'field', actions: ['read', 'write'], scope: 'own' }],
+  };
+  const headersWithCookie = new Headers({
+    'set-cookie': 'grid_session=native-sess-token-xyz; Path=/; HttpOnly; Secure; SameSite=None',
+  });
+  global.fetch = jest.fn()
+    .mockResolvedValueOnce({
+      ok: true,
+      status: 200,
+      headers: headersWithCookie,
+      json: async () => ({ data: { ...flatMember, csrfToken: 'flat-csrf-1' } }),
+    } as Response)
+    .mockResolvedValueOnce(response({ data: flatMember }));
+
+  await useAuthStore.getState().signIn(flatMember.email, 'password123');
+
+  const [, meOpts] = (global.fetch as jest.Mock).mock.calls[1];
+  expect(meOpts.headers.get('Authorization')).toBe('Bearer native-sess-token-xyz');
+  expect(SecureStore.setItemAsync).toHaveBeenCalledWith(SESSION_TOKEN_KEY, 'native-sess-token-xyz');
+  expect(SecureStore.setItemAsync).toHaveBeenCalledWith(CSRF_KEY, 'flat-csrf-1');
+  expect(useAuthStore.getState().user).toEqual({
+    id: 'u-flat-1',
+    email: 'member@clearenergy.ai',
+    displayName: 'Field Member',
+    employeeId: 'emp-77',
+    role: { key: 'MEMBER', name: 'Member' },
+  });
+  expect(useAuthStore.getState().permissions).toEqual(flatMember.modulePermissions);
+  expect(useAuthStore.getState().accessToken).toBe('native-sess-token-xyz');
+});
+
+test('signIn accepts flat backend /auth/login response in cookie-only browser mode when Set-Cookie is hidden', async () => {
+  const flatUser = {
+    id: 'u-flat-2',
+    email: 'web@clearenergy.ai',
+    fullName: 'Web User',
+    roleCode: 'Manager',
+    employeeId: null,
+  };
+  global.fetch = jest.fn()
+    .mockResolvedValueOnce(response({ data: { ...flatUser, csrfToken: 'flat-csrf-2' } }))
+    .mockResolvedValueOnce(response({ data: flatUser }));
+
+  await useAuthStore.getState().signIn(flatUser.email, 'password123');
+
+  expect(useAuthStore.getState().user?.id).toBe('u-flat-2');
+  expect(useAuthStore.getState().accessToken).toBe('cookie-session');
+  expect(SecureStore.setItemAsync).toHaveBeenCalledWith(CSRF_KEY, 'flat-csrf-2');
+});

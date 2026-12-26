@@ -185,28 +185,8 @@ function compactPayload<T extends Record<string, unknown>>(obj: T): Partial<T> {
   return out as Partial<T>;
 }
 
-export async function uploadUploadedFile(input: {
-  uri: string;
-  name: string;
-  mimeType?: string;
-  purpose: string;
-  entityType?: string;
-  entityId?: string;
-}) {
-  const fd = new FormData();
-  fd.append('file', {
-    uri: input.uri,
-    name: input.name,
-    type: input.mimeType || 'application/octet-stream',
-  } as unknown as Blob);
-  fd.append('purpose', input.purpose);
-  if (input.entityType) fd.append('entityType', input.entityType);
-  if (input.entityId) fd.append('entityId', input.entityId);
-  return request<{ data: { id: string; originalName: string; mimeType: string; sizeBytes: number } }>('/files', {
-    method: 'POST',
-    body: fd,
-  });
-}
+import { uploadUploadedFile } from './files';
+export { uploadUploadedFile };
 
 // ─── Vendors CRUD & Child Resources ───────────────────────────────────────────
 

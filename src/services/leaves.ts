@@ -1,4 +1,4 @@
-import { request } from '../lib/api';
+import { ApiError, request } from '../lib/api';
 import type { AuthUser } from '../auth/store';
 import { istTodayString } from '../checkins/utils';
 import { createReminder } from './collaboration';
@@ -114,6 +114,7 @@ export type LeaveLookups = {
   employees: LeaveEmployeeLookup[];
   holidays: ServerHoliday[];
   policies: ServerLeavePolicy[];
+  leaveTypesDiagnostic?: string;
 };
 
 export type AppealEligibility = {
@@ -325,18 +326,86 @@ async function fetchAllPages<T>(pathPrefix: string, signal?: AbortSignal): Promi
   return rows;
 }
 
-export async function getLeaveLookups(signal?: AbortSignal): Promise<LeaveLookups> {
+function errStatusLabel(err: unknown): string {
+  if (err instanceof ApiError) return `${err.status} (${err.message})`;
+  return err instanceof Error ? err.message : 'failed';
+}
+
+export async function getLeaveLookups(
+  signal?: AbortSignal,
+  employeeId?: string | null,
+): Promise<LeaveLookups> {
+  let mastersNote = '';
+  let todayNote = '';
+
   const [typesRes, empRes, holidaysRes, policiesRes] = await Promise.all([
-    getMasterRecords('leave-types', '', 1, signal).catch(() => ({ data: [] as MasterRecord[] })),
+    getMasterRecords('leave-types', '', 1, signal, 200).catch(err => {
+      mastersNote = errStatusLabel(err);
+      return { data: [] as MasterRecord[] };
+    }),
     fetchAllPages<LeaveEmployeeLookup>('/employees', signal).catch(() => [] as LeaveEmployeeLookup[]),
     fetchAllPages<ServerHoliday>('/holidays', signal).catch(() => [] as ServerHoliday[]),
     request<{ data: ServerLeavePolicy[] }>('/settings/leave-policy', { signal }).catch(() => ({ data: [] as ServerLeavePolicy[] })),
   ]);
+
+  let leaveTypes = (typesRes?.data || []) as ServerLeaveType[];
+  let employees = empRes;
+  if (!mastersNote) mastersNote = `${leaveTypes.length} active`;
+
+  // Non-Admin roles (e.g. Member/Manager without `masters:read`) receive 403 on `/masters/leave-types`;
+  // `/today` already includes active `leaveTypes` and `employees` for every signed-in user with `today:read`.
+  if (leaveTypes.length === 0 || employees.length === 0) {
+    const todayRes = await request<{
+      data?: { leaveTypes?: ServerLeaveType[]; employees?: LeaveEmployeeLookup[] };
+    }>('/today', { signal }).catch(err => {
+      todayNote = errStatusLabel(err);
+      return null;
+    });
+    if (todayRes) {
+      const todayTypes = Array.isArray(todayRes?.data?.leaveTypes) ? todayRes.data.leaveTypes : [];
+      if (!todayNote) todayNote = `${todayTypes.length} active`;
+      if (leaveTypes.length === 0 && todayTypes.length > 0) {
+        leaveTypes = todayTypes;
+      }
+      if (employees.length === 0 && Array.isArray(todayRes?.data?.employees)) {
+        employees = todayRes.data.employees;
+      }
+    }
+  }
+
+  // Last-resort fallback for custom roles without `masters:read` OR `today:read`:
+  // `/leave/balances` returns one entry per active `master:leave-types` under `leave:read`.
+  if (leaveTypes.length === 0) {
+    const balances = await getLeaveBalances(employeeId, undefined, signal).catch(() => []);
+    if (balances.length > 0) {
+      leaveTypes = balances.map((b, idx) => ({
+        id: b.leaveTypeId,
+        code: `LT-${idx + 1}`,
+        name: (b as unknown as { leaveTypeName?: string; name?: string }).leaveTypeName ||
+          (b as unknown as { name?: string }).name ||
+          `Leave type ${idx + 1}`,
+        balanceTracked: true,
+        active: true,
+      }));
+    }
+  }
+
+  const leaveTypesDiagnostic =
+    leaveTypes.length === 0
+      ? [
+          mastersNote ? `Masters: ${mastersNote}` : '',
+          todayNote ? `Today: ${todayNote}` : '',
+        ]
+          .filter(Boolean)
+          .join(' · ')
+      : undefined;
+
   return {
-    leaveTypes: (typesRes?.data || []) as ServerLeaveType[],
-    employees: empRes,
+    leaveTypes,
+    employees,
     holidays: holidaysRes,
     policies: Array.isArray(policiesRes?.data) ? policiesRes.data : [],
+    leaveTypesDiagnostic,
   };
 }
 

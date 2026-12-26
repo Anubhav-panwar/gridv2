@@ -41,7 +41,7 @@ export async function saveAndShareBytes(
   }
   const safeName = fileName.replace(/[^a-zA-Z0-9._-]+/g, '_');
   const file = new File(Paths.cache, safeName);
-  file.create();
+  file.create({ overwrite: true });
   file.write(bytes);
   await shareAsync(file.uri, { mimeType, dialogTitle });
   return file.uri;
@@ -68,11 +68,18 @@ export async function exportTables(
 
     if (format === 'pdf') {
       if (!(await isAvailableAsync())) throw new Error('File sharing is unavailable on this device.');
-      const file = new File(Paths.cache, `${baseName}_${Date.now()}.pdf`);
       const { uri } = await printToFileAsync({ html: printDocument(tables) });
-      new File(uri).move(file);
-      await shareAsync(file.uri, { mimeType, dialogTitle: tables[0].title });
-      return file.uri;
+      let shareUri = uri;
+      try {
+        const file = new File(Paths.cache, `${baseName}_${Date.now()}.pdf`);
+        new File(uri).move(file);
+        shareUri = file.uri;
+      } catch {
+        // expo-print output paths on Android Expo Go may deny File.move permission;
+        // expo-sharing shares the generated PDF URI directly.
+      }
+      await shareAsync(shareUri, { mimeType, dialogTitle: tables[0].title });
+      return shareUri;
     }
 
     if (format === 'csv') {

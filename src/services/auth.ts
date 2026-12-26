@@ -1,4 +1,4 @@
-import { request, API_BASE } from '../lib/api';
+import { extractSessionCookieFromHeaders, request, requestWithMeta, API_BASE } from '../lib/api';
 
 export type ModulePermission = {
   moduleCode: string;
@@ -17,7 +17,7 @@ export type BackendUser = {
 
 export type Envelope<T> = { data: T };
 
-export type LoginResponse = {
+export type LoginResponse = Partial<BackendUser> & {
   user?: BackendUser;
   csrfToken?: string;
   token?: string;
@@ -52,11 +52,22 @@ export type RevokeSessionResponse = {
   revoked: boolean;
 };
 
-export function loginWithPassword(email: string, password: string) {
-  return request<Envelope<LoginResponse>>('/auth/login', {
+export async function loginWithPassword(
+  email: string,
+  password: string,
+): Promise<{ data: LoginResponse; sessionCookieToken: string | null }> {
+  const { body, headers } = await requestWithMeta<Envelope<LoginResponse> | LoginResponse>('/auth/login', {
     method: 'POST',
     body: JSON.stringify({ email, password }),
   });
+  const data =
+    body && typeof body === 'object' && 'data' in body && body.data
+      ? body.data
+      : (body as LoginResponse);
+  return {
+    data,
+    sessionCookieToken: extractSessionCookieFromHeaders(headers, 'grid_session'),
+  };
 }
 
 export function logoutSession() {
@@ -114,8 +125,14 @@ export function isPasswordLoginEnabled(config?: Partial<AuthConfig> | null): boo
 }
 
 export function getAuthConfig(signal?: AbortSignal) {
-  return request<{ data: AuthConfig }>('/auth/config', { signal }).catch(
-    () => ({
+  return request<{ data?: AuthConfig } | AuthConfig>('/auth/config', { signal })
+    .then(res => ({
+      data:
+        res && typeof res === 'object' && 'data' in res && res.data
+          ? res.data
+          : (res as AuthConfig),
+    }))
+    .catch(() => ({
       data: {
         authMode: 'zoho_only' as const,
         zohoConfigured: false,
@@ -123,8 +140,7 @@ export function getAuthConfig(signal?: AbortSignal) {
         allowedDomains: ['clearenergy.ai'],
         webIdleMinutes: 480,
       },
-    }),
-  );
+    }));
 }
 
 export const APP_CALLBACK_URL = 'gridv2://auth/callback';
