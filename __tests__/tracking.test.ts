@@ -21,6 +21,18 @@ type MemPoint = {
 const memDb = {
   activeSession: null as { sessionId: string; intervalMs: number; startedAt: string } | null,
   points: [] as MemPoint[],
+  fieldBatchPoints: [] as Array<{
+    clientEventId: string;
+    sessionId: string;
+    timestamp: string;
+    latitude: number;
+    longitude: number;
+    accuracyMetres: number | null;
+    speedMetresPerSecond: number | null;
+    visitId: string | null;
+    deviceId: string | null;
+    synchronized: number;
+  }>,
 };
 
 jest.mock('expo-secure-store', () => ({
@@ -70,12 +82,21 @@ jest.mock('expo-sqlite', () => ({
         const max = rows.reduce((m, r) => Math.max(m, r.sequenceNo), -1);
         return { nextSequence: max + 1 };
       }
+      if (sql.includes('COUNT(*) AS count') && sql.includes('FROM field_report_gps_points')) {
+        return { count: memDb.fieldBatchPoints.filter(p => p.synchronized === 0).length };
+      }
       if (sql.includes('COUNT(*) AS count')) {
         return { count: memDb.points.filter(p => p.synchronized === 0).length };
       }
       return null;
     }),
     getAllAsync: jest.fn(async (sql: string, limit = 250) => {
+      if (sql.includes('FROM field_report_gps_points WHERE synchronized=0')) {
+        return memDb.fieldBatchPoints
+          .filter(p => p.synchronized === 0)
+          .sort((a, b) => a.timestamp.localeCompare(b.timestamp))
+          .slice(0, limit);
+      }
       if (sql.includes('FROM field_gps_points WHERE synchronized=0')) {
         return memDb.points
           .filter(p => p.synchronized === 0)
@@ -127,9 +148,45 @@ jest.mock('expo-sqlite', () => ({
         });
         return { changes: 1 };
       }
+      if (sql.includes('INSERT OR IGNORE INTO field_report_gps_points')) {
+        const [
+          clientEventId,
+          sessionId,
+          timestamp,
+          latitude,
+          longitude,
+          accuracyMetres,
+          speedMetresPerSecond,
+          visitId,
+          deviceId,
+        ] = params;
+        const dup = memDb.fieldBatchPoints.some(
+          p => p.clientEventId === clientEventId || (p.sessionId === sessionId && p.timestamp === timestamp),
+        );
+        if (dup) return { changes: 0 };
+        memDb.fieldBatchPoints.push({
+          clientEventId,
+          sessionId,
+          timestamp,
+          latitude,
+          longitude,
+          accuracyMetres,
+          speedMetresPerSecond,
+          visitId,
+          deviceId,
+          synchronized: 0,
+        });
+        return { changes: 1 };
+      }
       if (sql.includes('UPDATE field_gps_points SET synchronized=1')) {
         const id = params[0];
         const row = memDb.points.find(p => p.clientEventId === id);
+        if (row) row.synchronized = 1;
+        return { changes: row ? 1 : 0 };
+      }
+      if (sql.includes('UPDATE field_report_gps_points SET synchronized=1')) {
+        const id = params[0];
+        const row = memDb.fieldBatchPoints.find(p => p.clientEventId === id);
         if (row) row.synchronized = 1;
         return { changes: row ? 1 : 0 };
       }
@@ -146,10 +203,12 @@ import {
   LOCATION_TASK,
   getLocalTrackingState,
   queueLocationObjects,
+  queueRawGpsSample,
   reconcileTrackingOnResume,
   requestFieldLocationPermissions,
   startFieldTrackingLifecycle,
   stopFieldTrackingLifecycle,
+  syncAllLocationQueues,
   syncPendingGps,
 } from '../src/field-activity/tracking';
 
@@ -164,6 +223,7 @@ beforeEach(async () => {
   mockPermissions.started = false;
   memDb.activeSession = null;
   memDb.points = [];
+  memDb.fieldBatchPoints = [];
   await setBearerToken('bearer-tok');
   await setCsrfToken('csrf-tok');
 });
@@ -292,4 +352,50 @@ test('stopFieldTrackingLifecycle and signOut stop active tracking cleanly', asyn
   await useAuthStore.getState().signOut();
   expect(mockPermissions.started).toBe(false);
   expect(useAuthStore.getState().user).toBeNull();
+});
+
+test('queueRawGpsSample and syncAllLocationQueues push to both /tracking/locations/bulk and /field/location-batches', async () => {
+  memDb.activeSession = { sessionId: 'ts-dual', intervalMs: 30000, startedAt: '2026-12-24T04:00:00Z' };
+  await queueRawGpsSample({
+    latitude: 17.385,
+    longitude: 78.4867,
+    accuracyMetres: 10,
+    speedMetresPerSecond: 3.2,
+    visitId: 'vis-9',
+    deviceId: 'android',
+    timestampMs: Date.parse('2026-12-24T05:30:00.000Z'),
+  });
+
+  global.fetch = jest.fn(async (url: string) => {
+    if (String(url).includes('/tracking/locations/bulk')) {
+      return okJson({ data: { accepted: 1, duplicates: 0, sessionId: 'ts-dual' } });
+    }
+    return okJson({ data: { accepted: 1 } });
+  }) as unknown as typeof fetch;
+
+  const res = await syncAllLocationQueues();
+  expect(res.synchronized).toBe(1);
+  expect(res.fieldAccepted).toBe(1);
+  expect(res.fieldPending).toBe(0);
+
+  const calls = (global.fetch as jest.Mock).mock.calls.map(c => String(c[0]));
+  expect(calls.some(u => u.includes('/tracking/locations/bulk'))).toBe(true);
+  expect(calls.some(u => u.includes('/field/location-batches'))).toBe(true);
+
+  // Confirm budget-Android locked-pocket flags were passed to startLocationUpdatesAsync
+  mockPermissions.started = false;
+  global.fetch = jest.fn().mockResolvedValueOnce(
+    okJson({
+      data: {
+        session: { id: 'ts-dual', employeeId: 'emp-1', startedAt: '2026-12-24T04:00:00Z', status: 'active' },
+        intervalSeconds: 30,
+      },
+    }),
+  );
+  await startFieldTrackingLifecycle('android');
+  const locOpts = (Location.startLocationUpdatesAsync as jest.Mock).mock.calls.at(-1)?.[1];
+  expect(locOpts?.deferredUpdatesInterval).toBe(0);
+  expect(locOpts?.deferredUpdatesDistance).toBe(0);
+  expect(locOpts?.distanceInterval).toBe(0);
+  expect(locOpts?.foregroundService?.killServiceOnDestroy).toBe(false);
 });

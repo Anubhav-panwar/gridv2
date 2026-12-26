@@ -7,19 +7,26 @@ import {
   RefreshControl,
   ScrollView,
   StyleSheet,
+  Switch,
   Text,
   TextInput,
   View,
 } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
+import { File, Paths } from 'expo-file-system';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../auth/store';
 import { canEditMasters, hasModuleAccess } from '../../auth/roles';
 import { Colors, FontFamily, Radius } from '../theme';
 import { inr } from '../../lib/format';
 import { ApiError } from '../../lib/api';
-import { exportTables } from '../../lib/exportTables';
+import { downloadAuthenticatedAnyFile, exportTables } from '../../lib/exportTables';
+import {
+  isValidIsoDate,
+  validateVendorStep1Input,
+  validateVendorStep2Input,
+} from '../../utils/validation';
 import { V101Header } from './V101Header';
 import {
   BreadcrumbBar,
@@ -46,12 +53,17 @@ import {
   addVendorDocument,
   addVendorQuote,
   compareQuotes,
+  computeBoqComparisonSummary,
   createPurchaseOrder,
   createVendor,
+  deleteVendorDocument,
+  evaluateQuoteEligibility,
+  evaluateVendorDocumentExpiry,
   getProcurementLookups,
   getVendor,
   getVendorBankDetails,
   getVendorPerformance,
+  hasExpiredMandatoryVendorDoc,
   landedUnitPrice,
   listPurchaseOrders,
   listVendorContacts,
@@ -59,12 +71,16 @@ import {
   listVendorQuotes,
   listVendors,
   ratePurchaseOrder,
+  summarizeQuoteComparison,
   taxPercentFromQuote,
+  updateVendor,
   updateVendorBankDetails,
+  updateVendorDocument,
   updateVendorStatus,
   uploadUploadedFile,
   type ServerQuoteComparisonGroup,
   type ServerVendor,
+  type ServerVendorDocument,
   type ServerVendorQuote,
 } from '../../services/procurement';
 
@@ -327,11 +343,11 @@ export function ServerVendorsIndexScreen() {
             ) : (
               filteredGroups.map(group => {
                 const item = itemById.get(group.itemId);
-                const sortedQ = [...group.quotes].sort((a, b) => Number(a.unitPrice) - Number(b.unitPrice));
-                const l1 = sortedQ[0];
-                const l1Vendor = vendorById.get(l1.vendorId);
-                const l1Price = Number(l1.unitPrice) || 0;
-                const isMulti = sortedQ.length >= 2;
+                const summary = summarizeQuoteComparison(group, lookups?.taxRates || [], 1, vendorById);
+                const primaryRow = summary.l1 || summary.ranked[0];
+                const l1Vendor = primaryRow ? vendorById.get(primaryRow.quote.vendorId) : undefined;
+                const l1Price = summary.l1?.unitPrice ?? primaryRow?.unitPrice ?? 0;
+                const isMulti = summary.ranked.length >= 2;
                 const isOpen = Boolean(expanded[group.itemId]);
 
                 return (
@@ -339,10 +355,13 @@ export function ServerVendorsIndexScreen() {
                     <Pressable onPress={() => router.push({ pathname: '/(app)/items/[id]', params: { id: group.itemId } } as never)}>
                       <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
                         <Text style={styles.itemTitle}>{item?.name || group.itemId}</Text>
-                        <Text style={styles.priceBig}>₹{inr(l1Price, 2)}</Text>
+                        <Text style={styles.priceBig}>
+                          {summary.l1 ? `₹${inr(l1Price, 2)}` : 'No valid L1'}
+                        </Text>
                       </View>
                       <Text style={styles.itemSub}>
-                        {item?.hsnCode ? `HSN ${item.hsnCode}` : 'Quoted item'} · {sortedQ.length} quote{sortedQ.length === 1 ? '' : 's'}
+                        {item?.hsnCode ? `HSN ${item.hsnCode}` : 'Quoted item'} · {summary.ranked.length} quote{summary.ranked.length === 1 ? '' : 's'}
+                        {summary.eligibleQuotes.length < summary.ranked.length ? ` · ${summary.eligibleQuotes.length} eligible` : ''}
                       </Text>
                     </Pressable>
 
@@ -352,43 +371,55 @@ export function ServerVendorsIndexScreen() {
                         onPress={() => setExpanded(cur => ({ ...cur, [group.itemId]: !cur[group.itemId] }))}
                       >
                         <Text style={styles.compareBannerTxt}>
-                          {isOpen ? '▲ Hide compare' : `${sortedQ.length} vendors — compare`}
+                          {isOpen ? '▲ Hide compare' : `${summary.ranked.length} vendors — compare`}
                         </Text>
-                        <Text style={styles.compareMeta}>L1 ₹{inr(l1Price, 2)}</Text>
+                        <Text style={styles.compareMeta}>
+                          {summary.l1 ? `L1 ₹${inr(l1Price, 2)}` : 'All excluded'}
+                        </Text>
                       </Pressable>
-                    ) : (
+                    ) : primaryRow ? (
                       <Pressable
                         style={styles.singleVendorRow}
-                        onPress={() => router.push({ pathname: '/(app)/vendors/[id]', params: { id: l1.vendorId } } as never)}
+                        onPress={() => router.push({ pathname: '/(app)/vendors/[id]', params: { id: primaryRow.quote.vendorId } } as never)}
                       >
-                        <Text style={styles.vendorLink}>{l1Vendor?.name || l1.vendorId}</Text>
+                        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                          <Text style={styles.vendorLink}>{l1Vendor?.name || primaryRow.quote.vendorId}</Text>
+                          {!primaryRow.eligible ? (
+                            <TagPill label={`Excluded · ${primaryRow.ineligibleReason || 'Invalid'}`} tone="ter" />
+                          ) : null}
+                        </View>
                         <Text style={styles.lineMeta}>
-                          {l1.leadTimeDays ? `${l1.leadTimeDays} days` : 'Standard'} ·{' '}
-                          {payById.get(l1.paymentTermId || '') || 'Standard terms'}
-                          {l1.validUntil ? ` · valid ${l1.validUntil}` : ''}
+                          {primaryRow.quote.leadTimeDays ? `${primaryRow.quote.leadTimeDays} days` : 'Standard'} ·{' '}
+                          {payById.get(primaryRow.quote.paymentTermId || '') || 'Standard terms'}
+                          {primaryRow.quote.validUntil ? ` · valid ${primaryRow.quote.validUntil}` : ''}
                         </Text>
                       </Pressable>
-                    )}
+                    ) : null}
 
                     {isMulti && isOpen ? (
                       <View style={styles.quoteList}>
-                        {sortedQ.map((q, qi) => {
+                        {summary.ranked.map(row => {
+                          const q = row.quote;
                           const v = vendorById.get(q.vendorId);
-                          const qp = Number(q.unitPrice) || 0;
-                          const diff = qp - l1Price;
-                          const pct = l1Price > 0 ? ((diff / l1Price) * 100).toFixed(1) : '0.0';
+                          const isL1 = row.rank === 1 && row.eligible;
+                          const badgeLabel = !row.eligible
+                            ? `Excluded · ${row.ineligibleReason || 'Invalid'}`
+                            : isL1
+                              ? 'L1'
+                              : `+₹${inr(row.diffFromL1 ?? 0, 2)} (+${(row.pctAboveL1 ?? 0).toFixed(1)}%)`;
+                          const badgeTone: 'grn' | 'gld' | 'ter' = !row.eligible ? 'ter' : isL1 ? 'grn' : 'gld';
                           return (
                             <Pressable
                               key={q.id}
-                              style={[styles.qRow, qi === 0 && styles.qRowL1]}
+                              style={[styles.qRow, isL1 && styles.qRowL1]}
                               onPress={() => router.push({ pathname: '/(app)/vendors/[id]', params: { id: q.vendorId } } as never)}
                             >
-                              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 6 }}>
                                 <Text style={styles.vendorLink}>{v?.name || q.vendorId}</Text>
-                                <TagPill label={qi === 0 ? 'L1' : `+₹${inr(diff)} (+${pct}%)`} tone={qi === 0 ? 'grn' : 'gld'} />
+                                <TagPill label={badgeLabel} tone={badgeTone} />
                               </View>
                               <Text style={styles.qPriceLine}>
-                                ₹{inr(qp, 2)} · {q.leadTimeDays ? `${q.leadTimeDays} days` : '—'} ·{' '}
+                                ₹{inr(row.unitPrice, 2)} (Landed ₹{inr(row.landedUnitPrice, 2)}) · {q.leadTimeDays ? `${q.leadTimeDays} days` : '—'} ·{' '}
                                 {payById.get(q.paymentTermId || '') || 'Standard'}
                                 {q.validUntil ? ` · valid ${q.validUntil}` : ''}
                               </Text>
@@ -577,6 +608,36 @@ export function ServerVendorDetailScreen() {
   const [noteModalOpen, setNoteModalOpen] = useState(false);
   const [noteText, setNoteText] = useState('');
 
+  // Vendor compliance document modal (upload & edit with issuedOn + expiresOn)
+  const [docModalOpen, setDocModalOpen] = useState(false);
+  const [editingDoc, setEditingDoc] = useState<ServerVendorDocument | null>(null);
+  const [docTypeId, setDocTypeId] = useState('');
+  const [docIssuedOn, setDocIssuedOn] = useState(() => new Date().toISOString().slice(0, 10));
+  const [docExpiresOn, setDocExpiresOn] = useState('');
+  const [docPhoto, setDocPhoto] = useState<{ uri: string; name: string; mimeType: string } | null>(null);
+  const [docSaving, setDocSaving] = useState(false);
+  const [docTypePickerOpen, setDocTypePickerOpen] = useState(false);
+
+  // Edit Vendor modal (live PATCH /vendors/:id)
+  const [editVendorOpen, setEditVendorOpen] = useState(false);
+  const [evName, setEvName] = useState('');
+  const [evCity, setEvCity] = useState('');
+  const [evAddress, setEvAddress] = useState('');
+  const [evPhone, setEvPhone] = useState('');
+  const [evAltPhone, setEvAltPhone] = useState('');
+  const [evEmail, setEvEmail] = useState('');
+  const [evWebsite, setEvWebsite] = useState('');
+  const [evGstin, setEvGstin] = useState('');
+  const [evPan, setEvPan] = useState('');
+  const [evUdyam, setEvUdyam] = useState('');
+  const [evLeadTime, setEvLeadTime] = useState('');
+  const [evCreditLimit, setEvCreditLimit] = useState('');
+  const [evMoq, setEvMoq] = useState('');
+  const [evWarranty, setEvWarranty] = useState('');
+  const [evAfterSales, setEvAfterSales] = useState('');
+  const [evReturnTerms, setEvReturnTerms] = useState('');
+  const [evSaving, setEvSaving] = useState(false);
+
   const lookupsQ = useQuery({
     queryKey: ['procurement', 'lookups', roleKey],
     queryFn: ({ signal }) => getProcurementLookups(permissions, roleKey, signal),
@@ -731,6 +792,14 @@ export function ServerVendorDetailScreen() {
                 Alert.alert('On Hold', 'Vendor is on hold — resume first to raise a PO.');
                 return;
               }
+              const expMand = hasExpiredMandatoryVendorDoc(docs, lookups?.documentTypes || []);
+              if (expMand.blocked) {
+                Alert.alert(
+                  'Expired mandatory document',
+                  `${expMand.docName || 'Mandatory compliance document'} expired (${expMand.expiresOn || ''}). Update the document in Compliance before raising a PO.`,
+                );
+                return;
+              }
               setPoModalOpen(true);
             }}
             style={{ flex: 1 }}
@@ -738,7 +807,31 @@ export function ServerVendorDetailScreen() {
           <PrimaryButton
             small
             variant="outline"
-            label={stLabel === 'Active' ? 'Update status' : 'Resume / status'}
+            label="Edit"
+            onPress={() => {
+              setEvName(v.name || '');
+              setEvCity(v.city || '');
+              setEvAddress(v.address || '');
+              setEvPhone(v.phone || '');
+              setEvAltPhone(v.alternatePhone || '');
+              setEvEmail(v.email || '');
+              setEvWebsite(v.website || '');
+              setEvGstin(v.gstin || '');
+              setEvPan(v.pan || '');
+              setEvUdyam(v.udyam || '');
+              setEvLeadTime(v.leadTimeDays != null ? String(v.leadTimeDays) : '');
+              setEvCreditLimit(v.creditLimit != null ? String(v.creditLimit) : '');
+              setEvMoq(v.minimumOrderQuantity != null ? String(v.minimumOrderQuantity) : '');
+              setEvWarranty(v.warrantyTerms || '');
+              setEvAfterSales(v.afterSalesTerms || '');
+              setEvReturnTerms(v.returnTerms || '');
+              setEditVendorOpen(true);
+            }}
+          />
+          <PrimaryButton
+            small
+            variant="outline"
+            label={stLabel === 'Active' ? 'Status' : 'Resume'}
             onPress={() => {
               setStatusChoice(stLabel === 'Active' ? 'On Hold' : 'Active');
               setStatusReason('');
@@ -756,7 +849,8 @@ export function ServerVendorDetailScreen() {
           <KvRow label="GSTIN" value={v.gstin || '—'} mono />
           <KvRow label="PAN" value={v.pan || '—'} mono />
           <KvRow label="MSME / Udyam" value={v.udyam || '—'} />
-          <KvRow label="Location" value={[v.city, stateLabel].filter(Boolean).join(', ') || '—'} last />
+          <KvRow label="Website · Est." value={[v.website, v.establishedYear].filter(Boolean).join(' · ') || '—'} />
+          <KvRow label="Location" value={[v.address, v.city, stateLabel].filter(Boolean).join(', ') || '—'} last />
         </FoldableCard>
 
         <FoldableCard title="Contacts" rightMeta={`${contacts.length + (v.contactName ? 1 : 0)}`}>
@@ -806,7 +900,8 @@ export function ServerVendorDetailScreen() {
           <KvRow label="Credit limit" value={v.creditLimit ? `₹${inr(Number(v.creditLimit))}` : '—'} />
           <KvRow label="Typical lead time" value={v.leadTimeDays ? `${v.leadTimeDays} days` : '—'} />
           <KvRow label="MOQ" value={v.minimumOrderQuantity ? String(v.minimumOrderQuantity) : '—'} />
-          <KvRow label="Warranty" value={v.warrantyTerms || '—'} last />
+          <KvRow label="Warranty" value={v.warrantyTerms || '—'} />
+          <KvRow label="After-sales · Return" value={[v.afterSalesTerms, v.returnTerms].filter(Boolean).join(' · ') || '—'} last />
         </FoldableCard>
 
         <FoldableCard title="Items & current quotes" rightMeta={`${quotes.length} quotes`}>
@@ -846,46 +941,69 @@ export function ServerVendorDetailScreen() {
             <Text style={styles.cMeta}>No compliance documents uploaded yet.</Text>
           ) : (
             docs.map(d => {
-              const dtype = lookups?.documentTypes.find(t => t.id === d.documentTypeId)?.name || d.documentTypeId;
+              const dtObj = lookups?.documentTypes.find(t => t.id === d.documentTypeId);
+              const dtype = dtObj?.name || d.documentTypeId;
+              const expInfo = evaluateVendorDocumentExpiry(d, dtObj);
               return (
                 <View key={d.id} style={styles.chkRow}>
-                  <Text style={[styles.chkMark, { color: Colors.primary }]}>✓</Text>
-                  <Text style={styles.chkLbl}>{dtype}</Text>
-                  <Text style={styles.cMeta}>{d.expiresOn ? `Exp ${d.expiresOn}` : 'Uploaded'}</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.chkLbl}>
+                      {dtype}
+                      {expInfo.mandatory ? ' *' : ''}
+                    </Text>
+                    <Text style={styles.cMeta}>
+                      {[d.issuedOn ? `Issued ${d.issuedOn}` : '', d.expiresOn ? `Expires ${d.expiresOn}` : '']
+                        .filter(Boolean)
+                        .join(' · ') || 'Metadata uploaded'}
+                    </Text>
+                  </View>
+                  <TagPill label={expInfo.label} tone={expInfo.tone} />
+                  <Pressable
+                    style={styles.miniBtn}
+                    onPress={() => {
+                      setEditingDoc(d);
+                      setDocTypeId(d.documentTypeId);
+                      setDocIssuedOn(d.issuedOn ? String(d.issuedOn).slice(0, 10) : '');
+                      setDocExpiresOn(d.expiresOn ? String(d.expiresOn).slice(0, 10) : '');
+                      setDocPhoto(null);
+                      setDocModalOpen(true);
+                    }}
+                  >
+                    <Text style={styles.miniBtnTxt}>Edit</Text>
+                  </Pressable>
+                  <Pressable
+                    style={styles.miniBtn}
+                    onPress={async () => {
+                      try {
+                        await downloadAuthenticatedAnyFile(
+                          d.fileId,
+                          `${dtype.replace(/[^a-z0-9]+/gi, '_')}_${d.id.slice(0, 6)}`,
+                          'application/octet-stream',
+                          dtype,
+                        );
+                      } catch (err) {
+                        Alert.alert('Download failed', errorMessage(err));
+                      }
+                    }}
+                  >
+                    <Text style={styles.miniBtnTxt}>Open</Text>
+                  </Pressable>
                 </View>
               );
             })
           )}
           <Pressable
-            style={{ marginTop: 8 }}
-            onPress={async () => {
-              try {
-                const Picker = await import('expo-image-picker');
-                const res = await Picker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.7 });
-                if (res.canceled || !res.assets?.[0]) return;
-                const asset = res.assets[0];
-                const up = await uploadUploadedFile({
-                  uri: asset.uri,
-                  name: asset.fileName || `vendor-doc-${Date.now()}.jpg`,
-                  mimeType: asset.mimeType || 'image/jpeg',
-                  purpose: 'vendor-document',
-                  entityType: 'vendors',
-                  entityId: v.id,
-                });
-                const docTypeId = lookups?.documentTypes[0]?.id;
-                if (!docTypeId) {
-                  Alert.alert('Document uploaded', 'No document-types master exists yet to link metadata.');
-                  return;
-                }
-                await addVendorDocument(v.id, { fileId: up.data.id, documentTypeId: docTypeId });
-                await invalidateVendor();
-                Alert.alert('Uploaded', 'Document attached to vendor profile.');
-              } catch (err) {
-                Alert.alert('Upload failed', errorMessage(err));
-              }
+            style={{ marginTop: 10 }}
+            onPress={() => {
+              setEditingDoc(null);
+              setDocTypeId(lookups?.documentTypes[0]?.id || '');
+              setDocIssuedOn(new Date().toISOString().slice(0, 10));
+              setDocExpiresOn('');
+              setDocPhoto(null);
+              setDocModalOpen(true);
             }}
           >
-            <Text style={styles.vendorLink}>+ Upload compliance document</Text>
+            <Text style={styles.vendorLink}>+ Upload document with expiry date</Text>
           </Pressable>
         </FoldableCard>
 
@@ -1226,6 +1344,292 @@ export function ServerVendorDetailScreen() {
           </View>
         </View>
       </Modal>
+
+      {/* Upload / Edit Compliance Document Modal */}
+      <Modal visible={docModalOpen} transparent animationType="slide" onRequestClose={() => setDocModalOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setDocModalOpen(false)} />
+        <ScrollView style={[styles.sheet, { maxHeight: '88%' }]} keyboardShouldPersistTaps="handled">
+          <Text style={styles.sheetTitle}>{editingDoc ? 'Edit vendor document' : 'Upload vendor document'}</Text>
+          <Text style={styles.lbl}>Document type *</Text>
+          <Pressable style={styles.selectBox} onPress={() => setDocTypePickerOpen(true)}>
+            <Text style={styles.selectTxt}>
+              {(() => {
+                const dt = lookups?.documentTypes.find(t => t.id === docTypeId);
+                return dt ? `${dt.name}${dt.mandatory ? ' (Mandatory)' : ''}` : 'Select document type…';
+              })()}
+            </Text>
+            <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+          </Pressable>
+
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>Issued on (YYYY-MM-DD)</Text>
+              <TextInput style={styles.input} value={docIssuedOn} onChangeText={setDocIssuedOn} placeholder="2026-01-15" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>Expires on (YYYY-MM-DD)</Text>
+              <TextInput style={styles.input} value={docExpiresOn} onChangeText={setDocExpiresOn} placeholder="2027-01-14" />
+            </View>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
+            <FilterChip
+              label="+1 year expiry"
+              onPress={() => {
+                const base = docIssuedOn && /^\d{4}-\d{2}-\d{2}$/.test(docIssuedOn) ? new Date(`${docIssuedOn}T00:00:00Z`) : new Date();
+                base.setUTCFullYear(base.getUTCFullYear() + 1);
+                setDocExpiresOn(base.toISOString().slice(0, 10));
+              }}
+            />
+            <FilterChip label="Clear expiry" onPress={() => setDocExpiresOn('')} />
+          </View>
+          <Text style={styles.lineMeta}>Setting an expiry date auto-creates a renewal reminder task 30 days prior.</Text>
+
+          {!editingDoc ? (
+            <>
+              <Text style={styles.lbl}>Document attachment (photo or record)</Text>
+              <Pressable
+                style={styles.scanBanner}
+                onPress={async () => {
+                  try {
+                    const Picker = await import('expo-image-picker');
+                    const res = await Picker.launchImageLibraryAsync({ mediaTypes: ['images'], quality: 0.75 });
+                    if (res.canceled || !res.assets?.[0]) return;
+                    const asset = res.assets[0];
+                    setDocPhoto({
+                      uri: asset.uri,
+                      name: asset.fileName || `vendor-doc-${Date.now()}.jpg`,
+                      mimeType: asset.mimeType || 'image/jpeg',
+                    });
+                  } catch (err) {
+                    Alert.alert('Photo picker error', errorMessage(err));
+                  }
+                }}
+              >
+                <Feather name="file-plus" size={18} color={Colors.primary} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.scanTitle}>{docPhoto ? docPhoto.name : 'Choose photo / scan (optional)'}</Text>
+                  <Text style={styles.scanSub}>Or save directly to record a digital compliance certificate</Text>
+                </View>
+              </Pressable>
+            </>
+          ) : null}
+
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 12, marginBottom: 16 }}>
+            {editingDoc ? (
+              <PrimaryButton
+                variant="danger"
+                label="Delete"
+                disabled={docSaving}
+                onPress={async () => {
+                  setDocSaving(true);
+                  try {
+                    await deleteVendorDocument(v.id, editingDoc.id, editingDoc.version);
+                    setDocModalOpen(false);
+                    await invalidateVendor();
+                    Alert.alert('Removed', 'Vendor document unlinked.');
+                  } catch (err) {
+                    Alert.alert('Failed', errorMessage(err));
+                  } finally {
+                    setDocSaving(false);
+                  }
+                }}
+              />
+            ) : (
+              <PrimaryButton variant="outline" label="Cancel" onPress={() => setDocModalOpen(false)} style={{ flex: 1 }} />
+            )}
+            <PrimaryButton
+              label={docSaving ? 'Saving…' : 'Save document'}
+              disabled={docSaving}
+              style={{ flex: 1.5 }}
+              onPress={async () => {
+                if (!docTypeId) {
+                  Alert.alert('Required', 'Select a document type.');
+                  return;
+                }
+                const dtObj = lookups?.documentTypes.find(t => t.id === docTypeId);
+                if (dtObj?.requiresExpiry && !docExpiresOn.trim()) {
+                  Alert.alert('Expiry required', `${dtObj.name} requires an Expires on date.`);
+                  return;
+                }
+                if (docIssuedOn.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(docIssuedOn.trim())) {
+                  Alert.alert('Invalid date', 'Issued on must be YYYY-MM-DD.');
+                  return;
+                }
+                if (docExpiresOn.trim() && !/^\d{4}-\d{2}-\d{2}$/.test(docExpiresOn.trim())) {
+                  Alert.alert('Invalid date', 'Expires on must be YYYY-MM-DD.');
+                  return;
+                }
+                setDocSaving(true);
+                try {
+                  if (editingDoc) {
+                    await updateVendorDocument(v.id, editingDoc.id, {
+                      documentTypeId: docTypeId,
+                      issuedOn: docIssuedOn.trim() || undefined,
+                      expiresOn: docExpiresOn.trim() || undefined,
+                      version: editingDoc.version,
+                    });
+                  } else {
+                    let uploadUri = docPhoto?.uri;
+                    let uploadName = docPhoto?.name || `vendor-doc-${Date.now()}.csv`;
+                    let uploadMime = docPhoto?.mimeType || 'text/csv';
+                    if (!uploadUri) {
+                      const csvRecord = `Vendor,DocumentType,IssuedOn,ExpiresOn\n"${v.name.replace(/"/g, '""')}","${(dtObj?.name || docTypeId).replace(/"/g, '""')}","${docIssuedOn.trim()}","${docExpiresOn.trim()}"\n`;
+                      const file = new File(Paths.cache, uploadName);
+                      file.create();
+                      file.write(csvRecord);
+                      uploadUri = file.uri;
+                    }
+                    const up = await uploadUploadedFile({
+                      uri: uploadUri,
+                      name: uploadName,
+                      mimeType: uploadMime,
+                      purpose: 'vendor-document',
+                      entityType: 'vendors',
+                      entityId: v.id,
+                    });
+                    await addVendorDocument(v.id, {
+                      fileId: up.data.id,
+                      documentTypeId: docTypeId,
+                      issuedOn: docIssuedOn.trim() || undefined,
+                      expiresOn: docExpiresOn.trim() || undefined,
+                    });
+                  }
+                  setDocModalOpen(false);
+                  await invalidateVendor();
+                  Alert.alert('Saved', 'Vendor compliance document updated.');
+                } catch (err) {
+                  Alert.alert('Unable to save document', errorMessage(err));
+                } finally {
+                  setDocSaving(false);
+                }
+              }}
+            />
+          </View>
+        </ScrollView>
+      </Modal>
+
+      <PickerSheet
+        visible={docTypePickerOpen}
+        title="Compliance document type"
+        options={(lookups?.documentTypes || []).map(dt => ({
+          value: dt.id,
+          label: `${dt.name}${dt.mandatory ? ' *' : ''}`,
+          sub: dt.requiresExpiry ? 'Expiry date required' : undefined,
+        }))}
+        selected={docTypeId}
+        onSelect={setDocTypeId}
+        onClose={() => setDocTypePickerOpen(false)}
+      />
+
+      {/* Edit Vendor Modal (PATCH /vendors/:id) */}
+      <Modal visible={editVendorOpen} transparent animationType="slide" onRequestClose={() => setEditVendorOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setEditVendorOpen(false)} />
+        <ScrollView style={[styles.sheet, { maxHeight: '90%' }]} keyboardShouldPersistTaps="handled">
+          <Text style={styles.sheetTitle}>Edit vendor · {v.code || v.name}</Text>
+          <Text style={styles.lbl}>Vendor name *</Text>
+          <TextInput style={styles.input} value={evName} onChangeText={setEvName} />
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>GSTIN</Text>
+              <TextInput style={styles.input} value={evGstin} onChangeText={setEvGstin} autoCapitalize="characters" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>PAN</Text>
+              <TextInput style={styles.input} value={evPan} onChangeText={setEvPan} autoCapitalize="characters" />
+            </View>
+          </View>
+          <Text style={styles.lbl}>MSME / Udyam</Text>
+          <TextInput style={styles.input} value={evUdyam} onChangeText={setEvUdyam} />
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>Phone</Text>
+              <TextInput style={styles.input} value={evPhone} onChangeText={setEvPhone} keyboardType="phone-pad" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>Alt phone</Text>
+              <TextInput style={styles.input} value={evAltPhone} onChangeText={setEvAltPhone} keyboardType="phone-pad" />
+            </View>
+          </View>
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>Email</Text>
+              <TextInput style={styles.input} value={evEmail} onChangeText={setEvEmail} keyboardType="email-address" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>Website</Text>
+              <TextInput style={styles.input} value={evWebsite} onChangeText={setEvWebsite} />
+            </View>
+          </View>
+          <Text style={styles.lbl}>City</Text>
+          <TextInput style={styles.input} value={evCity} onChangeText={setEvCity} />
+          <Text style={styles.lbl}>Address</Text>
+          <TextInput style={styles.input} value={evAddress} onChangeText={setEvAddress} />
+          <View style={{ flexDirection: 'row', gap: 10 }}>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>Lead time (d)</Text>
+              <TextInput style={styles.input} value={evLeadTime} onChangeText={setEvLeadTime} keyboardType="numeric" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>Credit limit ₹</Text>
+              <TextInput style={styles.input} value={evCreditLimit} onChangeText={setEvCreditLimit} keyboardType="decimal-pad" />
+            </View>
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lbl}>MOQ</Text>
+              <TextInput style={styles.input} value={evMoq} onChangeText={setEvMoq} keyboardType="numeric" />
+            </View>
+          </View>
+          <Text style={styles.lbl}>Warranty terms</Text>
+          <TextInput style={styles.input} value={evWarranty} onChangeText={setEvWarranty} />
+          <Text style={styles.lbl}>After-sales terms</Text>
+          <TextInput style={styles.input} value={evAfterSales} onChangeText={setEvAfterSales} />
+          <Text style={styles.lbl}>Return terms</Text>
+          <TextInput style={styles.input} value={evReturnTerms} onChangeText={setEvReturnTerms} />
+
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 14, marginBottom: 18 }}>
+            <PrimaryButton label="Cancel" variant="outline" style={{ flex: 1 }} onPress={() => setEditVendorOpen(false)} />
+            <PrimaryButton
+              label={evSaving ? 'Saving…' : 'Save vendor'}
+              disabled={evSaving}
+              style={{ flex: 1.5 }}
+              onPress={async () => {
+                if (!evName.trim()) {
+                  Alert.alert('Required', 'Vendor name is required.');
+                  return;
+                }
+                setEvSaving(true);
+                try {
+                  await updateVendor(v.id, {
+                    name: evName.trim(),
+                    city: evCity,
+                    address: evAddress,
+                    phone: evPhone,
+                    alternatePhone: evAltPhone,
+                    email: evEmail,
+                    website: evWebsite,
+                    gstin: evGstin,
+                    pan: evPan,
+                    udyam: evUdyam,
+                    leadTimeDays: evLeadTime,
+                    creditLimit: evCreditLimit,
+                    minimumOrderQuantity: evMoq,
+                    warrantyTerms: evWarranty,
+                    afterSalesTerms: evAfterSales,
+                    returnTerms: evReturnTerms,
+                    version: v.version,
+                  });
+                  setEditVendorOpen(false);
+                  await invalidateVendor();
+                  Alert.alert('Saved', 'Vendor details updated.');
+                } catch (err) {
+                  Alert.alert('Failed', errorMessage(err));
+                } finally {
+                  setEvSaving(false);
+                }
+              }}
+            />
+          </View>
+        </ScrollView>
+      </Modal>
     </View>
   );
 }
@@ -1256,7 +1660,10 @@ export function ServerNewVendorScreen() {
   const [contactName, setContactName] = useState('');
   const [designation, setDesignation] = useState('Sales engineer');
   const [phone, setPhone] = useState('');
+  const [alternatePhone, setAlternatePhone] = useState('');
   const [email, setEmail] = useState('');
+  const [website, setWebsite] = useState('');
+  const [establishedYear, setEstablishedYear] = useState('');
   const [city, setCity] = useState('');
   const [stateId, setStateId] = useState('');
   const [address, setAddress] = useState('');
@@ -1264,7 +1671,12 @@ export function ServerNewVendorScreen() {
   const [brandIds, setBrandIds] = useState<string[]>([]);
   const [paymentTermId, setPaymentTermId] = useState('');
   const [leadTimeDays, setLeadTimeDays] = useState('5');
+  const [creditLimit, setCreditLimit] = useState('');
+  const [minimumOrderQuantity, setMinimumOrderQuantity] = useState('');
   const [warrantyTerms, setWarrantyTerms] = useState('');
+  const [afterSalesTerms, setAfterSalesTerms] = useState('');
+  const [returnTerms, setReturnTerms] = useState('');
+  const [approvalNotes, setApprovalNotes] = useState('');
   const [saving, setSaving] = useState(false);
 
   const [sheet, setSheet] = useState<'type' | 'cats' | 'state' | 'pay' | 'brands' | null>(null);
@@ -1277,14 +1689,27 @@ export function ServerNewVendorScreen() {
   }, [lookups, vendorTypeId, categoryIds.length, stateId, paymentTermId]);
 
   const handleSave = async () => {
-    if (!name.trim()) {
-      Alert.alert('Required', 'Vendor legal name is required.');
+    const err1 = validateVendorStep1Input({
+      name,
+      hasType: Boolean(vendorTypeId),
+      hasCategory: categoryIds.length > 0,
+      gstin,
+      pan,
+      establishedYear,
+    });
+    if (err1) {
+      Alert.alert('Check Step 1 fields', err1);
       setStep(1);
       return;
     }
-    if (!vendorTypeId || categoryIds.length === 0) {
-      Alert.alert('Required', 'Select a vendor type and at least one category.');
-      setStep(1);
+    const err2 = validateVendorStep2Input({
+      phone,
+      alternatePhone,
+      email,
+    });
+    if (err2) {
+      Alert.alert('Check contact fields', err2);
+      setStep(2);
       return;
     }
     setSaving(true);
@@ -1302,13 +1727,22 @@ export function ServerNewVendorScreen() {
         contactName,
         designation,
         phone,
+        alternatePhone,
         email,
+        website,
+        establishedYear,
         authorisedBrandIds: brandIds.length > 0 ? brandIds : undefined,
         paymentTermId: paymentTermId || undefined,
         leadTimeDays,
+        creditLimit,
+        minimumOrderQuantity,
         warrantyTerms,
+        afterSalesTerms,
+        returnTerms,
+        approvalNotes,
       });
       await queryClient.invalidateQueries({ queryKey: ['procurement'] });
+      await queryClient.invalidateQueries({ queryKey: ['reports'] });
       Alert.alert('Vendor saved', `${res.data.name} added.`);
       router.replace({ pathname: '/(app)/vendors/[id]', params: { id: res.data.id } } as never);
     } catch (err) {
@@ -1365,7 +1799,24 @@ export function ServerNewVendorScreen() {
             </View>
             <Text style={styles.lbl}>MSME / Udyam</Text>
             <TextInput style={styles.input} value={udyam} onChangeText={setUdyam} placeholder="Optional" />
-            <PrimaryButton label="Next: contacts & address ›" onPress={() => setStep(2)} style={{ marginTop: 18 }} />
+            <PrimaryButton
+              label="Next: contacts & address ›"
+              onPress={() => {
+                const err1 = validateVendorStep1Input({
+                  name,
+                  hasType: Boolean(vendorTypeId),
+                  hasCategory: categoryIds.length > 0,
+                  gstin,
+                  pan,
+                });
+                if (err1) {
+                  Alert.alert('Check Step 1', err1);
+                  return;
+                }
+                setStep(2);
+              }}
+              style={{ marginTop: 18 }}
+            />
           </>
         ) : null}
 
@@ -1382,10 +1833,22 @@ export function ServerNewVendorScreen() {
                 <TextInput style={styles.input} keyboardType="phone-pad" value={phone} onChangeText={setPhone} placeholder="+91" />
               </View>
               <View style={{ flex: 1 }}>
+                <Text style={styles.lbl}>Alternate phone</Text>
+                <TextInput style={styles.input} keyboardType="phone-pad" value={alternatePhone} onChangeText={setAlternatePhone} placeholder="+91" />
+              </View>
+            </View>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              <View style={{ flex: 1 }}>
                 <Text style={styles.lbl}>Email</Text>
                 <TextInput style={styles.input} keyboardType="email-address" value={email} onChangeText={setEmail} placeholder="sales@..." />
               </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.lbl}>Website</Text>
+                <TextInput style={styles.input} value={website} onChangeText={setWebsite} placeholder="https://..." />
+              </View>
             </View>
+            <Text style={styles.lbl}>Established year</Text>
+            <TextInput style={styles.input} keyboardType="numeric" value={establishedYear} onChangeText={setEstablishedYear} placeholder="e.g. 2012" />
             <View style={{ flexDirection: 'row', gap: 10 }}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.lbl}>City</Text>
@@ -1403,7 +1866,26 @@ export function ServerNewVendorScreen() {
             </View>
             <Text style={styles.lbl}>Address</Text>
             <TextInput style={styles.input} value={address} onChangeText={setAddress} placeholder="Street, industrial estate…" />
-            <PrimaryButton label="Next: brands & items ›" onPress={() => setStep(3)} style={{ marginTop: 18 }} />
+            <PrimaryButton
+              label="Next: brands & items ›"
+              onPress={() => {
+                if (establishedYear.trim() && !/^(19|20)\d{2}$/.test(establishedYear.trim())) {
+                  Alert.alert('Check year', 'Enter a 4-digit Year established (e.g. 2012).');
+                  return;
+                }
+                const err2 = validateVendorStep2Input({
+                  phone,
+                  alternatePhone,
+                  email,
+                });
+                if (err2) {
+                  Alert.alert('Check contacts', err2);
+                  return;
+                }
+                setStep(3);
+              }}
+              style={{ marginTop: 18 }}
+            />
           </>
         ) : null}
 
@@ -1436,8 +1918,24 @@ export function ServerNewVendorScreen() {
             </Pressable>
             <Text style={styles.lbl}>Typical lead time (days)</Text>
             <TextInput style={styles.input} keyboardType="numeric" value={leadTimeDays} onChangeText={setLeadTimeDays} placeholder="5" />
+            <View style={{ flexDirection: 'row', gap: 10 }}>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.lbl}>Credit limit ₹</Text>
+                <TextInput style={styles.input} keyboardType="decimal-pad" value={creditLimit} onChangeText={setCreditLimit} placeholder="e.g. 500000" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.lbl}>MOQ</Text>
+                <TextInput style={styles.input} keyboardType="numeric" value={minimumOrderQuantity} onChangeText={setMinimumOrderQuantity} placeholder="1" />
+              </View>
+            </View>
             <Text style={styles.lbl}>Warranty terms</Text>
             <TextInput style={styles.input} value={warrantyTerms} onChangeText={setWarrantyTerms} placeholder="e.g. 12 months from commissioning" />
+            <Text style={styles.lbl}>After-sales terms</Text>
+            <TextInput style={styles.input} value={afterSalesTerms} onChangeText={setAfterSalesTerms} placeholder="On-site service SLA…" />
+            <Text style={styles.lbl}>Return terms</Text>
+            <TextInput style={styles.input} value={returnTerms} onChangeText={setReturnTerms} placeholder="Unused items return policy…" />
+            <Text style={styles.lbl}>Approval notes</Text>
+            <TextInput style={styles.input} value={approvalNotes} onChangeText={setApprovalNotes} placeholder="Onboarding compliance notes…" />
             <PrimaryButton
               label={saving ? 'Saving vendor…' : 'Save vendor'}
               disabled={saving}
@@ -1534,6 +2032,9 @@ export function ServerAddQuotationScreen() {
   const [paymentTermId, setPaymentTermId] = useState('');
   const [referenceNumber, setReferenceNumber] = useState('');
   const [validUntil, setValidUntil] = useState('');
+  const [freightAmount, setFreightAmount] = useState('');
+  const [freightIncluded, setFreightIncluded] = useState(true);
+  const [moq, setMoq] = useState('');
   const [notes, setNotes] = useState('');
   const [attachmentIds, setAttachmentIds] = useState<string[]>([]);
   const [sheet, setSheet] = useState<'vendor' | 'item' | 'gst' | 'terms' | null>(null);
@@ -1575,14 +2076,23 @@ export function ServerAddQuotationScreen() {
       Alert.alert('Price required', 'Enter quoted ₹ / unit price.');
       return;
     }
+    if (validUntil.trim() && !isValidIsoDate(validUntil.trim())) {
+      Alert.alert('Invalid date', 'Valid till date must be YYYY-MM-DD.');
+      return;
+    }
     setSaving(true);
     try {
+      const parsedFreight = freightAmount.trim() ? parseFloat(freightAmount) : undefined;
+      const parsedMoq = moq.trim() ? parseFloat(moq) : undefined;
       await addVendorQuote(vendorId, {
         itemId,
         unitPrice: numPrice,
         gstRateId: gstRateId || undefined,
         leadTimeDays: leadTimeDays.trim() || undefined,
         paymentTermId: paymentTermId || undefined,
+        freightAmount: parsedFreight != null && Number.isFinite(parsedFreight) && parsedFreight >= 0 ? parsedFreight : undefined,
+        freightIncluded,
+        minimumOrderQuantity: parsedMoq != null && Number.isFinite(parsedMoq) && parsedMoq > 0 ? parsedMoq : undefined,
         referenceNumber: referenceNumber.trim() || undefined,
         validUntil: validUntil.trim() || undefined,
         notes: notes.trim() || undefined,
@@ -1673,6 +2183,37 @@ export function ServerAddQuotationScreen() {
           </View>
         </View>
 
+        <View style={{ flexDirection: 'row', gap: 10 }}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.lbl}>Freight ₹ (total)</Text>
+            <TextInput
+              style={styles.input}
+              keyboardType="decimal-pad"
+              value={freightAmount}
+              onChangeText={setFreightAmount}
+              placeholder="0.00"
+            />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.lbl}>MOQ (min units)</Text>
+            <TextInput
+              style={styles.input}
+              keyboardType="numeric"
+              value={moq}
+              onChangeText={setMoq}
+              placeholder="1"
+            />
+          </View>
+        </View>
+
+        <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+          <View style={{ flex: 1, paddingRight: 10 }}>
+            <Text style={[styles.lbl, { marginTop: 0, marginBottom: 0 }]}>Freight included in unit price</Text>
+            <Text style={styles.lineMeta}>Turn off if freight is billed extra on top of quoted unit rate.</Text>
+          </View>
+          <Switch value={freightIncluded} onValueChange={setFreightIncluded} />
+        </View>
+
         <Text style={styles.lbl}>Notes</Text>
         <TextInput style={styles.input} value={notes} onChangeText={setNotes} placeholder="Freight, warranty or MOQ notes…" />
 
@@ -1732,6 +2273,8 @@ export function ServerVendorCompareScreen() {
 
   const [view, setView] = useState<'item' | 'boq'>('item');
   const [selectedItemIds, setSelectedItemIds] = useState<string[]>(paramItemId ? [paramItemId] : []);
+  const [quantities, setQuantities] = useState<Record<string, string>>({});
+  const [asOfDate, setAsOfDate] = useState<string>(() => new Date().toISOString().slice(0, 10));
   const [itemPickerOpen, setItemPickerOpen] = useState(false);
 
   const lookupsQ = useQuery({
@@ -1761,9 +2304,18 @@ export function ServerVendorCompareScreen() {
   }, [items, selectedItemIds.length]);
 
   const compareIds = view === 'item' ? selectedItemIds.slice(0, 1) : selectedItemIds;
+  const numericQuantities = useMemo(() => {
+    const out: Record<string, number> = {};
+    for (const id of compareIds) {
+      const parsed = parseFloat(quantities[id] || '1');
+      out[id] = Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+    }
+    return out;
+  }, [compareIds, quantities]);
+
   const compareQ = useQuery({
-    queryKey: ['procurement', 'compare', compareIds.join(',')],
-    queryFn: () => compareQuotes({ itemIds: compareIds }),
+    queryKey: ['procurement', 'compare', compareIds.join(','), JSON.stringify(numericQuantities), asOfDate],
+    queryFn: () => compareQuotes({ itemIds: compareIds, quantities: numericQuantities, asOfDate }),
     enabled: compareIds.length > 0,
   });
 
@@ -1774,6 +2326,16 @@ export function ServerVendorCompareScreen() {
   const primaryItem = primaryGroup ? itemById.get(primaryGroup.itemId) : undefined;
   const taxRates = lookups?.taxRates || [];
   const payTerms = lookups?.paymentTerms || [];
+
+  const primaryQty = primaryGroup ? (numericQuantities[primaryGroup.itemId] || 1) : 1;
+  const primarySummary = useMemo(
+    () => (primaryGroup ? summarizeQuoteComparison(primaryGroup, taxRates, primaryQty, vendorById, asOfDate) : null),
+    [primaryGroup, taxRates, primaryQty, vendorById, asOfDate],
+  );
+  const boqSummary = useMemo(
+    () => computeBoqComparisonSummary(groups, taxRates, numericQuantities, vendorById, asOfDate),
+    [groups, taxRates, numericQuantities, vendorById, asOfDate],
+  );
 
   const handleRaisePo = async (vendorId: string, lines: Array<{ itemId: string; vendorQuoteId?: string; quantity: number; unitPrice: number }>) => {
     try {
@@ -1786,35 +2348,61 @@ export function ServerVendorCompareScreen() {
     }
   };
 
-  const handleDownloadComparison = () => {
+  const runComparisonExport = (format: 'pdf' | 'csv') => {
     const rows: Array<Array<string | number | null>> = [];
-    for (const g of groups) {
-      const itName = itemById.get(g.itemId)?.name || g.itemId;
-      const l1 = Number(g.quotes[0]?.unitPrice || 0);
-      g.quotes.forEach((q, idx) => {
-        const qp = Number(q.unitPrice || 0);
-        const pct = l1 > 0 && idx > 0 ? `+${(((qp - l1) / l1) * 100).toFixed(1)}%` : 'L1';
+    for (const s of boqSummary.summaries) {
+      const itName = itemById.get(s.itemId)?.name || s.itemId;
+      for (const r of s.ranked) {
+        const statusTxt = !r.eligible
+          ? `Excluded (${r.ineligibleReason || 'Invalid'})`
+          : r.rank === 1
+            ? 'L1'
+            : `L${r.rank} (+${(r.pctAboveL1 ?? 0).toFixed(1)}%)`;
         rows.push([
           itName,
-          vendorById.get(q.vendorId)?.name || q.vendorId,
-          `L${idx + 1} (${pct})`,
-          qp.toFixed(2),
-          landedUnitPrice(q, taxRates).toFixed(2),
-          q.leadTimeDays ? `${q.leadTimeDays} days` : '—',
-          q.validUntil || '—',
+          s.quantity,
+          vendorById.get(r.quote.vendorId)?.name || r.quote.vendorId,
+          statusTxt,
+          r.unitPrice.toFixed(2),
+          r.freightPerUnit.toFixed(2),
+          `${r.gstPercent}%`,
+          r.landedUnitPrice.toFixed(2),
+          r.lineLandedTotal.toFixed(2),
+          r.quote.leadTimeDays ? `${r.quote.leadTimeDays} days` : '—',
+          r.quote.validUntil || 'Open',
         ]);
-      });
+      }
     }
     exportTables(
       [
         {
           title: 'Vendor Comparative Statement',
-          columns: ['Item', 'Vendor', 'Rank', 'Unit price', 'Landed incl. GST', 'Lead time', 'Valid till'],
-          rows: rows.length > 0 ? rows : [['No quotes available', '', '', '', '', '', '']],
+          columns: [
+            'Item',
+            'Qty',
+            'Vendor',
+            'Rank / Status',
+            'Base / unit',
+            'Freight / u',
+            'GST',
+            'Landed / u',
+            'Line total',
+            'Lead time',
+            'Valid till',
+          ],
+          rows: rows.length > 0 ? rows : [['No quotes available', '', '', '', '', '', '', '', '', '', '']],
         },
       ],
-      'pdf',
+      format,
     );
+  };
+
+  const handleDownloadComparison = () => {
+    Alert.alert('Export comparative statement', 'Choose export format', [
+      { text: 'PDF statement', onPress: () => runComparisonExport('pdf') },
+      { text: 'CSV spreadsheet', onPress: () => runComparisonExport('csv') },
+      { text: 'Cancel', style: 'cancel' },
+    ]);
   };
 
   return (
@@ -1844,6 +2432,29 @@ export function ServerVendorCompareScreen() {
           </Text>
           <Feather name="chevron-down" size={16} color={Colors.textMuted} />
         </Pressable>
+        <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
+          {view === 'item' && primaryGroup ? (
+            <View style={{ flex: 1 }}>
+              <Text style={styles.lineMeta}>BOQ Qty (freight & total calculation)</Text>
+              <TextInput
+                style={[styles.input, { paddingVertical: 6, marginTop: 2 }]}
+                keyboardType="decimal-pad"
+                value={quantities[primaryGroup.itemId] ?? '1'}
+                onChangeText={val => setQuantities(cur => ({ ...cur, [primaryGroup.itemId]: val }))}
+                placeholder="1"
+              />
+            </View>
+          ) : null}
+          <View style={{ flex: 1 }}>
+            <Text style={styles.lineMeta}>Validity check date (YYYY-MM-DD)</Text>
+            <TextInput
+              style={[styles.input, { paddingVertical: 6, marginTop: 2 }]}
+              value={asOfDate}
+              onChangeText={setAsOfDate}
+              placeholder="2026-12-31"
+            />
+          </View>
+        </View>
       </View>
 
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 40 }]}>
@@ -1854,55 +2465,85 @@ export function ServerVendorCompareScreen() {
         ) : view === 'item' ? (
           <>
             <BreadcrumbBar parts={['Vendors', 'Items', primaryItem?.code || primaryItem?.name || 'Compare', 'Compare']} />
-            {primaryGroup && primaryGroup.quotes.length > 0 ? (
+            {primaryGroup && primarySummary && primarySummary.ranked.length > 0 ? (
               <>
                 <V101Card>
                   <Text style={styles.itemTitle}>{primaryItem?.name || primaryGroup.itemId}</Text>
                   <Text style={styles.itemSub}>
-                    {primaryGroup.quotes.length} vendor quote{primaryGroup.quotes.length === 1 ? '' : 's'}
+                    Qty {primarySummary.quantity} · {primarySummary.eligibleQuotes.length} eligible / {primarySummary.ranked.length} total quote{primarySummary.ranked.length === 1 ? '' : 's'}
                     {primaryItem?.purchaseCost ? ` · Master cost ₹${inr(Number(primaryItem.purchaseCost), 2)}` : ''}
                   </Text>
-                  {primaryGroup.quotes.length >= 2 && (
+                  {primarySummary.l1 ? (
                     <View style={styles.spreadNote}>
                       <Text style={styles.spreadTxt}>
-                        L1–L{primaryGroup.quotes.length} spread ₹
-                        {inr(
-                          Number(primaryGroup.quotes[primaryGroup.quotes.length - 1].unitPrice) -
-                            Number(primaryGroup.quotes[0].unitPrice),
-                          2,
-                        )}
+                        L1: {vendorById.get(primarySummary.l1.quote.vendorId)?.name || primarySummary.l1.quote.vendorId} · Landed ₹{inr(primarySummary.l1.landedUnitPrice, 2)}/u · Line ₹{inr(primarySummary.l1.lineLandedTotal, 2)}
+                      </Text>
+                      {primarySummary.eligibleQuotes.length >= 2 && primarySummary.spreadUnit > 0 ? (
+                        <Text style={[styles.lineMeta, { color: Colors.primary, marginTop: 3 }]}>
+                          L1–L{primarySummary.eligibleQuotes.length} spread: ₹{inr(primarySummary.spreadUnit, 2)}/u ({primarySummary.spreadPct.toFixed(1)}%) · Line savings ₹{inr(primarySummary.lineSavings, 2)} at Qty {primarySummary.quantity}
+                        </Text>
+                      ) : null}
+                    </View>
+                  ) : (
+                    <View style={[styles.spreadNote, { backgroundColor: '#FDF0EE' }]}>
+                      <Text style={[styles.spreadTxt, { color: Colors.red }]}>
+                        All quotes for this item are blacklisted or expired as of {asOfDate}.
                       </Text>
                     </View>
                   )}
                 </V101Card>
 
-                {primaryGroup.quotes.map((q, idx) => {
+                {primarySummary.ranked.map(row => {
+                  const q = row.quote;
                   const v = vendorById.get(q.vendorId);
-                  const l1p = Number(primaryGroup.quotes[0].unitPrice) || 0;
-                  const qp = Number(q.unitPrice) || 0;
-                  const pct = l1p > 0 ? (((qp - l1p) / l1p) * 100).toFixed(1) : '0.0';
-                  const tag = idx === 0 ? 'L1' : `L${idx + 1} · +${pct}%`;
-                  const gstPct = taxPercentFromQuote(q, taxRates);
+                  const isL1 = row.rank === 1 && row.eligible;
+                  const tag = !row.eligible
+                    ? `Excluded · ${row.ineligibleReason || 'Invalid'}`
+                    : isL1
+                      ? 'L1'
+                      : `L${row.rank} · +${(row.pctAboveL1 ?? 0).toFixed(1)}%`;
+                  const tone: 'grn' | 'gld' | 'ter' = !row.eligible ? 'ter' : isL1 ? 'grn' : row.rank === 2 ? 'gld' : 'ter';
                   return (
-                    <V101Card key={q.id} highlight={idx === 0}>
-                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                    <V101Card key={q.id} highlight={isL1}>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 }}>
                         <Text style={styles.vTitle}>{v?.name || q.vendorId}</Text>
-                        <TagPill label={tag} tone={idx === 0 ? 'grn' : idx === 1 ? 'gld' : 'ter'} />
+                        <TagPill label={tag} tone={tone} />
                       </View>
-                      <KvRow label="Price / unit" value={`₹${inr(qp, 2)}`} mono valueColor={idx === 0 ? Colors.primary : Colors.text} />
-                      <KvRow label="Landed incl. GST" value={`₹${inr(landedUnitPrice(q, taxRates), 2)} incl. ${gstPct}% GST`} />
+                      <KvRow label="Base price / unit" value={`₹${inr(row.unitPrice, 2)}`} mono valueColor={isL1 ? Colors.primary : Colors.text} />
+                      <KvRow
+                        label="Freight / unit"
+                        value={
+                          q.freightIncluded !== false && !(Number(q.freightAmount || 0) > 0)
+                            ? 'Included'
+                            : row.freightPerUnit > 0
+                              ? `₹${inr(row.freightPerUnit, 2)} (₹${inr(Number(q.freightAmount || 0), 2)} ÷ ${primarySummary.quantity})`
+                              : 'Included'
+                        }
+                      />
+                      <KvRow label="Landed / unit incl. GST" value={`₹${inr(row.landedUnitPrice, 2)} (${row.gstPercent}% GST)`} mono />
+                      <KvRow label={`Line total (${primarySummary.quantity} u)`} value={`₹${inr(row.lineLandedTotal, 2)}`} mono valueColor={Colors.primary} />
                       <KvRow
                         label="Lead time · Terms"
                         value={`${q.leadTimeDays ? `${q.leadTimeDays} days` : '—'} · ${payTerms.find(p => p.id === q.paymentTermId)?.name || 'Standard'}`}
                       />
                       <KvRow label="Valid till" value={q.validUntil || 'Open'} last />
-                      <PrimaryButton
-                        small
-                        variant={idx === 0 ? 'primary' : 'outline'}
-                        label="Raise PO"
-                        onPress={() => handleRaisePo(q.vendorId, [{ itemId: primaryGroup.itemId, vendorQuoteId: q.id, quantity: 1, unitPrice: qp }])}
-                        style={{ marginTop: 8 }}
-                      />
+                      {row.eligible ? (
+                        <PrimaryButton
+                          small
+                          variant={isL1 ? 'primary' : 'outline'}
+                          label={`Raise PO (${primarySummary.quantity} u)`}
+                          onPress={() =>
+                            handleRaisePo(q.vendorId, [
+                              { itemId: primaryGroup.itemId, vendorQuoteId: q.id, quantity: primarySummary.quantity, unitPrice: row.unitPrice },
+                            ])
+                          }
+                          style={{ marginTop: 8 }}
+                        />
+                      ) : (
+                        <Text style={[styles.lineMeta, { color: Colors.red, marginTop: 8 }]}>
+                          Cannot raise PO — {row.ineligibleReason === 'Blacklisted' ? 'vendor is blacklisted' : 'quotation validity expired'}.
+                        </Text>
+                      )}
                     </V101Card>
                   );
                 })}
@@ -1917,21 +2558,32 @@ export function ServerVendorCompareScreen() {
         ) : (
           <>
             <BreadcrumbBar parts={['Vendors', 'Compare', `${compareIds.length} BOQ items`]} />
-            {groups.map(g => {
-              const it = itemById.get(g.itemId);
+            {boqSummary.summaries.map(summary => {
+              const it = itemById.get(summary.itemId);
               return (
-                <V101Card key={g.itemId}>
-                  <Text style={styles.vTitle}>{it?.name || g.itemId}</Text>
-                  {g.quotes.length === 0 ? (
+                <V101Card key={summary.itemId}>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10, marginBottom: 6 }}>
+                    <Text style={styles.vTitle}>{it?.name || summary.itemId}</Text>
+                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                      <Text style={styles.lineMeta}>Qty</Text>
+                      <TextInput
+                        style={[styles.input, { width: 64, paddingVertical: 4, textAlign: 'right' }]}
+                        keyboardType="decimal-pad"
+                        value={quantities[summary.itemId] ?? '1'}
+                        onChangeText={val => setQuantities(cur => ({ ...cur, [summary.itemId]: val }))}
+                      />
+                    </View>
+                  </View>
+                  {summary.ranked.length === 0 ? (
                     <Text style={styles.itemSub}>No valid quotes for this line.</Text>
                   ) : (
-                    g.quotes.map((q, qi) => (
+                    summary.ranked.map((r, ri) => (
                       <KvRow
-                        key={q.id}
-                        label={vendorById.get(q.vendorId)?.name || q.vendorId}
-                        value={`₹${inr(Number(q.unitPrice), 2)}${qi === 0 ? ' · L1' : ''}`}
-                        valueColor={qi === 0 ? Colors.primary : Colors.text}
-                        last={qi === g.quotes.length - 1}
+                        key={r.quote.id}
+                        label={`${vendorById.get(r.quote.vendorId)?.name || r.quote.vendorId}${!r.eligible ? ` (${r.ineligibleReason || 'Excluded'})` : ''}`}
+                        value={`₹${inr(r.landedUnitPrice, 2)}/u · Line ₹${inr(r.lineLandedTotal, 2)}${r.eligible && r.rank === 1 ? ' · L1' : ''}`}
+                        valueColor={!r.eligible ? Colors.red : r.rank === 1 ? Colors.primary : Colors.text}
+                        last={ri === summary.ranked.length - 1}
                       />
                     ))
                   )}
@@ -1939,22 +2591,30 @@ export function ServerVendorCompareScreen() {
               );
             })}
 
+            <V101Card>
+              <Text style={styles.vTitle}>BOQ Totals & Manual Check Summary</Text>
+              <KvRow label="L1 base + freight subtotal" value={`₹${inr(boqSummary.totalL1Subtotal, 2)}`} mono />
+              <KvRow label="L1 landed total (incl. GST)" value={`₹${inr(boqSummary.totalL1Landed, 2)}`} mono valueColor={Colors.primary} />
+              <KvRow label="Highest eligible subtotal" value={`₹${inr(boqSummary.totalHighestSubtotal, 2)}`} mono />
+              <KvRow label="BOQ L1 base savings" value={`₹${inr(boqSummary.totalSavings, 2)} (${boqSummary.totalSavingsPct.toFixed(1)}%)`} mono last />
+            </V101Card>
+
             <View style={{ flexDirection: 'row', gap: 10, marginTop: 6 }}>
-              <PrimaryButton variant="outline" label="Download PDF" onPress={handleDownloadComparison} style={{ flex: 1 }} />
+              <PrimaryButton variant="outline" label="Download statement" onPress={handleDownloadComparison} style={{ flex: 1 }} />
               <PrimaryButton
                 label="Raise POs to L1"
                 onPress={async () => {
                   const byVendor = new Map<string, Array<{ itemId: string; vendorQuoteId: string; quantity: number; unitPrice: number }>>();
-                  for (const g of groups) {
-                    const l1 = g.quotes[0];
+                  for (const s of boqSummary.summaries) {
+                    const l1 = s.l1;
                     if (!l1) continue;
-                    byVendor.set(l1.vendorId, [
-                      ...(byVendor.get(l1.vendorId) || []),
-                      { itemId: g.itemId, vendorQuoteId: l1.id, quantity: 1, unitPrice: Number(l1.unitPrice) },
+                    byVendor.set(l1.quote.vendorId, [
+                      ...(byVendor.get(l1.quote.vendorId) || []),
+                      { itemId: s.itemId, vendorQuoteId: l1.quote.id, quantity: s.quantity, unitPrice: l1.unitPrice },
                     ]);
                   }
                   if (byVendor.size === 0) {
-                    Alert.alert('No L1 quotes', 'Selected items do not have quotes yet.');
+                    Alert.alert('No eligible L1 quotes', 'Selected items do not have eligible L1 quotes (blacklisted/expired quotes are excluded).');
                     return;
                   }
                   try {
@@ -1962,7 +2622,7 @@ export function ServerVendorCompareScreen() {
                       await createPurchaseOrder({ vendorId: vid, lines });
                     }
                     await queryClient.invalidateQueries({ queryKey: ['procurement'] });
-                    Alert.alert('Draft POs created', `Created ${byVendor.size} draft PO(s) for L1 vendors.`);
+                    Alert.alert('Draft POs created', `Created ${byVendor.size} draft PO(s) for eligible L1 vendors.`);
                   } catch (err) {
                     Alert.alert('Failed', errorMessage(err));
                   }

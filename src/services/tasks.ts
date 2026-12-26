@@ -50,6 +50,7 @@ export type EmployeeOption = {
   id: string;
   fullName: string;
   roleCode?: string;
+  officeId?: string | null;
 };
 
 export type TaskSummaryCounts = {

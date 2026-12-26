@@ -66,6 +66,7 @@ export function getReportByNo(no: number): V101ReportDef | undefined {
 const DATE_COL: Record<number, string> = {
   1: 'c', 2: 'due', 3: 'c', 4: 'm', 5: 'd', 6: 'd', 7: 'd', 8: 'f',
   9: 'q', 10: 'd', 11: 'd', 12: 'd', 13: 'eff', 14: 'd',
+  15: '', 16: '', 17: '',
 };
 
 const TODAY = '2026-12-03';
@@ -81,29 +82,48 @@ function parseDate(s: string) {
 function iso(d: Date) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
 function addD(s: string, n: number) { const d = parseDate(s); d.setDate(d.getDate() + n); return iso(d); }
 
-export type ReportPeriodKey = 'all' | 'today' | 'yesterday' | 'thisweek' | 'lastweek' | 'thismonth' | 'lastmonth' | 'last3' | 'custom';
+export type ReportPeriodKey =
+  | 'all'
+  | 'today'
+  | 'yesterday'
+  | 'thisweek'
+  | 'lastweek'
+  | 'thismonth'
+  | 'lastmonth'
+  | 'last3'
+  | 'last6'
+  | 'last12'
+  | 'custom';
 
 export const REPORT_PERIODS: Array<[ReportPeriodKey, string]> = [
   ['all', 'Whole'], ['today', 'Today'], ['yesterday', 'Yesterday'],
   ['thisweek', 'This week'], ['lastweek', 'Last week'], ['thismonth', 'This month'],
-  ['lastmonth', 'Last month'], ['last3', '3 months'],
+  ['lastmonth', 'Last month'], ['last3', '3 mo'], ['last6', '6 mo'], ['last12', '12 mo'],
+  ['custom', 'Custom'],
 ];
 
-export function periodRange(pk: ReportPeriodKey, custom?: [string, string]): [string, string] | null {
-  const d = parseDate(TODAY);
+export function periodRange(
+  pk: ReportPeriodKey,
+  custom?: [string, string],
+  referenceDate = TODAY,
+): [string, string] | null {
+  const ref = referenceDate.slice(0, 10) || TODAY;
+  const d = parseDate(ref);
   const dow = (d.getDay() + 6) % 7;
   const y = d.getFullYear();
   const m = d.getMonth();
   const mStart = (yy: number, mm: number) => iso(new Date(yy, mm, 1, 12));
   const mEnd = (yy: number, mm: number) => iso(new Date(yy, mm + 1, 0, 12));
   switch (pk) {
-    case 'today': return [TODAY, TODAY];
-    case 'yesterday': return [addD(TODAY, -1), addD(TODAY, -1)];
-    case 'thisweek': return [addD(TODAY, -dow), TODAY];
-    case 'lastweek': return [addD(TODAY, -dow - 7), addD(TODAY, -dow - 1)];
-    case 'thismonth': return [mStart(y, m), TODAY];
+    case 'today': return [ref, ref];
+    case 'yesterday': return [addD(ref, -1), addD(ref, -1)];
+    case 'thisweek': return [addD(ref, -dow), ref];
+    case 'lastweek': return [addD(ref, -dow - 7), addD(ref, -dow - 1)];
+    case 'thismonth': return [mStart(y, m), ref];
     case 'lastmonth': return [mStart(y, m - 1), mEnd(y, m - 1)];
     case 'last3': return [mStart(y, m - 3), mEnd(y, m - 1)];
+    case 'last6': return [mStart(y, m - 6), mEnd(y, m - 1)];
+    case 'last12': return [mStart(y, m - 12), mEnd(y, m - 1)];
     case 'custom': return custom?.[0] && custom?.[1] ? custom : null;
     default: return null;
   }
@@ -136,10 +156,11 @@ export function filterReportRows(
   periodKey: ReportPeriodKey,
   filters: Record<string, string>,
   drillCrit?: Array<[string, unknown]> | null,
+  customRange?: [string, string],
 ): Array<Array<string | number | null>> {
   const ix = rep.ix || {};
   const dk = DATE_COL[rep.no];
-  const r = dk ? periodRange(periodKey) : null;
+  const r = dk ? periodRange(periodKey, customRange) : null;
 
   return rep.rows.filter(row => {
     if (dk && r) {

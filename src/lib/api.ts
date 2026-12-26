@@ -61,6 +61,10 @@ export async function restoreBearerToken() {
   return bearerToken;
 }
 
+export function getBearerTokenSync(): string | null {
+  return bearerToken && bearerToken !== csrfToken ? bearerToken : null;
+}
+
 export class ApiError extends Error {
   constructor(
     message: string,

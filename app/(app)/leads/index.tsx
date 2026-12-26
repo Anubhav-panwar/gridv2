@@ -1,7 +1,9 @@
 import React, { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
+  Alert,
   Modal,
+  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -12,7 +14,8 @@ import {
 } from 'react-native';
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { File as ExpoFile, Paths as ExpoPaths } from 'expo-file-system';
 import { useAuthStore } from '../../../src/auth/store';
 import { canEditMasters, hasModuleAccess } from '../../../src/auth/roles';
 import {
@@ -38,15 +41,48 @@ import type { LeadSegment } from '../../../src/v101/types';
 import { usePreviewStore } from '../../../src/mocks/preview-store';
 import { getToday } from '../../../src/services/dashboard';
 import {
+  downloadAuthenticatedAnyFile,
+  downloadAuthenticatedRouteFile,
+  exportTables,
+} from '../../../src/lib/exportTables';
+import { uploadUploadedFile } from '../../../src/services/files';
+import {
+  commitLeadsImport,
+  exportLeadsFile,
   formatEquipSummary,
   getLeadReferenceLookups,
+  getLeadsImportTemplatePath,
   isClosedStage,
   listAllSegmentLeads,
+  previewLeadsImport,
   resolveLeadTypeId,
   toNumber,
 } from '../../../src/services/leads';
 
-type SortKey = 'score' | 'fu' | 'sav' | 'kg' | 'monthlyL' | 'stage' | 'name' | 'owner';
+type SortKey =
+  | 'score'
+  | 'fu'
+  | 'sav'
+  | 'kg'
+  | 'monthlyL'
+  | 'dailyL'
+  | 'lph'
+  | 'kph'
+  | 'cyl'
+  | 'dealYr'
+  | 'margin'
+  | 'kcal'
+  | 'steam'
+  | 'tBill'
+  | 'tSav'
+  | 'stage'
+  | 'name'
+  | 'code'
+  | 'city'
+  | 'state'
+  | 'plant'
+  | 'fuel'
+  | 'owner';
 type PriorityChip = 'All' | 'High' | 'Medium' | 'Low' | 'Won';
 
 const SEGMENTS: Array<{ key: LeadSegment; label: string }> = [
@@ -55,15 +91,30 @@ const SEGMENTS: Array<{ key: LeadSegment; label: string }> = [
   { key: 'teaas', label: 'TEaaS' },
 ];
 
-const SORT_PILLS: Array<{ key: SortKey; label: string }> = [
+const SORT_PILLS: Array<{ key: SortKey; label: string; segs?: LeadSegment[]; adminOnly?: boolean }> = [
   { key: 'score', label: 'Score' },
   { key: 'fu', label: 'Follow-up' },
-  { key: 'sav', label: 'Saving' },
-  { key: 'kg', label: 'LPG kg/mo' },
-  { key: 'monthlyL', label: 'Monthly L' },
-  { key: 'stage', label: 'Stage' },
   { key: 'name', label: 'Company' },
+  { key: 'code', label: 'Code' },
+  { key: 'stage', label: 'Stage' },
   { key: 'owner', label: 'Owner' },
+  { key: 'city', label: 'City' },
+  { key: 'state', label: 'State' },
+  { key: 'plant', label: 'Plant / Biz' },
+  { key: 'fuel', label: 'Fuel' },
+  { key: 'sav', label: 'Saving / mo', segs: ['ind'] },
+  { key: 'kg', label: 'LPG kg/mo', segs: ['ind'] },
+  { key: 'kph', label: 'LPG kg/hr', segs: ['ind'] },
+  { key: 'dailyL', label: 'Daily L', segs: ['ind'] },
+  { key: 'monthlyL', label: 'Monthly L', segs: ['ind'] },
+  { key: 'lph', label: 'Use L/hr', segs: ['ind'] },
+  { key: 'cyl', label: 'Cyl / mo', segs: ['retail'] },
+  { key: 'dealYr', label: 'Deal / yr', segs: ['retail'] },
+  { key: 'margin', label: 'Margin / mo', segs: ['retail'], adminOnly: true },
+  { key: 'kcal', label: 'Heat kcal/hr', segs: ['teaas'] },
+  { key: 'steam', label: 'Steam kg/hr', segs: ['teaas'] },
+  { key: 'tBill', label: 'TEaaS bill/mo', segs: ['teaas'] },
+  { key: 'tSav', label: 'Saving / mo', segs: ['teaas'] },
 ];
 
 const STATE_CHIPS_DEFAULT = ['All states', 'Telangana', 'Andhra Pradesh', 'Karnataka', 'Odisha', 'Maharashtra'];
@@ -119,8 +170,19 @@ function ServerLeadsIndexScreen() {
   const roleKey = user?.role.key || 'MEMBER';
   const isAdmin = roleKey === 'ADMIN';
   const canWrite = hasModuleAccess(permissions, roleKey, 'leads', 'write');
+  const canExport = isAdmin || hasModuleAccess(permissions, roleKey, 'leads', 'export');
+  const queryClient = useQueryClient();
 
   const [seg, setSeg] = useState<LeadSegment>('ind');
+  const [importOpen, setImportOpen] = useState(false);
+  const [csvText, setCsvText] = useState('companyName,city,contactName,phone,email,fuelId,dailyConsumption\n');
+  const [importPreview, setImportPreview] = useState<{
+    id: string;
+    rows: Array<Record<string, unknown>>;
+    errors: Array<{ row: number; error: string }>;
+  } | null>(null);
+  const [importBusy, setImportBusy] = useState(false);
+  const [exportBusy, setExportBusy] = useState(false);
 
   const lookupsQuery = useQuery({
     queryKey: ['lead-lookups', user?.id, roleKey],
@@ -355,25 +417,288 @@ function ServerLeadsIndexScreen() {
     if (canReadToday) void todayQuery.refetch();
   };
 
+  async function handleExportCsv(rows: BoardLead[], activeSortBy: SortKey, activeSortAsc: boolean) {
+    setExportBusy(true);
+    try {
+      const res = await exportLeadsFile({
+        format: 'csv',
+        filters: leadTypeId ? { leadTypeId } : undefined,
+        sortBy: activeSortBy,
+        sortOrder: activeSortAsc ? 'asc' : 'desc',
+      });
+      const fileId = res?.data?.resultFileId;
+      if (fileId) {
+        await downloadAuthenticatedAnyFile(
+          fileId,
+          `leads-${seg}.csv`,
+          'text/csv',
+          `${seg.toUpperCase()} Leads CSV`,
+        );
+        return;
+      }
+      throw new Error('Server export file ID missing');
+    } catch {
+      await exportTables(
+        [
+          {
+            title: `${seg.toUpperCase()} Leads`,
+            columns: [
+              'Code',
+              'Company',
+              'City',
+              'State',
+              'Plant / Business',
+              'Stage',
+              'Score',
+              'Priority',
+              'Follow-up',
+              'Owner',
+              'Contact',
+              'Fuel / Lines',
+            ],
+            rows: rows.map(r => [
+              r.code,
+              r.name,
+              r.city,
+              r.state,
+              r.plant,
+              r.stage,
+              String(r.score),
+              r.band,
+              r.followUpDate,
+              r.owner,
+              r.contact,
+              seg === 'retail' ? r.linesSummary : r.fuel,
+            ]),
+          },
+        ],
+        'csv',
+        `leads-${seg}`,
+      );
+    } finally {
+      setExportBusy(false);
+    }
+  }
+
+  async function handlePreviewCsvText(overrideText?: string, webFile?: File) {
+    setImportBusy(true);
+    try {
+      let uploadedId = '';
+      if (webFile) {
+        const fd = new FormData();
+        fd.append('file', webFile);
+        fd.append('purpose', 'import');
+        const up = await uploadUploadedFile({
+          uri: URL.createObjectURL(webFile),
+          name: webFile.name,
+          mimeType: webFile.type || 'text/csv',
+          purpose: 'import',
+        });
+        uploadedId = up?.data?.id || '';
+      } else {
+        const raw = (overrideText ?? csvText).trim();
+        if (!raw || raw.split('\n').length < 2) {
+          Alert.alert('CSV required', 'Paste CSV header and at least one lead row, or pick an Excel/CSV file.');
+          setImportBusy(false);
+          return;
+        }
+        if (Platform.OS === 'web') {
+          const blob = new Blob([raw], { type: 'text/csv' });
+          const uri = URL.createObjectURL(blob);
+          const up = await uploadUploadedFile({
+            uri,
+            name: `leads-${seg}-import.csv`,
+            mimeType: 'text/csv',
+            purpose: 'import',
+          });
+          uploadedId = up?.data?.id || '';
+        } else {
+          const f = new ExpoFile(ExpoPaths.cache, `leads-${seg}-import.csv`);
+          f.create();
+          f.write(raw);
+          const up = await uploadUploadedFile({
+            uri: f.uri,
+            name: `leads-${seg}-import.csv`,
+            mimeType: 'text/csv',
+            purpose: 'import',
+          });
+          uploadedId = up?.data?.id || '';
+        }
+      }
+      if (!uploadedId) throw new Error('File upload failed');
+      const prev = await previewLeadsImport({
+        fileId: uploadedId,
+        defaultLeadTypeId: leadTypeId || undefined,
+      });
+      setImportPreview({
+        id: prev.data.id,
+        rows: prev.data.rows || [],
+        errors: prev.data.errors || [],
+      });
+    } catch (e) {
+      Alert.alert('Import preview failed', e instanceof Error ? e.message : 'Check CSV/Excel format.');
+    } finally {
+      setImportBusy(false);
+    }
+  }
+
+  async function handleCommitImport(strategy: 'skip' | 'error') {
+    if (!importPreview?.id) return;
+    setImportBusy(true);
+    try {
+      const res = await commitLeadsImport({
+        previewId: importPreview.id,
+        duplicateStrategy: strategy,
+      });
+      const count = res?.data?.results?.length ?? importPreview.rows.length;
+      setImportPreview(null);
+      setImportOpen(false);
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['leads-board'] }),
+        queryClient.invalidateQueries({ queryKey: ['leads'] }),
+        queryClient.invalidateQueries({ queryKey: ['today'] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+      ]);
+      Alert.alert('Imported', `${count} lead rows processed.`);
+    } catch (e) {
+      Alert.alert('Commit failed', e instanceof Error ? e.message : 'Resolve duplicate/row errors first.');
+    } finally {
+      setImportBusy(false);
+    }
+  }
+
   return (
-    <LeadsBoard
-      seg={seg}
-      onChangeSeg={setSeg}
-      segLeads={boardLeads}
-      todayIso={todayIso}
-      isAdmin={isAdmin}
-      canCreate={canWrite}
-      stateOptions={stateOptions}
-      stateQuickChips={stateQuickChips}
-      ownerOptions={ownerOptions}
-      stageOptions={stageOptions}
-      fuelOptions={fuelOptions}
-      plantOptions={plantOptions}
-      isLoading={isLoading}
-      errorMsg={errorMsg}
-      refreshing={lookupsQuery.isRefetching || leadsQuery.isRefetching}
-      onRefresh={onRefresh}
-    />
+    <>
+      <LeadsBoard
+        seg={seg}
+        onChangeSeg={setSeg}
+        segLeads={boardLeads}
+        todayIso={todayIso}
+        isAdmin={isAdmin}
+        canCreate={canWrite}
+        canExport={canExport}
+        exportBusy={exportBusy}
+        onExportCsv={handleExportCsv}
+        onOpenImport={canWrite ? () => { setImportPreview(null); setImportOpen(true); } : undefined}
+        stateOptions={stateOptions}
+        stateQuickChips={stateQuickChips}
+        ownerOptions={ownerOptions}
+        stageOptions={stageOptions}
+        fuelOptions={fuelOptions}
+        plantOptions={plantOptions}
+        isLoading={isLoading}
+        errorMsg={errorMsg}
+        refreshing={lookupsQuery.isRefetching || leadsQuery.isRefetching}
+        onRefresh={onRefresh}
+      />
+
+      <Modal visible={importOpen} animationType="slide" presentationStyle="pageSheet" onRequestClose={() => setImportOpen(false)}>
+        <View style={styles.root}>
+          <V101Header title="Import leads (Excel / CSV)" showBack onBack={() => setImportOpen(false)} showBell={false} showAvatar={false} />
+          <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
+            <Text style={styles.equipLine}>
+              Download the import template, paste CSV rows (or choose an .xlsx / .csv file on web), preview validation, and commit.
+            </Text>
+
+            <View style={{ flexDirection: 'row', gap: 8, marginVertical: 10 }}>
+              <PrimaryButton
+                small
+                variant="outline"
+                icon="download"
+                label="Download template CSV"
+                onPress={() =>
+                  void downloadAuthenticatedRouteFile(
+                    getLeadsImportTemplatePath(),
+                    'leads-import-template.csv',
+                    'text/csv',
+                    'Leads Import Template',
+                  )
+                }
+                style={{ flex: 1 }}
+              />
+              {Platform.OS === 'web' ? (
+                <PrimaryButton
+                  small
+                  variant="outline"
+                  icon="upload"
+                  label="Pick .xlsx / .csv"
+                  onPress={() => {
+                    const input = document.createElement('input');
+                    input.type = 'file';
+                    input.accept = '.csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
+                    input.onchange = () => {
+                      const f = input.files?.[0];
+                      if (f) void handlePreviewCsvText(undefined, f);
+                    };
+                    input.click();
+                  }}
+                  style={{ flex: 1 }}
+                />
+              ) : null}
+            </View>
+
+            <Text style={styles.flHdr}>CSV DATA (HEADER + ROWS)</Text>
+            <TextInput
+              style={{
+                backgroundColor: '#FFFFFF',
+                borderWidth: 1,
+                borderColor: Colors.border,
+                borderRadius: Radius.md,
+                padding: 10,
+                minHeight: 130,
+                fontFamily: FontFamily.mono,
+                fontSize: 11.5,
+                color: Colors.text,
+                textAlignVertical: 'top',
+              }}
+              multiline
+              value={csvText}
+              onChangeText={setCsvText}
+            />
+
+            <PrimaryButton
+              icon="check-circle"
+              label={importBusy ? 'Checking rows…' : 'Preview import'}
+              disabled={importBusy}
+              onPress={() => void handlePreviewCsvText()}
+              style={{ marginTop: 10 }}
+            />
+
+            {importPreview ? (
+              <View style={[styles.leadCard, { marginTop: 12 }]}>
+                <Text style={styles.leadTitle}>
+                  {`${importPreview.rows.length} rows parsed · ${importPreview.errors.length} errors`}
+                </Text>
+                {importPreview.errors.slice(0, 5).map(err => (
+                  <Text key={`${err.row}-${err.error}`} style={[styles.equipLine, { color: Colors.red }]}>
+                    {`Row ${err.row}: ${err.error}`}
+                  </Text>
+                ))}
+                {importPreview.errors.length === 0 ? (
+                  <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+                    <PrimaryButton
+                      small
+                      label="Commit (skip duplicates)"
+                      disabled={importBusy}
+                      onPress={() => void handleCommitImport('skip')}
+                      style={{ flex: 1 }}
+                    />
+                    <PrimaryButton
+                      small
+                      variant="outline"
+                      label="Fail on duplicates"
+                      disabled={importBusy}
+                      onPress={() => void handleCommitImport('error')}
+                      style={{ flex: 1 }}
+                    />
+                  </View>
+                ) : null}
+              </View>
+            ) : null}
+          </ScrollView>
+        </View>
+      </Modal>
+    </>
   );
 }
 
@@ -494,6 +819,10 @@ function LeadsBoard({
   todayIso,
   isAdmin,
   canCreate,
+  canExport = true,
+  exportBusy = false,
+  onExportCsv,
+  onOpenImport,
   stateOptions,
   stateQuickChips,
   ownerOptions,
@@ -511,6 +840,10 @@ function LeadsBoard({
   todayIso: string;
   isAdmin: boolean;
   canCreate: boolean;
+  canExport?: boolean;
+  exportBusy?: boolean;
+  onExportCsv?: (rows: BoardLead[], sortBy: SortKey, sortAsc: boolean) => void;
+  onOpenImport?: () => void;
   stateOptions: string[];
   stateQuickChips: string[];
   ownerOptions: string[];
@@ -640,9 +973,24 @@ function LeadsBoard({
       if (sortBy === 'score') return (a.score - b.score) * dir;
       if (sortBy === 'sav') return (a.savMo - b.savMo) * dir;
       if (sortBy === 'kg') return (a.kgMo - b.kgMo) * dir;
+      if (sortBy === 'kph') return (a.kph - b.kph) * dir;
+      if (sortBy === 'dailyL') return (a.dailyL - b.dailyL) * dir;
       if (sortBy === 'monthlyL') return (a.monthlyL - b.monthlyL) * dir;
+      if (sortBy === 'lph') return (a.lph - b.lph) * dir;
+      if (sortBy === 'cyl') return (a.cylMo - b.cylMo) * dir;
+      if (sortBy === 'dealYr') return (a.dealYr - b.dealYr) * dir;
+      if (sortBy === 'margin') return (a.marginMo - b.marginMo) * dir;
+      if (sortBy === 'kcal') return (a.kcal - b.kcal) * dir;
+      if (sortBy === 'steam') return (a.steamKgHr - b.steamKgHr) * dir;
+      if (sortBy === 'tBill') return (a.tBill - b.tBill) * dir;
+      if (sortBy === 'tSav') return ((a.tSav ?? -1) - (b.tSav ?? -1)) * dir;
       if (sortBy === 'stage') return a.stage.localeCompare(b.stage) * dir;
       if (sortBy === 'name') return a.name.localeCompare(b.name) * dir;
+      if (sortBy === 'code') return a.code.localeCompare(b.code) * dir;
+      if (sortBy === 'city') return a.city.localeCompare(b.city) * dir;
+      if (sortBy === 'state') return a.state.localeCompare(b.state) * dir;
+      if (sortBy === 'plant') return a.plant.localeCompare(b.plant) * dir;
+      if (sortBy === 'fuel') return a.fuel.localeCompare(b.fuel) * dir;
       if (sortBy === 'owner') return a.owner.localeCompare(b.owner) * dir;
       return (a.followUpDate || '9999').localeCompare(b.followUpDate || '9999') * (sortAsc ? 1 : -1);
     });
@@ -726,9 +1074,19 @@ function LeadsBoard({
     router.push({ pathname: `/(app)/leads/${folder}/[id]`, params: { id } } as never);
   }
 
+  const visibleSortPills = useMemo(
+    () =>
+      SORT_PILLS.filter(
+        sp =>
+          (!sp.segs || sp.segs.includes(seg)) &&
+          (!sp.adminOnly || isAdmin),
+      ),
+    [seg, isAdmin],
+  );
+
   const sortLabelText = useMemo(() => {
     const lab = SORT_PILLS.find(s => s.key === sortBy)?.label || 'Score';
-    if (sortBy === 'name' || sortBy === 'owner' || sortBy === 'stage') {
+    if (['name', 'owner', 'stage', 'code', 'city', 'state', 'plant', 'fuel'].includes(sortBy)) {
       return `Sorted by ${lab} · ${sortAsc ? 'A to Z' : 'Z to A'}`;
     }
     return `Sorted by ${lab} · ${sortAsc ? 'low to high' : 'high to low'}`;
@@ -1166,6 +1524,44 @@ function LeadsBoard({
       <Modal visible={moreMenuOpen} transparent animationType="fade" onRequestClose={() => setMoreMenuOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setMoreMenuOpen(false)} />
         <View style={styles.menuPop}>
+          {canExport ? (
+            <Pressable
+              style={styles.menuPopRow}
+              onPress={() => {
+                setMoreMenuOpen(false);
+                if (onExportCsv) {
+                  onExportCsv(filtered, sortBy, sortAsc);
+                } else {
+                  void exportTables(
+                    [
+                      {
+                        title: `${seg.toUpperCase()} Leads`,
+                        columns: ['Code', 'Company', 'City', 'State', 'Stage', 'Score', 'Priority', 'Follow-up', 'Owner'],
+                        rows: filtered.map(r => [r.code, r.name, r.city, r.state, r.stage, String(r.score), r.band, r.followUpDate, r.owner]),
+                      },
+                    ],
+                    'csv',
+                    `leads-${seg}`,
+                  );
+                }
+              }}
+            >
+              <Feather name="download" size={15} color={Colors.primary} />
+              <Text style={styles.menuPopTxt}>{exportBusy ? 'Exporting CSV…' : 'Download CSV'}</Text>
+            </Pressable>
+          ) : null}
+          {onOpenImport ? (
+            <Pressable
+              style={styles.menuPopRow}
+              onPress={() => {
+                setMoreMenuOpen(false);
+                onOpenImport();
+              }}
+            >
+              <Feather name="upload" size={15} color={Colors.primary} />
+              <Text style={styles.menuPopTxt}>Import Excel / CSV</Text>
+            </Pressable>
+          ) : null}
           {[
             { label: 'Global search', route: '/(app)/search', icon: 'search' as const },
             { label: 'Proposal Builder', route: '/(app)/proposal', icon: 'file-text' as const },
@@ -1373,9 +1769,9 @@ function LeadsBoard({
               </Pressable>
             </View>
 
-            <Text style={styles.flHdr}>Sort by · tap again to reverse</Text>
+            <Text style={styles.flHdr}>Sort by column · tap again to reverse</Text>
             <View style={styles.flWrap}>
-              {SORT_PILLS.map(sp => {
+              {visibleSortPills.map(sp => {
                 const on = sortBy === sp.key;
                 return (
                   <Pressable
@@ -1385,7 +1781,7 @@ function LeadsBoard({
                       if (sortBy === sp.key) setSortAsc(v => !v);
                       else {
                         setSortBy(sp.key);
-                        setSortAsc(sp.key === 'name' || sp.key === 'owner' || sp.key === 'fu');
+                        setSortAsc(['name', 'owner', 'stage', 'code', 'city', 'state', 'plant', 'fuel', 'fu'].includes(sp.key));
                       }
                     }}
                   >

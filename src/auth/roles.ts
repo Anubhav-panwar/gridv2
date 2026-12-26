@@ -42,3 +42,71 @@ export function hasModuleAccess(
   if (!grant || grant.scope === 'none') return false;
   return grant.actions.includes(action);
 }
+
+/** Matches backend `g.approval('activity')` and web `canViewSystemActivity`: Admin or activity read+approve. */
+export function canViewSystemActivity(
+  permissions: ModulePermission[],
+  roleKey: string,
+): boolean {
+  if (roleKey.toUpperCase() === Role.ADMIN) return true;
+  const grant = permissions.find(p => p.moduleCode === 'activity');
+  if (!grant || grant.scope === 'none') return false;
+  return grant.actions.includes('read') && grant.actions.includes('approve');
+}
+
+export const ROUTE_MODULE_MAP: Record<string, string> = {
+  today: 'today',
+  dashboard: 'dashboard',
+  tasks: 'tasks',
+  'task-detail': 'tasks',
+  followups: 'leads',
+  leads: 'leads',
+  vendors: 'vendors',
+  items: 'items',
+  inventory: 'inventory',
+  proposal: 'proposals',
+  reports: 'reports',
+  people: 'employees',
+  leaves: 'leave',
+  checkins: 'field',
+  announcements: 'announcements',
+  notifications: 'notifications',
+  priority: 'priority-rules',
+  masters: 'masters',
+  timings: 'reporting-timings',
+  offices: 'offices',
+  settings: 'settings',
+  activity: 'activity',
+  trash: 'trash',
+};
+
+const ALWAYS_OPEN_ROUTES = new Set([
+  'index',
+  'more',
+  'profile',
+  'permissions',
+  'help',
+  'drafts',
+  'sync',
+]);
+
+/** Returns true if a signed-in user may open an Expo route under `app/(app)`. */
+export function canOpenRoute(
+  permissions: ModulePermission[],
+  roleKey: string,
+  routeName: string,
+): boolean {
+  const clean = String(routeName || '').split('/')[0];
+  if (roleKey.toUpperCase() === Role.ADMIN) return true;
+  if (ALWAYS_OPEN_ROUTES.has(clean)) return true;
+  if (clean === 'activity') return canViewSystemActivity(permissions, roleKey);
+  if (clean === 'search') {
+    return permissions.some(p => p.scope !== 'none' && p.actions.includes('read'));
+  }
+  const mod = ROUTE_MODULE_MAP[clean];
+  if (!mod) return false;
+  if (mod === 'offices' || mod === 'settings') {
+    return hasModuleAccess(permissions, roleKey, mod, 'read');
+  }
+  return hasModuleAccess(permissions, roleKey, mod, 'read');
+}

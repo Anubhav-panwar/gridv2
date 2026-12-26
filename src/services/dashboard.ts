@@ -439,10 +439,10 @@ export type ServerInboxItem = {
   title: string;
   sub?: string;
   route:
-    | { kind: 'leaves' }
+    | { kind: 'leaves'; leaveId?: string }
     | { kind: 'profile'; id: string; name: string }
     | { kind: 'notifications' }
-    | { kind: 'announcements' }
+    | { kind: 'announcements'; announcementId?: string }
     | { kind: 'item-requests' }
     | { kind: 'inventory' }
     | { kind: 'task'; id: string }
@@ -472,7 +472,7 @@ export function buildTodayInbox(
         actor: who,
         title: `asked for ${l.days || 1} day${(l.days || 1) > 1 ? 's' : ''} of ${ty.toLowerCase()} · ${range}`,
         sub: l.reason,
-        route: { kind: 'leaves' },
+        route: { kind: 'leaves', leaveId: l.id },
       });
     }
 
@@ -485,7 +485,7 @@ export function buildTodayInbox(
         actor: who,
         title: `appealed a rejected ${ty.toLowerCase()}`,
         sub: l.appealReason || undefined,
-        route: { kind: 'leaves' },
+        route: { kind: 'leaves', leaveId: l.id },
       });
     }
 
@@ -557,11 +557,36 @@ export function buildTodayInbox(
         ? { kind: 'task', id: n.entityId }
         : n.entityType === 'leads' && n.entityId
         ? { kind: 'lead', id: n.entityId }
-        : { kind: 'notifications' },
+        : (n.entityType === 'leave-requests' || n.entityType === 'leave') && n.entityId
+        ? { kind: 'leaves', leaveId: n.entityId }
+        : n.entityType === 'comp-off-claims'
+        ? { kind: 'leaves' }
+        : n.entityType === 'announcements'
+        ? { kind: 'announcements', announcementId: n.entityId ?? undefined }
+        : (() => {
+            const titleKey = (n.title ?? '').trim().toLowerCase();
+            if (!n.entityType && titleKey) {
+              const ann = [...(data.upcomingAnnouncements ?? []), ...(data.announcements ?? [])].find(
+                a => a.title?.trim().toLowerCase() === titleKey,
+              );
+              if (ann) return { kind: 'announcements' as const, announcementId: ann.id };
+            }
+            return { kind: 'notifications' as const };
+          })(),
     });
   }
 
-  for (const ann of data.upcomingAnnouncements.slice(0, 4)) {
+  const seenAnnIds = new Set<string>();
+  const feedAnnouncements = [
+    ...(data.upcomingAnnouncements ?? []),
+    ...(data.announcements ?? []).filter(a => String(a.status || '').toLowerCase() === 'published'),
+  ].filter(ann => {
+    if (!ann?.id || seenAnnIds.has(ann.id)) return false;
+    seenAnnIds.add(ann.id);
+    return true;
+  });
+
+  for (const ann of feedAnnouncements.slice(0, 4)) {
     const who = ann.createdBy ? empById.get(ann.createdBy)?.fullName : undefined;
     out.push({
       id: `ann-${ann.id}`,
@@ -569,7 +594,7 @@ export function buildTodayInbox(
       actor: who,
       title: `Announcement · ${ann.title}`,
       sub: ann.content?.replace(/\*\*/g, '').slice(0, 110),
-      route: { kind: 'announcements' },
+      route: { kind: 'announcements', announcementId: ann.id },
     });
   }
 

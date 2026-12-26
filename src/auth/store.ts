@@ -16,6 +16,12 @@ function adaptUser(user: BackendUser): AuthUser {
   return { id: user.id, email: user.email, displayName: user.fullName, employeeId: user.employeeId ?? null, role: { key: user.roleCode.toUpperCase(), name: user.roleCode } };
 }
 
+// Single-flight deduplication for one-time Zoho OAuth app tickets so parallel handlers
+// (e.g. WebBrowser.openAuthSessionAsync returning at the same time as Linking/callback)
+// never exchange the same single-use ticket twice.
+let inFlightTicket: { ticket: string; promise: Promise<void> } | null = null;
+let consumedTicket: { ticket: string; userId: string } | null = null;
+
 type AuthStore = {
   user: AuthUser | null;
   permissions: ModulePermission[];
@@ -41,6 +47,12 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
   error: '',
   clearError: () => set({ error: '' }),
   signIn: async (email, password) => {
+    const cleanEmail = String(email || '').trim();
+    if (!cleanEmail || !password) {
+      const msg = 'Please enter both email and password.';
+      set({ error: msg });
+      throw new Error(msg);
+    }
     set({ isLoading: true, error: '' });
     try {
       if (__DEV__) {
@@ -48,56 +60,127 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         if (usePreviewStore.getState().isPreview) usePreviewStore.getState().exitPreview();
       }
       queryClient.clear();
+      await import('../services/notificationEvents')
+        .then(m => m.clearNotificationEventsCache())
+        .catch(() => undefined);
       await setBearerToken(null);
-      const { data } = await loginWithPassword(email, password);
-      if (!data?.user?.id || !data.csrfToken) throw new Error('Invalid login response.');
-      await setCsrfToken(data.csrfToken);
+      await setCsrfToken(null);
+      const { data } = await loginWithPassword(cleanEmail, password);
+      const returnedToken = data?.token || data?.accessToken || data?.sessionToken || null;
+      if (!data || (!data.user?.id && !returnedToken) || (!returnedToken && !data.csrfToken)) {
+        throw new Error('Invalid login response.');
+      }
+      if (returnedToken) {
+        await setBearerToken(returnedToken);
+      }
+      if (data.csrfToken) {
+        await setCsrfToken(data.csrfToken);
+      }
       let current;
       try {
         current = await fetchCurrentUser();
       } catch (verifyError) {
+        await setBearerToken(null);
+        await setCsrfToken(null);
         if (verifyError instanceof ApiError && verifyError.status === 401) {
-          throw new Error('Signed in, but the session cookie could not be verified. Check HTTPS/cookie support and try again.');
+          throw new Error(
+            returnedToken
+              ? 'Signed in, but the session token could not be verified. Please try again.'
+              : 'Signed in, but the session cookie could not be verified. Check HTTPS/cookie support and try again.',
+          );
         }
         throw verifyError;
       }
-      if (!current.data?.id || current.data.id !== data.user.id) throw new Error('Unable to verify the signed-in session.');
-      // Compatibility flag for existing screens; the server session is an HTTP-only cookie.
+      if (!current.data?.id || (data.user?.id && current.data.id !== data.user.id)) {
+        await setBearerToken(null);
+        await setCsrfToken(null);
+        throw new Error('Unable to verify the signed-in session.');
+      }
+      // Compatibility flag for existing screens when the server session uses an HTTP-only cookie.
       set({
         user: adaptUser(current.data),
-        permissions: current.data.modulePermissions ?? data.user.modulePermissions ?? [],
-        accessToken: 'cookie-session',
+        permissions: current.data.modulePermissions ?? data.user?.modulePermissions ?? [],
+        accessToken: returnedToken || 'cookie-session',
       });
     } catch (cause) {
       await setBearerToken(null);
       await setCsrfToken(null);
       set({ user: null, permissions: [], accessToken: null });
-      set({ error: cause instanceof Error ? cause.message : 'Unable to sign in.' });
-      throw cause;
+      let message = cause instanceof Error ? cause.message : 'Unable to sign in.';
+      if (
+        cause instanceof ApiError &&
+        cause.status === 401 &&
+        (!cause.message || /^unauthorized$/i.test(cause.message) || cause.message.startsWith('Request failed'))
+      ) {
+        message = 'Invalid email or password.';
+      } else if (
+        cause instanceof ApiError &&
+        cause.status === 403 &&
+        (!cause.message || /^forbidden$/i.test(cause.message) || cause.message.startsWith('Request failed'))
+      ) {
+        message = 'Password sign-in is disabled; use Sign in with Zoho.';
+      }
+      set({ error: message });
+      throw cause instanceof Error && cause.message === message ? cause : new Error(message);
     } finally { set({ isLoading: false }); }
   },
   signInWithZohoTicket: async (ticket: string) => {
-    set({ isLoading: true, error: '' });
+    const cleanTicket = String(ticket || '').trim();
+    if (!cleanTicket) throw new Error('Invalid Zoho ticket.');
+    const existingUser = get().user;
+    if (
+      existingUser &&
+      get().accessToken &&
+      consumedTicket?.ticket === cleanTicket &&
+      consumedTicket?.userId === existingUser.id
+    ) {
+      return;
+    }
+    if (inFlightTicket && inFlightTicket.ticket === cleanTicket) {
+      return inFlightTicket.promise;
+    }
+
+    const run = (async () => {
+      set({ isLoading: true, error: '' });
+      try {
+        if (__DEV__) {
+          const { usePreviewStore } = await import('../mocks/preview-store');
+          if (usePreviewStore.getState().isPreview) usePreviewStore.getState().exitPreview();
+        }
+        queryClient.clear();
+        const { data } = await exchangeAppTicket(cleanTicket);
+        if (!data?.token || !data.csrfToken) throw new Error('Invalid ticket exchange response.');
+        await setBearerToken(data.token);
+        await setCsrfToken(data.csrfToken);
+        const current = await fetchCurrentUser();
+        if (!current.data?.id) throw new Error('Unable to verify session after Zoho sign-in.');
+        const adapted = adaptUser(current.data);
+        consumedTicket = { ticket: cleanTicket, userId: adapted.id };
+        set({
+          user: adapted,
+          permissions: current.data.modulePermissions ?? [],
+          accessToken: data.token,
+        });
+      } catch (cause) {
+        await setBearerToken(null);
+        await setCsrfToken(null);
+        consumedTicket = null;
+        set({ user: null, permissions: [], accessToken: null });
+        set({ error: cause instanceof Error ? cause.message : 'Zoho sign-in failed.' });
+        throw cause;
+      } finally {
+        set({ isLoading: false });
+      }
+    })();
+
+    inFlightTicket = { ticket: cleanTicket, promise: run };
     try {
-      queryClient.clear();
-      const { data } = await exchangeAppTicket(ticket);
-      if (!data?.token || !data.csrfToken) throw new Error('Invalid ticket exchange response.');
-      await setBearerToken(data.token);
-      await setCsrfToken(data.csrfToken);
-      const current = await fetchCurrentUser();
-      if (!current.data?.id) throw new Error('Unable to verify session after Zoho sign-in.');
-      set({
-        user: adaptUser(current.data),
-        permissions: current.data.modulePermissions ?? [],
-        accessToken: data.token,
-      });
-    } catch (cause) {
-      await setBearerToken(null);
-      await setCsrfToken(null);
-      set({ user: null, permissions: [], accessToken: null });
-      set({ error: cause instanceof Error ? cause.message : 'Zoho sign-in failed.' });
-      throw cause;
-    } finally { set({ isLoading: false }); }
+      await run;
+    } finally {
+      if (inFlightTicket?.ticket === cleanTicket) {
+        inFlightTicket = null;
+      }
+    }
   },
   signOut: async () => {
     try {
@@ -106,10 +189,21 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
         if (get().accessToken) await tracking.stopFieldTrackingLifecycle().catch(() => tracking.stopLocalTrackingOnly());
         else await tracking.stopLocalTrackingOnly();
       }
-      if (get().accessToken) await logoutSession();
+      if (get().accessToken) {
+        const bridge = await import('../lib/notificationsBridge').catch(() => null);
+        if (bridge) {
+          await bridge.unregisterExpoPushToken().catch(() => undefined);
+          bridge.clearPushBridgeMemory();
+        }
+        await logoutSession();
+      }
     }
     catch { /* Local logout remains available offline. */ }
     finally {
+      consumedTicket = null;
+      await import('../services/notificationEvents')
+        .then(m => m.clearNotificationEventsCache())
+        .catch(() => undefined);
       await setBearerToken(null);
       await setCsrfToken(null);
       queryClient.clear();
@@ -159,6 +253,7 @@ export const useAuthStore = create<AuthStore>((set, get) => ({
     });
   },
   clearSessionAfterPasswordChange: async () => {
+    consumedTicket = null;
     await setBearerToken(null);
     await setCsrfToken(null);
     queryClient.clear();

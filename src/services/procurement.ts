@@ -95,6 +95,11 @@ export type ServerVendorQuote = {
   attachmentIds?: string[];
   notes?: string | null;
   status?: string | null;
+  eligible?: boolean;
+  expired?: boolean;
+  blacklisted?: boolean;
+  vendorName?: string;
+  vendorCity?: string;
   createdAt?: string;
   version: number;
 };
@@ -103,6 +108,9 @@ export type ServerQuoteComparisonGroup = {
   itemId: string;
   quotes: ServerVendorQuote[];
   lowestQuoteId: string | null;
+  l1Price?: number | null;
+  spread?: number;
+  spreadPct?: number;
   basis: string;
 };
 
@@ -392,6 +400,20 @@ export function addVendorDocument(
   });
 }
 
+export function updateVendorDocument(
+  vendorId: string,
+  documentId: string,
+  input: { documentTypeId?: string; issuedOn?: string; expiresOn?: string; version: number },
+) {
+  return request<{ data: ServerVendorDocument }>(
+    `/vendors/${encodeURIComponent(vendorId)}/documents/${encodeURIComponent(documentId)}`,
+    {
+      method: 'PATCH',
+      body: JSON.stringify(compactPayload(input)),
+    },
+  );
+}
+
 export function deleteVendorDocument(vendorId: string, documentId: string, version: number) {
   return request<{ data: unknown }>(
     `/vendors/${encodeURIComponent(vendorId)}/documents/${encodeURIComponent(documentId)}?version=${version}`,
@@ -641,13 +663,308 @@ export async function getProcurementLookups(
 }
 
 export function taxPercentFromQuote(quote: ServerVendorQuote, taxRates: MasterRecord[]): number {
-  const rate = taxRates.find(t => t.id === quote.gstRateId);
-  if (rate?.percent != null) return Number(rate.percent) || 0;
+  const rate = taxRates.find(t => t.id === quote.gstRateId) as Record<string, unknown> | undefined;
+  if (rate) {
+    for (const key of ['percent', 'ratePercent', 'rate', 'gstPercent']) {
+      if (rate[key] != null && rate[key] !== '' && Number.isFinite(Number(rate[key]))) {
+        return Number(rate[key]);
+      }
+    }
+    const label = `${rate.name || ''} ${rate.code || ''}`;
+    const m = label.match(/(\d+(?:\.\d+)?)\s*%/);
+    if (m) return Number(m[1]);
+    if (/\b(nil|exempt|zero)\b/i.test(label)) return 0;
+  }
   return 18;
 }
 
-export function landedUnitPrice(quote: ServerVendorQuote, taxRates: MasterRecord[]): number {
+export function landedUnitPrice(
+  quote: ServerVendorQuote,
+  taxRates: MasterRecord[],
+  quantity = 1,
+): number {
   const unit = Number(quote.unitPrice) || 0;
+  const qty = Math.max(1, Number(quantity) || 1);
+  const freightPerUnit =
+    !quote.freightIncluded && Number(quote.freightAmount) > 0
+      ? Number(quote.freightAmount) / qty
+      : 0;
   const pct = taxPercentFromQuote(quote, taxRates);
-  return unit * (1 + pct / 100);
+  return Number(((unit + freightPerUnit) * (1 + pct / 100)).toFixed(2));
+}
+
+export type QuoteEligibility = {
+  eligible: boolean;
+  reason?: 'Blacklisted' | 'Expired' | 'Invalid price';
+};
+
+export function evaluateQuoteEligibility(
+  quote: ServerVendorQuote,
+  vendor?: Pick<ServerVendor, 'statusId' | 'status'> | null,
+  asOfDate = new Date().toISOString().slice(0, 10),
+): QuoteEligibility {
+  const vendorSt = String(quote.status || vendor?.statusId || vendor?.status || 'Active').toLowerCase();
+  if (quote.blacklisted || vendorSt === 'blacklisted') {
+    return { eligible: false, reason: 'Blacklisted' };
+  }
+  if (quote.expired || (quote.validUntil && String(quote.validUntil).slice(0, 10) < asOfDate)) {
+    return { eligible: false, reason: 'Expired' };
+  }
+  if (quote.eligible === false || !(Number(quote.unitPrice) > 0)) {
+    return { eligible: false, reason: 'Invalid price' };
+  }
+  return { eligible: true };
+}
+
+export type RankedComparisonQuote = {
+  quote: ServerVendorQuote;
+  eligible: boolean;
+  ineligibleReason?: 'Blacklisted' | 'Expired' | 'Invalid price';
+  rank: number | null;
+  unitPrice: number;
+  freightPerUnit: number;
+  gstPercent: number;
+  landedUnitPrice: number;
+  lineSubtotal: number;
+  lineLandedTotal: number;
+  diffFromL1: number;
+  pctAboveL1: number;
+};
+
+export type QuoteComparisonSummary = {
+  itemId: string;
+  quantity: number;
+  ranked: RankedComparisonQuote[];
+  eligibleQuotes: RankedComparisonQuote[];
+  l1: RankedComparisonQuote | null;
+  highestEligible: RankedComparisonQuote | null;
+  spreadUnit: number;
+  spreadPct: number;
+  lineSavings: number;
+};
+
+export function summarizeQuoteComparison(
+  group: ServerQuoteComparisonGroup,
+  taxRates: MasterRecord[],
+  quantity = 1,
+  vendorMap?: Map<string, ServerVendor>,
+  asOfDate?: string,
+): QuoteComparisonSummary {
+  const qty = Math.max(1, Number(quantity) || 1);
+  const effectiveDate = asOfDate || new Date().toISOString().slice(0, 10);
+
+  const annotated = (group.quotes || []).map(q => {
+    const v = vendorMap?.get(q.vendorId);
+    const elig = evaluateQuoteEligibility(q, v, effectiveDate);
+    const unit = Number(q.unitPrice) || 0;
+    const freightPerUnit =
+      !q.freightIncluded && Number(q.freightAmount) > 0
+        ? Number((Number(q.freightAmount) / qty).toFixed(2))
+        : 0;
+    const gstPercent = taxPercentFromQuote(q, taxRates);
+    const landed = landedUnitPrice(q, taxRates, qty);
+    return {
+      quote: q,
+      elig,
+      unit,
+      freightPerUnit,
+      gstPercent,
+      landed,
+    };
+  });
+
+  const eligibleRaw = annotated
+    .filter(x => x.elig.eligible)
+    .sort((a, b) => a.unit - b.unit);
+  const ineligibleRaw = annotated.filter(x => !x.elig.eligible);
+
+  const l1Base = eligibleRaw[0]?.unit ?? null;
+
+  const eligibleQuotes: RankedComparisonQuote[] = eligibleRaw.map((item, idx) => {
+    const diffFromL1 = l1Base != null ? Number((item.unit - l1Base).toFixed(2)) : 0;
+    const pctAboveL1 = l1Base && l1Base > 0 ? Number(((diffFromL1 / l1Base) * 100).toFixed(1)) : 0;
+    return {
+      quote: item.quote,
+      eligible: true,
+      rank: idx + 1,
+      unitPrice: item.unit,
+      freightPerUnit: item.freightPerUnit,
+      gstPercent: item.gstPercent,
+      landedUnitPrice: item.landed,
+      lineSubtotal: Number(((item.unit + item.freightPerUnit) * qty).toFixed(2)),
+      lineLandedTotal: Number((item.landed * qty).toFixed(2)),
+      diffFromL1,
+      pctAboveL1,
+    };
+  });
+
+  const disqualified: RankedComparisonQuote[] = ineligibleRaw.map(item => ({
+    quote: item.quote,
+    eligible: false,
+    ineligibleReason: item.elig.reason,
+    rank: null,
+    unitPrice: item.unit,
+    freightPerUnit: item.freightPerUnit,
+    gstPercent: item.gstPercent,
+    landedUnitPrice: item.landed,
+    lineSubtotal: Number(((item.unit + item.freightPerUnit) * qty).toFixed(2)),
+    lineLandedTotal: Number((item.landed * qty).toFixed(2)),
+    diffFromL1: 0,
+    pctAboveL1: 0,
+  }));
+
+  const l1 = eligibleQuotes[0] || null;
+  const highestEligible = eligibleQuotes.length > 0 ? eligibleQuotes[eligibleQuotes.length - 1] : null;
+  const spreadUnit =
+    l1 && highestEligible ? Number((highestEligible.unitPrice - l1.unitPrice).toFixed(2)) : 0;
+  const spreadPct =
+    l1 && l1.unitPrice > 0 ? Number(((spreadUnit / l1.unitPrice) * 100).toFixed(1)) : 0;
+  const lineSavings = Number((spreadUnit * qty).toFixed(2));
+
+  return {
+    itemId: group.itemId,
+    quantity: qty,
+    ranked: [...eligibleQuotes, ...disqualified],
+    eligibleQuotes,
+    l1,
+    highestEligible,
+    spreadUnit,
+    spreadPct,
+    lineSavings,
+  };
+}
+
+export function computeBoqComparisonSummary(
+  groups: ServerQuoteComparisonGroup[],
+  taxRates: MasterRecord[],
+  quantities: Record<string, number>,
+  vendorMap?: Map<string, ServerVendor>,
+  asOfDate?: string,
+) {
+  const summaries = groups.map(g =>
+    summarizeQuoteComparison(g, taxRates, quantities[g.itemId] ?? 1, vendorMap, asOfDate),
+  );
+  let totalL1Subtotal = 0;
+  let totalL1Landed = 0;
+  let totalHighestSubtotal = 0;
+  const l1PoGroups = new Map<
+    string,
+    Array<{ itemId: string; vendorQuoteId: string; quantity: number; unitPrice: number }>
+  >();
+
+  for (const s of summaries) {
+    if (!s.l1) continue;
+    totalL1Subtotal += s.l1.lineSubtotal;
+    totalL1Landed += s.l1.lineLandedTotal;
+    totalHighestSubtotal += (s.highestEligible?.lineSubtotal ?? s.l1.lineSubtotal);
+    const vid = s.l1.quote.vendorId;
+    l1PoGroups.set(vid, [
+      ...(l1PoGroups.get(vid) || []),
+      {
+        itemId: s.itemId,
+        vendorQuoteId: s.l1.quote.id,
+        quantity: s.quantity,
+        unitPrice: s.l1.unitPrice,
+      },
+    ]);
+  }
+
+  const totalSavings = Number((totalHighestSubtotal - totalL1Subtotal).toFixed(2));
+  const totalSavingsPct =
+    totalL1Subtotal > 0 ? Number(((totalSavings / totalL1Subtotal) * 100).toFixed(1)) : 0;
+
+  return {
+    summaries,
+    totalL1Subtotal: Number(totalL1Subtotal.toFixed(2)),
+    totalL1Landed: Number(totalL1Landed.toFixed(2)),
+    totalHighestSubtotal: Number(totalHighestSubtotal.toFixed(2)),
+    totalSavings,
+    totalSavingsPct,
+    l1PoGroups,
+  };
+}
+
+export type VendorDocumentExpiryStatus = 'expired' | 'expiring_soon' | 'valid' | 'no_expiry';
+
+export type VendorDocumentExpiryInfo = {
+  status: VendorDocumentExpiryStatus;
+  daysRemaining: number | null;
+  label: string;
+  tone: 'ter' | 'gld' | 'grn';
+  mandatory: boolean;
+};
+
+export function evaluateVendorDocumentExpiry(
+  doc: Pick<ServerVendorDocument, 'documentTypeId' | 'expiresOn'>,
+  docType?: MasterRecord | null,
+  asOfDate = new Date().toISOString().slice(0, 10),
+): VendorDocumentExpiryInfo {
+  const mandatory = Boolean(docType?.mandatory);
+  const exp = doc.expiresOn ? String(doc.expiresOn).slice(0, 10) : '';
+  if (!exp) {
+    return {
+      status: 'no_expiry',
+      daysRemaining: null,
+      label: mandatory ? 'Mandatory · Uploaded' : 'No expiry',
+      tone: 'grn',
+      mandatory,
+    };
+  }
+  const expMs = Date.parse(`${exp}T00:00:00Z`);
+  const refMs = Date.parse(`${asOfDate.slice(0, 10)}T00:00:00Z`);
+  if (!Number.isFinite(expMs) || !Number.isFinite(refMs)) {
+    return {
+      status: 'valid',
+      daysRemaining: null,
+      label: `Exp ${exp}`,
+      tone: 'grn',
+      mandatory,
+    };
+  }
+  const daysRemaining = Math.round((expMs - refMs) / 86400_000);
+  if (daysRemaining < 0) {
+    return {
+      status: 'expired',
+      daysRemaining,
+      label: `Expired (${exp})`,
+      tone: 'ter',
+      mandatory,
+    };
+  }
+  if (daysRemaining <= 30) {
+    return {
+      status: 'expiring_soon',
+      daysRemaining,
+      label: daysRemaining === 0 ? 'Expires today' : `Expiring in ${daysRemaining}d`,
+      tone: 'gld',
+      mandatory,
+    };
+  }
+  return {
+    status: 'valid',
+    daysRemaining,
+    label: `Valid till ${exp}`,
+    tone: 'grn',
+    mandatory,
+  };
+}
+
+export function hasExpiredMandatoryVendorDoc(
+  docs: ServerVendorDocument[],
+  docTypes: MasterRecord[],
+  asOfDate = new Date().toISOString().slice(0, 10),
+): { blocked: boolean; docName?: string; expiresOn?: string } {
+  const dtMap = new Map(docTypes.map(d => [d.id, d]));
+  for (const doc of docs) {
+    const dt = dtMap.get(doc.documentTypeId);
+    const info = evaluateVendorDocumentExpiry(doc, dt, asOfDate);
+    if (info.mandatory && info.status === 'expired') {
+      return {
+        blocked: true,
+        docName: dt?.name || doc.documentTypeId,
+        expiresOn: doc.expiresOn ? String(doc.expiresOn).slice(0, 10) : undefined,
+      };
+    }
+  }
+  return { blocked: false };
 }

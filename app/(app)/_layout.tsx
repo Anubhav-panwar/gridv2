@@ -1,16 +1,27 @@
 import React, { useEffect, useMemo } from 'react';
 import { Redirect, Tabs, router } from 'expo-router';
-import { StyleSheet, Text, View, type ColorValue } from 'react-native';
+import { ActivityIndicator, AppState, Platform, StyleSheet, Text, View, type ColorValue } from 'react-native';
 import { Feather } from '@expo/vector-icons';
+import { useQueryClient } from '@tanstack/react-query';
 import { SafeAreaInsetsContext, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { V101TabBar } from '../../src/components/v101/V101TabBar';
+import { canOpenRoute } from '../../src/auth/roles';
 import { useAuthStore } from '../../src/auth/store';
 import { usePreviewStore } from '../../src/mocks/preview-store';
 import { Colors, FontFamily } from '../../src/components/theme';
 import { PreviewBanner } from '../../src/components/PreviewBanner';
 import { UnavailableScreen } from '../../src/components/UnavailableScreen';
-import { ActivityIndicator } from 'react-native';
-import { registerExpoPushToken, subscribeNotificationTap } from '../../src/lib/notificationsBridge';
+import {
+  registerExpoPushToken,
+  subscribeNotificationReceived,
+  subscribeNotificationTap,
+} from '../../src/lib/notificationsBridge';
+import { openNotificationDestination } from '../../src/lib/notificationNavigation';
+import {
+  reconcileTrackingOnResume,
+  syncAllLocationQueues,
+} from '../../src/field-activity/tracking';
+import { syncOfflineFieldQueue } from '../../src/field-activity/offlineQueue';
 
 function makeTabLabel(label: string) {
   return ({ color, focused }: { color: ColorValue; focused: boolean }) => (
@@ -28,20 +39,58 @@ export default function AppLayout() {
   const { user, isLoading } = useAuthStore();
   const isPreview = usePreviewStore(s => s.isPreview);
   const insets = useSafeAreaInsets();
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     if (!user || isPreview) return;
     void registerExpoPushToken();
-    return subscribeNotificationTap(data => {
-      if (data.entityType === 'tasks' && data.entityId) {
-        router.push({ pathname: '/(app)/task-detail', params: { id: data.entityId } } as never);
-      } else if (data.entityType === 'leads' && data.entityId) {
-        router.push({ pathname: '/(app)/leads/industrial/[id]', params: { id: data.entityId } } as never);
-      } else {
-        router.push('/(app)/notifications' as never);
+    const unsubReceived = subscribeNotificationReceived();
+    const unsubTap = subscribeNotificationTap(data => {
+      void openNotificationDestination(data);
+    });
+    return () => {
+      unsubReceived();
+      unsubTap();
+    };
+  }, [user, isPreview]);
+
+  useEffect(() => {
+    if (!user || isPreview || Platform.OS === 'web') return;
+
+    const syncAndReconcile = async () => {
+      try {
+        await reconcileTrackingOnResume().catch(() => undefined);
+        const [locRes, qRes] = await Promise.all([
+          syncAllLocationQueues().catch(() => ({ synchronized: 0, fieldAccepted: 0 })),
+          syncOfflineFieldQueue().catch(() => ({ synced: 0 })),
+        ]);
+        if ((locRes.synchronized || 0) + (locRes.fieldAccepted || 0) + (qRes.synced || 0) > 0) {
+          await queryClient.invalidateQueries({ queryKey: ['field-activity'] });
+          await queryClient.invalidateQueries({ queryKey: ['today'] });
+          await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
+        }
+      } catch {
+        // Non-fatal background sync retry
+      }
+    };
+
+    void syncAndReconcile();
+    const sub = AppState.addEventListener('change', next => {
+      if (next === 'active') {
+        void syncAndReconcile();
       }
     });
-  }, [user, isPreview]);
+    const timer = setInterval(() => {
+      if (AppState.currentState === 'active') {
+        void syncAndReconcile();
+      }
+    }, 120_000);
+
+    return () => {
+      sub.remove();
+      clearInterval(timer);
+    };
+  }, [user, isPreview, queryClient]);
 
   const childInsets = useMemo(
     () => (__DEV__ && isPreview ? { ...insets, top: 0 } : insets),
@@ -64,14 +113,23 @@ export default function AppLayout() {
           tabBar={tabProps => <V101TabBar {...tabProps} bottomPad={bottomPad} />}
           screenLayout={({ route, children }) => {
             if (__DEV__ && isPreview) return <>{children}</>;
-            if ([
+            const allowedRoutes = [
               'index', 'today', 'dashboard', 'more', 'notifications', 'search',
               'profile', 'permissions', 'masters', 'leads', 'tasks', 'task-detail',
               'followups', 'checkins', 'vendors', 'items', 'inventory',
               'reports', 'people', 'leaves', 'announcements', 'timings',
               'proposal', 'drafts', 'sync', 'priority', 'trash', 'help',
-            ].includes(route.name)) return <>{children}</>;
-            return <UnavailableScreen route={route.name} />;
+              'offices', 'settings', 'activity',
+            ];
+            if (!allowedRoutes.includes(route.name)) {
+              return <UnavailableScreen route={route.name} />;
+            }
+            const permissions = useAuthStore.getState().permissions;
+            const roleKey = user?.role.key || 'MEMBER';
+            if (user && !canOpenRoute(permissions, roleKey, route.name)) {
+              return <UnavailableScreen route={route.name} reason="denied" />;
+            }
+            return <>{children}</>;
           }}
           screenOptions={{
             headerShown: false,
@@ -150,6 +208,9 @@ export default function AppLayout() {
         <Tabs.Screen name="priority" />
         <Tabs.Screen name="masters" />
         <Tabs.Screen name="permissions" />
+        <Tabs.Screen name="offices" />
+        <Tabs.Screen name="settings" />
+        <Tabs.Screen name="activity" />
         <Tabs.Screen name="trash" />
         <Tabs.Screen name="help" />
         </Tabs>

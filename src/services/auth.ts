@@ -18,8 +18,11 @@ export type BackendUser = {
 export type Envelope<T> = { data: T };
 
 export type LoginResponse = {
-  user: BackendUser;
-  csrfToken: string;
+  user?: BackendUser;
+  csrfToken?: string;
+  token?: string;
+  accessToken?: string;
+  sessionToken?: string;
 };
 
 export type UserSession = {
@@ -101,9 +104,14 @@ export function changeCurrentPassword(currentPassword: string, newPassword: stri
 export type AuthConfig = {
   authMode: 'password' | 'zoho_only' | 'hybrid';
   zohoConfigured: boolean;
+  passwordLoginEnabled?: boolean;
   allowedDomains: string[];
   webIdleMinutes: number;
 };
+
+export function isPasswordLoginEnabled(config?: Partial<AuthConfig> | null): boolean {
+  return config?.passwordLoginEnabled === true;
+}
 
 export function getAuthConfig(signal?: AbortSignal) {
   return request<{ data: AuthConfig }>('/auth/config', { signal }).catch(
@@ -111,6 +119,7 @@ export function getAuthConfig(signal?: AbortSignal) {
       data: {
         authMode: 'zoho_only' as const,
         zohoConfigured: false,
+        passwordLoginEnabled: false,
         allowedDomains: ['clearenergy.ai'],
         webIdleMinutes: 480,
       },
@@ -118,9 +127,60 @@ export function getAuthConfig(signal?: AbortSignal) {
   );
 }
 
+export const APP_CALLBACK_URL = 'gridv2://auth/callback';
+
 /** Returns the full URL to open in WebBrowser for Zoho OAuth (mobile app flow). */
 export function getZohoStartUrl(): string {
   return `${API_BASE}/auth/zoho/start?platform=app`;
+}
+
+/** Parses `ticket`, `error`, and `domain` from a Zoho callback URL without relying on native URL scheme support. */
+export function parseZohoCallbackUrl(rawUrl: string): {
+  isCallback: boolean;
+  ticket?: string;
+  error?: string;
+  domain?: string;
+} {
+  if (!rawUrl || typeof rawUrl !== 'string') return { isCallback: false };
+  const withoutHash = rawUrl.split('#')[0];
+  const isCallback =
+    withoutHash.startsWith(APP_CALLBACK_URL) ||
+    /^(?:[a-z][a-z\d+\-.]*):\/\/auth\/callback(?:[/?]|$)/i.test(withoutHash) ||
+    withoutHash.includes('/--/auth/callback') ||
+    withoutHash.includes('/auth/callback?');
+  if (!isCallback) return { isCallback: false };
+
+  const qIdx = withoutHash.indexOf('?');
+  if (qIdx < 0) return { isCallback: true };
+  const queryStr = withoutHash.slice(qIdx + 1);
+  const params: Record<string, string> = {};
+  for (const part of queryStr.split('&')) {
+    if (!part) continue;
+    const eqIdx = part.indexOf('=');
+    const k = eqIdx >= 0 ? part.slice(0, eqIdx) : part;
+    const v = eqIdx >= 0 ? part.slice(eqIdx + 1) : '';
+    try {
+      params[decodeURIComponent(k.replace(/\+/g, ' '))] = decodeURIComponent(v.replace(/\+/g, ' '));
+    } catch {
+      params[k] = v;
+    }
+  }
+  return {
+    isCallback: true,
+    ticket: params.ticket?.trim() || undefined,
+    error: params.error?.trim() || undefined,
+    domain: params.domain?.trim() || undefined,
+  };
+}
+
+export function mapZohoErrorMessage(error?: string, allowedDomain = 'clearenergy.ai'): string {
+  if (error === 'cancelled') return 'Sign-in was cancelled.';
+  if (error === 'wrong_domain') return `Only @${allowedDomain} Zoho accounts are allowed.`;
+  if (error === 'not_added') return 'Your account has not been added to this workspace yet.';
+  if (error === 'turned_off') return 'Your Grid access is turned off. Contact your administrator.';
+  if (error === 'unverified') return 'Your Zoho email is not verified or organization membership could not be verified.';
+  if (error === 'expired') return 'Sign-in session expired. Please try again.';
+  return 'Zoho sign-in failed. Please try again.';
 }
 
 /** Exchanges a one-time Zoho ticket (from deep link callback) for a session token. */

@@ -40,6 +40,10 @@ function PreviewMaterialRequestScreen() {
   const leadObj = leads.find(l => l.id === leadId);
 
   function handleSend() {
+    if (!leadId) {
+      Alert.alert('Required', 'Select a customer first.');
+      return;
+    }
     const validLines = lines
       .filter(l => l.item && Number(l.qty) > 0)
       .map(l => ({ item: l.item, qty: Number(l.qty) }));
@@ -71,20 +75,20 @@ function PreviewMaterialRequestScreen() {
           <Feather name="chevron-down" size={16} color={Colors.textMuted} />
         </Pressable>
 
-        <Text style={styles.lbl}>From warehouse</Text>
+        <Text style={styles.lbl}>From warehouse *</Text>
         <View style={{ flexDirection: 'row', gap: 8 }}>
           <FilterChip label="LB Nagar" active={wh === 'LBN'} onPress={() => setWh('LBN')} />
           <FilterChip label="Dulapally" active={wh === 'DLP'} onPress={() => setWh('DLP')} />
         </View>
 
-        <Text style={styles.lbl}>Purpose</Text>
+        <Text style={styles.lbl}>Purpose *</Text>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {PURPOSES.map(p => (
             <FilterChip key={p} label={p} active={purpose === p} onPress={() => setPurpose(p)} />
           ))}
         </View>
 
-        <Text style={styles.lbl}>Items</Text>
+        <Text style={styles.lbl}>Items *</Text>
         {lines.map((l, idx) => (
           <V101Card key={idx}>
             <Pressable style={styles.selectBox} onPress={() => setSheet({ kind: 'item', idx })}>

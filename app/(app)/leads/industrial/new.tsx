@@ -22,6 +22,7 @@ import { Feather } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../../../src/auth/store';
 import { canManageTeam } from '../../../../src/auth/roles';
+import { validateIndustrialStep1, validateIndustrialStep2 } from '../../../../src/utils/validation';
 import {
   Colors,
   FontFamily,
@@ -61,6 +62,10 @@ import {
   type LeadCalculation,
   type ServerLead,
 } from '../../../../src/services/leads';
+import {
+  notifyLeadAssigned,
+  notifyLeadStageChanged,
+} from '../../../../src/services/notificationEvents';
 
 export default function NewIndustrialLeadScreen() {
   const preview = usePreviewStore(s => s.isPreview);
@@ -541,14 +546,31 @@ export function ServerIndustrialLeadForm({
   }
 
   async function handleSave() {
-    if (!company.trim()) {
-      Alert.alert('Required', 'Company name is required.');
+    const err1 = validateIndustrialStep1({
+      company,
+      plantSelected: Boolean(plantTypeId),
+      isOtherPlant,
+      otherPlant,
+      requirePhoneOrEmail: !isEdit,
+      phone,
+      email,
+      gstin,
+    });
+    if (err1) {
+      Alert.alert('Check Step 1 fields', err1);
       setStep(1);
       return;
     }
-    if (!isEdit && !phone.trim() && !email.trim()) {
-      Alert.alert('Required', 'Mobile number or email is required to create a lead.');
-      setStep(1);
+    const err2 = validateIndustrialStep2({
+      fuelSelected: Boolean(fuelId),
+      hours,
+      workingDays,
+      dailyUse,
+      monthlyUse,
+    });
+    if (err2) {
+      Alert.alert('Check Step 2 fields', err2);
+      setStep(2);
       return;
     }
     if (!resolvedLeadTypeId || !(sourceId || defaultSourceId)) {
@@ -582,14 +604,48 @@ export function ServerIndustrialLeadForm({
         if (stageId && stageId !== result.stageId) {
           const stageRes = await updateLeadStage(result.id, stageId, result.version);
           result = stageRes.data;
+          const nextStageName = options?.['lead-stages']?.find(s => s.id === stageId)?.name || 'Updated';
+          void notifyLeadStageChanged({
+            leadId: result.id,
+            companyName: result.companyName || company.trim(),
+            stageName: nextStageName,
+            ownerId: ownerId || result.ownerId,
+            employees: lookups?.employees || [],
+            actorName: user?.displayName || 'Teammate',
+            actorUserId: user?.id,
+            actorEmployeeId: user?.employeeId,
+            version: result.version,
+          });
         }
         if (isMgr && (ownerId || null) !== (result.ownerId || null)) {
           const ownerRes = await updateLeadOwner(result.id, ownerId || null, result.version);
           result = ownerRes.data;
+          if (ownerId) {
+            void notifyLeadAssigned({
+              leadId: result.id,
+              companyName: result.companyName || company.trim(),
+              ownerId,
+              actorName: user?.displayName || 'Manager',
+              actorUserId: user?.id,
+              actorEmployeeId: user?.employeeId,
+              version: result.version,
+            });
+          }
         }
       } else {
         const res = await createLead(payload);
         result = res.data;
+        if (result.ownerId) {
+          void notifyLeadAssigned({
+            leadId: result.id,
+            companyName: result.companyName || company.trim(),
+            ownerId: result.ownerId,
+            actorName: user?.displayName || 'Teammate',
+            actorUserId: user?.id,
+            actorEmployeeId: user?.employeeId,
+            version: result.version,
+          });
+        }
         if (stageId && stageId !== result.stageId) {
           try {
             const stageRes = await updateLeadStage(result.id, stageId, result.version);
@@ -747,7 +803,9 @@ export function ServerIndustrialLeadForm({
                 placeholder="e.g. Vintage Coffee and Beverages Ltd"
               />
 
-              <Text style={styles.lbl}>Plant type (industry)</Text>
+              <Text style={styles.lbl}>
+                Plant type / industry <Text style={{ color: Colors.terracotta }}>*</Text>
+              </Text>
               <Pressable style={[styles.selectBox, !!plantTypeId && styles.selectBoxOn]} onPress={() => setSheet('plant')}>
                 <Text style={styles.selectTxt} numberOfLines={1}>{plantName}</Text>
                 <Feather name="chevron-down" size={16} color={Colors.textMuted} />
@@ -851,7 +909,27 @@ export function ServerIndustrialLeadForm({
                 {isMgr || !isEdit ? <Feather name="chevron-down" size={16} color={Colors.textMuted} /> : null}
               </Pressable>
 
-              <PrimaryButton label="Next: fuel & consumption ›" onPress={() => setStep(2)} style={{ marginTop: 18 }} />
+              <PrimaryButton
+                label="Next: fuel & consumption ›"
+                onPress={() => {
+                  const err1 = validateIndustrialStep1({
+                    company,
+                    plantSelected: Boolean(plantTypeId),
+                    isOtherPlant,
+                    otherPlant,
+                    requirePhoneOrEmail: !isEdit,
+                    phone,
+                    email,
+                    gstin,
+                  });
+                  if (err1) {
+                    Alert.alert('Required fields', err1);
+                    return;
+                  }
+                  setStep(2);
+                }}
+                style={{ marginTop: 18 }}
+              />
             </>
           ) : null}
 
@@ -1007,7 +1085,24 @@ export function ServerIndustrialLeadForm({
                 )}
               </V101Card>
 
-              <PrimaryButton label="Next: pipeline & evidence ›" onPress={() => setStep(3)} style={{ marginTop: 16 }} />
+              <PrimaryButton
+                label="Next: pipeline & evidence ›"
+                onPress={() => {
+                  const err2 = validateIndustrialStep2({
+                    fuelSelected: Boolean(fuelId),
+                    hours,
+                    workingDays,
+                    dailyUse,
+                    monthlyUse,
+                  });
+                  if (err2) {
+                    Alert.alert('Check fuel & consumption', err2);
+                    return;
+                  }
+                  setStep(3);
+                }}
+                style={{ marginTop: 16 }}
+              />
             </>
           ) : null}
 
@@ -1283,9 +1378,30 @@ function PreviewNewIndustrialLeadScreen({ src }: { src?: string }) {
   }, [plant]);
 
   function handleSave() {
-    if (!company.trim()) {
-      Alert.alert('Required', 'Company name is required.');
+    const err1 = validateIndustrialStep1({
+      company,
+      plantSelected: Boolean(plant),
+      isOtherPlant: plant === 'Other',
+      otherPlant,
+      requirePhoneOrEmail: true,
+      phone,
+      email,
+    });
+    if (err1) {
+      Alert.alert('Required', err1);
       setStep(1);
+      return;
+    }
+    const err2 = validateIndustrialStep2({
+      fuelSelected: Boolean(fuel),
+      isOtherEquip: equip.includes('Other — write the equipment'),
+      otherEquip,
+      hours,
+      dailyUse,
+    });
+    if (err2) {
+      Alert.alert('Check Step 2', err2);
+      setStep(2);
       return;
     }
     const created = createPreviewLead(
@@ -1373,7 +1489,7 @@ function PreviewNewIndustrialLeadScreen({ src }: { src?: string }) {
 
             <View style={styles.row2}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.lbl}>City / industrial area *</Text>
+                <Text style={styles.lbl}>City / industrial area</Text>
                 <TextInput style={styles.input} value={city} onChangeText={setCity} placeholder="e.g. Jeedimetla" />
               </View>
               <View style={{ flex: 1 }}>
@@ -1433,7 +1549,26 @@ function PreviewNewIndustrialLeadScreen({ src }: { src?: string }) {
               </View>
             </View>
 
-            <PrimaryButton label="Next: fuel & consumption ›" onPress={() => setStep(2)} style={{ marginTop: 18 }} />
+            <PrimaryButton
+              label="Next: fuel & consumption ›"
+              onPress={() => {
+                const err1 = validateIndustrialStep1({
+                  company,
+                  plantSelected: Boolean(plant),
+                  isOtherPlant: plant === 'Other',
+                  otherPlant,
+                  requirePhoneOrEmail: true,
+                  phone,
+                  email,
+                });
+                if (err1) {
+                  Alert.alert('Required fields', err1);
+                  return;
+                }
+                setStep(2);
+              }}
+              style={{ marginTop: 18 }}
+            />
           </>
         ) : null}
 
@@ -1478,10 +1613,27 @@ function PreviewNewIndustrialLeadScreen({ src }: { src?: string }) {
               </View>
               <KvRow label="Monthly LPG eq." value={`${inr(liveEst.kgMo)} kg`} mono />
               <KvRow label="Est. customer saving / mo" value={formatLakhCrore(liveEst.savMo)} valueColor={Colors.primary} />
-              <KvRow label="CO₂ avoided / year" value={`${inr(liveEst.co2YearT)} t`} last />
+            <KvRow label="CO₂ avoided / year" value={`${inr(liveEst.co2YearT)} t`} last />
             </V101Card>
 
-            <PrimaryButton label="Next: pipeline & evidence ›" onPress={() => setStep(3)} style={{ marginTop: 16 }} />
+            <PrimaryButton
+              label="Next: pipeline & evidence ›"
+              onPress={() => {
+                const err2 = validateIndustrialStep2({
+                  fuelSelected: Boolean(fuel),
+                  isOtherEquip: equip.includes('Other — write the equipment'),
+                  otherEquip,
+                  hours,
+                  dailyUse,
+                });
+                if (err2) {
+                  Alert.alert('Check fuel & consumption', err2);
+                  return;
+                }
+                setStep(3);
+              }}
+              style={{ marginTop: 16 }}
+            />
           </>
         ) : null}
 

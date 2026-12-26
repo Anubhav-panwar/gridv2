@@ -843,3 +843,224 @@ export async function getInventoryLookups(
     leads: leadsRes.data || [],
   };
 }
+
+// ─── Serial Validation & Warehouse Movement Reconciliation ────────────────────
+
+export function parseSerialNumbersInput(raw: string): string[] {
+  const tokens = String(raw || '')
+    .split(/[\s,;]+/)
+    .map(s => s.trim().toUpperCase())
+    .filter(Boolean);
+  const seen = new Set<string>();
+  const out: string[] = [];
+  for (const t of tokens) {
+    if (!seen.has(t)) {
+      seen.add(t);
+      out.push(t);
+    }
+  }
+  return out;
+}
+
+export function validateSerialNumbersForLine(params: {
+  serialTracked?: boolean;
+  quantity: number;
+  serials: string[];
+  availableSourceSerials?: string[];
+  requireFromSource?: boolean;
+}): string | null {
+  if (!params.serialTracked) return null;
+  const need = Math.abs(Number(params.quantity) || 0);
+  if (!Number.isInteger(need) || need <= 0) {
+    return 'Serial-tracked items require a whole-number quantity.';
+  }
+  const normalized = params.serials.map(s => s.trim().toUpperCase()).filter(Boolean);
+  if (normalized.length !== need) {
+    return `Enter exactly ${need} unique serial number${need === 1 ? '' : 's'} (got ${normalized.length}).`;
+  }
+  const uniqueSet = new Set(normalized);
+  if (uniqueSet.size !== need) {
+    return `Duplicate serial numbers detected — enter ${need} unique serial number${need === 1 ? '' : 's'}.`;
+  }
+  if (params.requireFromSource && params.availableSourceSerials) {
+    const avail = new Set(params.availableSourceSerials.map(s => s.toUpperCase()));
+    const missing = normalized.filter(s => !avail.has(s));
+    if (missing.length > 0) {
+      return `Serial(s) not in source warehouse stock: ${missing.join(', ')}`;
+    }
+  }
+  return null;
+}
+
+export type ReconciledMovementEntry = {
+  movementId: string;
+  code: string;
+  type: string;
+  status: string;
+  deltaOnHand: number;
+  deltaReserved: number;
+  deltaInTransit: number;
+  dateLabel: string;
+  note: string;
+  serialNumbers: string[];
+};
+
+export type ReconciledWarehouseStock = {
+  itemId: string;
+  warehouseId: string | null;
+  opening: number;
+  receipts: number;
+  returns: number;
+  adjustments: number;
+  transfersIn: number;
+  transfersOut: number;
+  dispatched: number;
+  delivered: number;
+  onHand: number;
+  reserved: number;
+  available: number;
+  inTransit: number;
+  pendingIn: number;
+  pendingOut: number;
+  entries: ReconciledMovementEntry[];
+};
+
+const roundQty = (n: number) => Math.round((n + Number.EPSILON) * 1000) / 1000;
+
+/**
+ * Computes exact per-warehouse stock totals from ledger movements using the exact same
+ * rules as backend `inventory.service.ts` `stock()`.
+ */
+export function reconcileWarehouseStock(
+  movements: ServerInventoryMovement[],
+  itemId: string,
+  warehouseId?: string,
+): ReconciledWarehouseStock {
+  let opening = 0;
+  let receipts = 0;
+  let returns = 0;
+  let adjustments = 0;
+  let transfersIn = 0;
+  let transfersOut = 0;
+  let dispatched = 0;
+  let delivered = 0;
+  let reserved = 0;
+  let inTransit = 0;
+  let pendingIn = 0;
+  let pendingOut = 0;
+  const entries: ReconciledMovementEntry[] = [];
+
+  const sorted = [...movements].sort((a, b) =>
+    String(a.effectiveAt || a.createdAt || '').localeCompare(String(b.effectiveAt || b.createdAt || '')),
+  );
+
+  for (const m of sorted) {
+    for (const line of m.lines || []) {
+      if (line.itemId !== itemId) continue;
+      const q = Number(line.quantity) || 0;
+      const whMatch = !warehouseId || m.warehouseId === warehouseId;
+      let dOn = 0;
+      let dRes = 0;
+      let dTr = 0;
+
+      if (m.status === 'posted') {
+        if (m.type === 'open' && whMatch) {
+          opening = roundQty(opening + q);
+          dOn = roundQty(dOn + q);
+        } else if (m.type === 'grn' && whMatch) {
+          receipts = roundQty(receipts + q);
+          dOn = roundQty(dOn + q);
+        } else if (m.type === 'ret' && whMatch) {
+          returns = roundQty(returns + q);
+          dOn = roundQty(dOn + q);
+        } else if (m.type === 'adj' && whMatch) {
+          adjustments = roundQty(adjustments + q);
+          dOn = roundQty(dOn + q);
+        } else if (m.type === 'xfer') {
+          if (warehouseId) {
+            if (m.sourceWarehouseId === warehouseId) {
+              transfersOut = roundQty(transfersOut + q);
+              dOn = roundQty(dOn - q);
+            }
+            if (m.destinationWarehouseId === warehouseId) {
+              transfersIn = roundQty(transfersIn + q);
+              dOn = roundQty(dOn + q);
+            }
+          }
+        }
+      } else if (m.type === 'issue' && whMatch) {
+        if (m.status === 'approved') {
+          reserved = roundQty(reserved + q);
+          dRes = roundQty(dRes + q);
+        } else if (m.status === 'dispatched') {
+          dispatched = roundQty(dispatched + q);
+          inTransit = roundQty(inTransit + q);
+          dOn = roundQty(dOn - q);
+          dTr = roundQty(dTr + q);
+        } else if (m.status === 'delivered') {
+          delivered = roundQty(delivered + q);
+          dOn = roundQty(dOn - q);
+        } else if (m.status === 'requested') {
+          pendingOut = roundQty(pendingOut + q);
+        }
+      } else if (m.status === 'pending') {
+        if (['open', 'grn', 'ret'].includes(m.type) && whMatch) {
+          pendingIn = roundQty(pendingIn + q);
+        } else if (m.type === 'adj' && whMatch) {
+          if (q >= 0) pendingIn = roundQty(pendingIn + q);
+          else pendingOut = roundQty(pendingOut + Math.abs(q));
+        } else if (m.type === 'xfer') {
+          if (!warehouseId || m.sourceWarehouseId === warehouseId) {
+            pendingOut = roundQty(pendingOut + q);
+          }
+          if (!warehouseId || m.destinationWarehouseId === warehouseId) {
+            pendingIn = roundQty(pendingIn + q);
+          }
+        }
+      }
+
+      const relevantToWh =
+        m.type === 'xfer'
+          ? !warehouseId || m.sourceWarehouseId === warehouseId || m.destinationWarehouseId === warehouseId
+          : whMatch;
+
+      if (relevantToWh) {
+        entries.push({
+          movementId: m.id,
+          code: m.code || m.id.slice(0, 8),
+          type: m.type,
+          status: m.status,
+          deltaOnHand: dOn,
+          deltaReserved: dRes,
+          deltaInTransit: dTr,
+          dateLabel: String(m.effectiveAt || m.createdAt || '').slice(0, 10),
+          note: m.purpose || m.reason || m.notes || m.type.toUpperCase(),
+          serialNumbers: line.serialNumbers || [],
+        });
+      }
+    }
+  }
+
+  const onHand = roundQty(opening + receipts + returns + adjustments + transfersIn - transfersOut - dispatched - delivered);
+  const available = roundQty(onHand - reserved);
+
+  return {
+    itemId,
+    warehouseId: warehouseId || null,
+    opening,
+    receipts,
+    returns,
+    adjustments,
+    transfersIn,
+    transfersOut,
+    dispatched,
+    delivered,
+    onHand,
+    reserved,
+    available,
+    inTransit,
+    pendingIn,
+    pendingOut,
+    entries: entries.reverse(),
+  };
+}

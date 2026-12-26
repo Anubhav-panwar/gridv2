@@ -3,19 +3,22 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { Tabs, router } from 'expo-router';
 import { SvgXml } from 'react-native-svg';
 import tabIcons from '../../design/tabs.json';
+import { useAuthStore } from '../../auth/store';
+import { hasModuleAccess } from '../../auth/roles';
+import { usePreviewStore } from '../../mocks/preview-store';
 import { Colors, FontFamily } from '../theme';
 
 type TabSpec = {
   name: 'today' | 'tasks' | 'leads' | 'vendors' | 'more';
   label: string;
-
+  moduleCode?: string;
 };
 
 const PRIMARY_TABS: TabSpec[] = [
-  { name: 'today', label: 'Today' },
-  { name: 'tasks', label: 'Tasks' },
-  { name: 'leads', label: 'Leads' },
-  { name: 'vendors', label: 'Vendors' },
+  { name: 'today', label: 'Today', moduleCode: 'today' },
+  { name: 'tasks', label: 'Tasks', moduleCode: 'tasks' },
+  { name: 'leads', label: 'Leads', moduleCode: 'leads' },
+  { name: 'vendors', label: 'Vendors', moduleCode: 'vendors' },
   { name: 'more', label: 'More' },
 ];
 
@@ -43,13 +46,24 @@ export function V101TabBar({
   navigateToTab,
   bottomPad,
 }: V101TabBarProps) {
+  const user = useAuthStore(s => s.user);
+  const permissions = useAuthStore(s => s.permissions);
+  const isPreview = usePreviewStore(s => s.isPreview);
+  const roleKey = user?.role?.key || 'MEMBER';
   const focusedRoute = state.routes[state.index];
   const focusedName = focusedRoute?.name ?? 'today';
   const highlightedTab: TabSpec['name'] = ROUTE_TO_TAB[focusedName] ?? 'more';
 
   return (
     <View style={[styles.bar, { height: 54 + bottomPad, paddingBottom: bottomPad }]}>
-      {PRIMARY_TABS.map((tab,index) => {
+      {PRIMARY_TABS.map((tab, index) => {
+        if (
+          !(__DEV__ && isPreview) &&
+          tab.moduleCode &&
+          !hasModuleAccess(permissions, roleKey, tab.moduleCode, 'read')
+        ) {
+          return null;
+        }
         const targetRoute = state.routes.find(r => r.name === tab.name);
         const isExactFocused = focusedName === tab.name;
         const active = highlightedTab === tab.name;

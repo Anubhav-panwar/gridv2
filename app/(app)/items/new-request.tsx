@@ -27,6 +27,7 @@ import {
 import { PickerSheet } from '../../../src/components/v101/V101Sheets';
 import { personForRole, useV101Store, V101_OPTIONS } from '../../../src/v101/store';
 import type { V101NewItemRequest } from '../../../src/v101/types';
+import { validateItemRequestInput } from '../../../src/utils/validation';
 
 export default function NewItemRequestsScreen() {
   const isPreview = usePreviewStore(s => s.isPreview);
@@ -61,8 +62,20 @@ function PreviewNewItemRequestsScreen() {
   const filtered = newItemRequests.filter(x => tab === 'all' || x.st === tab);
 
   function handleSubmit() {
-    if (!name.trim()) {
-      Alert.alert('Required', 'Item name is required.');
+    const err = validateItemRequestInput({
+      name,
+      hasCategory: Boolean(cat),
+      hasSubcategory: Boolean(sub),
+      hasUnit: Boolean(uom),
+      cost,
+      hsn,
+    });
+    if (err) {
+      Alert.alert('Required', err);
+      return;
+    }
+    if (newItemRequests.some(x => x.name.trim().toLowerCase() === name.trim().toLowerCase())) {
+      Alert.alert('Duplicate item', `"${name.trim()}" is already requested or in the master.`);
       return;
     }
     const created = addNewItemRequest(
@@ -193,14 +206,14 @@ function PreviewNewItemRequestsScreen() {
           </View>
           <Text style={styles.lbl}>Item name *</Text>
           <TextInput style={styles.input} value={name} onChangeText={setName} placeholder="Full make, model, size…" />
-          <Text style={styles.lbl}>Category</Text>
+          <Text style={styles.lbl}>Category *</Text>
           <Pressable style={styles.selectBox} onPress={() => setCatSheet(true)}>
             <Text style={styles.selectTxt}>{cat}</Text>
             <Feather name="chevron-down" size={16} color={Colors.textMuted} />
           </Pressable>
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.lbl}>Purchase ₹</Text>
+              <Text style={styles.lbl}>Purchase ₹ *</Text>
               <TextInput style={styles.input} keyboardType="decimal-pad" value={cost} onChangeText={setCost} placeholder="4150" />
             </View>
             <View style={{ flex: 1 }}>
@@ -210,11 +223,11 @@ function PreviewNewItemRequestsScreen() {
           </View>
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.lbl}>HSN</Text>
-              <TextInput style={styles.input} value={hsn} onChangeText={setHsn} placeholder="84213990" />
+              <Text style={styles.lbl}>HSN (4/6/8 digits)</Text>
+              <TextInput style={styles.input} keyboardType="numeric" value={hsn} onChangeText={setHsn} placeholder="84213990" />
             </View>
             <View style={{ flex: 1 }}>
-              <Text style={styles.lbl}>Unit</Text>
+              <Text style={styles.lbl}>Unit *</Text>
               <View style={{ flexDirection: 'row', gap: 6, marginTop: 4 }}>
                 {['No.', 'Set', 'Metre'].map(u => (
                   <FilterChip key={u} label={u} active={uom === u} onPress={() => setUom(u)} />

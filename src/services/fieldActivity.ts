@@ -3,6 +3,7 @@ import { hasModuleAccess, type ModulePermission } from '../auth/roles';
 import { istTodayString } from '../checkins/utils';
 import { getToday, type ServerEmployee, type ServerOffice } from './dashboard';
 import { getLeadOptions, listLeads, type LeadOption, type LeadOptions, type ServerLead } from './leads';
+import type { ExportFormat } from '../lib/exportTables';
 import type { V101FieldRep } from '../components/v101/mapTypes';
 import type { Table } from '../v101/documents';
 
@@ -13,13 +14,56 @@ export type FieldLocationPoint = {
   employeeId: string;
   ownerId?: string;
   timestamp: string;
+  capturedAt?: string;
   latitude: number | string;
   longitude: number | string;
-  accuracyMetres?: number;
-  speedMetresPerSecond?: number;
+  accuracyMetres?: number | null;
+  speedMetresPerSecond?: number | null;
+  headingDegrees?: number | null;
+  trackingStatus?: 'live' | 'stationary' | 'stale' | 'offline' | string;
   visitId?: string | null;
   deviceId?: string;
   createdAt?: string;
+};
+
+export type TrackingLivePoint = {
+  employeeId: string;
+  name?: string;
+  officeId?: string | null;
+  sessionId?: string | null;
+  latitude: number | null;
+  longitude: number | null;
+  accuracyMetres?: number | null;
+  speedMetresPerSecond?: number | null;
+  headingDegrees?: number | null;
+  capturedAt?: string | null;
+  status?: 'live' | 'stationary' | 'stale' | 'offline' | string;
+};
+
+export type EmployeeRouteTravelLeg = {
+  from: string;
+  to: string;
+  minutes: number;
+  distanceKm: number;
+  fromLatitude?: number;
+  fromLongitude?: number;
+  toLatitude?: number;
+  toLongitude?: number;
+};
+
+export type EmployeeRouteResponse = {
+  employeeId: string;
+  employeeName: string;
+  fromDate: string;
+  toDate: string;
+  points: FieldLocationPoint[];
+  visits: ServerFieldVisit[];
+  travel: EmployeeRouteTravelLeg[];
+  stops: UnplannedStop[];
+  recordedDistanceKm: number;
+  totalDurationMinutes: number;
+  travelMinutes: number;
+  distanceMethod: string;
 };
 
 export type ServerFieldVisit = {
@@ -161,8 +205,11 @@ export type FieldReferenceLookups = {
 
 export type MappedFieldRep = V101FieldRep & {
   employeeId: string;
+  phone?: string;
   officeId?: string;
   officeName?: string;
+  managerId?: string | null;
+  managerName?: string | null;
   attendance: AttendanceRecordRow;
   attendanceBadge: string;
   activeVisit?: ServerFieldVisit;
@@ -171,11 +218,15 @@ export type MappedFieldRep = V101FieldRep & {
   insideRadiusCount: number;
   outsideRadiusCount: number;
   minutesAtCustomers: number;
+  travelMinutes: number;
   recordedDistanceKm: number;
   distanceMethod: string;
   signalAgeMinutes: number | null;
   missingSignal: boolean;
   lateMinutes: number;
+  trackingStatus?: 'live' | 'stationary' | 'stale' | 'offline' | string;
+  speedMetresPerSecond?: number | null;
+  travelLegs: EmployeeRouteTravelLeg[];
   unplannedStops: UnplannedStop[];
   visitRecords: ServerFieldVisit[];
   points: FieldLocationPoint[];
@@ -185,6 +236,8 @@ export type MappedFieldRep = V101FieldRep & {
   needsAttention: boolean;
   isInOffice: boolean;
   isInField: boolean;
+  checkedOut: boolean;
+  onLeaveOrHoliday: boolean;
 };
 
 // ─── Query string builder & helpers ───────────────────────────────────────────
@@ -340,6 +393,55 @@ export function getLiveFieldLocations(
   );
 }
 
+export function getTrackingLive(
+  query: { employeeId?: string; officeId?: string } = {},
+  signal?: AbortSignal,
+) {
+  return request<{ data: TrackingLivePoint[] }>(
+    `/tracking/live${buildQuery({
+      employeeId: query.employeeId,
+      officeId: query.officeId,
+    })}`,
+    { signal },
+  );
+}
+
+export async function getEmployeeRouteFull(
+  employeeId: string,
+  fromDate: string,
+  toDate: string,
+  signal?: AbortSignal,
+): Promise<EmployeeRouteResponse> {
+  const res = await request<{ data?: Partial<EmployeeRouteResponse> } & Partial<EmployeeRouteResponse>>(
+    `/field/routes/${encodeURIComponent(employeeId)}${buildQuery({
+      fromDate,
+      toDate,
+      page: 1,
+      pageSize: 500,
+    })}`,
+    { signal },
+  );
+  const raw: Partial<EmployeeRouteResponse> =
+    res && typeof res === 'object' && res.data && !Array.isArray(res.data)
+      ? res.data
+      : (res as Partial<EmployeeRouteResponse>) || {};
+  return {
+    employeeId: raw.employeeId || employeeId,
+    employeeName: raw.employeeName || '',
+    fromDate: raw.fromDate || fromDate,
+    toDate: raw.toDate || toDate,
+    points: Array.isArray(raw.points) ? raw.points : [],
+    visits: Array.isArray(raw.visits) ? raw.visits : [],
+    travel: Array.isArray(raw.travel) ? raw.travel : [],
+    stops: Array.isArray(raw.stops) ? raw.stops : [],
+    recordedDistanceKm: Number(raw.recordedDistanceKm || 0),
+    totalDurationMinutes: Number(raw.totalDurationMinutes || 0),
+    travelMinutes: Number(raw.travelMinutes || 0),
+    distanceMethod:
+      raw.distanceMethod || 'Haversine distance between received GPS samples; not a road-routing estimate',
+  };
+}
+
 export function getEmployeeRoute(
   employeeId: string,
   fromDate: string,
@@ -360,6 +462,45 @@ export function getEmployeeRoute(
     })}`,
     { signal },
   );
+}
+
+export async function exportFieldReportViaServer(params: {
+  reportType: 'day-report' | 'performance' | 'check-ins';
+  format: ExportFormat;
+  fromDate: string;
+  toDate: string;
+  employeeId?: string;
+  officeId?: string;
+  managerId?: string;
+}): Promise<string | null> {
+  if (!params.fromDate || !params.toDate || params.fromDate > params.toDate) {
+    throw new Error('Select a valid date range (From date must be on or before To date).');
+  }
+  const payload = compactObject({
+    reportType: params.reportType,
+    format: params.format,
+    fromDate: params.fromDate,
+    toDate: params.toDate,
+    employeeId: params.employeeId || undefined,
+    officeId: params.officeId || undefined,
+    managerId: params.managerId || undefined,
+  });
+  const res = await request<{ data?: { resultFileId?: string; fileId?: string }; resultFileId?: string; fileId?: string }>(
+    '/field/export',
+    {
+      method: 'POST',
+      body: JSON.stringify(payload),
+    },
+  );
+  const data = (res?.data || res || {}) as { resultFileId?: string; fileId?: string };
+  const fileId = data.resultFileId || data.fileId;
+  if (!fileId) {
+    throw new Error('The server returned no export file.');
+  }
+  const rangeLabel = params.fromDate === params.toDate ? params.fromDate : `${params.fromDate}_to_${params.toDate}`;
+  const baseName = `Grid_${params.reportType.replace(/-/g, '_')}_${rangeLabel}`;
+  const { downloadAuthenticatedFile } = await import('../lib/exportTables');
+  return await downloadAuthenticatedFile(fileId, baseName, params.format, `Field ${params.reportType}`);
 }
 
 export function getFieldDayReport(
@@ -784,7 +925,141 @@ function deterministicFallbackPoint(index: number): [number, number] {
   return [x, y];
 }
 
-// ─── Domain mapper: Backend FieldSummaryRow + Live -> MappedFieldRep ──────────
+// ─── Live merge, Check-ins 6-KPI model & FieldSummaryRow mapper ─────────────
+
+const VALID_TRACKING_STATUSES = new Set(['live', 'stationary', 'stale', 'offline']);
+
+export function normalizeTrackingStatus(status?: string | null, speedMetresPerSecond = 0): string {
+  const lower = String(status || '').trim().toLowerCase();
+  if (VALID_TRACKING_STATUSES.has(lower)) return lower;
+  if (lower === 'active') return Number(speedMetresPerSecond || 0) < 0.5 ? 'stationary' : 'live';
+  return Number(speedMetresPerSecond || 0) < 0.5 ? 'stationary' : 'live';
+}
+
+export function mergeLiveTrackingPoints(params: {
+  fieldLive?: FieldLocationPoint[];
+  trackingLive?: TrackingLivePoint[];
+  socketUpdates?: Record<string, FieldLocationPoint>;
+}): FieldLocationPoint[] {
+  const byEmployee = new Map<string, FieldLocationPoint>();
+  const upsert = (raw: {
+    id?: string;
+    employeeId?: string;
+    latitude?: number | string | null;
+    longitude?: number | string | null;
+    timestamp?: string | null;
+    capturedAt?: string | null;
+    accuracyMetres?: number | null;
+    speedMetresPerSecond?: number | null;
+    headingDegrees?: number | null;
+    trackingStatus?: string | null;
+    status?: string | null;
+    visitId?: string | null;
+  }) => {
+    if (!raw?.employeeId) return;
+    const lat = Number(raw.latitude);
+    const lng = Number(raw.longitude);
+    const ts = raw.capturedAt || raw.timestamp || '';
+    const existing = byEmployee.get(raw.employeeId);
+    const hasCoords = Number.isFinite(lat) && Number.isFinite(lng) && lat >= -90 && lat <= 90 && lng >= -180 && lng <= 180;
+    const existingMs = existing ? Date.parse(existing.capturedAt || existing.timestamp || '') : NaN;
+    const incomingMs = ts ? Date.parse(ts) : NaN;
+    const preferIncoming =
+      !existing ||
+      (hasCoords && (!Number.isFinite(Number(existing.latitude)) || !Number.isFinite(Number(existing.longitude)))) ||
+      (Number.isFinite(incomingMs) && (!Number.isFinite(existingMs) || incomingMs >= existingMs));
+
+    const speed = raw.speedMetresPerSecond ?? existing?.speedMetresPerSecond ?? null;
+    const trackingStatus = raw.trackingStatus || raw.status
+      ? normalizeTrackingStatus(raw.trackingStatus || raw.status, Number(speed || 0))
+      : existing?.trackingStatus;
+
+    if (preferIncoming && hasCoords) {
+      byEmployee.set(raw.employeeId, {
+        id: raw.id || `live-${raw.employeeId}`,
+        employeeId: raw.employeeId,
+        latitude: lat,
+        longitude: lng,
+        timestamp: ts || existing?.timestamp || new Date().toISOString(),
+        capturedAt: ts || existing?.capturedAt || new Date().toISOString(),
+        accuracyMetres: raw.accuracyMetres ?? existing?.accuracyMetres ?? null,
+        speedMetresPerSecond: speed,
+        headingDegrees: raw.headingDegrees ?? existing?.headingDegrees ?? null,
+        trackingStatus,
+        visitId: raw.visitId ?? existing?.visitId ?? null,
+      });
+    } else if (existing && trackingStatus) {
+      byEmployee.set(raw.employeeId, { ...existing, trackingStatus });
+    }
+  };
+
+  for (const pt of params.fieldLive || []) upsert(pt);
+  for (const pt of params.trackingLive || []) {
+    upsert({ ...pt, timestamp: pt.capturedAt || undefined });
+  }
+  if (params.socketUpdates) {
+    for (const pt of Object.values(params.socketUpdates)) upsert(pt);
+  }
+  return Array.from(byEmployee.values());
+}
+
+export type FieldCheckinsModel = {
+  total: number;
+  inOffice: number;
+  inField: number;
+  late: number;
+  notIn: number;
+  leaveOrAbsent: number;
+  checkedOut: number;
+  attentionCount: number;
+  officeRows: MappedFieldRep[];
+  fieldRows: MappedFieldRep[];
+  attentionRows: MappedFieldRep[];
+};
+
+export function buildFieldCheckinsModel(reps: MappedFieldRep[]): FieldCheckinsModel {
+  let inOffice = 0;
+  let inField = 0;
+  let late = 0;
+  let notIn = 0;
+  let leaveOrAbsent = 0;
+  let checkedOut = 0;
+  const officeRows: MappedFieldRep[] = [];
+  const fieldRows: MappedFieldRep[] = [];
+  const attentionRows: MappedFieldRep[] = [];
+
+  for (const rep of reps) {
+    const status = rep.attendance?.status;
+    if (rep.checkedOut) checkedOut += 1;
+    if (status === 'late' || rep.lateMinutes > 0) late += 1;
+    if (status === 'leave' || status === 'absent') leaveOrAbsent += 1;
+    if (!rep.attendance?.checkInAt && status !== 'leave' && status !== 'off' && status !== 'holiday' && status !== 'future') {
+      notIn += 1;
+    }
+    if (rep.isInField) {
+      inField += 1;
+      fieldRows.push(rep);
+    } else {
+      if (rep.isInOffice) inOffice += 1;
+      officeRows.push(rep);
+    }
+    if (rep.needsAttention) attentionRows.push(rep);
+  }
+
+  return {
+    total: reps.length,
+    inOffice,
+    inField,
+    late,
+    notIn,
+    leaveOrAbsent,
+    checkedOut,
+    attentionCount: attentionRows.length,
+    officeRows,
+    fieldRows,
+    attentionRows,
+  };
+}
 
 export function mapFieldSummaryToReps(params: {
   rows: FieldSummaryRow[];
@@ -794,6 +1069,7 @@ export function mapFieldSummaryToReps(params: {
   leadsById?: Map<string, FieldLeadOption>;
   rolesById?: Map<string, string>;
   policy?: FieldPolicySettings;
+  routeOverride?: EmployeeRouteResponse | null;
   nowMs?: number;
 }): MappedFieldRep[] {
   const {
@@ -804,6 +1080,7 @@ export function mapFieldSummaryToReps(params: {
     leadsById = new Map(),
     rolesById = new Map(),
     policy = DEFAULT_FIELD_POLICY,
+    routeOverride = null,
     nowMs = Date.now(),
   } = params;
 
@@ -853,16 +1130,31 @@ export function mapFieldSummaryToReps(params: {
 
     const att = row.attendance;
     const live = liveByEmpId.get(row.employeeId);
-    const sortedPoints = [...(row.points || [])].sort((a, b) => a.timestamp.localeCompare(b.timestamp));
+    const hasRouteOverride = Boolean(routeOverride && routeOverride.employeeId === row.employeeId);
+    const sourcePoints = hasRouteOverride && routeOverride!.points.length > 0 ? routeOverride!.points : row.points || [];
+    const sourceVisits = hasRouteOverride && routeOverride!.visits.length > 0 ? routeOverride!.visits : row.visitRecords || [];
+    const sourceStops = hasRouteOverride ? routeOverride!.stops : row.unplannedStops || [];
+    const travelLegs = hasRouteOverride ? routeOverride!.travel : [];
+
+    const sortedPoints = [...sourcePoints].sort((a, b) =>
+      String(a.timestamp || a.capturedAt || '').localeCompare(String(b.timestamp || b.capturedAt || '')),
+    );
     const latestPoint = live || sortedPoints[sortedPoints.length - 1];
-    const visits = [...(row.visitRecords || [])].sort((a, b) => a.checkInAt.localeCompare(b.checkInAt));
+    const visits = [...sourceVisits].sort((a, b) => a.checkInAt.localeCompare(b.checkInAt));
     const activeVisit = visits.find(v => v.status === 'active' || !v.checkOutAt);
 
     // Build chronological stops + raw projected polyline
     const rawPts: number[][] = [];
     const stops: V101FieldRep['stops'] = [];
     const legs: Array<Array<string | number>> = [];
-    const tl: Array<Array<string>> = [];
+    const tlEntries: Array<{ ms: number; row: [string, string, string] }> = [];
+    const pushTl = (iso: string | undefined | null, title: string, desc: string) => {
+      const ms = iso ? Date.parse(iso) : NaN;
+      tlEntries.push({
+        ms: Number.isFinite(ms) ? ms : Number.MAX_SAFE_INTEGER,
+        row: [formatClockIst(iso), title, desc],
+      });
+    };
 
     if (att.checkInAt) {
       const startCoords =
@@ -873,11 +1165,11 @@ export function mapFieldSummaryToReps(params: {
             : deterministicFallbackPoint(index);
       rawPts.push(startCoords);
       stops.push({ n: 'S', i: 0, label: `Day start · ${formatClockIst(att.checkInAt)}` });
-      tl.push([
-        formatClockIst(att.checkInAt),
-        'Started day',
-        `${office?.name || 'Check-in'}${att.lateMinutes ? ` · ${att.lateMinutes}m late` : ''}`,
-      ]);
+      pushTl(
+        att.checkInAt,
+        'Checked in · ' + (office?.name || 'On duty'),
+        att.lateMinutes ? `${att.lateMinutes}m late` : 'Started day on schedule',
+      );
     }
 
     for (const p of sortedPoints) {
@@ -887,6 +1179,16 @@ export function mapFieldSummaryToReps(params: {
         rawPts.push(project(lat, lng));
       }
     }
+
+    // Add drive legs when /field/routes/:employeeId returns movement segments
+    travelLegs.forEach(leg => {
+      const kmText = `${Number(leg.distanceKm || 0).toFixed(1)} km`;
+      pushTl(
+        leg.from,
+        `Drive ${Math.round(leg.minutes || 0)} min · ${kmText}`,
+        `${formatClockIst(leg.from)} -> ${formatClockIst(leg.to)}`,
+      );
+    });
 
     // Add visit stops
     visits.forEach((v, idx) => {
@@ -909,22 +1211,22 @@ export function mapFieldSummaryToReps(params: {
         v.checkOutAt ? `${formatMinutesLabel(durMins)} on site` : `Active · ${formatMinutesLabel(durMins)}`,
         v.insideRadius === false ? 'Flag' : radiusLabel,
       ]);
-      tl.push([
-        formatClockIst(v.checkInAt),
-        v.checkOutAt ? `Visited ${leadName}` : `At ${leadName} (now)`,
-        `${lead?.city || ''}${lead?.city ? ' · ' : ''}${formatMinutesLabel(durMins)}${v.insideRadius === false ? ' · outside pin' : ''}`,
-      ]);
+      pushTl(
+        v.checkInAt,
+        v.checkOutAt ? `${leadName}` : `${leadName} (On site now)`,
+        `${lead?.city ? `${lead.city} · ` : ''}${formatMinutesLabel(durMins)}${v.insideRadius === false ? ' · outside radius' : ` · inside ${policy.siteRadiusMetres || 200}m`}`,
+      );
       if (v.checkOutAt) {
-        tl.push([
-          formatClockIst(v.checkOutAt),
+        pushTl(
+          v.checkOutAt,
           `Left ${leadName}`,
           v.objectiveResult || v.notes || 'Visit completed',
-        ]);
+        );
       }
     });
 
     // Add unplanned stop flags
-    const unplannedStops = row.unplannedStops || [];
+    const unplannedStops = sourceStops;
     unplannedStops.forEach((st, idx) => {
       const lat = Number(st.latitude);
       const lng = Number(st.longitude);
@@ -938,20 +1240,23 @@ export function mapFieldSummaryToReps(params: {
           idle: true,
         });
       }
-      tl.push([
-        formatClockIst(st.from),
+      pushTl(
+        st.from,
         `Unplanned stop · ${Math.round(st.minutes)}m`,
         `Paused between ${formatClockIst(st.from)} and ${formatClockIst(st.to)}`,
-      ]);
+      );
     });
 
     if (att.checkOutAt) {
-      tl.push([
-        formatClockIst(att.checkOutAt),
+      pushTl(
+        att.checkOutAt,
         'Ended day',
-        `${formatDistanceKm(row.recordedDistanceKm)} recorded`,
-      ]);
+        `${formatDistanceKm(hasRouteOverride ? routeOverride!.recordedDistanceKm : row.recordedDistanceKm)} recorded`,
+      );
     }
+
+    tlEntries.sort((a, b) => a.ms - b.ms);
+    const tl = tlEntries.map(e => e.row);
 
     // Ensure at least one point so TeamRouteMapCanvas renders a marker safely
     if (rawPts.length === 0) {
@@ -1033,13 +1338,16 @@ export function mapFieldSummaryToReps(params: {
     const totalWorkMins = durationBetweenMinutes(att.checkInAt, att.checkOutAt, nowMs);
     const onsiteMins = Math.round(row.minutesAtCustomers || 0);
     const idleMins = Math.round(unplannedStops.reduce((s, x) => s + (x.minutes || 0), 0));
-    const travelMins = Math.max(0, totalWorkMins - onsiteMins - idleMins);
+    const effectiveDistanceKm = hasRouteOverride ? routeOverride!.recordedDistanceKm : row.recordedDistanceKm;
+    const travelMins = hasRouteOverride && routeOverride!.travelMinutes > 0
+      ? Math.round(routeOverride!.travelMinutes)
+      : Math.max(0, totalWorkMins - onsiteMins - idleMins);
 
     const short =
       activeVisit
         ? activeLeadName
         : visits.length > 0
-          ? `${visits.length} visit${visits.length === 1 ? '' : 's'} · ${formatDistanceKm(row.recordedDistanceKm)}`
+          ? `${visits.length} visit${visits.length === 1 ? '' : 's'} · ${formatDistanceKm(effectiveDistanceKm)}`
           : where;
 
     const attendanceBadge =
@@ -1057,50 +1365,57 @@ export function mapFieldSummaryToReps(params: {
                   ? 'Scheduled'
                   : 'Absent';
 
-    const isInField = Boolean(activeVisit || sortedPoints.length > 0 || row.visits > 0);
+    const isInField = Boolean(activeVisit || sortedPoints.length > 0 || row.visits > 0 || live?.trackingStatus === 'live' || live?.trackingStatus === 'stationary');
     const isInOffice = Boolean(att.checkInAt && !isInField);
 
     return {
       id: row.employeeId,
       employeeId: row.employeeId,
+      phone: (emp as any)?.phone || (emp as any)?.mobile || undefined,
       name: row.name,
       ini: initialsForName(row.name),
       role: roleLabel,
       officeId: emp?.officeId,
       officeName: office?.name,
+      managerId: row.managerId || emp?.reportingManagerId || null,
+      managerName: row.managerName || null,
       st,
       where,
       since,
       short,
-      km: formatDistanceKm(row.recordedDistanceKm),
-      visits: `${row.visits}`,
+      km: formatDistanceKm(effectiveDistanceKm),
+      visits: `${visits.length || row.visits}`,
       pts: rawPts,
       stops,
       legs,
-      routeText: `${formatDistanceKm(row.recordedDistanceKm)} · ${row.visits} visit${row.visits === 1 ? '' : 's'}`,
+      routeText: `${formatDistanceKm(effectiveDistanceKm)} · ${visits.length || row.visits} visit${(visits.length || row.visits) === 1 ? '' : 's'}`,
       checkin: att.checkInAt ? formatClockIst(att.checkInAt) : '—',
       duty: att.checkInAt
         ? `${formatClockIst(att.checkInAt)} -> ${att.checkOutAt ? formatClockIst(att.checkOutAt) : 'On duty'}`
         : attendanceBadge,
-      dist: formatDistanceKm(row.recordedDistanceKm),
+      dist: formatDistanceKm(effectiveDistanceKm),
       travel: formatMinutesLabel(travelMins),
       onsite: formatMinutesLabel(onsiteMins),
-      vt: `${row.visits} (${row.completedVisits} done)`,
+      vt: `${visits.length || row.visits} (${row.completedVisits} done)`,
       idle: formatMinutesLabel(idleMins),
       tl,
       attendance: att,
       attendanceBadge,
       activeVisit,
       completedVisits: row.completedVisits,
-      totalVisits: row.visits,
+      totalVisits: visits.length || row.visits,
       insideRadiusCount: row.insideRadius,
       outsideRadiusCount,
       minutesAtCustomers: onsiteMins,
-      recordedDistanceKm: row.recordedDistanceKm,
+      travelMinutes: travelMins,
+      recordedDistanceKm: effectiveDistanceKm,
       distanceMethod: row.distanceMethod,
       signalAgeMinutes: computedSignalAge,
       missingSignal,
       lateMinutes: att.lateMinutes || 0,
+      trackingStatus: live?.trackingStatus,
+      speedMetresPerSecond: live?.speedMetresPerSecond ?? null,
+      travelLegs,
       unplannedStops,
       visitRecords: visits,
       points: sortedPoints,
@@ -1110,13 +1425,15 @@ export function mapFieldSummaryToReps(params: {
           ? {
               lat: Number(latestPoint.latitude),
               lng: Number(latestPoint.longitude),
-              timestamp: latestPoint.timestamp,
+              timestamp: latestPoint.capturedAt || latestPoint.timestamp,
             }
           : undefined,
       attentionReasons,
       needsAttention: attentionReasons.length > 0,
       isInOffice,
       isInField,
+      checkedOut: Boolean(att.checkOutAt),
+      onLeaveOrHoliday: att.status === 'leave' || att.status === 'holiday' || att.status === 'off',
     };
   });
 }
@@ -1203,4 +1520,125 @@ export function buildPerformanceExportTables(params: {
 
 export function todayIstDate(): string {
   return istTodayString();
+}
+
+// ─── Geospatial & Route Continuity Helpers (200 m radius + < 15m gap check) ─
+
+export function haversineDistanceMetres(
+  lat1: number,
+  lng1: number,
+  lat2: number,
+  lng2: number,
+): number {
+  const rad = (deg: number) => (deg * Math.PI) / 180;
+  const dLat = rad(lat2 - lat1);
+  const dLng = rad(lng2 - lng1);
+  const a =
+    Math.sin(dLat / 2) ** 2 +
+    Math.cos(rad(lat1)) * Math.cos(rad(lat2)) * Math.sin(dLng / 2) ** 2;
+  return 6371000 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+}
+
+export function evaluateGeofence(params: {
+  userLat?: number | null;
+  userLng?: number | null;
+  targetLat?: number | string | null;
+  targetLng?: number | string | null;
+  radiusMetres?: number | null;
+}): { distanceMetres: number; insideRadius: boolean; radiusMetres: number } | null {
+  const uLat = Number(params.userLat);
+  const uLng = Number(params.userLng);
+  const tLat = Number(params.targetLat);
+  const tLng = Number(params.targetLng);
+  if (
+    params.userLat == null ||
+    params.userLng == null ||
+    params.targetLat == null ||
+    params.targetLng == null ||
+    !Number.isFinite(uLat) ||
+    !Number.isFinite(uLng) ||
+    !Number.isFinite(tLat) ||
+    !Number.isFinite(tLng)
+  ) {
+    return null;
+  }
+  const radiusMetres =
+    params.radiusMetres != null && Number(params.radiusMetres) > 0
+      ? Number(params.radiusMetres)
+      : DEFAULT_FIELD_POLICY.siteRadiusMetres;
+  const distanceMetres = Math.round(haversineDistanceMetres(uLat, uLng, tLat, tLng));
+  return {
+    distanceMetres,
+    insideRadius: distanceMetres <= radiusMetres,
+    radiusMetres,
+  };
+}
+
+export type RouteGapInterval = {
+  from: string;
+  to: string;
+  minutes: number;
+};
+
+export type RouteContinuitySummary = {
+  pointCount: number;
+  maxGapMinutes: number;
+  gapsOverLimit: RouteGapInterval[];
+  passesContinuity: boolean;
+  limitMinutes: number;
+};
+
+export function analyzeRouteContinuity(params: {
+  points: Array<{ timestamp: string }>;
+  windowStartIso?: string | null;
+  windowEndIso?: string | null;
+  maxGapMinutes?: number;
+}): RouteContinuitySummary {
+  const limitMinutes = Math.max(1, params.maxGapMinutes ?? 15);
+  const timestamps = params.points
+    .map(p => ({ iso: p.timestamp, ms: Date.parse(p.timestamp) }))
+    .filter(x => Number.isFinite(x.ms))
+    .sort((a, b) => a.ms - b.ms);
+
+  if (timestamps.length === 0) {
+    return {
+      pointCount: 0,
+      maxGapMinutes: 0,
+      gapsOverLimit: [],
+      passesContinuity: false,
+      limitMinutes,
+    };
+  }
+
+  const timeline = [...timestamps];
+  const startMs = params.windowStartIso ? Date.parse(params.windowStartIso) : NaN;
+  if (Number.isFinite(startMs) && startMs < timeline[0].ms) {
+    timeline.unshift({ iso: new Date(startMs).toISOString(), ms: startMs });
+  }
+  const endMs = params.windowEndIso ? Date.parse(params.windowEndIso) : NaN;
+  if (Number.isFinite(endMs) && endMs > timeline[timeline.length - 1].ms) {
+    timeline.push({ iso: new Date(endMs).toISOString(), ms: endMs });
+  }
+
+  let maxGapMinutes = 0;
+  const gapsOverLimit: RouteGapInterval[] = [];
+  for (let i = 1; i < timeline.length; i++) {
+    const gapMin = Math.round(((timeline[i].ms - timeline[i - 1].ms) / 60_000) * 10) / 10;
+    if (gapMin > maxGapMinutes) maxGapMinutes = gapMin;
+    if (gapMin > limitMinutes) {
+      gapsOverLimit.push({
+        from: timeline[i - 1].iso,
+        to: timeline[i].iso,
+        minutes: Math.round(gapMin),
+      });
+    }
+  }
+
+  return {
+    pointCount: timestamps.length,
+    maxGapMinutes: Math.round(maxGapMinutes),
+    gapsOverLimit,
+    passesContinuity: gapsOverLimit.length === 0,
+    limitMinutes,
+  };
 }

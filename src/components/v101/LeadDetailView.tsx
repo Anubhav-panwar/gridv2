@@ -17,6 +17,7 @@ import { Feather } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../auth/store';
 import { canManageTeam, hasModuleAccess } from '../../auth/roles';
+import { isValidIsoDate } from '../../utils/validation';
 import {
   Colors,
   FontFamily,
@@ -47,6 +48,21 @@ import { PickerSheet, ReminderComposerSheet } from './V101Sheets';
 import { V101CommentSection } from './V101CommentSection';
 import { InteractiveSiteMap } from './InteractiveSiteMap';
 import { SiteCheckinMapCanvas } from './V101MapCanvas';
+import { VisitMediaComposer } from './VisitMediaSection';
+import { createComment } from '../../services/collaboration';
+import {
+  extractMentionedEmployees,
+  notifyCommentMentions,
+  notifyLeadAssigned,
+  notifyLeadStageChanged,
+} from '../../services/notificationEvents';
+import { uploadUploadedFile } from '../../services/files';
+import { queueRawGpsSample, syncAllLocationQueues } from '../../field-activity/tracking';
+import {
+  enqueueFieldAction,
+  isRetryableOfflineError,
+  type OfflineMediaDraft,
+} from '../../field-activity/offlineQueue';
 import { calcIndustrialEstimate, calcRetailLead, calcTeaasLead, cadenceDays } from '../../v101/calcs';
 import { personForRole, useV101Store, V101_OPTIONS, V101_PEOPLE, V101_TODAY } from '../../v101/store';
 import { usePreviewStore } from '../../mocks/preview-store';
@@ -193,7 +209,8 @@ function ServerLeadDetailView({ id }: { id?: string }) {
   const [liveGps, setLiveGps] = useState<{ lat: number; lng: number; accuracy: number; addr?: string } | null>(null);
   const [gpsLoading, setGpsLoading] = useState(false);
   const [elapsedSec, setElapsedSec] = useState(0);
-  const [visitPhotos, setVisitPhotos] = useState<string[]>([]);
+  const [visitPhotos, setVisitPhotos] = useState<OfflineMediaDraft[]>([]);
+  const [visitVoiceNote, setVisitVoiceNote] = useState<OfflineMediaDraft | null>(null);
 
   const lead = leadQuery.data?.data;
   const lookups = lookupsQuery.data;
@@ -421,8 +438,9 @@ function ServerLeadDetailView({ id }: { id?: string }) {
 
   async function handleVisitCheckIn() {
     setBusyAction(true);
+    let gps: { latitude: number; longitude: number; accuracyMetres: number } | null = null;
     try {
-      const gps = await readGpsCoords();
+      gps = await readGpsCoords();
       if (lead!.siteLatitude == null || lead!.siteLongitude == null) {
         await updateLeadSiteLocation(lead!.id, {
           latitude: gps.latitude,
@@ -432,7 +450,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
           version: lead!.version,
         });
       }
-      await request('/visits/check-in', {
+      const res = await request<{ data: { id: string } }>('/visits/check-in', {
         method: 'POST',
         body: JSON.stringify({
           leadId: lead!.id,
@@ -442,10 +460,42 @@ function ServerLeadDetailView({ id }: { id?: string }) {
           outsideRadiusReason: outsideReason.trim() || undefined,
         }),
       });
+      await queueRawGpsSample({
+        latitude: gps.latitude,
+        longitude: gps.longitude,
+        accuracyMetres: gps.accuracyMetres,
+        visitId: res.data?.id,
+      }).catch(() => undefined);
+      void syncAllLocationQueues().catch(() => undefined);
       setOutsideReason('');
       await invalidateAll();
       Alert.alert('Checked in', `Site visit started for ${lead!.companyName}.`);
     } catch (err) {
+      if (gps && isRetryableOfflineError(err)) {
+        const clientVisitId = `cv_${Date.now().toString(36)}`;
+        await enqueueFieldAction({
+          kind: 'visit_checkin',
+          title: `Site check-in · ${lead!.companyName}`,
+          payload: {
+            clientVisitId,
+            leadId: lead!.id,
+            checkInAt: new Date().toISOString(),
+            latitude: gps.latitude,
+            longitude: gps.longitude,
+            accuracyMetres: gps.accuracyMetres,
+            outsideRadiusReason: outsideReason.trim() || undefined,
+          },
+        });
+        await queueRawGpsSample({
+          latitude: gps.latitude,
+          longitude: gps.longitude,
+          accuracyMetres: gps.accuracyMetres,
+        }).catch(() => undefined);
+        setOutsideReason('');
+        setVisitModalOpen(false);
+        Alert.alert('Saved offline', 'Site check-in queued locally and will sync when network returns.');
+        return;
+      }
       Alert.alert('Unable to check in', err instanceof Error ? err.message : 'Please try again.');
     } finally {
       setBusyAction(false);
@@ -454,9 +504,53 @@ function ServerLeadDetailView({ id }: { id?: string }) {
 
   async function handleVisitCheckOut() {
     if (!activeVisit) return;
+    if (!visitOutcomeId) {
+      Alert.alert('Outcome required', 'Select the visit outcome before checking out.');
+      return;
+    }
+    if (!visitNextStepId) {
+      Alert.alert('Next step required', 'Choose the next step to enable check-out.');
+      return;
+    }
     setBusyAction(true);
+    const gps = await readGpsCoords().catch(() => null);
     try {
       let version = toNumber((activeVisit as unknown as Record<string, unknown>).version, 1);
+      const attachmentIds: string[] = [];
+      for (const p of visitPhotos) {
+        if (p.uploadedFileId) {
+          attachmentIds.push(p.uploadedFileId);
+          continue;
+        }
+        const up = await uploadUploadedFile({
+          uri: p.uri,
+          name: p.name,
+          mimeType: p.mimeType,
+          purpose: 'visit-photo',
+          entityType: 'visits',
+          entityId: activeVisit.id,
+        });
+        p.uploadedFileId = up.data.id;
+        attachmentIds.push(up.data.id);
+      }
+      let voiceFileId: string | undefined;
+      if (visitVoiceNote) {
+        if (visitVoiceNote.uploadedFileId) {
+          voiceFileId = visitVoiceNote.uploadedFileId;
+        } else {
+          const up = await uploadUploadedFile({
+            uri: visitVoiceNote.uri,
+            name: visitVoiceNote.name,
+            mimeType: visitVoiceNote.mimeType,
+            purpose: 'visit-voice-note',
+            entityType: 'visits',
+            entityId: activeVisit.id,
+          });
+          visitVoiceNote.uploadedFileId = up.data.id;
+          voiceFileId = up.data.id;
+        }
+      }
+
       if (visitOutcomeId) {
         const res = await request<{ data: { version?: number } }>(`/visits/${encodeURIComponent(activeVisit.id)}/outcome`, {
           method: 'PATCH',
@@ -465,12 +559,23 @@ function ServerLeadDetailView({ id }: { id?: string }) {
             objectiveResult: visitObjResult,
             nextStepTypeId: visitNextStepId || undefined,
             notes: visitNotes.trim() || undefined,
+            attachmentIds: attachmentIds.length > 0 ? attachmentIds : undefined,
             version,
           }),
         });
         version = res.data?.version || version + 1;
       }
-      const gps = await readGpsCoords().catch(() => null);
+
+      if (voiceFileId || attachmentIds.length > 0 || visitNotes.trim()) {
+        await createComment({
+          entityType: 'visits',
+          entityId: activeVisit.id,
+          text: visitNotes.trim() || (voiceFileId ? 'Voice note attached' : 'Visit photo attached'),
+          attachmentIds: attachmentIds.length > 0 ? attachmentIds : undefined,
+          voiceFileId,
+        }).catch(() => undefined);
+      }
+
       await request(`/visits/${encodeURIComponent(activeVisit.id)}/check-out`, {
         method: 'POST',
         body: JSON.stringify(
@@ -479,11 +584,49 @@ function ServerLeadDetailView({ id }: { id?: string }) {
             : { locationUnavailableReason: 'GPS unavailable on check-out', version },
         ),
       });
+      if (gps) {
+        await queueRawGpsSample({
+          latitude: gps.latitude,
+          longitude: gps.longitude,
+          accuracyMetres: gps.accuracyMetres,
+          visitId: activeVisit.id,
+        }).catch(() => undefined);
+        void syncAllLocationQueues().catch(() => undefined);
+      }
       setVisitNotes('');
+      setVisitPhotos([]);
+      setVisitVoiceNote(null);
       setVisitModalOpen(false);
       await invalidateAll();
-      Alert.alert('Visit completed', 'Site visit checked out and saved.');
+      Alert.alert('Visit completed', 'Site visit, notes, photos, and voice note saved.');
     } catch (err) {
+      if (isRetryableOfflineError(err)) {
+        await enqueueFieldAction({
+          kind: 'visit_complete',
+          title: `Visit checkout · ${lead!.companyName}`,
+          payload: {
+            visitId: activeVisit.id,
+            leadId: lead!.id,
+            version: toNumber((activeVisit as unknown as Record<string, unknown>).version, 1),
+            outcomeId: visitOutcomeId,
+            objectiveResult: visitObjResult,
+            nextStepTypeId: visitNextStepId || undefined,
+            notes: visitNotes.trim() || undefined,
+            photos: visitPhotos,
+            voiceNote: visitVoiceNote,
+            latitude: gps?.latitude,
+            longitude: gps?.longitude,
+            accuracyMetres: gps?.accuracyMetres,
+            locationUnavailableReason: gps ? undefined : 'GPS unavailable offline',
+          },
+        });
+        setVisitNotes('');
+        setVisitPhotos([]);
+        setVisitVoiceNote(null);
+        setVisitModalOpen(false);
+        Alert.alert('Saved offline', 'Visit outcome, media, and check-out queued locally for sync.');
+        return;
+      }
       Alert.alert('Unable to check out', err instanceof Error ? err.message : 'Please try again.');
     } finally {
       setBusyAction(false);
@@ -493,7 +636,25 @@ function ServerLeadDetailView({ id }: { id?: string }) {
   async function handleStageChange(newStageId: string) {
     setBusyAction(true);
     try {
-      await updateLeadStage(lead!.id, newStageId, lead!.version);
+      const prevStageId = lead!.stageId;
+      const stageRes = await updateLeadStage(lead!.id, newStageId, lead!.version);
+      if (newStageId !== prevStageId) {
+        const nextStageName =
+          options?.['lead-stages']?.find(s => s.id === newStageId)?.name ||
+          stageRes?.data?.priorityBand ||
+          'Updated';
+        void notifyLeadStageChanged({
+          leadId: lead!.id,
+          companyName: lead!.companyName,
+          stageName: nextStageName,
+          ownerId: stageRes?.data?.ownerId ?? lead!.ownerId,
+          employees: lookups?.employees || [],
+          actorName: user?.displayName || 'Teammate',
+          actorUserId: user?.id,
+          actorEmployeeId: user?.employeeId,
+          version: stageRes?.data?.version ?? lead!.version + 1,
+        });
+      }
       setStageModalOpen(false);
       await invalidateAll();
     } catch (err) {
@@ -506,7 +667,19 @@ function ServerLeadDetailView({ id }: { id?: string }) {
   async function handleOwnerChange(newOwnerId: string) {
     setBusyAction(true);
     try {
-      await updateLeadOwner(lead!.id, newOwnerId || null, lead!.version);
+      const prevOwnerId = lead!.ownerId || '';
+      const ownerRes = await updateLeadOwner(lead!.id, newOwnerId || null, lead!.version);
+      if (newOwnerId && newOwnerId !== prevOwnerId) {
+        void notifyLeadAssigned({
+          leadId: lead!.id,
+          companyName: lead!.companyName,
+          ownerId: newOwnerId,
+          actorName: user?.displayName || 'Manager',
+          actorUserId: user?.id,
+          actorEmployeeId: user?.employeeId,
+          version: ownerRes?.data?.version ?? lead!.version + 1,
+        });
+      }
       setOwnerSheetOpen(false);
       await invalidateAll();
     } catch (err) {
@@ -518,8 +691,8 @@ function ServerLeadDetailView({ id }: { id?: string }) {
 
   async function handleSaveFollowUp() {
     const cleanDate = fuDateInput.trim();
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(cleanDate)) {
-      Alert.alert('Invalid date', 'Enter follow-up date as YYYY-MM-DD.');
+    if (!isValidIsoDate(cleanDate)) {
+      Alert.alert('Invalid date', 'Enter a valid follow-up date as YYYY-MM-DD.');
       return;
     }
     setBusyAction(true);
@@ -542,6 +715,10 @@ function ServerLeadDetailView({ id }: { id?: string }) {
   async function handleLogActivity() {
     if (!actNote.trim()) {
       Alert.alert('Note required', 'Add what happened in this call or meeting.');
+      return;
+    }
+    if (actFollowUp.trim() && !isValidIsoDate(actFollowUp.trim())) {
+      Alert.alert('Invalid date', 'Next follow-up date must be YYYY-MM-DD.');
       return;
     }
     setBusyAction(true);
@@ -1059,10 +1236,24 @@ function ServerLeadDetailView({ id }: { id?: string }) {
             onAddComment={(txt, opts) => {
               void (async () => {
                 try {
-                  await createLeadComment(lead.id, {
+                  const emps = lookups?.employees || [];
+                  const mentioned = extractMentionedEmployees(txt, emps, user?.id, user?.employeeId);
+                  const res = await createLeadComment(lead.id, {
                     text: txt,
                     parentCommentId: opts?.parentId,
+                    mentionedUserIds: mentioned.length ? mentioned.map(e => e.id) : undefined,
                     internal: opts?.internal,
+                  });
+                  void notifyCommentMentions({
+                    entityType: 'leads',
+                    entityId: lead.id,
+                    recordTitle: lead.companyName,
+                    commentText: txt,
+                    employees: emps,
+                    actorName: user?.displayName || 'Teammate',
+                    actorUserId: user?.id,
+                    actorEmployeeId: user?.employeeId,
+                    commentId: res?.data?.id,
                   });
                   await invalidateAll();
                 } catch (err) {
@@ -1137,7 +1328,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
         <View style={styles.sheet}>
           <View style={styles.grabber} />
           <Text style={styles.sheetTitle}>Schedule follow-up</Text>
-          <Text style={styles.fldLbl}>Follow-up date (YYYY-MM-DD)</Text>
+          <Text style={styles.fldLbl}>Follow-up date (YYYY-MM-DD) *</Text>
           <TextInput
             style={styles.input}
             value={fuDateInput}
@@ -1248,7 +1439,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
               placeholder={lead.followUpDate || addDaysIso(todayIso, 2)}
             />
 
-            <Text style={styles.fldLbl}>Notes</Text>
+            <Text style={styles.fldLbl}>Notes *</Text>
             <TextInput
               style={[styles.input, { minHeight: 90, textAlignVertical: 'top' }]}
               multiline
@@ -1483,36 +1674,13 @@ function ServerLeadDetailView({ id }: { id?: string }) {
                   onChangeText={setVisitNotes}
                   placeholder="What happened on this visit…"
                 />
-                {visitPhotos.length > 0 ? (
-                  <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
-                    {visitPhotos.map((p, idx) => (
-                      <TagPill key={`${p}-${idx}`} label={p} tone="grn" />
-                    ))}
-                  </View>
-                ) : null}
-                <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
-                  <PrimaryButton
-                    label="Add photo"
-                    icon="camera"
-                    small
-                    variant="outline"
-                    onPress={() => {
-                      void (async () => {
-                        try {
-                          const ImagePicker = await import('expo-image-picker');
-                          const res = await ImagePicker.launchImageLibraryAsync({ quality: 0.7 });
-                          if (!res.canceled && res.assets?.[0]) {
-                            const name = res.assets[0].fileName || `site-photo-${visitPhotos.length + 1}.jpg`;
-                            setVisitPhotos(cur => [...cur, name]);
-                          }
-                        } catch {
-                          Alert.alert('Photo unavailable', 'Unable to open photo picker.');
-                        }
-                      })();
-                    }}
-                    style={{ flex: 1 }}
-                  />
-                </View>
+                <VisitMediaComposer
+                  photos={visitPhotos}
+                  onChangePhotos={setVisitPhotos}
+                  voiceNote={visitVoiceNote}
+                  onChangeVoiceNote={setVisitVoiceNote}
+                  disabled={busyAction}
+                />
 
                 <Text style={styles.stepTitle}>5  CHECK OUT</Text>
                 <Text style={[styles.visitSub, { marginBottom: 10 }]}>
@@ -1755,6 +1923,14 @@ function PreviewLeadDetailView({ id }: { id?: string }) {
   }
 
   function handleCheckOutVisit() {
+    if (!visitOutcome) {
+      Alert.alert('Outcome required', 'Choose a visit outcome first.');
+      return;
+    }
+    if (!visitNextStep) {
+      Alert.alert('Next step required', 'Choose the next step to enable check-out.');
+      return;
+    }
     const fuDays = /lost|not interested/i.test(visitNextStep) ? 0 : cadenceDays(lead.st);
     completeFieldVisit({ outcome: visitOutcome, nextStep: visitNextStep, met: visitMet, notes: visitNotes, fuDays }, me.n);
     setVisitNotes('');

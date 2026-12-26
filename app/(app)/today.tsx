@@ -212,10 +212,18 @@ function ServerTodayScreen() {
   };
 
   const handleInboxPress = (route: ServerInboxItem['route']) => {
-    if (route.kind === 'leaves') router.push('/leaves' as never);
+    if (route.kind === 'leaves') {
+      router.push(route.leaveId ? ({ pathname: '/leaves', params: { leaveId: route.leaveId } } as never) : ('/leaves' as never));
+    }
     else if (route.kind === 'profile') router.push({ pathname: '/profile', params: { id: route.id, name: route.name } } as never);
     else if (route.kind === 'notifications') router.push('/notifications' as never);
-    else if (route.kind === 'announcements') router.push('/announcements' as never);
+    else if (route.kind === 'announcements') {
+      router.push(
+        route.announcementId
+          ? ({ pathname: '/announcements', params: { announcementId: route.announcementId } } as never)
+          : ('/announcements' as never),
+      );
+    }
     else if (route.kind === 'item-requests') router.push('/items/new-request' as never);
     else if (route.kind === 'inventory') router.push('/inventory/deliveries' as never);
     else if (route.kind === 'task') router.push({ pathname: '/task-detail', params: { id: route.id } } as never);

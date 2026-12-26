@@ -61,7 +61,7 @@ export function V101Header({
           a.st === 'Sent' &&
           (a.aud.mode === 'all' || (a.aud.mode === 'roles' && a.aud.v.includes(person.r))),
       ).length;
-  const unreadCount = isPreview ? previewUnreadCount : (realNotifications.data?.filter(n => !n.readAt).length ?? 0);
+  const unreadCount = isPreview ? previewUnreadCount : (realNotifications.totalUnreadCount ?? 0);
 
   const displayAvatar = showAvatar ?? (!rightText && !showMore && !showFilter);
   const mark = path === '/leads' || path === '/vendors' || path === '/proposal';

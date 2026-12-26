@@ -1138,3 +1138,57 @@ export function buildEstimateTableFromServer(
     ...(stateName ? {} : {}),
   };
 }
+
+export async function exportLeadsFile(input: {
+  format: 'csv' | 'xlsx';
+  filters?: Record<string, string | undefined>;
+  sortBy?: string;
+  sortOrder?: 'asc' | 'desc';
+}) {
+  return request<{ data: { resultFileId?: string; id?: string } }>('/leads/export', {
+    method: 'POST',
+    body: JSON.stringify({
+      format: input.format,
+      ...(input.filters ? { filters: Object.fromEntries(Object.entries(input.filters).filter(([, v]) => !!v)) } : {}),
+      ...(input.sortBy ? { sortBy: input.sortBy } : {}),
+      ...(input.sortOrder ? { sortOrder: input.sortOrder } : {}),
+    }),
+  });
+}
+
+export function getLeadsImportTemplatePath(): string {
+  return '/leads/import/template';
+}
+
+export async function previewLeadsImport(input: {
+  fileId: string;
+  defaultLeadTypeId?: string;
+  columnMappings?: Record<string, string>;
+}) {
+  return request<{
+    data: {
+      id: string;
+      status: string;
+      rows: Array<Record<string, unknown>>;
+      errors: Array<{ row: number; error: string }>;
+    };
+  }>('/leads/import/preview', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}
+
+export async function commitLeadsImport(input: {
+  previewId: string;
+  duplicateStrategy: 'skip' | 'error';
+}) {
+  return request<{
+    data: {
+      id: string;
+      results?: Array<{ skipped?: boolean; id?: string }>;
+    };
+  }>('/leads/import/commit', {
+    method: 'POST',
+    body: JSON.stringify(input),
+  });
+}

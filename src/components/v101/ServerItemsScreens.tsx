@@ -21,6 +21,7 @@ import { Colors, FontFamily, Radius } from '../theme';
 import { inr } from '../../lib/format';
 import { ApiError } from '../../lib/api';
 import { exportTables } from '../../lib/exportTables';
+import { validateItemRequestInput } from '../../utils/validation';
 import { V101Header } from './V101Header';
 import {
   BreadcrumbBar,
@@ -368,14 +369,24 @@ export function ServerItemDetailScreen() {
         </V101Card>
 
         <V101Card>
-          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
+          <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6, gap: 8 }}>
             <Text style={styles.sec}>Vendor quotes ({quotes.length})</Text>
-            <PrimaryButton
-              small
-              variant="outline"
-              label="+ Add quote"
-              onPress={() => router.push({ pathname: '/(app)/vendors/quote', params: { itemId: item.id } } as never)}
-            />
+            <View style={{ flexDirection: 'row', gap: 6 }}>
+              {quotes.length >= 1 ? (
+                <PrimaryButton
+                  small
+                  variant="outline"
+                  label="Compare"
+                  onPress={() => router.push({ pathname: '/(app)/vendors/compare', params: { itemId: item.id } } as never)}
+                />
+              ) : null}
+              <PrimaryButton
+                small
+                variant="outline"
+                label="+ Add quote"
+                onPress={() => router.push({ pathname: '/(app)/vendors/quote', params: { itemId: item.id } } as never)}
+              />
+            </View>
           </View>
           {quotes.length === 0 ? (
             <Text style={styles.sub}>No vendor quotes logged yet for this item.</Text>
@@ -441,6 +452,11 @@ export function ServerNewItemRequestsScreen() {
   const [specDesc, setSpecDesc] = useState('');
   const [picker, setPicker] = useState<'cat' | 'sub' | 'unit' | 'gst' | null>(null);
   const [saving, setSaving] = useState(false);
+  const [editName, setEditName] = useState('');
+  const [editCost, setEditCost] = useState('');
+  const [editSell, setEditSell] = useState('');
+  const [editHsn, setEditHsn] = useState('');
+  const [editSerialTracked, setEditSerialTracked] = useState(false);
 
   const lookupsQ = useQuery({
     queryKey: ['inventory', 'lookups', roleKey],
@@ -494,17 +510,27 @@ export function ServerNewItemRequestsScreen() {
     await queryClient.invalidateQueries({ queryKey: ['today'] });
   };
 
+  const openReviewModal = (req: ServerItemRequest) => {
+    setReviewItem(req);
+    setEditName(req.name || '');
+    setEditCost(req.purchaseCost != null ? String(req.purchaseCost) : '');
+    setEditSell(req.sellingPrice != null ? String(req.sellingPrice) : '');
+    setEditHsn(req.hsnCode || '');
+    setEditSerialTracked(Boolean(req.serialTracked));
+    setRejectReason('');
+  };
+
   const handleSubmit = async () => {
-    if (name.trim().length < 2) {
-      Alert.alert('Required', 'Item name must contain at least 2 characters.');
-      return;
-    }
-    if (!catId || !subId || !unitId) {
-      Alert.alert('Required', 'Select category, sub-category, and unit.');
-      return;
-    }
-    if (!(Number(cost) > 0)) {
-      Alert.alert('Required', 'Enter a positive purchase cost.');
+    const err = validateItemRequestInput({
+      name,
+      hasCategory: Boolean(catId),
+      hasSubcategory: Boolean(subId),
+      hasUnit: Boolean(unitId),
+      cost,
+      hsn,
+    });
+    if (err) {
+      Alert.alert('Required', err);
       return;
     }
     setSaving(true);
@@ -581,7 +607,7 @@ export function ServerNewItemRequestsScreen() {
           </V101Card>
         ) : (
           filtered.map(req => (
-            <Pressable key={req.id} onPress={() => setReviewItem(req)}>
+            <Pressable key={req.id} onPress={() => openReviewModal(req)}>
               <V101Card>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
                   <Text style={styles.mono}>{req.code || req.id}</Text>
@@ -593,6 +619,7 @@ export function ServerNewItemRequestsScreen() {
                 <Text style={styles.title}>{req.name}</Text>
                 <Text style={styles.sub}>
                   {catById.get(req.categoryId) || req.categoryId} › {subById.get(req.subcategoryId) || req.subcategoryId}
+                  {req.serialTracked ? ' · Serial tracked' : ''}
                 </Text>
                 <Text style={styles.priceLine}>
                   Purchase ₹{inr(Number(req.purchaseCost || 0), 2)}
@@ -611,13 +638,41 @@ export function ServerNewItemRequestsScreen() {
       {/* Review / Admin Approve & Reject Modal */}
       <Modal visible={Boolean(reviewItem)} transparent animationType="slide" onRequestClose={() => setReviewItem(null)}>
         <Pressable style={styles.backdrop} onPress={() => setReviewItem(null)} />
-        <View style={styles.sheet}>
+        <ScrollView style={[styles.sheet, { maxHeight: '88%' }]} keyboardShouldPersistTaps="handled">
           <View style={styles.grabber} />
           <Text style={styles.sheetTitle}>{reviewItem?.code || reviewItem?.id} · Review item</Text>
           <Text style={styles.title}>{reviewItem?.name}</Text>
+          <Text style={styles.sub}>
+            {[
+              reviewItem ? `${catById.get(reviewItem.categoryId) || reviewItem.categoryId} › ${subById.get(reviewItem.subcategoryId) || reviewItem.subcategoryId}` : '',
+              reviewItem?.sku ? `SKU ${reviewItem.sku}` : '',
+              reviewItem?.hsnCode ? `HSN ${reviewItem.hsnCode}` : '',
+              reviewItem?.serialTracked ? 'Serial tracked' : 'Standard qty',
+            ]
+              .filter(Boolean)
+              .join(' · ')}
+          </Text>
           <Text style={styles.sub}>{reviewItem?.description || 'No description provided'}</Text>
           {isAdmin && reviewItem?.status === 'pending' ? (
             <>
+              <Text style={styles.lbl}>Approved item name</Text>
+              <TextInput style={styles.input} value={editName} onChangeText={setEditName} placeholder="Item name" />
+              <View style={{ flexDirection: 'row', gap: 10 }}>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.lbl}>Purchase ₹</Text>
+                  <TextInput style={styles.input} keyboardType="decimal-pad" value={editCost} onChangeText={setEditCost} />
+                </View>
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.lbl}>Selling ₹</Text>
+                  <TextInput style={styles.input} keyboardType="decimal-pad" value={editSell} onChangeText={setEditSell} placeholder="Optional" />
+                </View>
+              </View>
+              <Text style={styles.lbl}>HSN code</Text>
+              <TextInput style={styles.input} value={editHsn} onChangeText={setEditHsn} placeholder="8481 / 7311" />
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 10 }}>
+                <Text style={[styles.lbl, { marginTop: 0, marginBottom: 0 }]}>Serial tracked (burners / vaporisers / regulators)</Text>
+                <Switch value={editSerialTracked} onValueChange={setEditSerialTracked} />
+              </View>
               <Text style={styles.lbl}>Rejection reason (required if rejecting)</Text>
               <TextInput
                 style={styles.input}
@@ -625,7 +680,7 @@ export function ServerNewItemRequestsScreen() {
                 onChangeText={setRejectReason}
                 placeholder="Reason e.g. Duplicate of existing item"
               />
-              <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
+              <View style={{ flexDirection: 'row', gap: 10, marginTop: 14, marginBottom: 16 }}>
                 <PrimaryButton
                   variant="danger"
                   label="Reject"
@@ -648,8 +703,23 @@ export function ServerNewItemRequestsScreen() {
                 <PrimaryButton
                   label="Approve & add"
                   onPress={async () => {
+                    const numCost = parseFloat(editCost);
+                    if (!(numCost > 0) || editName.trim().length < 2) {
+                      Alert.alert('Check edits', 'Item name (min 2 chars) and positive purchase cost are required.');
+                      return;
+                    }
                     try {
-                      await approveItemRequest(reviewItem.id, reviewItem.version);
+                      const edits: Record<string, unknown> = {
+                        name: editName.trim(),
+                        purchaseCost: numCost,
+                        hsnCode: editHsn.trim() || undefined,
+                        serialTracked: editSerialTracked,
+                      };
+                      const numSell = parseFloat(editSell);
+                      if (editSell.trim() && Number.isFinite(numSell) && numSell > 0) {
+                        edits.sellingPrice = numSell;
+                      }
+                      await approveItemRequest(reviewItem.id, reviewItem.version, edits);
                       setReviewItem(null);
                       await invalidate();
                       Alert.alert('Approved', 'Item added to master catalogue.');
@@ -664,7 +734,7 @@ export function ServerNewItemRequestsScreen() {
           ) : (
             <PrimaryButton label="Close" onPress={() => setReviewItem(null)} style={{ marginTop: 14 }} />
           )}
-        </View>
+        </ScrollView>
       </Modal>
 
       {/* Compose New Item Request Modal */}

@@ -16,6 +16,7 @@ import { Feather } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../src/auth/store';
 import { canManageTeam, hasModuleAccess } from '../../src/auth/roles';
+import { isValidIsoDate } from '../../src/utils/validation';
 import { Colors, FontFamily, Radius, formatDM } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import {
@@ -45,6 +46,11 @@ import {
   mapServerCommentsToUi,
   removeCommentReaction,
 } from '../../src/services/collaboration';
+import {
+  extractMentionedEmployees,
+  notifyCommentMentions,
+  notifyTaskAssigned,
+} from '../../src/services/notificationEvents';
 import {
   completeTask,
   deleteTask,
@@ -248,19 +254,31 @@ function ServerTaskDetailScreen() {
       Alert.alert('Title too short', 'Task title needs at least 4 characters.');
       return;
     }
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(editDue.trim())) {
-      Alert.alert('Invalid date', 'Enter due date as YYYY-MM-DD.');
+    if (!isValidIsoDate(editDue.trim())) {
+      Alert.alert('Invalid date', 'Enter a valid due date as YYYY-MM-DD.');
       return;
     }
     setBusy(true);
     try {
+      const prevAssignees = task.assigneeIds || [];
+      const nextAssignees = isMgr && editAssigneeId ? [editAssigneeId] : task.assigneeIds;
       await updateServerTask(task.id, {
         title: editTitle.trim(),
         description: editDesc.trim() || undefined,
         dueDate: editDue.trim(),
         priorityId: editPriId || task.priorityId,
-        assigneeIds: isMgr && editAssigneeId ? [editAssigneeId] : task.assigneeIds,
+        assigneeIds: nextAssignees,
         version: task.version,
+      });
+      void notifyTaskAssigned({
+        taskId: task.id,
+        taskTitle: editTitle.trim(),
+        dueDate: editDue.trim(),
+        assigneeIds: nextAssignees,
+        previousAssigneeIds: prevAssignees,
+        actorName: user?.displayName || 'Teammate',
+        actorUserId: user?.id,
+        actorEmployeeId: user?.employeeId,
       });
       setEditOpen(false);
       await invalidateAll();
@@ -294,7 +312,11 @@ function ServerTaskDetailScreen() {
   }
 
   async function handleAddNote() {
-    if (!task || !noteText.trim()) return;
+    if (!task) return;
+    if (!noteText.trim()) {
+      Alert.alert('Note required', 'Write a note before saving.');
+      return;
+    }
     setBusy(true);
     try {
       await createNote({
@@ -476,12 +498,26 @@ function ServerTaskDetailScreen() {
             onAddComment={(txt, opts) => {
               void (async () => {
                 try {
-                  await createComment({
+                  const emps = lookups?.employees || [];
+                  const mentioned = extractMentionedEmployees(txt, emps, user?.id, user?.employeeId);
+                  const res = await createComment({
                     entityType: 'tasks',
                     entityId: task.id,
                     text: txt,
                     parentCommentId: opts?.parentId,
+                    mentionedUserIds: mentioned.length ? mentioned.map(e => e.id) : undefined,
                     internal: opts?.internal,
+                  });
+                  void notifyCommentMentions({
+                    entityType: 'tasks',
+                    entityId: task.id,
+                    recordTitle: task.title,
+                    commentText: txt,
+                    employees: emps,
+                    actorName: user?.displayName || 'Teammate',
+                    actorUserId: user?.id,
+                    actorEmployeeId: user?.employeeId,
+                    commentId: res?.data?.id,
                   });
                   await invalidateAll();
                 } catch (err) {
@@ -549,9 +585,9 @@ function ServerTaskDetailScreen() {
           <Text style={styles.sheetTitle}>Edit task</Text>
           <Text style={styles.secLbl}>Title *</Text>
           <TextInput style={styles.input} value={editTitle} onChangeText={setEditTitle} />
-          <Text style={styles.secLbl}>Due date (YYYY-MM-DD)</Text>
+          <Text style={styles.secLbl}>Due date (YYYY-MM-DD) *</Text>
           <TextInput style={styles.input} value={editDue} onChangeText={setEditDue} />
-          <Text style={styles.secLbl}>Priority</Text>
+          <Text style={styles.secLbl}>Priority *</Text>
           <View style={styles.statusRow}>
             {(lookups?.priorities || []).map(p => (
               <FilterChip

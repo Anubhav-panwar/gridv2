@@ -13,6 +13,7 @@ import { router, useLocalSearchParams } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../../../src/auth/store';
+import { isValidEmail, isValidPhone } from '../../../../src/utils/validation';
 import {
   Colors,
   FontFamily,
@@ -51,6 +52,7 @@ import {
   type LeadCalculation,
   type ServerLead,
 } from '../../../../src/services/leads';
+import { notifyLeadAssigned } from '../../../../src/services/notificationEvents';
 
 type ServerThermalLine = {
   equipmentTypeId: string;
@@ -153,6 +155,28 @@ export function ServerTeaasLeadForm({
   const [picker, setPicker] = useState<'state' | 'plant' | 'fuel' | 'bio' | 'addEq' | null>(null);
 
   const eqTypes = options?.['equipment-types'] || [];
+  const mappedEquipIds = useMemo(() => {
+    const mappings = options?.['plant-equipment-mappings'] || [];
+    const ids = new Set<string>();
+    if (plantTypeId) {
+      for (const m of mappings) {
+        if (m.plantTypeId === plantTypeId && m.active !== false && m.equipmentTypeId) {
+          ids.add(String(m.equipmentTypeId));
+        }
+      }
+    }
+    return ids;
+  }, [options, plantTypeId]);
+  const mappedEquipOptions = useMemo(() => {
+    if (!mappedEquipIds.size) return eqTypes.map(e => ({ value: e.id, label: e.name || e.code || e.id }));
+    const mapped = eqTypes
+      .filter(e => mappedEquipIds.has(e.id))
+      .map(e => ({ value: e.id, label: `${e.name || e.code || e.id} (mapped)` }));
+    const rest = eqTypes
+      .filter(e => !mappedEquipIds.has(e.id))
+      .map(e => ({ value: e.id, label: e.name || e.code || e.id }));
+    return [...mapped, ...rest];
+  }, [eqTypes, mappedEquipIds]);
   const gasFuel = useMemo(
     () => (options?.fuels || []).find(f => /lpg|gas/i.test(`${f.code || ''} ${f.name || ''}`)),
     [options?.fuels],
@@ -306,12 +330,42 @@ export function ServerTeaasLeadForm({
       Alert.alert('Required', 'Mobile number or email is required.');
       return;
     }
+    if (phone.trim() && !isValidPhone(phone)) {
+      Alert.alert('Invalid mobile', 'Enter a valid 10-digit mobile number.');
+      return;
+    }
+    if (email.trim() && !isValidEmail(email)) {
+      Alert.alert('Invalid email', 'Enter a valid email address.');
+      return;
+    }
+    if (!plantTypeId) {
+      Alert.alert('Required', 'Select an Industry.');
+      return;
+    }
     if (!teq.length) {
       Alert.alert('Required', 'Add at least one boiler or heater.');
       return;
     }
+    const invalidEq = teq.find(e =>
+      isSteamEquipment(e.equipmentTypeId)
+        ? !(toNumber(e.steamKgPerHour, 0) > 0)
+        : !(toNumber(e.heatKcalPerHour, 0) > 0),
+    );
+    if (invalidEq) {
+      Alert.alert(
+        'Check equipment capacity',
+        isSteamEquipment(invalidEq.equipmentTypeId)
+          ? 'Steam kg/hr must be more than 0 for every boiler.'
+          : 'Heat kcal/hr must be more than 0 for every heater.',
+      );
+      return;
+    }
     if (!proposedGas && !proposedBio) {
       Alert.alert('Required', 'Pick Gas, Biomass, or both.');
+      return;
+    }
+    if (proposedBio && !biomassTypeId) {
+      Alert.alert('Required', 'Pick a Biomass type.');
       return;
     }
     const qFilled = curQty.trim().length > 0;
@@ -345,6 +399,17 @@ export function ServerTeaasLeadForm({
         ? await updateLead(editLead.id, { ...payload, version: editLead.version })
         : await createLead(payload);
       const saved = savedRes.data;
+      if (!isEdit && saved.ownerId) {
+        void notifyLeadAssigned({
+          leadId: saved.id,
+          companyName: saved.companyName || company.trim(),
+          ownerId: saved.ownerId,
+          actorName: user?.displayName || 'Teammate',
+          actorUserId: user?.id,
+          actorEmployeeId: user?.employeeId,
+          version: saved.version,
+        });
+      }
 
       await Promise.all([
         client.invalidateQueries({ queryKey: ['leads-board'] }),
@@ -467,7 +532,7 @@ export function ServerTeaasLeadForm({
                 <View style={styles.row2}>
                   {steamMode ? (
                     <View style={{ flex: 1 }}>
-                      <Text style={styles.lbl}>Steam kg/hr</Text>
+                      <Text style={styles.lbl}>Steam kg/hr *</Text>
                       <TextInput
                         style={styles.input}
                         keyboardType="numeric"
@@ -477,7 +542,7 @@ export function ServerTeaasLeadForm({
                     </View>
                   ) : (
                     <View style={{ flex: 1 }}>
-                      <Text style={styles.lbl}>Heat kcal/hr</Text>
+                      <Text style={styles.lbl}>Heat kcal/hr *</Text>
                       <TextInput
                         style={styles.input}
                         keyboardType="numeric"
@@ -604,7 +669,7 @@ export function ServerTeaasLeadForm({
       <PickerSheet
         visible={picker === 'addEq'}
         title={`Add equipment (${plantName})`}
-        options={eqTypes.map(e => ({ value: e.id, label: e.name || e.code || e.id }))}
+        options={mappedEquipOptions}
         selected=""
         onSelect={v =>
           setTeq(cur => [
@@ -675,12 +740,36 @@ function PreviewNewTeaasLeadScreen({ src }: { src?: string }) {
       Alert.alert('Required', 'Company name is required.');
       return;
     }
+    if (!phone.trim() && !email.trim()) {
+      Alert.alert('Required', 'Add a mobile number or an email.');
+      return;
+    }
+    if (phone.trim() && !isValidPhone(phone)) {
+      Alert.alert('Invalid mobile', 'Enter a valid 10-digit mobile number.');
+      return;
+    }
+    if (email.trim() && !isValidEmail(email)) {
+      Alert.alert('Invalid email', 'Enter a valid email address.');
+      return;
+    }
     if (!teq.length) {
       Alert.alert('Required', 'Add at least one boiler or heater.');
       return;
     }
+    const invalidEq = teq.find(e => (e.t === 'Boiler' ? !(Number(e.steam) > 0) : !(Number(e.kcal) > 0)));
+    if (invalidEq) {
+      Alert.alert(
+        'Check equipment capacity',
+        invalidEq.t === 'Boiler' ? 'Steam kg/hr must be more than 0.' : 'Heat kcal/hr must be more than 0.',
+      );
+      return;
+    }
     if (!gas && !bio) {
       Alert.alert('Required', 'Pick Gas, Biomass, or both.');
+      return;
+    }
+    if (bio && !bioType) {
+      Alert.alert('Required', 'Pick a Biomass type.');
       return;
     }
 

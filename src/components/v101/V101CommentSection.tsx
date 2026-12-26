@@ -180,7 +180,7 @@ export function V101CommentSection({
                 key={mp.n}
                 style={styles.mentionRow}
                 onPress={() => {
-                  setText(t => `${t}@${mp.n} `);
+                  setText(t => (t.endsWith('@') ? `${t}${mp.n} ` : `${t}@${mp.n} `));
                   setShowMentionList(false);
                 }}
               >

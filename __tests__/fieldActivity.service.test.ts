@@ -1,4 +1,5 @@
 const mockRequest = jest.fn();
+const mockDownloadAuthenticatedFile = jest.fn();
 
 jest.mock('../src/lib/api', () => {
   class ApiError extends Error {
@@ -13,29 +14,43 @@ jest.mock('../src/lib/api', () => {
   }
   return {
     ApiError,
+    API_BASE: 'https://gridv2api.clearenergy.ai/api/v1',
+    getBearerTokenSync: () => null,
     request: (...args: unknown[]) => mockRequest(...args),
   };
 });
 
+jest.mock('../src/lib/exportTables', () => ({
+  downloadAuthenticatedFile: (...args: unknown[]) => mockDownloadAuthenticatedFile(...args),
+}));
+
 import { ApiError } from '../src/lib/api';
 import {
+  analyzeRouteContinuity,
   attendanceCheckIn,
   attendanceCheckOut,
+  buildFieldCheckinsModel,
   buildFieldDayReportTables,
   buildPerformanceExportTables,
   createLatLngProjector,
   DEFAULT_FIELD_POLICY,
+  evaluateGeofence,
+  exportFieldReportViaServer,
   getEmployeeAttendanceHistory,
   getEmployeeRoute,
+  getEmployeeRouteFull,
   getFieldDayReport,
   getFieldPerformance,
   getFieldPolicy,
   getFieldReferenceLookups,
   getLiveFieldLocations,
+  getTrackingLive,
   getVisit,
+  haversineDistanceMetres,
   listAttendance,
   listVisits,
   mapFieldSummaryToReps,
+  mergeLiveTrackingPoints,
   recentIsoDays,
   recordVisitOutcome,
   requestAttendanceRegularisation,
@@ -44,6 +59,7 @@ import {
   visitCheckOut,
   type FieldSummaryRow,
 } from '../src/services/fieldActivity';
+import { resolveTrackingSocketWsUrl } from '../src/field-activity/liveSocket';
 
 describe('fieldActivity service', () => {
   beforeEach(() => {
@@ -393,5 +409,212 @@ describe('fieldActivity service', () => {
     expect(days).toHaveLength(7);
     expect(days[6].iso).toBe('2026-12-16');
     expect(days[6].label).toBe('Today');
+  });
+
+  it('evaluates 200 m geofence radius and 15-minute route continuity gaps accurately', () => {
+    // Hyderabad point vs ~110 m away vs ~550 m away
+    const near = evaluateGeofence({
+      userLat: 17.3860,
+      userLng: 78.4867,
+      targetLat: 17.3850,
+      targetLng: 78.4867,
+      radiusMetres: 200,
+    });
+    expect(near).not.toBeNull();
+    expect(near!.insideRadius).toBe(true);
+    expect(near!.distanceMetres).toBeGreaterThan(80);
+    expect(near!.distanceMetres).toBeLessThan(150);
+
+    const far = evaluateGeofence({
+      userLat: 17.3905,
+      userLng: 78.4867,
+      targetLat: 17.3850,
+      targetLng: 78.4867,
+      radiusMetres: 200,
+    });
+    expect(far!.insideRadius).toBe(false);
+    expect(far!.distanceMetres).toBeGreaterThan(500);
+    expect(haversineDistanceMetres(17.385, 78.4867, 17.385, 78.4867)).toBe(0);
+
+    // Continuous 5-minute pings across half day pass <= 15m limit
+    const pass = analyzeRouteContinuity({
+      windowStartIso: '2026-12-24T04:00:00.000Z',
+      windowEndIso: '2026-12-24T04:25:00.000Z',
+      points: [
+        { timestamp: '2026-12-24T04:05:00.000Z' },
+        { timestamp: '2026-12-24T04:12:00.000Z' },
+        { timestamp: '2026-12-24T04:20:00.000Z' },
+      ],
+      maxGapMinutes: 15,
+    });
+    expect(pass.passesContinuity).toBe(true);
+    expect(pass.maxGapMinutes).toBe(8);
+    expect(pass.gapsOverLimit).toHaveLength(0);
+
+    // 22-minute gap fails <= 15m continuity threshold
+    const fail = analyzeRouteContinuity({
+      points: [
+        { timestamp: '2026-12-24T04:00:00.000Z' },
+        { timestamp: '2026-12-24T04:22:00.000Z' },
+      ],
+      maxGapMinutes: 15,
+    });
+    expect(fail.passesContinuity).toBe(false);
+    expect(fail.maxGapMinutes).toBe(22);
+    expect(fail.gapsOverLimit).toHaveLength(1);
+  });
+
+  it('merges /field/live, /tracking/live, and socket updates keeping freshest coordinates', () => {
+    const merged = mergeLiveTrackingPoints({
+      fieldLive: [
+        {
+          id: 'fl-1',
+          employeeId: 'emp-1',
+          latitude: 17.38,
+          longitude: 78.48,
+          timestamp: '2026-12-26T04:00:00.000Z',
+        },
+      ],
+      trackingLive: [
+        {
+          employeeId: 'emp-1',
+          latitude: 17.39,
+          longitude: 78.49,
+          capturedAt: '2026-12-26T04:05:00.000Z',
+          speedMetresPerSecond: 3.2,
+          status: 'live',
+        },
+        {
+          employeeId: 'emp-2',
+          latitude: 17.41,
+          longitude: 78.51,
+          capturedAt: '2026-12-26T04:02:00.000Z',
+          speedMetresPerSecond: 0,
+          status: 'stationary',
+        },
+      ],
+      socketUpdates: {
+        'emp-2': {
+          id: 'ws-2',
+          employeeId: 'emp-2',
+          latitude: 17.415,
+          longitude: 78.515,
+          timestamp: '2026-12-26T04:06:00.000Z',
+          capturedAt: '2026-12-26T04:06:00.000Z',
+          speedMetresPerSecond: 4.5,
+          trackingStatus: 'live',
+        },
+      },
+    });
+
+    expect(merged).toHaveLength(2);
+    const e1 = merged.find(p => p.employeeId === 'emp-1')!;
+    const e2 = merged.find(p => p.employeeId === 'emp-2')!;
+    expect(e1.latitude).toBe(17.39);
+    expect(e1.trackingStatus).toBe('live');
+    expect(e2.latitude).toBe(17.415);
+    expect(e2.trackingStatus).toBe('live');
+  });
+
+  it('fetches /tracking/live, /field/routes/:id with travel legs, and exports via /field/export', async () => {
+    await getTrackingLive({ officeId: 'off-1' });
+    expect(mockRequest).toHaveBeenCalledWith('/tracking/live?officeId=off-1', { signal: undefined });
+
+    mockRequest.mockResolvedValueOnce({
+      data: {
+        employeeId: 'emp-1',
+        employeeName: 'Ravi',
+        fromDate: '2026-12-26',
+        toDate: '2026-12-26',
+        points: [],
+        visits: [],
+        travel: [
+          {
+            from: '2026-12-26T04:00:00.000Z',
+            to: '2026-12-26T04:22:00.000Z',
+            minutes: 22,
+            distanceKm: 8.4,
+          },
+        ],
+        stops: [],
+        recordedDistanceKm: 8.4,
+        totalDurationMinutes: 22,
+        travelMinutes: 22,
+        distanceMethod: 'Haversine',
+      },
+    });
+
+    const route = await getEmployeeRouteFull('emp-1', '2026-12-26', '2026-12-26');
+    expect(route.travel).toHaveLength(1);
+    expect(route.travelMinutes).toBe(22);
+
+    // Chrono timeline preserves morning AM -> afternoon PM order even when formatted 12-hour IST
+    const reps = mapFieldSummaryToReps({
+      rows: [
+        {
+          employeeId: 'emp-1',
+          name: 'Ravi Kumar',
+          managerId: null,
+          managerName: null,
+          fromDate: '2026-12-26',
+          toDate: '2026-12-26',
+          attendance: {
+            employeeId: 'emp-1',
+            date: '2026-12-26',
+            status: 'present',
+            checkInAt: '2026-12-26T04:00:00.000Z', // 9:30 am IST
+            checkOutAt: '2026-12-26T08:00:00.000Z', // 1:30 pm IST
+          },
+          visits: 0,
+          completedVisits: 0,
+          insideRadius: 0,
+          minutesAtCustomers: 0,
+          recordedDistanceKm: 8.4,
+          distanceMethod: 'Haversine',
+          unplannedStops: [],
+          signalAgeMinutes: 2,
+          missingSignal: false,
+          points: [],
+          visitRecords: [],
+        },
+      ],
+      routeOverride: route,
+    });
+
+    expect(reps[0].tl[0][1]).toContain('Checked in');
+    expect(reps[0].tl[1][1]).toContain('Drive 22 min');
+    expect(reps[0].tl[2][1]).toContain('Ended day');
+    expect(reps[0].checkedOut).toBe(true);
+
+    const checkins = buildFieldCheckinsModel(reps);
+    expect(checkins.checkedOut).toBe(1);
+    expect(checkins.inOffice + checkins.inField).toBe(1);
+
+    mockRequest.mockResolvedValueOnce({ data: { resultFileId: 'file-field-1' } });
+    mockDownloadAuthenticatedFile.mockResolvedValueOnce('file:///tmp/report.xlsx');
+    await exportFieldReportViaServer({
+      reportType: 'performance',
+      format: 'xlsx',
+      fromDate: '2026-12-20',
+      toDate: '2026-12-26',
+      officeId: 'off-1',
+    });
+    expect(mockRequest).toHaveBeenLastCalledWith('/field/export', {
+      method: 'POST',
+      body: JSON.stringify({
+        reportType: 'performance',
+        format: 'xlsx',
+        fromDate: '2026-12-20',
+        toDate: '2026-12-26',
+        officeId: 'off-1',
+      }),
+    });
+    expect(mockDownloadAuthenticatedFile).toHaveBeenCalledWith(
+      'file-field-1',
+      'Grid_performance_2026-12-20_to_2026-12-26',
+      'xlsx',
+      'Field performance',
+    );
+    expect(resolveTrackingSocketWsUrl()).toContain('/socket.io/?EIO=4&transport=websocket');
   });
 });

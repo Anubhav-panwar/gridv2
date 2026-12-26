@@ -14,6 +14,7 @@ import { Feather } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../../../src/auth/store';
 import { canEditMasters } from '../../../../src/auth/roles';
+import { isValidEmail, isValidPhone } from '../../../../src/utils/validation';
 import {
   Colors,
   FontFamily,
@@ -52,6 +53,7 @@ import {
   type LeadCalculation,
   type ServerLead,
 } from '../../../../src/services/leads';
+import { notifyLeadAssigned } from '../../../../src/services/notificationEvents';
 
 type ServerCylLineState = {
   brandId: string;
@@ -59,6 +61,7 @@ type ServerCylLineState = {
   cylinderTypeId: string;
   quantityPerMonth: string;
   customerPrice: string;
+  customerDiscount: string;
   ourPrice: string;
   ourDiscount: string;
 };
@@ -131,6 +134,7 @@ export function ServerRetailLeadForm({
           cylinderTypeId: ln.cylinderTypeId || '',
           quantityPerMonth: ln.quantityPerMonth != null ? String(ln.quantityPerMonth) : '',
           customerPrice: ln.customerPrice != null ? String(ln.customerPrice) : '',
+          customerDiscount: ln.customerDiscount != null ? String(ln.customerDiscount) : '',
           ourPrice: ln.ourPrice != null ? String(ln.ourPrice) : '',
           ourDiscount: ln.ourDiscount != null ? String(ln.ourDiscount) : '',
         }))
@@ -141,6 +145,7 @@ export function ServerRetailLeadForm({
             cylinderTypeId: '',
             quantityPerMonth: '',
             customerPrice: '',
+            customerDiscount: '',
             ourPrice: '',
             ourDiscount: '',
           },
@@ -192,6 +197,7 @@ export function ServerRetailLeadForm({
         cylinderTypeId: ln.cylinderTypeId,
         quantityPerMonth: ln.quantityPerMonth.trim(),
         customerPrice: toNumber(ln.customerPrice, 0) > 0 ? ln.customerPrice.trim() : undefined,
+        customerDiscount: toNumber(ln.customerDiscount, 0) > 0 ? ln.customerDiscount.trim() : undefined,
         ourPrice: toNumber(ln.ourPrice, 0) > 0 ? ln.ourPrice.trim() : undefined,
         ourDiscount: toNumber(ln.ourDiscount, 0) > 0 ? ln.ourDiscount.trim() : undefined,
       }));
@@ -254,8 +260,29 @@ export function ServerRetailLeadForm({
       Alert.alert('Required', 'Mobile number or email is required.');
       return;
     }
+    if (phone.trim() && !isValidPhone(phone)) {
+      Alert.alert('Invalid mobile', 'Enter a valid 10-digit mobile number.');
+      return;
+    }
+    if (email.trim() && !isValidEmail(email)) {
+      Alert.alert('Invalid email', 'Enter a valid email address.');
+      return;
+    }
+    if (!bizTypeId) {
+      Alert.alert('Required', 'Business type is required.');
+      return;
+    }
     if (!lines.length || lines.some(l => !(toNumber(l.quantityPerMonth, 0) > 0) || !l.brandId || !l.cylinderTypeId)) {
       Alert.alert('Check quantities', 'Each cylinder line needs brand, size, and quantity > 0.');
+      return;
+    }
+    const missingCustomBrand = lines.some(l => {
+      const b = brands.find(x => x.id === l.brandId);
+      const label = b?.name || b?.code || '';
+      return /other/i.test(label) && !l.otherBrandName.trim();
+    });
+    if (missingCustomBrand) {
+      Alert.alert('Required', 'Write the brand name for "Other" cylinder brand.');
       return;
     }
     if (!resolvedLeadTypeId || !defaultSourceId) {
@@ -298,6 +325,17 @@ export function ServerRetailLeadForm({
         ? await updateLead(editLead.id, { ...payload, version: editLead.version })
         : await createLead(payload);
       const saved = savedRes.data;
+      if (!isEdit && saved.ownerId) {
+        void notifyLeadAssigned({
+          leadId: saved.id,
+          companyName: saved.companyName || company.trim(),
+          ownerId: saved.ownerId,
+          actorName: user?.displayName || 'Teammate',
+          actorUserId: user?.id,
+          actorEmployeeId: user?.employeeId,
+          version: saved.version,
+        });
+      }
 
       await Promise.all([
         client.invalidateQueries({ queryKey: ['leads-board'] }),
@@ -459,7 +497,7 @@ export function ServerRetailLeadForm({
                     />
                   </View>
                   <View style={{ flex: 1 }}>
-                    <Text style={styles.lbl}>Their price ₹</Text>
+                    <Text style={styles.lbl}>Their price ₹ (incl. GST)</Text>
                     <TextInput
                       style={styles.input}
                       keyboardType="decimal-pad"
@@ -472,6 +510,16 @@ export function ServerRetailLeadForm({
 
                 <View style={styles.row2}>
                   <View style={{ flex: 1 }}>
+                    <Text style={styles.lbl}>Their discount ₹</Text>
+                    <TextInput
+                      style={styles.input}
+                      keyboardType="decimal-pad"
+                      value={ln.customerDiscount}
+                      onChangeText={v => setLines(cur => cur.map((x, k) => (k === idx ? { ...x, customerDiscount: v } : x)))}
+                      placeholder="0"
+                    />
+                  </View>
+                  <View style={{ flex: 1 }}>
                     <Text style={styles.lbl}>Our price ₹</Text>
                     <TextInput
                       style={styles.input}
@@ -481,6 +529,9 @@ export function ServerRetailLeadForm({
                       placeholder="from price basis"
                     />
                   </View>
+                </View>
+
+                <View style={styles.row2}>
                   <View style={{ flex: 1 }}>
                     <Text style={styles.lbl}>Discount we offer ₹</Text>
                     <TextInput
@@ -491,6 +542,7 @@ export function ServerRetailLeadForm({
                       placeholder="0"
                     />
                   </View>
+                  <View style={{ flex: 1 }} />
                 </View>
               </V101Card>
             );
@@ -509,6 +561,7 @@ export function ServerRetailLeadForm({
                   cylinderTypeId: cylTypes[0]?.id || '',
                   quantityPerMonth: '',
                   customerPrice: '',
+                  customerDiscount: '',
                   ourPrice: '',
                   ourDiscount: '',
                 },
@@ -623,8 +676,24 @@ function PreviewNewRetailLeadScreen({ src }: { src?: string }) {
       Alert.alert('Required', 'Add a mobile number or an email.');
       return;
     }
+    if (phone.trim() && !isValidPhone(phone)) {
+      Alert.alert('Invalid mobile', 'Enter a valid 10-digit mobile number.');
+      return;
+    }
+    if (email.trim() && !isValidEmail(email)) {
+      Alert.alert('Invalid email', 'Enter a valid email address.');
+      return;
+    }
+    if (bizType === 'Other' && !bizOther.trim()) {
+      Alert.alert('Required', 'Specify the business type.');
+      return;
+    }
     if (lines.some(l => !(Number(l.qty) > 0))) {
       Alert.alert('Check quantities', 'Cylinders per month must be greater than 0.');
+      return;
+    }
+    if (lines.some(l => l.brand === 'Others' && !String(l.bo || '').trim())) {
+      Alert.alert('Required', 'Write the brand name.');
       return;
     }
 

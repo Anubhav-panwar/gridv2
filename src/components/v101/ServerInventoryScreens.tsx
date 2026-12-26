@@ -38,16 +38,23 @@ import {
   createGoodsReceipt,
   createMaterialRequest,
   createMaterialReturn,
+  createOpeningBalance,
+  createStockAdjustment,
   createStockTransfer,
   deliverInventoryMovement,
   dispatchInventoryMovement,
+  getCustomerStock,
   getInventoryLookups,
   getInventoryMovement,
   getInventoryReorderLevels,
   getInventorySerials,
   getInventoryStock,
+  getSerialHistory,
   listInventoryLedger,
+  parseSerialNumbersInput,
+  reconcileWarehouseStock,
   rejectInventoryMovement,
+  validateSerialNumbersForLine,
   type ServerInventoryMovement,
 } from '../../services/inventory';
 
@@ -81,21 +88,31 @@ export function ServerStockScreen() {
   const roleKey = user?.role.key || 'MEMBER';
   const isMgr = canManageTeam(roleKey);
   const canInv = hasModuleAccess(permissions, roleKey, 'inventory');
+  const canWriteInv = hasModuleAccess(permissions, roleKey, 'inventory', 'write');
 
   const [whId, setWhId] = useState<string>('ALL');
   const [query, setQuery] = useState('');
   const [serialQuery, setSerialQuery] = useState('');
   const [refreshing, setRefreshing] = useState(false);
 
-  // Quick GRN / Transfer Modal
-  const [actionMode, setActionMode] = useState<'grn' | 'xfer' | null>(null);
+  // Quick Stock Movement Modal (GRN / Transfer / Out-Adjustment / Opening)
+  const [actionMode, setActionMode] = useState<'grn' | 'xfer' | 'adj' | 'open' | null>(null);
   const [actWhId, setActWhId] = useState('');
   const [actDestWhId, setActDestWhId] = useState('');
   const [actVendorId, setActVendorId] = useState('');
   const [actItemId, setActItemId] = useState('');
   const [actQty, setActQty] = useState('1');
   const [actCost, setActCost] = useState('');
+  const [actAdjDir, setActAdjDir] = useState<'out' | 'in'>('out');
+  const [actDate, setActDate] = useState(() => new Date().toISOString().slice(0, 10));
+  const [actReason, setActReason] = useState('');
+  const [actSerialsRaw, setActSerialsRaw] = useState('');
+  const [actPickedSerials, setActPickedSerials] = useState<string[]>([]);
   const [actPicker, setActPicker] = useState<'wh' | 'dest' | 'vendor' | 'item' | null>(null);
+
+  // Reconciliation & Serial History Inspection Modals
+  const [inspectItemId, setInspectItemId] = useState<string | null>(null);
+  const [inspectSerial, setInspectSerial] = useState<string | null>(null);
 
   const lookupsQ = useQuery({
     queryKey: ['inventory', 'lookups', roleKey],
@@ -128,6 +145,18 @@ export function ServerStockScreen() {
     queryKey: ['inventory', 'ledger'],
     queryFn: ({ signal }) => listInventoryLedger({ page: 1, pageSize: 200 }, signal),
     enabled: Boolean(user && canInv),
+  });
+
+  const modalSerialsQ = useQuery({
+    queryKey: ['inventory', 'serials-modal', actWhId],
+    queryFn: ({ signal }) => getInventorySerials({ warehouseId: actWhId || undefined }, signal),
+    enabled: Boolean(user && canInv && actionMode && actWhId),
+  });
+
+  const serialHistoryQ = useQuery({
+    queryKey: ['inventory', 'serial-history', inspectSerial],
+    queryFn: ({ signal }) => getSerialHistory(inspectSerial || '', signal),
+    enabled: Boolean(user && canInv && inspectSerial),
   });
 
   const lookups = lookupsQ.data;
@@ -181,9 +210,39 @@ export function ServerStockScreen() {
   const whTabs = useMemo(
     () => [
       { key: 'ALL', label: warehouses.length ? 'All warehouses' : 'Stock' },
-      ...warehouses.slice(0, 3).map(w => ({ key: w.id, label: w.name })),
+      ...warehouses.map(w => ({ key: w.id, label: w.name })),
     ],
     [warehouses],
+  );
+
+  const openActionModal = (mode: 'grn' | 'xfer' | 'adj' | 'open') => {
+    setActionMode(mode);
+    setActSerialsRaw('');
+    setActPickedSerials([]);
+    setActReason('');
+    setActAdjDir('out');
+    setActDate(new Date().toISOString().slice(0, 10));
+    if (whId !== 'ALL') setActWhId(whId);
+  };
+
+  const selectedModalItem = itemById.get(actItemId);
+  const availSourceSerials = useMemo(
+    () => (modalSerialsQ.data?.data || []).filter(s => s.itemId === actItemId).map(s => s.serialNumber),
+    [modalSerialsQ.data?.data, actItemId],
+  );
+  const parsedTypedSerials = useMemo(() => parseSerialNumbersInput(actSerialsRaw), [actSerialsRaw]);
+  const isSourceSerialAction = actionMode === 'xfer' || (actionMode === 'adj' && actAdjDir === 'out');
+
+  const inspectedStock = useMemo(
+    () => (inspectItemId ? (stockQ.data?.data || []).find(s => s.itemId === inspectItemId) || null : null),
+    [inspectItemId, stockQ.data?.data],
+  );
+  const inspectedRecon = useMemo(
+    () =>
+      inspectItemId
+        ? reconcileWarehouseStock(moves, inspectItemId, whId === 'ALL' ? undefined : whId)
+        : null,
+    [inspectItemId, moves, whId],
   );
 
   if (!canInv) {
@@ -205,13 +264,17 @@ export function ServerStockScreen() {
         title="Stock & deliveries"
         showBack
         showBell={false}
-        rightText={isMgr ? 'GRN / Xfer' : undefined}
-        onRightText={isMgr ? () => setActionMode('grn') : undefined}
+        rightText={isMgr || canWriteInv ? 'Stock In/Out' : undefined}
+        onRightText={isMgr || canWriteInv ? () => openActionModal('grn') : undefined}
       />
 
       <View style={styles.top}>
         {whTabs.length > 1 && (
-          <SegmentedTabs small value={whId} onChange={setWhId} options={whTabs} />
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
+            {whTabs.map(t => (
+              <FilterChip key={t.key} label={t.label} active={whId === t.key} onPress={() => setWhId(t.key)} />
+            ))}
+          </ScrollView>
         )}
 
         <View style={{ flexDirection: 'row', gap: 8, marginTop: whTabs.length > 1 ? 10 : 0 }}>
@@ -261,11 +324,14 @@ export function ServerStockScreen() {
                 ? 'In transit'
                 : whById.get(s.location)?.name || s.location;
             return (
-              <View key={`${s.serialNumber}-${s.movementId}`} style={styles.snRow}>
-                <Text style={styles.mono}>{s.serialNumber}</Text>
+              <Pressable key={`${s.serialNumber}-${s.movementId}`} style={styles.snRow} onPress={() => setInspectSerial(s.serialNumber)}>
+                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                  <Text style={styles.mono}>{s.serialNumber}</Text>
+                  <Text style={[styles.sub, { color: Colors.primary }]}>History ›</Text>
+                </View>
                 <Text style={styles.snItem}>{it?.name || s.itemId}</Text>
                 <Text style={styles.snWhere}>{locText}</Text>
-              </View>
+              </Pressable>
             );
           })}
         </V101Card>
@@ -290,33 +356,81 @@ export function ServerStockScreen() {
             const minQty = reorderMinByItem.get(s.itemId) || 0;
             const low = minQty > 0 && avail <= minQty;
             return (
-              <V101Card key={`${s.itemId}-${s.warehouseId || 'all'}`}>
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
-                  <Text style={styles.itemName}>{it?.name || s.itemId}</Text>
-                  <TagPill label={low ? 'Low stock' : `${avail} free`} tone={low ? 'ter' : 'grn'} />
-                </View>
-                <KvRow label="On hand" value={`${s.onHand} · Reserved ${s.reserved}`} />
-                <KvRow label="In transit" value={String(s.inTransit)} />
-                <KvRow label="Avg cost / unit" value={`₹${inr(Number(s.averageCost || 0), 2)}`} mono last />
-              </V101Card>
+              <Pressable key={`${s.itemId}-${s.warehouseId || 'all'}`} onPress={() => setInspectItemId(s.itemId)}>
+                <V101Card>
+                  <View style={{ flexDirection: 'row', justifyContent: 'space-between', gap: 8 }}>
+                    <Text style={styles.itemName}>
+                      {it?.name || s.itemId}
+                      {it?.serialTracked ? ' · Serial' : ''}
+                    </Text>
+                    <TagPill label={low ? 'Low stock' : `${avail} free`} tone={low ? 'ter' : 'grn'} />
+                  </View>
+                  <KvRow label="On hand" value={`${s.onHand} · Reserved ${s.reserved}`} />
+                  <KvRow label="In transit" value={String(s.inTransit)} />
+                  <KvRow label="Avg cost / unit" value={`₹${inr(Number(s.averageCost || 0), 2)}`} mono />
+                  <Text style={[styles.sub, { color: Colors.primary, marginTop: 6 }]}>
+                    Tap to reconcile warehouse movements ›
+                  </Text>
+                </V101Card>
+              </Pressable>
             );
           })
         )}
       </ScrollView>
 
-      {/* Quick Goods Receipt / Transfer Modal */}
+      {/* Quick Stock Movement Modal: GRN / Transfer / Out-Adj / Opening */}
       <Modal visible={Boolean(actionMode)} transparent animationType="slide" onRequestClose={() => setActionMode(null)}>
         <Pressable style={styles.backdrop} onPress={() => setActionMode(null)} />
-        <ScrollView style={[styles.sheet, { maxHeight: '85%' }]} keyboardShouldPersistTaps="handled">
-          <View style={{ flexDirection: 'row', gap: 8, marginBottom: 12 }}>
-            <FilterChip label="Receive (GRN)" active={actionMode === 'grn'} onPress={() => setActionMode('grn')} />
-            <FilterChip label="Transfer" active={actionMode === 'xfer'} onPress={() => setActionMode('xfer')} />
-          </View>
-          <Text style={styles.lbl}>{actionMode === 'grn' ? 'Receiving warehouse *' : 'Source warehouse *'}</Text>
-          <Pressable style={styles.selectBox} onPress={() => setActPicker('wh')}>
+        <ScrollView style={[styles.sheet, { maxHeight: '90%' }]} keyboardShouldPersistTaps="handled">
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 8, marginBottom: 10 }}>
+            <FilterChip label="Receive (GRN)" active={actionMode === 'grn'} onPress={() => openActionModal('grn')} />
+            <FilterChip label="Transfer" active={actionMode === 'xfer'} onPress={() => openActionModal('xfer')} />
+            <FilterChip label="Stock Out / Adj" active={actionMode === 'adj'} onPress={() => openActionModal('adj')} />
+            <FilterChip label="Opening" active={actionMode === 'open'} onPress={() => openActionModal('open')} />
+          </ScrollView>
+
+          {!isMgr ? (
+            <Text style={[styles.sub, { color: Colors.primary, marginBottom: 6 }]}>
+              Member entries submit as Pending until approved by a Manager or Admin.
+            </Text>
+          ) : null}
+
+          {actionMode === 'adj' ? (
+            <View style={{ flexDirection: 'row', gap: 8, marginBottom: 6 }}>
+              <FilterChip
+                label="Stock Out (−)"
+                active={actAdjDir === 'out'}
+                onPress={() => {
+                  setActAdjDir('out');
+                  setActPickedSerials([]);
+                  setActSerialsRaw('');
+                }}
+              />
+              <FilterChip
+                label="Stock In (+)"
+                active={actAdjDir === 'in'}
+                onPress={() => {
+                  setActAdjDir('in');
+                  setActPickedSerials([]);
+                  setActSerialsRaw('');
+                }}
+              />
+            </View>
+          ) : null}
+
+          <Text style={styles.lbl}>
+            {actionMode === 'xfer' ? 'Source warehouse *' : actionMode === 'grn' ? 'Receiving warehouse *' : 'Warehouse *'}
+          </Text>
+          <Pressable
+            style={styles.selectBox}
+            onPress={() => {
+              setActPicker('wh');
+            }}
+          >
             <Text style={styles.selectTxt}>{whById.get(actWhId)?.name || 'Select warehouse…'}</Text>
             <Feather name="chevron-down" size={16} color={Colors.textMuted} />
           </Pressable>
+
           {actionMode === 'xfer' ? (
             <>
               <Text style={styles.lbl}>Destination warehouse *</Text>
@@ -325,7 +439,7 @@ export function ServerStockScreen() {
                 <Feather name="chevron-down" size={16} color={Colors.textMuted} />
               </Pressable>
             </>
-          ) : (
+          ) : actionMode === 'grn' ? (
             <>
               <Text style={styles.lbl}>Vendor *</Text>
               <Pressable style={styles.selectBox} onPress={() => setActPicker('vendor')}>
@@ -335,60 +449,205 @@ export function ServerStockScreen() {
                 <Feather name="chevron-down" size={16} color={Colors.textMuted} />
               </Pressable>
             </>
-          )}
+          ) : null}
+
           <Text style={styles.lbl}>Item *</Text>
           <Pressable style={styles.selectBox} onPress={() => setActPicker('item')}>
-            <Text style={styles.selectTxt}>{itemById.get(actItemId)?.name || 'Select item…'}</Text>
+            <Text style={styles.selectTxt}>
+              {selectedModalItem?.name || 'Select item…'}
+              {selectedModalItem?.serialTracked ? ' (Serial tracked)' : ''}
+            </Text>
             <Feather name="chevron-down" size={16} color={Colors.textMuted} />
           </Pressable>
+
           <View style={{ flexDirection: 'row', gap: 10 }}>
             <View style={{ flex: 1 }}>
               <Text style={styles.lbl}>Quantity *</Text>
               <TextInput style={styles.input} keyboardType="numeric" value={actQty} onChangeText={setActQty} />
             </View>
-            {actionMode === 'grn' && (
+            {actionMode === 'grn' || actionMode === 'open' ? (
               <View style={{ flex: 1 }}>
                 <Text style={styles.lbl}>Unit cost ₹ *</Text>
                 <TextInput style={styles.input} keyboardType="decimal-pad" value={actCost} onChangeText={setActCost} placeholder="1200" />
               </View>
-            )}
+            ) : null}
           </View>
+
+          {actionMode === 'grn' || actionMode === 'open' ? (
+            <>
+              <Text style={styles.lbl}>{actionMode === 'open' ? 'Effective date (YYYY-MM-DD) *' : 'Received date (YYYY-MM-DD) *'}</Text>
+              <TextInput style={styles.input} value={actDate} onChangeText={setActDate} placeholder="2026-12-31" />
+            </>
+          ) : null}
+
+          {actionMode === 'adj' || actionMode === 'open' ? (
+            <>
+              <Text style={styles.lbl}>{actionMode === 'adj' ? 'Reason *' : 'Notes'}</Text>
+              <TextInput
+                style={styles.input}
+                value={actReason}
+                onChangeText={setActReason}
+                placeholder={actionMode === 'adj' ? 'Site usage / damage / physical count variance' : 'Opening count notes'}
+              />
+            </>
+          ) : null}
+
+          {selectedModalItem?.serialTracked ? (
+            <View style={{ marginTop: 10 }}>
+              {isSourceSerialAction ? (
+                <>
+                  <Text style={styles.lbl}>
+                    Select {Number(actQty) || 0} serial(s) from {whById.get(actWhId)?.name || 'source warehouse'} ({actPickedSerials.length}/{Number(actQty) || 0})
+                  </Text>
+                  {availSourceSerials.length === 0 ? (
+                    <Text style={styles.rejLine}>No serials stored at selected source warehouse yet.</Text>
+                  ) : (
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+                      {availSourceSerials.map(sn => {
+                        const on = actPickedSerials.includes(sn);
+                        return (
+                          <FilterChip
+                            key={sn}
+                            label={sn}
+                            active={on}
+                            onPress={() =>
+                              setActPickedSerials(cur => (on ? cur.filter(x => x !== sn) : [...cur, sn]))
+                            }
+                          />
+                        );
+                      })}
+                    </View>
+                  )}
+                </>
+              ) : (
+                <>
+                  <Text style={styles.lbl}>
+                    Serial numbers * ({parsedTypedSerials.length}/{Number(actQty) || 0} — comma or newline separated)
+                  </Text>
+                  <TextInput
+                    style={[styles.input, { minHeight: 68, textAlignVertical: 'top' }]}
+                    multiline
+                    autoCapitalize="characters"
+                    value={actSerialsRaw}
+                    onChangeText={setActSerialsRaw}
+                    placeholder="BRN-001, BRN-002…"
+                  />
+                </>
+              )}
+            </View>
+          ) : null}
+
           <View style={{ flexDirection: 'row', gap: 10, marginTop: 14, marginBottom: 18 }}>
             <PrimaryButton variant="outline" label="Cancel" onPress={() => setActionMode(null)} style={{ flex: 1 }} />
             <PrimaryButton
-              label={actionMode === 'grn' ? 'Post receipt' : 'Submit transfer'}
+              label={
+                actionMode === 'grn'
+                  ? 'Post receipt'
+                  : actionMode === 'xfer'
+                    ? 'Submit transfer'
+                    : actionMode === 'open'
+                      ? 'Save opening'
+                      : 'Submit adjustment'
+              }
               style={{ flex: 1 }}
               onPress={async () => {
-                if (!actWhId || !actItemId || !(Number(actQty) > 0)) {
+                const qtyNum = Number(actQty);
+                if (!actWhId || !actItemId || !(qtyNum > 0)) {
                   Alert.alert('Required', 'Select warehouse, item, and positive quantity.');
                   return;
                 }
+                const serialList = isSourceSerialAction ? actPickedSerials : parsedTypedSerials;
+                const signedQty = actionMode === 'adj' && actAdjDir === 'out' ? -qtyNum : qtyNum;
+                const serialErr = validateSerialNumbersForLine({
+                  serialTracked: selectedModalItem?.serialTracked,
+                  quantity: signedQty,
+                  serials: serialList,
+                  availableSourceSerials: availSourceSerials,
+                  requireFromSource: isSourceSerialAction,
+                });
+                if (serialErr) {
+                  Alert.alert('Serial check', serialErr);
+                  return;
+                }
+
                 try {
+                  let statusMsg = 'Inventory movement recorded.';
                   if (actionMode === 'grn') {
                     if (!actVendorId || !(Number(actCost) > 0)) {
                       Alert.alert('Required', 'Select vendor and positive unit cost.');
                       return;
                     }
-                    await createGoodsReceipt({
+                    const res = await createGoodsReceipt({
                       warehouseId: actWhId,
                       vendorId: actVendorId,
-                      receivedDate: new Date().toISOString().slice(0, 10),
-                      lines: [{ itemId: actItemId, quantity: Number(actQty), unitCost: Number(actCost) }],
+                      receivedDate: actDate.trim() || new Date().toISOString().slice(0, 10),
+                      lines: [
+                        {
+                          itemId: actItemId,
+                          quantity: qtyNum,
+                          unitCost: Number(actCost),
+                          serialNumbers: serialList.length > 0 ? serialList : undefined,
+                        },
+                      ],
                     });
-                  } else {
+                    statusMsg = `GRN ${res.data.code || ''} (${res.data.status}).`;
+                  } else if (actionMode === 'xfer') {
                     if (!actDestWhId || actDestWhId === actWhId) {
                       Alert.alert('Invalid destination', 'Choose a different destination warehouse.');
                       return;
                     }
-                    await createStockTransfer({
+                    const res = await createStockTransfer({
                       sourceWarehouseId: actWhId,
                       destinationWarehouseId: actDestWhId,
-                      lines: [{ itemId: actItemId, quantity: Number(actQty) }],
+                      lines: [
+                        {
+                          itemId: actItemId,
+                          quantity: qtyNum,
+                          serialNumbers: serialList.length > 0 ? serialList : undefined,
+                        },
+                      ],
                     });
+                    statusMsg = `Transfer ${res.data.code || ''} (${res.data.status}).`;
+                  } else if (actionMode === 'adj') {
+                    if (!actReason.trim()) {
+                      Alert.alert('Reason required', 'Enter a reason for this stock adjustment.');
+                      return;
+                    }
+                    const res = await createStockAdjustment({
+                      warehouseId: actWhId,
+                      reason: actReason.trim(),
+                      lines: [
+                        {
+                          itemId: actItemId,
+                          quantity: signedQty,
+                          serialNumbers: serialList.length > 0 ? serialList : undefined,
+                        },
+                      ],
+                    });
+                    statusMsg = `Adjustment ${res.data.code || ''} (${res.data.status}).`;
+                  } else if (actionMode === 'open') {
+                    if (!(Number(actCost) > 0)) {
+                      Alert.alert('Required', 'Enter a positive unit cost for opening balance.');
+                      return;
+                    }
+                    const res = await createOpeningBalance({
+                      warehouseId: actWhId,
+                      effectiveDate: actDate.trim() || new Date().toISOString().slice(0, 10),
+                      reason: actReason.trim() || 'Opening balance',
+                      lines: [
+                        {
+                          itemId: actItemId,
+                          quantity: qtyNum,
+                          unitCost: Number(actCost),
+                          serialNumbers: serialList.length > 0 ? serialList : undefined,
+                        },
+                      ],
+                    });
+                    statusMsg = `Opening ${res.data.code || ''} (${res.data.status}).`;
                   }
                   setActionMode(null);
                   await queryClient.invalidateQueries({ queryKey: ['inventory'] });
-                  Alert.alert('Saved', 'Inventory movement recorded.');
+                  Alert.alert('Saved', statusMsg);
                 } catch (err) {
                   Alert.alert('Failed', errorMessage(err));
                 }
@@ -398,12 +657,130 @@ export function ServerStockScreen() {
         </ScrollView>
       </Modal>
 
+      {/* Warehouse Movement Reconciliation Modal */}
+      <Modal visible={Boolean(inspectItemId)} transparent animationType="slide" onRequestClose={() => setInspectItemId(null)}>
+        <Pressable style={styles.backdrop} onPress={() => setInspectItemId(null)} />
+        <ScrollView style={[styles.sheet, { maxHeight: '88%' }]}>
+          <Text style={styles.sheetTitle}>
+            {itemById.get(inspectItemId || '')?.name || inspectItemId} · Reconciliation
+          </Text>
+          <Text style={styles.sub}>
+            Scope: {whId === 'ALL' ? 'All warehouses combined' : whById.get(whId)?.name || whId}
+          </Text>
+          {inspectedRecon ? (
+            <V101Card style={{ marginTop: 10 }}>
+              <KvRow label="Opening (+)" value={String(inspectedRecon.opening)} mono />
+              <KvRow label="GRN receipts (+)" value={String(inspectedRecon.receipts)} mono />
+              <KvRow label="Customer returns (+)" value={String(inspectedRecon.returns)} mono />
+              <KvRow label="Transfers in (+)" value={String(inspectedRecon.transfersIn)} mono />
+              <KvRow label="Transfers out (−)" value={String(inspectedRecon.transfersOut)} mono />
+              <KvRow label="Adjustments (+/−)" value={String(inspectedRecon.adjustments)} mono />
+              <KvRow label="Dispatched (−)" value={String(inspectedRecon.dispatched)} mono />
+              <KvRow label="Delivered (−)" value={String(inspectedRecon.delivered)} mono />
+              <KvRow
+                label="Computed On Hand"
+                value={`${inspectedRecon.onHand}${inspectedStock ? ` (Server ${inspectedStock.onHand})` : ''}`}
+                mono
+                valueColor={Colors.primary}
+              />
+              <KvRow label="Reserved (−)" value={String(inspectedRecon.reserved)} mono />
+              <KvRow label="Computed Available" value={String(inspectedRecon.available)} mono />
+              <KvRow
+                label="Pending unposted entries"
+                value={`+${inspectedRecon.pendingIn} / −${inspectedRecon.pendingOut}`}
+                mono
+                last
+              />
+            </V101Card>
+          ) : null}
+
+          <Text style={styles.secHdr}>Movements in calculation ({inspectedRecon?.entries.length || 0})</Text>
+          {(inspectedRecon?.entries || []).slice(0, 25).map((e, idx) => (
+            <View key={`${e.movementId}-${idx}`} style={styles.snRow}>
+              <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                <Text style={styles.mono}>
+                  {e.code || e.movementId.slice(0, 10)} · {e.type.toUpperCase()}
+                </Text>
+                <TagPill label={`${e.deltaOnHand >= 0 ? '+' : ''}${e.deltaOnHand} (${e.status})`} tone={pillTone(e.status)} />
+              </View>
+              {e.serialNumbers.length > 0 ? (
+                <Text style={styles.sub}>Serials: {e.serialNumbers.join(', ')}</Text>
+              ) : null}
+            </View>
+          ))}
+          <PrimaryButton label="Close" onPress={() => setInspectItemId(null)} style={{ marginTop: 14, marginBottom: 14 }} />
+        </ScrollView>
+      </Modal>
+
+      {/* Serial Number Lifecycle History Modal */}
+      <Modal visible={Boolean(inspectSerial)} transparent animationType="slide" onRequestClose={() => setInspectSerial(null)}>
+        <Pressable style={styles.backdrop} onPress={() => setInspectSerial(null)} />
+        <ScrollView style={[styles.sheet, { maxHeight: '85%' }]}>
+          <Text style={styles.sheetTitle}>Serial {inspectSerial}</Text>
+          {serialHistoryQ.isLoading ? (
+            <View style={styles.loadingWrap}>
+              <ActivityIndicator size="large" color={Colors.primary} />
+            </View>
+          ) : serialHistoryQ.data?.data && serialHistoryQ.data.data.length > 0 ? (
+            (() => {
+              const histMoves = serialHistoryQ.data.data;
+              const currentSn = (serialsQ.data?.data || []).find(x => x.serialNumber === inspectSerial);
+              const firstLineItemId = histMoves[0]?.lines?.find(l =>
+                (l.serialNumbers || []).some(s => s.toUpperCase() === String(inspectSerial).toUpperCase()),
+              )?.itemId;
+              const itemIdRef = currentSn?.itemId || firstLineItemId || '';
+              const loc = currentSn?.location || '';
+              const locDisplay = loc
+                ? loc.startsWith('customer:')
+                  ? leadById.get(loc.slice('customer:'.length))?.companyName || loc
+                  : loc === 'transit'
+                    ? 'In transit'
+                    : whById.get(loc)?.name || loc
+                : 'See latest movement below';
+              return (
+                <>
+                  <Text style={styles.sub}>Item: {itemById.get(itemIdRef)?.name || itemIdRef || 'Serial item'}</Text>
+                  <Text style={styles.snWhere}>Current location: {locDisplay}</Text>
+                  {histMoves.map(m => (
+                    <View key={m.id} style={styles.snRow}>
+                      <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}>
+                        <Text style={styles.mono}>
+                          {m.code || m.id.slice(0, 10)} · {m.type.toUpperCase()}
+                        </Text>
+                        <TagPill label={m.status} tone={pillTone(m.status)} />
+                      </View>
+                      <Text style={styles.sub}>
+                        {m.warehouseId ? whById.get(m.warehouseId)?.name || m.warehouseId : ''}
+                        {m.destinationWarehouseId
+                          ? `${whById.get(m.sourceWarehouseId || '')?.name || m.sourceWarehouseId || ''} → ${whById.get(m.destinationWarehouseId)?.name || m.destinationWarehouseId}`
+                          : ''}
+                        {m.leadId ? `Customer: ${leadById.get(m.leadId)?.companyName || m.leadId}` : ''}
+                      </Text>
+                    </View>
+                  ))}
+                </>
+              );
+            })()
+          ) : (
+            <Text style={styles.sub}>No movement history found for this serial number.</Text>
+          )}
+          <PrimaryButton label="Close" onPress={() => setInspectSerial(null)} style={{ marginTop: 14, marginBottom: 14 }} />
+        </ScrollView>
+      </Modal>
+
       <PickerSheet
         visible={actPicker === 'wh' || actPicker === 'dest'}
         title="Select warehouse"
         options={warehouses.map(w => ({ value: w.id, label: w.name, sub: w.code }))}
         selected={actPicker === 'dest' ? actDestWhId : actWhId}
-        onSelect={v => (actPicker === 'dest' ? setActDestWhId(v) : setActWhId(v))}
+        onSelect={v => {
+          if (actPicker === 'dest') {
+            setActDestWhId(v);
+          } else {
+            setActWhId(v);
+            setActPickedSerials([]);
+          }
+        }}
         onClose={() => setActPicker(null)}
       />
       <PickerSheet
@@ -417,9 +794,13 @@ export function ServerStockScreen() {
       <PickerSheet
         visible={actPicker === 'item'}
         title="Select item"
-        options={items.map(i => ({ value: i.id, label: i.name, sub: i.hsnCode ? `HSN ${i.hsnCode}` : undefined }))}
+        options={items.map(i => ({ value: i.id, label: i.name, sub: i.serialTracked ? 'Serial tracked' : i.hsnCode ? `HSN ${i.hsnCode}` : undefined }))}
         selected={actItemId}
-        onSelect={setActItemId}
+        onSelect={v => {
+          setActItemId(v);
+          setActPickedSerials([]);
+          setActSerialsRaw('');
+        }}
         onClose={() => setActPicker(null)}
       />
     </View>
@@ -436,10 +817,18 @@ export function ServerDeliveriesScreen() {
   const canApprove = canManageTeam(roleKey) || hasModuleAccess(permissions, roleKey, 'inventory', 'approve');
 
   const [filter, setFilter] = useState<'action' | 'transit' | 'done'>('action');
+  const [whFilter, setWhFilter] = useState<string>('ALL');
   const [rejectMove, setRejectMove] = useState<ServerInventoryMovement | null>(null);
   const [rejectReason, setRejectReason] = useState('');
   const [returnMove, setReturnMove] = useState<ServerInventoryMovement | null>(null);
+  const [returnWhId, setReturnWhId] = useState('');
+  const [returnWhPicker, setReturnWhPicker] = useState(false);
+  const [returnQtys, setReturnQtys] = useState<Record<string, string>>({});
+  const [returnSerials, setReturnSerials] = useState<Record<string, string[]>>({});
   const [returnReason, setReturnReason] = useState('');
+  const [custModalOpen, setCustModalOpen] = useState(false);
+  const [custLeadId, setCustLeadId] = useState('');
+  const [custLeadPicker, setCustLeadPicker] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
 
   const lookupsQ = useQuery({
@@ -452,15 +841,28 @@ export function ServerDeliveriesScreen() {
     queryFn: ({ signal }) => listInventoryLedger({ page: 1, pageSize: 200 }, signal),
     enabled: Boolean(user),
   });
+  const custStockQ = useQuery({
+    queryKey: ['inventory', 'customer-stock', custLeadId],
+    queryFn: ({ signal }) => getCustomerStock(custLeadId, undefined, signal),
+    enabled: Boolean(user && custModalOpen && custLeadId),
+  });
 
   const lookups = lookupsQ.data;
   const moves = ledgerQ.data?.data || [];
+  const warehouses = lookups?.warehouses || [];
   const itemById = useMemo(() => new Map((lookups?.items || []).map(i => [i.id, i])), [lookups?.items]);
-  const whById = useMemo(() => new Map((lookups?.warehouses || []).map(w => [w.id, w])), [lookups?.warehouses]);
+  const whById = useMemo(() => new Map(warehouses.map(w => [w.id, w])), [warehouses]);
   const leadById = useMemo(() => new Map((lookups?.leads || []).map(l => [l.id, l])), [lookups?.leads]);
   const vendorById = useMemo(() => new Map((lookups?.vendors || []).map(v => [v.id, v])), [lookups?.vendors]);
 
   const list = moves.filter(m => {
+    if (whFilter !== 'ALL') {
+      const matchesWh =
+        m.warehouseId === whFilter ||
+        m.sourceWarehouseId === whFilter ||
+        m.destinationWarehouseId === whFilter;
+      if (!matchesWh) return false;
+    }
     if (filter === 'action') return m.status === 'requested' || m.status === 'pending' || m.status === 'approved';
     if (filter === 'transit') return m.status === 'dispatched';
     return m.status === 'delivered' || m.status === 'posted' || m.status === 'rejected' || m.status === 'cancelled';
@@ -482,7 +884,16 @@ export function ServerDeliveriesScreen() {
 
   return (
     <View style={styles.root}>
-      <V101Header title="Deliveries & movements" showBack showBell={false} />
+      <V101Header
+        title="Deliveries & movements"
+        showBack
+        showBell={false}
+        rightText="Customer stock"
+        onRightText={() => {
+          if (!custLeadId && lookups?.leads?.[0]) setCustLeadId(lookups.leads[0].id);
+          setCustModalOpen(true);
+        }}
+      />
       <View style={styles.top}>
         <SegmentedTabs
           small
@@ -494,6 +905,14 @@ export function ServerDeliveriesScreen() {
             { key: 'done', label: 'History' },
           ]}
         />
+        {warehouses.length > 0 ? (
+          <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, marginTop: 8 }}>
+            <FilterChip label="All warehouses" active={whFilter === 'ALL'} onPress={() => setWhFilter('ALL')} />
+            {warehouses.map(w => (
+              <FilterChip key={w.id} label={w.name} active={whFilter === w.id} onPress={() => setWhFilter(w.id)} />
+            ))}
+          </ScrollView>
+        ) : null}
       </View>
 
       <ScrollView
@@ -611,6 +1030,15 @@ export function ServerDeliveriesScreen() {
                     label="Log return"
                     onPress={() => {
                       setReturnReason('');
+                      setReturnWhId(m.warehouseId || warehouses[0]?.id || '');
+                      const initQtys: Record<string, string> = {};
+                      const initSns: Record<string, string[]> = {};
+                      m.lines.forEach((l, li) => {
+                        initQtys[String(li)] = String(l.quantity);
+                        initSns[String(li)] = [...(l.serialNumbers || [])];
+                      });
+                      setReturnQtys(initQtys);
+                      setReturnSerials(initSns);
                       setReturnMove(m);
                     }}
                   />
@@ -677,25 +1105,110 @@ export function ServerDeliveriesScreen() {
 
       <Modal visible={Boolean(returnMove)} transparent animationType="slide" onRequestClose={() => setReturnMove(null)}>
         <Pressable style={styles.backdrop} onPress={() => setReturnMove(null)} />
-        <View style={styles.sheet}>
+        <ScrollView style={[styles.sheet, { maxHeight: '88%' }]} keyboardShouldPersistTaps="handled">
           <Text style={styles.sheetTitle}>Return delivered material</Text>
+          <Text style={styles.lbl}>Return into warehouse *</Text>
+          <Pressable style={styles.selectBox} onPress={() => setReturnWhPicker(true)}>
+            <Text style={styles.selectTxt}>{whById.get(returnWhId)?.name || 'Select destination warehouse…'}</Text>
+            <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+          </Pressable>
+
+          {(returnMove?.lines || []).map((l, idx) => {
+            const it = itemById.get(l.itemId);
+            const chosenSns = returnSerials[String(idx)] || [];
+            const qtyVal = returnQtys[String(idx)] ?? String(l.quantity);
+            return (
+              <V101Card key={idx} style={{ marginTop: 10 }}>
+                <Text style={styles.itemName}>{it?.name || l.itemId}</Text>
+                <Text style={styles.sub}>Delivered qty: {l.quantity}</Text>
+                <Text style={styles.lbl}>Return qty</Text>
+                <TextInput
+                  style={styles.input}
+                  keyboardType="numeric"
+                  value={qtyVal}
+                  onChangeText={val => setReturnQtys(cur => ({ ...cur, [String(idx)]: val }))}
+                />
+                {l.serialNumbers && l.serialNumbers.length > 0 ? (
+                  <>
+                    <Text style={styles.lbl}>
+                      Returned serials ({chosenSns.length}/{Number(qtyVal) || 0})
+                    </Text>
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
+                      {l.serialNumbers.map(sn => {
+                        const on = chosenSns.includes(sn);
+                        return (
+                          <FilterChip
+                            key={sn}
+                            label={sn}
+                            active={on}
+                            onPress={() =>
+                              setReturnSerials(cur => ({
+                                ...cur,
+                                [String(idx)]: on ? chosenSns.filter(x => x !== sn) : [...chosenSns, sn],
+                              }))
+                            }
+                          />
+                        );
+                      })}
+                    </View>
+                  </>
+                ) : null}
+              </V101Card>
+            );
+          })}
+
+          <Text style={styles.lbl}>Reason for return *</Text>
           <TextInput style={styles.input} value={returnReason} onChangeText={setReturnReason} placeholder="Reason for return…" />
-          <View style={{ flexDirection: 'row', gap: 10, marginTop: 12 }}>
+          <View style={{ flexDirection: 'row', gap: 10, marginTop: 12, marginBottom: 16 }}>
             <PrimaryButton variant="outline" label="Cancel" onPress={() => setReturnMove(null)} style={{ flex: 1 }} />
             <PrimaryButton
               label="Submit return"
               onPress={async () => {
                 if (!returnMove) return;
-                const wh = returnMove.warehouseId || lookups?.warehouses[0]?.id;
+                const wh = returnWhId || returnMove.warehouseId || lookups?.warehouses[0]?.id;
                 if (!wh) {
-                  Alert.alert('Missing warehouse', 'No warehouse available for return.');
+                  Alert.alert('Missing warehouse', 'Select a warehouse for return.');
+                  return;
+                }
+                const outLines: Array<{ itemId: string; quantity: number; serialNumbers?: string[] }> = [];
+                for (let idx = 0; idx < returnMove.lines.length; idx++) {
+                  const l = returnMove.lines[idx];
+                  const rq = Number(returnQtys[String(idx)] || '0');
+                  if (!(rq > 0)) continue;
+                  if (rq > Number(l.quantity)) {
+                    Alert.alert('Invalid quantity', `${itemById.get(l.itemId)?.name || l.itemId} return qty exceeds delivered qty.`);
+                    return;
+                  }
+                  const sns = returnSerials[String(idx)] || [];
+                  const it = itemById.get(l.itemId);
+                  if (it?.serialTracked || (l.serialNumbers && l.serialNumbers.length > 0)) {
+                    const err = validateSerialNumbersForLine({
+                      serialTracked: true,
+                      quantity: rq,
+                      serials: sns,
+                      availableSourceSerials: l.serialNumbers,
+                      requireFromSource: Boolean(l.serialNumbers?.length),
+                    });
+                    if (err) {
+                      Alert.alert('Serial check', `${it?.name || l.itemId}: ${err}`);
+                      return;
+                    }
+                  }
+                  outLines.push({
+                    itemId: l.itemId,
+                    quantity: rq,
+                    serialNumbers: sns.length > 0 ? sns : undefined,
+                  });
+                }
+                if (outLines.length === 0) {
+                  Alert.alert('Required', 'Enter return quantity > 0 on at least one item.');
                   return;
                 }
                 try {
                   await createMaterialReturn({
                     issueId: returnMove.id,
                     warehouseId: wh,
-                    lines: returnMove.lines,
+                    lines: outLines,
                     reason: returnReason.trim() || 'Returned from customer site',
                   });
                   setReturnMove(null);
@@ -708,8 +1221,56 @@ export function ServerDeliveriesScreen() {
               style={{ flex: 1 }}
             />
           </View>
-        </View>
+        </ScrollView>
       </Modal>
+
+      <Modal visible={custModalOpen} transparent animationType="slide" onRequestClose={() => setCustModalOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => setCustModalOpen(false)} />
+        <ScrollView style={[styles.sheet, { maxHeight: '85%' }]}>
+          <Text style={styles.sheetTitle}>Customer delivered stock</Text>
+          <Pressable style={styles.selectBox} onPress={() => setCustLeadPicker(true)}>
+            <Text style={styles.selectTxt}>{leadById.get(custLeadId)?.companyName || 'Select customer…'}</Text>
+            <Feather name="chevron-down" size={16} color={Colors.textMuted} />
+          </Pressable>
+          <View style={{ marginTop: 10 }}>
+            {custStockQ.isLoading ? (
+              <ActivityIndicator color={Colors.primary} />
+            ) : (custStockQ.data?.data || []).length === 0 ? (
+              <Text style={styles.sub}>No delivered stock at this customer yet.</Text>
+            ) : (
+              (custStockQ.data?.data || []).map((row, idx) => (
+                <V101Card key={`${row.itemId}-${idx}`}>
+                  <Text style={styles.itemName}>{itemById.get(row.itemId)?.name || row.itemId}</Text>
+                  <KvRow label="Net delivered qty" value={String(row.quantity)} mono />
+                  <KvRow
+                    label="Active serials"
+                    value={row.serialNumbers?.length ? row.serialNumbers.join(', ') : 'None'}
+                    last
+                  />
+                </V101Card>
+              ))
+            )}
+          </View>
+          <PrimaryButton label="Close" onPress={() => setCustModalOpen(false)} style={{ marginTop: 12, marginBottom: 14 }} />
+        </ScrollView>
+      </Modal>
+
+      <PickerSheet
+        visible={returnWhPicker}
+        title="Return to warehouse"
+        options={warehouses.map(w => ({ value: w.id, label: w.name, sub: w.code }))}
+        selected={returnWhId}
+        onSelect={setReturnWhId}
+        onClose={() => setReturnWhPicker(false)}
+      />
+      <PickerSheet
+        visible={custLeadPicker}
+        title="Select customer"
+        options={(lookups?.leads || []).map(l => ({ value: l.id, label: l.companyName, sub: l.code || undefined }))}
+        selected={custLeadId}
+        onSelect={setCustLeadId}
+        onClose={() => setCustLeadPicker(false)}
+      />
     </View>
   );
 }
@@ -962,6 +1523,25 @@ export function ServerDispatchScreen() {
       Alert.alert('Required', 'Vehicle number and driver name are required.');
       return;
     }
+    for (let idx = 0; idx < move.lines.length; idx++) {
+      const l = move.lines[idx];
+      const itemObj = lookups?.items.find(i => i.id === l.itemId);
+      const serialsForItem = availSerials.filter(s => s.itemId === l.itemId).map(s => s.serialNumber);
+      const chosen = pickedSn[String(idx)] || [];
+      if (itemObj?.serialTracked || serialsForItem.length > 0) {
+        const errMsg = validateSerialNumbersForLine({
+          serialTracked: Boolean(itemObj?.serialTracked || serialsForItem.length > 0),
+          quantity: Number(l.quantity),
+          serials: chosen,
+          availableSourceSerials: serialsForItem,
+          requireFromSource: true,
+        });
+        if (errMsg) {
+          Alert.alert('Serial selection required', `${itemObj?.name || l.itemId}: ${errMsg}`);
+          return;
+        }
+      }
+    }
     setSaving(true);
     try {
       const res = await dispatchInventoryMovement(move.id, {
@@ -1007,27 +1587,33 @@ export function ServerDispatchScreen() {
           const chosen = pickedSn[String(idx)] || [];
           return (
             <V101Card key={idx} style={{ marginTop: 12 }}>
-              <Text style={styles.lbl}>Pick {l.quantity} serials · {itemObj?.name || l.itemId}</Text>
-              <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
-                {serialsForItem.map(s => {
-                  const on = chosen.includes(s.serialNumber);
-                  return (
-                    <FilterChip
-                      key={s.serialNumber}
-                      label={s.serialNumber}
-                      active={on}
-                      onPress={() =>
-                        setPickedSn(cur => ({
-                          ...cur,
-                          [String(idx)]: on
-                            ? chosen.filter(x => x !== s.serialNumber)
-                            : [...chosen, s.serialNumber],
-                        }))
-                      }
-                    />
-                  );
-                })}
-              </View>
+              <Text style={styles.lbl}>
+                Pick {l.quantity} serial(s) · {itemObj?.name || l.itemId} ({chosen.length}/{l.quantity})
+              </Text>
+              {serialsForItem.length === 0 ? (
+                <Text style={styles.rejLine}>No available serials at {whName || 'source warehouse'} — record GRN or Transfer first.</Text>
+              ) : (
+                <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 4 }}>
+                  {serialsForItem.map(s => {
+                    const on = chosen.includes(s.serialNumber);
+                    return (
+                      <FilterChip
+                        key={s.serialNumber}
+                        label={s.serialNumber}
+                        active={on}
+                        onPress={() =>
+                          setPickedSn(cur => ({
+                            ...cur,
+                            [String(idx)]: on
+                              ? chosen.filter(x => x !== s.serialNumber)
+                              : [...chosen, s.serialNumber],
+                          }))
+                        }
+                      />
+                    );
+                  })}
+                </View>
+              )}
             </V101Card>
           );
         })}

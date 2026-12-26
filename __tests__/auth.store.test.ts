@@ -3,11 +3,19 @@ import * as SecureStore from 'expo-secure-store';
 import { useAuthStore } from '../src/auth/store';
 import { hasModuleAccess } from '../src/auth/roles';
 import {
+  ANDROID_CHROME_USER_AGENT,
+  parseWebPortalFallbackUrl,
+  shouldUseEmbeddedWebViewForZoho,
+} from '../src/auth/zoho-runtime';
+import {
   changeCurrentPassword,
   confirmPasswordReset,
   getAuthConfig,
   getZohoStartUrl,
+  isPasswordLoginEnabled,
   listAuthSessions,
+  mapZohoErrorMessage,
+  parseZohoCallbackUrl,
   requestPasswordForgot,
   revokeAuthSession,
 } from '../src/services/auth';
@@ -171,4 +179,173 @@ test('restoreSession never sends CSRF token as Bearer token and defaults offline
   const cfg = await getAuthConfig();
   expect(cfg.data.authMode).toBe('zoho_only');
   expect(getZohoStartUrl()).toContain('/auth/zoho/start?platform=app');
+});
+
+test('parseZohoCallbackUrl parses custom scheme, Expo Go URLs, and Zoho error messages', () => {
+  expect(parseZohoCallbackUrl('gridv2://auth/callback?ticket=abc%2B123')).toEqual({
+    isCallback: true,
+    ticket: 'abc+123',
+    error: undefined,
+    domain: undefined,
+  });
+  expect(parseZohoCallbackUrl('exp://192.168.1.5:8081/--/auth/callback?error=wrong_domain&domain=gmail.com')).toEqual({
+    isCallback: true,
+    ticket: undefined,
+    error: 'wrong_domain',
+    domain: 'gmail.com',
+  });
+  expect(parseZohoCallbackUrl('https://directory.zoho.in/login')).toEqual({ isCallback: false });
+  expect(mapZohoErrorMessage('wrong_domain', 'clearenergy.ai')).toContain('@clearenergy.ai');
+  expect(mapZohoErrorMessage('cancelled')).toBe('Sign-in was cancelled.');
+});
+
+test('signInWithZohoTicket deduplicates concurrent and duplicate single-use ticket callbacks', async () => {
+  global.fetch = jest.fn()
+    .mockResolvedValueOnce(response({ data: { token: 'zoho-dedup-tok', csrfToken: 'zoho-dedup-csrf' } }))
+    .mockResolvedValueOnce(response({ data: user }));
+
+  await Promise.all([
+    useAuthStore.getState().signInWithZohoTicket('single-use-ticket-1'),
+    useAuthStore.getState().signInWithZohoTicket('single-use-ticket-1'),
+  ]);
+  // Sequential repeat callback with same ticket must also reuse the active session without hitting /auth/app/exchange again
+  await useAuthStore.getState().signInWithZohoTicket('single-use-ticket-1');
+
+  expect(global.fetch).toHaveBeenCalledTimes(2);
+  expect(useAuthStore.getState().user?.id).toBe(user.id);
+  expect(useAuthStore.getState().accessToken).toBe('zoho-dedup-tok');
+});
+
+test('shouldUseEmbeddedWebViewForZoho keeps Android inside in-app WebView and preserves iOS AuthSession', () => {
+  expect(ANDROID_CHROME_USER_AGENT).not.toContain('; wv');
+
+  // iOS keeps ASWebAuthenticationSession (works even inside Expo Go)
+  expect(
+    shouldUseEmbeddedWebViewForZoho({
+      platform: 'ios',
+      appOwnership: 'expo',
+      executionEnvironment: 'storeClient',
+      hasExpoGoConfig: true,
+      canHandleCallbackUrl: false,
+    }),
+  ).toBe(false);
+
+  // Android always uses the embedded WebView (Expo Go, dev-client, and standalone APKs)
+  expect(
+    shouldUseEmbeddedWebViewForZoho({
+      platform: 'android',
+      appOwnership: 'expo',
+      executionEnvironment: 'storeClient',
+      hasExpoGoConfig: true,
+      canHandleCallbackUrl: false,
+    }),
+  ).toBe(true);
+
+  expect(
+    shouldUseEmbeddedWebViewForZoho({
+      platform: 'android',
+      appOwnership: null,
+      executionEnvironment: 'standalone',
+      hasExpoGoConfig: false,
+      canHandleCallbackUrl: true,
+    }),
+  ).toBe(true);
+});
+
+test('parseWebPortalFallbackUrl detects Grid web portal redirects and ignores Zoho/API URLs', () => {
+  expect(
+    parseWebPortalFallbackUrl('https://gridv2.clearenergy.ai/login?error=expired&domain=clearenergy.ai'),
+  ).toEqual({
+    isWebFallback: true,
+    error: 'expired',
+    domain: 'clearenergy.ai',
+  });
+  expect(parseWebPortalFallbackUrl('https://gridv2.clearenergy.ai/today')).toEqual({
+    isWebFallback: true,
+    error: undefined,
+    domain: undefined,
+  });
+  expect(parseWebPortalFallbackUrl('https://gridv2.com/')).toEqual({
+    isWebFallback: true,
+    error: undefined,
+    domain: undefined,
+  });
+  expect(parseWebPortalFallbackUrl('https://gridv2api.clearenergy.ai/api/v1/auth/zoho/start?platform=app')).toEqual({
+    isWebFallback: false,
+  });
+  expect(parseWebPortalFallbackUrl('https://accounts.zoho.in/signin')).toEqual({
+    isWebFallback: false,
+  });
+});
+
+test('getAuthConfig and isPasswordLoginEnabled respect opt-in passwordLoginEnabled flag', async () => {
+  global.fetch = jest.fn().mockResolvedValueOnce(
+    response({
+      data: {
+        authMode: 'hybrid',
+        zohoConfigured: true,
+        passwordLoginEnabled: true,
+        allowedDomains: ['clearenergy.ai'],
+        webIdleMinutes: 480,
+      },
+    }),
+  );
+  const enabledCfg = await getAuthConfig();
+  expect((global.fetch as jest.Mock).mock.calls[0][0]).toContain('/auth/config');
+  expect(enabledCfg.data.passwordLoginEnabled).toBe(true);
+  expect(isPasswordLoginEnabled(enabledCfg.data)).toBe(true);
+
+  global.fetch = jest.fn().mockResolvedValueOnce(
+    response({
+      data: {
+        authMode: 'zoho_only',
+        zohoConfigured: true,
+        passwordLoginEnabled: false,
+        allowedDomains: ['clearenergy.ai'],
+        webIdleMinutes: 480,
+      },
+    }),
+  );
+  const disabledCfg = await getAuthConfig();
+  expect(isPasswordLoginEnabled(disabledCfg.data)).toBe(false);
+  expect(isPasswordLoginEnabled(null)).toBe(false);
+  expect(isPasswordLoginEnabled({ authMode: 'zoho_only' })).toBe(false);
+});
+
+test('signIn handles Bearer token responses and surfaces clear failure messages', async () => {
+  global.fetch = jest.fn()
+    .mockResolvedValueOnce(response({ data: { user, token: 'pw-bearer-1', csrfToken: 'pw-csrf-1' } }))
+    .mockResolvedValueOnce(response({ data: user }));
+
+  await useAuthStore.getState().signIn('  admin@example.test  ', 'secret123');
+
+  const [loginUrl, loginOpts] = (global.fetch as jest.Mock).mock.calls[0];
+  expect(loginUrl).toContain('/auth/login');
+  expect(JSON.parse(loginOpts.body as string)).toEqual({
+    email: 'admin@example.test',
+    password: 'secret123',
+  });
+  const [, meOpts] = (global.fetch as jest.Mock).mock.calls[1];
+  expect(meOpts.headers.get('Authorization')).toBe('Bearer pw-bearer-1');
+  expect(SecureStore.setItemAsync).toHaveBeenCalledWith(SESSION_TOKEN_KEY, 'pw-bearer-1');
+  expect(useAuthStore.getState().user?.id).toBe(user.id);
+  expect(useAuthStore.getState().accessToken).toBe('pw-bearer-1');
+
+  // Clear error message on 401 with generic server text
+  global.fetch = jest.fn().mockResolvedValueOnce(response({ message: 'Unauthorized' }, 401));
+  await expect(useAuthStore.getState().signIn('admin@example.test', 'wrong')).rejects.toThrow(
+    'Invalid email or password.',
+  );
+  expect(useAuthStore.getState().user).toBeNull();
+  expect(useAuthStore.getState().error).toBe('Invalid email or password.');
+  expect(useAuthStore.getState().isLoading).toBe(false);
+
+  // Preserves explicit backend 403 error message
+  global.fetch = jest.fn().mockResolvedValueOnce(
+    response({ error: { message: 'Password sign-in is disabled; use Sign in with Zoho' } }, 403),
+  );
+  await expect(useAuthStore.getState().signIn('admin@example.test', 'secret123')).rejects.toThrow(
+    'Password sign-in is disabled; use Sign in with Zoho',
+  );
+  expect(useAuthStore.getState().error).toBe('Password sign-in is disabled; use Sign in with Zoho');
 });

@@ -1,10 +1,14 @@
-import { useState, useRef, useEffect } from 'react';
+import { type ComponentRef, useState, useRef, useEffect, useCallback, useMemo } from 'react';
 import {
   ActivityIndicator,
   Animated,
+  AppState,
   Easing,
   Image,
+  Keyboard,
   KeyboardAvoidingView,
+  Linking,
+  Modal,
   Platform,
   Pressable,
   ScrollView,
@@ -14,13 +18,31 @@ import {
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import Constants from 'expo-constants';
 import * as WebBrowser from 'expo-web-browser';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { WebView } from 'react-native-webview';
 import { useAuthStore } from '../../src/auth/store';
 import { usePreviewStore, type PreviewRole } from '../../src/mocks/preview-store';
 import { Colors, FontFamily, V101Images } from '../../src/components/theme';
-import { getAuthConfig, getZohoStartUrl, type AuthConfig } from '../../src/services/auth';
+import {
+  APP_CALLBACK_URL,
+  getAuthConfig,
+  getZohoStartUrl,
+  isPasswordLoginEnabled,
+  mapZohoErrorMessage,
+  parseZohoCallbackUrl,
+  type AuthConfig,
+} from '../../src/services/auth';
+import {
+  ANDROID_CHROME_USER_AGENT,
+  parseWebPortalFallbackUrl,
+  shouldUseEmbeddedWebViewForZoho,
+} from '../../src/auth/zoho-runtime';
 
 WebBrowser.maybeCompleteAuthSession();
+
+const NativeWebView = WebView as unknown as React.ComponentType<any>;
 
 const PREVIEW_ROLES: { label: string; role: PreviewRole }[] = [
   { label: 'Admin', role: 'ADMIN' },
@@ -30,13 +52,37 @@ const PREVIEW_ROLES: { label: string; role: PreviewRole }[] = [
 
 export default function LoginScreen() {
   const router = useRouter();
-  const { signInWithZohoTicket, isLoading, error, clearError, _setPreviewUser } = useAuthStore();
+  const { user, signIn, signInWithZohoTicket, isLoading, error, clearError, _setPreviewUser } = useAuthStore();
   const { enterPreview } = usePreviewStore();
 
   const [showPreviewRoles, setShowPreviewRoles] = useState(false);
   const [authConfig, setAuthConfig] = useState<AuthConfig | null>(null);
   const [zohoLoading, setZohoLoading] = useState(false);
   const [zohoError, setZohoError] = useState('');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
+  const [focusedField, setFocusedField] = useState<'email' | 'password' | null>(null);
+  const [passwordLoading, setPasswordLoading] = useState(false);
+  const [passwordError, setPasswordError] = useState('');
+  const [lastAuthMethod, setLastAuthMethod] = useState<'zoho' | 'password' | null>(null);
+  const [webViewOpen, setWebViewOpen] = useState(false);
+  const [webViewSessionKey, setWebViewSessionKey] = useState(0);
+  const handledCallbackUrlRef = useRef<string | null>(null);
+  const passwordInputRef = useRef<ComponentRef<typeof TextInput>>(null);
+  const webViewSource = useMemo(() => ({ uri: getZohoStartUrl() }), [webViewSessionKey]);
+
+  const openZohoWebView = useCallback(() => {
+    handledCallbackUrlRef.current = null;
+    setZohoLoading(false);
+    setWebViewSessionKey(k => k + 1);
+    setWebViewOpen(true);
+  }, []);
+
+  const closeZohoWebView = useCallback(() => {
+    setWebViewOpen(false);
+    setZohoLoading(false);
+  }, []);
 
   // ── Animation refs ────────────────────────────────────────────────────────
   const logoOpacity = useRef(new Animated.Value(0)).current;
@@ -45,9 +91,19 @@ export default function LoginScreen() {
   const formOpacity = useRef(new Animated.Value(0)).current;
   const formTranslateY = useRef(new Animated.Value(36)).current;
 
-  // Load auth config (shows/hides Zoho button based on server config)
+  // Load auth config (checks passwordLoginEnabled & Zoho availability)
   useEffect(() => {
-    getAuthConfig().then(res => setAuthConfig(res.data)).catch(() => {});
+    let cancelled = false;
+    const controller = new AbortController();
+    getAuthConfig(controller.signal)
+      .then(res => {
+        if (!cancelled) setAuthConfig(res.data);
+      })
+      .catch(() => {});
+    return () => {
+      cancelled = true;
+      controller.abort();
+    };
   }, []);
 
   useEffect(() => {
@@ -100,47 +156,194 @@ export default function LoginScreen() {
   }
 
   const allowedDomain = authConfig?.allowedDomains?.[0] || 'clearenergy.ai';
+  const passwordLoginEnabled = isPasswordLoginEnabled(authConfig);
+  const anyLoading = zohoLoading || passwordLoading || isLoading;
+  const showZohoSpinner = zohoLoading || (isLoading && lastAuthMethod !== 'password');
+  const showPasswordSpinner = passwordLoading || (isLoading && lastAuthMethod === 'password');
+  const zohoBannerError = zohoError || (lastAuthMethod !== 'password' ? error : '');
+  const passwordBannerError = passwordError || (lastAuthMethod === 'password' ? error : '');
+
+  // Navigate automatically once authenticated (by WebBrowser, WebView, or deep link)
+  useEffect(() => {
+    if (user && !isLoading) {
+      setWebViewOpen(false);
+      setZohoLoading(false);
+      router.replace('/(app)');
+    }
+  }, [user, isLoading, router]);
+
+  const completeZohoCallback = useCallback(
+    async (callbackUrl: string) => {
+      if (!callbackUrl || handledCallbackUrlRef.current === callbackUrl) return false;
+      const parsed = parseZohoCallbackUrl(callbackUrl);
+      if (!parsed.isCallback) return false;
+      handledCallbackUrlRef.current = callbackUrl;
+      setWebViewOpen(false);
+      setLastAuthMethod('zoho');
+      setPasswordError('');
+      setZohoError('');
+
+      if (parsed.error) {
+        setZohoError(mapZohoErrorMessage(parsed.error, parsed.domain || allowedDomain));
+        setZohoLoading(false);
+        return true;
+      }
+      if (!parsed.ticket) {
+        setZohoError('No sign-in ticket received. Try again or use in-app login.');
+        setZohoLoading(false);
+        return true;
+      }
+      setZohoLoading(true);
+      try {
+        await signInWithZohoTicket(parsed.ticket);
+        router.replace('/(app)');
+      } catch {
+        handledCallbackUrlRef.current = null;
+        setZohoError('Could not complete Zoho sign-in. Please try again.');
+      } finally {
+        setZohoLoading(false);
+      }
+      return true;
+    },
+    [allowedDomain, signInWithZohoTicket, router],
+  );
+
+  const handleWebViewCallbackUrl = useCallback(
+    (url?: string | null): boolean => {
+      if (!url) return false;
+      if (parseZohoCallbackUrl(url).isCallback) {
+        void completeZohoCallback(url);
+        return true;
+      }
+      const webFallback = parseWebPortalFallbackUrl(url);
+      if (webFallback.isWebFallback) {
+        setWebViewOpen(false);
+        setZohoLoading(false);
+        setZohoError(
+          webFallback.error
+            ? mapZohoErrorMessage(webFallback.error, webFallback.domain || allowedDomain)
+            : 'Sign-in redirected to the web portal instead of the mobile app. Tap Sign in with Zoho to try again.',
+        );
+        return true;
+      }
+      return false;
+    },
+    [allowedDomain, completeZohoCallback],
+  );
+
+  // Catch deep-link callbacks directly if the OS brings LoginScreen back to foreground
+  useEffect(() => {
+    const sub = Linking.addEventListener('url', event => {
+      void completeZohoCallback(event.url);
+    });
+    const appSub = AppState.addEventListener('change', nextState => {
+      if (nextState === 'active') {
+        void Linking.getInitialURL()
+          .then(initial => {
+            if (initial) void completeZohoCallback(initial);
+          })
+          .catch(() => undefined);
+      }
+    });
+    return () => {
+      sub.remove();
+      appSub.remove();
+    };
+  }, [completeZohoCallback]);
 
   async function handleZohoSignIn() {
     clearError();
+    setLastAuthMethod('zoho');
+    setPasswordError('');
     setZohoError('');
+    handledCallbackUrlRef.current = null;
     if (authConfig && !authConfig.zohoConfigured) {
       setZohoError('Zoho OAuth is not configured on the server. Contact your administrator.');
       return;
     }
+
+    const zohoUrl = getZohoStartUrl();
     setZohoLoading(true);
-    try {
-      // APP_REDIRECT_URI on the server must be set to gridv2://auth/callback
-      const appCallback = 'gridv2://auth/callback';
-      const zohoUrl = getZohoStartUrl();
-      const result = await WebBrowser.openAuthSessionAsync(zohoUrl, appCallback);
-      if (result.type === 'success') {
-        // Backend redirects to gridv2://auth/callback?ticket=... on success
-        // or gridv2://auth/callback?error=... on failure
-        const params = new URL(result.url).searchParams;
-        const ticket = params.get('ticket');
-        const errParam = params.get('error');
-        if (!ticket) {
-          setZohoError(
-            errParam === 'cancelled' ? 'Sign-in was cancelled.' :
-            errParam === 'wrong_domain' ? `Only @${allowedDomain} Zoho accounts are allowed.` :
-            errParam === 'not_added' ? 'Your account has not been added to this workspace yet.' :
-            errParam === 'turned_off' ? 'Your Grid access is turned off. Contact your administrator.' :
-            errParam === 'unverified' ? 'Your Zoho email is not verified or organization membership could not be verified.' :
-            errParam === 'expired' ? 'Sign-in session expired. Try again.' :
-            'Zoho sign-in failed. Try again.'
-          );
+
+    // On iOS (including Expo Go where gridv2:// is not in Info.plist), ASWebAuthenticationSession
+    // intercepts the gridv2:// callback directly inside the Safari auth sheet without needing
+    // custom scheme registration on the Expo Go host app.
+    if (Platform.OS === 'ios') {
+      try {
+        const result = await WebBrowser.openAuthSessionAsync(zohoUrl, APP_CALLBACK_URL);
+        if (result.type === 'success' && result.url) {
+          await completeZohoCallback(result.url);
           return;
         }
-        await signInWithZohoTicket(ticket);
-        router.replace('/(app)');
-      } else if (result.type === 'cancel') {
-        setZohoError('Sign-in was cancelled.');
+        if (result.type === 'cancel') {
+          setZohoError('Sign-in was cancelled.');
+        } else if ((result as { type?: string }).type === 'locked') {
+          openZohoWebView();
+        }
+      } catch {
+        // Fall back to in-app WebView when ASWebAuthenticationSession cannot present in Expo Go
+        openZohoWebView();
+      } finally {
+        setZohoLoading(false);
       }
+      return;
+    }
+
+    // On Android (Expo Go, dev-client, and standalone APKs), external Chrome / Custom Tabs
+    // visibly open the server domain and can get stuck on the browser or web portal after Zoho
+    // redirects back. Open the in-app WebView synchronously on tap so Chrome never opens.
+    if (
+      shouldUseEmbeddedWebViewForZoho({
+        platform: Platform.OS,
+        appOwnership: Constants.appOwnership,
+        executionEnvironment: Constants.executionEnvironment,
+        hasExpoGoConfig: Boolean(Constants.expoGoConfig),
+      })
+    ) {
+      openZohoWebView();
+      return;
+    }
+
+    try {
+      await Linking.openURL(zohoUrl);
     } catch {
-      setZohoError('Something went wrong with Zoho sign-in. Try again.');
+      setZohoError('Could not open Zoho sign-in. Try again.');
     } finally {
       setZohoLoading(false);
+    }
+  }
+
+  async function handlePasswordSignIn() {
+    clearError();
+    setZohoError('');
+    setPasswordError('');
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail) {
+      setPasswordError('Please enter your email address.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setPasswordError('Please enter a valid email address.');
+      return;
+    }
+    if (!password) {
+      setPasswordError('Please enter your password.');
+      return;
+    }
+    Keyboard.dismiss();
+    setLastAuthMethod('password');
+    setPasswordLoading(true);
+    try {
+      await signIn(trimmedEmail, password);
+      router.replace('/(app)');
+    } catch (cause) {
+      const msg =
+        cause instanceof Error && cause.message
+          ? cause.message
+          : 'Unable to sign in. Check your email and password and try again.';
+      setPasswordError(msg);
+    } finally {
+      setPasswordLoading(false);
     }
   }
 
@@ -177,18 +380,20 @@ export default function LoginScreen() {
         >
           <Text style={styles.heading}>Welcome back</Text>
           <Text style={styles.sub}>
-            {`Sign in with your @${allowedDomain} Zoho account. Authorized organization members are provisioned automatically.`}
+            {passwordLoginEnabled
+              ? `Sign in with your @${allowedDomain} Zoho account or email and password.`
+              : `Sign in with your @${allowedDomain} Zoho account. Authorized organization members are provisioned automatically.`}
           </Text>
 
           {/* ── Zoho Sign-in button ─────────────────────────────────────── */}
           <Pressable
-            style={[styles.zohoBtn, (zohoLoading || isLoading) && { opacity: 0.65 }]}
+            style={[styles.zohoBtn, anyLoading && { opacity: 0.65 }]}
             onPress={() => void handleZohoSignIn()}
-            disabled={zohoLoading || isLoading}
+            disabled={anyLoading}
             accessibilityRole="button"
             accessibilityLabel="Sign in with Zoho"
           >
-            {zohoLoading || isLoading ? (
+            {showZohoSpinner ? (
               <ActivityIndicator color="#E05A2B" size="small" />
             ) : (
               <>
@@ -200,10 +405,125 @@ export default function LoginScreen() {
             )}
           </Pressable>
 
-          {!!(zohoError || error) && (
+          {!!zohoBannerError && (
             <View style={[styles.errorBox, { marginTop: 12 }]} accessibilityRole="alert">
               <Text style={styles.errorIcon}>!</Text>
-              <Text style={styles.errorText}>{zohoError || error}</Text>
+              <View style={{ flex: 1, gap: 6 }}>
+                <Text style={styles.errorText}>{zohoBannerError}</Text>
+                {Platform.OS !== 'web' && (
+                  <Pressable
+                    onPress={() => {
+                      clearError();
+                      setZohoError('');
+                      openZohoWebView();
+                    }}
+                    hitSlop={6}
+                  >
+                    <Text style={styles.fallbackLinkText}>Try in-app Zoho browser instead</Text>
+                  </Pressable>
+                )}
+              </View>
+            </View>
+          )}
+
+          {/* ── Opt-in Email + Password form (when server flag enables it) ── */}
+          {passwordLoginEnabled && (
+            <View style={styles.passwordForm}>
+              <View style={styles.passwordDividerRow}>
+                <View style={styles.dividerLine} />
+                <Text style={styles.passwordDividerText}>or sign in with email</Text>
+                <View style={styles.dividerLine} />
+              </View>
+
+              <Text style={styles.label}>Email</Text>
+              <View style={[styles.inputWrap, focusedField === 'email' && styles.inputWrapFocused]}>
+                <TextInput
+                  style={styles.inputField}
+                  value={email}
+                  onChangeText={text => {
+                    setEmail(text);
+                    if (passwordError) setPasswordError('');
+                    if (lastAuthMethod === 'password' && error) clearError();
+                  }}
+                  onFocus={() => setFocusedField('email')}
+                  onBlur={() => setFocusedField(curr => (curr === 'email' ? null : curr))}
+                  placeholder={`name@${allowedDomain}`}
+                  placeholderTextColor="#9B9488"
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  autoComplete="email"
+                  keyboardType="email-address"
+                  textContentType="emailAddress"
+                  returnKeyType="next"
+                  editable={!anyLoading}
+                  onSubmitEditing={() => passwordInputRef.current?.focus()}
+                  accessibilityLabel="Email address"
+                  testID="login-email-input"
+                />
+              </View>
+
+              <Text style={[styles.label, styles.passwordLabelSpacing]}>Password</Text>
+              <View style={[styles.inputWrap, focusedField === 'password' && styles.inputWrapFocused]}>
+                <TextInput
+                  ref={passwordInputRef}
+                  style={[styles.inputField, styles.passwordField]}
+                  value={password}
+                  onChangeText={text => {
+                    setPassword(text);
+                    if (passwordError) setPasswordError('');
+                    if (lastAuthMethod === 'password' && error) clearError();
+                  }}
+                  onFocus={() => setFocusedField('password')}
+                  onBlur={() => setFocusedField(curr => (curr === 'password' ? null : curr))}
+                  placeholder="Enter your password"
+                  placeholderTextColor="#9B9488"
+                  secureTextEntry={!showPassword}
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  autoComplete="password"
+                  textContentType="password"
+                  returnKeyType="done"
+                  editable={!anyLoading}
+                  onSubmitEditing={() => void handlePasswordSignIn()}
+                  accessibilityLabel="Password"
+                  testID="login-password-input"
+                />
+                <Pressable
+                  onPress={() => setShowPassword(prev => !prev)}
+                  style={styles.eyeButton}
+                  hitSlop={8}
+                  disabled={anyLoading}
+                  accessibilityRole="button"
+                  accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+                  testID="login-password-toggle"
+                >
+                  <Text style={styles.eyeText}>{showPassword ? 'Hide' : 'Show'}</Text>
+                </Pressable>
+              </View>
+
+              {!!passwordBannerError && (
+                <View style={styles.errorBox} accessibilityRole="alert" testID="login-password-error">
+                  <Text style={styles.errorIcon}>!</Text>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.errorText}>{passwordBannerError}</Text>
+                  </View>
+                </View>
+              )}
+
+              <Pressable
+                style={[styles.button, anyLoading && styles.buttonDisabled]}
+                onPress={() => void handlePasswordSignIn()}
+                disabled={anyLoading}
+                accessibilityRole="button"
+                accessibilityLabel="Sign in with email and password"
+                testID="login-password-submit"
+              >
+                {showPasswordSpinner ? (
+                  <ActivityIndicator color="#fff" size="small" />
+                ) : (
+                  <Text style={styles.buttonText}>Sign in</Text>
+                )}
+              </Pressable>
             </View>
           )}
         </Animated.View>
@@ -263,6 +583,76 @@ export default function LoginScreen() {
           )}
         </View>
       </ScrollView>
+
+      {/* In-app Zoho OAuth modal (intercepts gridv2://auth/callback directly inside Expo Go / Android) */}
+      <Modal visible={webViewOpen} animationType="slide" onRequestClose={closeZohoWebView}>
+        <SafeAreaView style={styles.webModalRoot} edges={['top', 'bottom']}>
+          <View style={styles.webModalHeader}>
+            <Text style={styles.webModalTitle}>Sign in with Zoho</Text>
+            <View style={styles.webModalActions}>
+              <Pressable onPress={() => setWebViewSessionKey(k => k + 1)} hitSlop={10}>
+                <Text style={styles.webModalReload}>Reload</Text>
+              </Pressable>
+              <Pressable onPress={closeZohoWebView} hitSlop={10}>
+                <Text style={styles.webModalClose}>Cancel</Text>
+              </Pressable>
+            </View>
+          </View>
+          {webViewOpen && (
+            <NativeWebView
+              key={webViewSessionKey}
+              source={webViewSource}
+              originWhitelist={['*']}
+              userAgent={Platform.OS === 'android' ? ANDROID_CHROME_USER_AGENT : undefined}
+              sharedCookiesEnabled
+              thirdPartyCookiesEnabled
+              incognito={false}
+              javaScriptEnabled
+              domStorageEnabled
+              cacheEnabled
+              mixedContentMode="compatibility"
+              startInLoadingState
+              setSupportMultipleWindows={false}
+              renderLoading={() => (
+                <View style={styles.webModalLoading}>
+                  <ActivityIndicator size="large" color={Colors.primary} />
+                </View>
+              )}
+              renderError={() => (
+                <View style={styles.webModalError}>
+                  <Text style={styles.webModalErrorTitle}>Unable to load Zoho sign-in</Text>
+                  <Text style={styles.webModalErrorSub}>
+                    Check your network connection and tap Retry to reload Zoho login.
+                  </Text>
+                  <Pressable
+                    style={styles.webModalRetryBtn}
+                    onPress={() => setWebViewSessionKey(k => k + 1)}
+                  >
+                    <Text style={styles.webModalRetryText}>Retry</Text>
+                  </Pressable>
+                </View>
+              )}
+              onShouldStartLoadWithRequest={(req: { url?: string }) => {
+                if (handleWebViewCallbackUrl(req?.url)) {
+                  return false;
+                }
+                return true;
+              }}
+              onLoadStart={(e: { nativeEvent?: { url?: string } }) => {
+                handleWebViewCallbackUrl(e?.nativeEvent?.url);
+              }}
+              onNavigationStateChange={(navState: { url?: string }) => {
+                handleWebViewCallbackUrl(navState?.url);
+              }}
+              onError={(e: { nativeEvent?: { url?: string }; preventDefault?: () => void }) => {
+                if (handleWebViewCallbackUrl(e?.nativeEvent?.url)) {
+                  e?.preventDefault?.();
+                }
+              }}
+            />
+          )}
+        </SafeAreaView>
+      </Modal>
     </KeyboardAvoidingView>
   );
 }
@@ -381,7 +771,61 @@ const styles = StyleSheet.create({
     lineHeight: 18,
     overflow: 'hidden',
   },
-  errorText: { flex: 1, color: '#C8183A', fontSize: 13, lineHeight: 18 },
+  errorText: { color: '#C8183A', fontSize: 13, lineHeight: 18 },
+  fallbackLinkText: { color: '#1B5E3F', fontSize: 12.5, fontFamily: FontFamily.semibold, textDecorationLine: 'underline' },
+  webModalRoot: { flex: 1, backgroundColor: '#F7F3EA' },
+  webModalHeader: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    paddingHorizontal: 16,
+    paddingVertical: 12,
+    backgroundColor: '#FFFFFF',
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: '#D4CFC4',
+  },
+  webModalTitle: { color: Colors.primaryDark, fontSize: 15, fontFamily: FontFamily.bold },
+  webModalActions: { flexDirection: 'row', alignItems: 'center', gap: 16 },
+  webModalReload: { color: '#6B746F', fontSize: 14, fontFamily: FontFamily.semibold },
+  webModalClose: { color: Colors.primary, fontSize: 14, fontFamily: FontFamily.semibold },
+  webModalLoading: {
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    right: 0,
+    bottom: 0,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#F7F3EA',
+  },
+  webModalError: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    padding: 24,
+    backgroundColor: '#F7F3EA',
+    gap: 10,
+  },
+  webModalErrorTitle: {
+    color: Colors.primaryDark,
+    fontSize: 16,
+    fontFamily: FontFamily.bold,
+    textAlign: 'center',
+  },
+  webModalErrorSub: {
+    color: '#6B746F',
+    fontSize: 13.5,
+    textAlign: 'center',
+    lineHeight: 20,
+  },
+  webModalRetryBtn: {
+    marginTop: 6,
+    backgroundColor: Colors.primary,
+    borderRadius: 10,
+    paddingHorizontal: 20,
+    paddingVertical: 10,
+  },
+  webModalRetryText: { color: '#fff', fontSize: 14, fontFamily: FontFamily.bold },
 
   // Forgot link
   forgotLinkWrap: { alignSelf: 'flex-end', marginTop: 12, paddingVertical: 4 },
@@ -415,6 +859,12 @@ const styles = StyleSheet.create({
   },
   zohoIconZ: { color: '#fff', fontFamily: FontFamily.bold, fontSize: 14 },
   zohoBtnText: { color: '#E05A2B', fontFamily: FontFamily.bold, fontSize: 15 },
+
+  // Password login form (opt-in via /auth/config passwordLoginEnabled)
+  passwordForm: { marginTop: 16 },
+  passwordDividerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 },
+  passwordDividerText: { color: '#9B9488', fontSize: 12, fontFamily: FontFamily.semibold },
+  passwordLabelSpacing: { marginTop: 14 },
 
   // Sign-in button
   button: {

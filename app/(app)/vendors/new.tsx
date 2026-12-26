@@ -17,6 +17,7 @@ import { V101Header } from '../../../src/components/v101/V101Header';
 import { FilterChip, PrimaryButton } from '../../../src/components/v101/V101UI';
 import { PickerSheet } from '../../../src/components/v101/V101Sheets';
 import { useV101Store, V101_OPTIONS } from '../../../src/v101/store';
+import { validateVendorStep1Input, validateVendorStep2Input } from '../../../src/utils/validation';
 
 export default function NewVendorScreen() {
   const isPreview = usePreviewStore(s => s.isPreview);
@@ -53,9 +54,25 @@ function PreviewNewVendorScreen() {
   const [sheet, setSheet] = useState<'type' | 'cat' | 'pay' | 'items' | null>(null);
 
   function handleSaveVendor() {
-    if (!name.trim()) {
-      Alert.alert('Required', 'Company / legal name is required.');
+    const err1 = validateVendorStep1Input({
+      name,
+      hasType: Boolean(vtype),
+      hasCategory: Boolean(cat),
+      gstin,
+      pan,
+    });
+    if (err1) {
+      Alert.alert('Required', err1);
       setStep(1);
+      return;
+    }
+    const err2 = validateVendorStep2Input({
+      phone: contactPhone,
+      email: contactEmail,
+    });
+    if (err2) {
+      Alert.alert('Check contacts', err2);
+      setStep(2);
       return;
     }
     const nv = addVendor({
@@ -109,7 +126,7 @@ function PreviewNewVendorScreen() {
               <Text style={styles.selectTxt}>{vtype}</Text>
               <Feather name="chevron-down" size={15} color={Colors.textMuted} />
             </Pressable>
-            <Text style={styles.lbl}>Category (BOQ head)</Text>
+            <Text style={styles.lbl}>Category (BOQ head) *</Text>
             <Pressable style={styles.selectBox} onPress={() => setSheet('cat')}>
               <Text style={styles.selectTxt}>{cat}</Text>
               <Feather name="chevron-down" size={15} color={Colors.textMuted} />
@@ -124,7 +141,24 @@ function PreviewNewVendorScreen() {
                 <TextInput style={styles.input} value={pan} onChangeText={setPan} placeholder="ABCDE1234F" autoCapitalize="characters" />
               </View>
             </View>
-            <PrimaryButton label="Next: contacts & address ›" onPress={() => setStep(2)} style={{ marginTop: 18 }} />
+            <PrimaryButton
+              label="Next: contacts & address ›"
+              onPress={() => {
+                const err1 = validateVendorStep1Input({
+                  name,
+                  hasType: Boolean(vtype),
+                  hasCategory: Boolean(cat),
+                  gstin,
+                  pan,
+                });
+                if (err1) {
+                  Alert.alert('Check Step 1', err1);
+                  return;
+                }
+                setStep(2);
+              }}
+              style={{ marginTop: 18 }}
+            />
           </>
         ) : null}
 
@@ -155,7 +189,21 @@ function PreviewNewVendorScreen() {
                 <TextInput style={styles.input} value={stateName} onChangeText={setStateName} />
               </View>
             </View>
-            <PrimaryButton label="Next: items supplied ›" onPress={() => setStep(3)} style={{ marginTop: 18 }} />
+            <PrimaryButton
+              label="Next: items supplied ›"
+              onPress={() => {
+                const err2 = validateVendorStep2Input({
+                  phone: contactPhone,
+                  email: contactEmail,
+                });
+                if (err2) {
+                  Alert.alert('Check contacts', err2);
+                  return;
+                }
+                setStep(3);
+              }}
+              style={{ marginTop: 18 }}
+            />
           </>
         ) : null}
 

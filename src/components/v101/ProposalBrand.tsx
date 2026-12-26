@@ -32,17 +32,45 @@ export function ProposalBrand({ logo, onChange }: {
 
 const sites = [
   ['Telangana Foods', V101Images.siteTelanganaFoods, 1038 / 778],
-  ['Unibic', V101Images.siteUnibic, 1217 / 544],
-  ['Marino', V101Images.siteMarino, 957 / 717],
-  ['Tripura', V101Images.siteTripura, 1394 / 586],
+  ['Unibic Biscuits', V101Images.siteUnibic, 1217 / 544],
+  ['Marino Industries', V101Images.siteMarino, 957 / 717],
+  ['Tripura Bio-Tech', V101Images.siteTripura, 1394 / 586],
 ] as const;
 
 export function SitePhotos() {
-  return <View style={{gap:12}}>
-    {sites.map(([name,source,aspectRatio]) => <Image key={name} accessibilityLabel={name}
-      source={source} style={{width:'100%', aspectRatio, borderRadius:12}}
-      resizeMode="contain"/>)}
-  </View>;
+  const [open, setOpen] = React.useState(false);
+  return (
+    <View style={s.galleryBox}>
+      <Pressable
+        accessibilityRole="button"
+        onPress={() => setOpen(v => !v)}
+        style={s.galleryHdr}
+      >
+        <View style={{ flex: 1 }}>
+          <Text style={s.galleryTitle}>Reference site photos included in Client PDF (4)</Text>
+          <Text style={s.gallerySub}>
+            Real Clear Energy LPG installations (Telangana Foods, Unibic, Marino, Tripura) embedded in the PDF.
+          </Text>
+        </View>
+        <Text style={s.label}>{open ? 'Hide' : 'Show'}</Text>
+      </Pressable>
+      {open ? (
+        <View style={{ gap: 12, marginTop: 10 }}>
+          {sites.map(([name, source, aspectRatio]) => (
+            <View key={name} style={{ gap: 4 }}>
+              <Text style={s.caption}>{name}</Text>
+              <Image
+                accessibilityLabel={name}
+                source={source}
+                style={{ width: '100%', aspectRatio, borderRadius: 10 }}
+                resizeMode="contain"
+              />
+            </View>
+          ))}
+        </View>
+      ) : null}
+    </View>
+  );
 }
 
 const s = StyleSheet.create({
@@ -51,4 +79,16 @@ const s = StyleSheet.create({
   button: {paddingHorizontal:10, minHeight:42, justifyContent:'center', borderRadius:10,
     backgroundColor:Colors.background, borderWidth:1, borderColor:Colors.border},
   label: {fontFamily:FontFamily.semibold, fontSize:12,color:Colors.primary},
+  galleryBox: {
+    borderRadius: 14,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    backgroundColor: Colors.cream,
+    padding: 12,
+    marginTop: 4,
+  },
+  galleryHdr: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  galleryTitle: { fontFamily: FontFamily.bold, fontSize: 12.5, color: Colors.text },
+  gallerySub: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textMuted, marginTop: 2 },
+  caption: { fontFamily: FontFamily.semibold, fontSize: 11.5, color: Colors.textMuted },
 });

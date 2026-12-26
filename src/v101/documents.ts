@@ -5,6 +5,26 @@ export const escapeMarkup = (v: string | number | null) => String(v ?? '')
   .replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '').replace(/&/g, '&amp;')
   .replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
+export function csvEscapeCell(v: string | number | null | undefined): string {
+  const s = String(v ?? '').replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g, '');
+  if (/[",\r\n]/.test(s)) {
+    return `"${s.replace(/"/g, '""')}"`;
+  }
+  return s;
+}
+
+export function csvDocument(tables: Table[]): string {
+  const sections = tables.map((t, index) => {
+    const header = t.columns.map(csvEscapeCell).join(',');
+    const body = t.rows.map(r => r.map(csvEscapeCell).join(','));
+    if (tables.length > 1) {
+      return [csvEscapeCell(t.title || `Sheet ${index + 1}`), header, ...body].join('\r\n');
+    }
+    return [header, ...body].join('\r\n');
+  });
+  return '\ufeff' + sections.join('\r\n\r\n');
+}
+
 export function printDocument(tables: Table[]) {
   const row = (cells: Table['rows'][number], tag: 'td' | 'th') =>
     '<tr>' + cells.map(c => '<' + tag + '>' + escapeMarkup(c) + '</' + tag + '>').join('') + '</tr>';

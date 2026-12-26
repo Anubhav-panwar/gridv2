@@ -79,7 +79,30 @@ function ServerGlobalSearchScreen() {
       <View style={styles.searchBox}><Feather name="search" size={14} color={Colors.text} /><TextInput style={styles.searchInput} value={input} onChangeText={setInput} placeholder="Search items, vendors, leads…" placeholderTextColor={Colors.textLight} returnKeyType="search" />{input ? <Pressable onPress={() => setInput('')} accessibilityLabel="Clear search"><Feather name="x" size={14} color={Colors.textMuted} /></Pressable> : null}</View>
       {!query ? <Text style={styles.emptyTxt}>Enter a search term.</Text> : result.isPending ? <ActivityIndicator color={Colors.primary} /> : result.isError ? <View style={styles.emptyBox}><Text style={styles.emptyTxt}>{result.error.message}</Text><Text onPress={() => void result.refetch()} style={styles.secHdr}>Try again</Text></View> : <>
         <Text style={styles.secHdr}>{result.data.meta.total} RESULTS</Text>
-        {result.data.data.length ? <View style={styles.groupCard}>{result.data.data.map((record, index) => <View key={record.id} style={[styles.optRow, index === result.data.data.length - 1 && styles.optRowLast]}><Text style={styles.optTitle}>{record.companyName || record.fullName || record.name || record.title || record.code || record.id}</Text><Text style={styles.optRight}>{record.kind}</Text></View>)}</View> : <View style={styles.emptyBox}><Text style={styles.emptyTxt}>No matching records.</Text></View>}
+        {result.data.data.length ? <View style={styles.groupCard}>{result.data.data.map((record, index) => {
+          const title = record.companyName || record.fullName || record.name || record.title || record.code || record.id;
+          const onPressRecord = () => {
+            if (record.kind === 'employees' || record.kind === 'users') {
+              router.push({ pathname: '/(app)/profile', params: { id: record.id, name: title } });
+            } else if (record.kind === 'tasks') {
+              router.push({ pathname: '/(app)/task-detail', params: { id: record.id } });
+            } else if (record.kind === 'leads') {
+              router.push({ pathname: '/(app)/leads/industrial/[id]', params: { id: record.id } });
+            }
+          };
+          const navigable = ['employees', 'users', 'tasks', 'leads'].includes(record.kind);
+          return navigable ? (
+            <Pressable key={record.id} style={[styles.optRow, index === result.data.data.length - 1 && styles.optRowLast]} onPress={onPressRecord}>
+              <Text style={styles.optTitle}>{title}</Text>
+              <Text style={styles.optRight}>{record.kind}</Text>
+            </Pressable>
+          ) : (
+            <View key={record.id} style={[styles.optRow, index === result.data.data.length - 1 && styles.optRowLast]}>
+              <Text style={styles.optTitle}>{title}</Text>
+              <Text style={styles.optRight}>{record.kind}</Text>
+            </View>
+          );
+        })}</View> : <View style={styles.emptyBox}><Text style={styles.emptyTxt}>No matching records.</Text></View>}
         <View style={{ flexDirection: 'row', justifyContent: 'space-between' }}><Text style={styles.secHdr} onPress={() => setPage(Math.max(1, page - 1))}>{page > 1 ? 'Previous' : ''}</Text><Text style={styles.secHdr}>Page {page}</Text><Text style={styles.secHdr} onPress={() => { if (page * result.data.meta.pageSize < result.data.meta.total) setPage(page + 1); }}>{page * result.data.meta.pageSize < result.data.meta.total ? 'Next' : ''}</Text></View>
       </>}
     </ScrollView></View>;
