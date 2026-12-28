@@ -48,6 +48,7 @@ export type ServerReportDefinition = {
 
 export type ServerReportKpiValue = ReportKpiDef & {
   value: number;
+  note?: string;
 };
 
 export type ServerReportChart = ReportBreakdownDef & {
@@ -92,6 +93,7 @@ export type ReportRunParams = {
   sortBy?: string;
   sortOrder?: 'asc' | 'desc';
   referenceDate?: string;
+  reportNo?: number;
 };
 
 export type LiveAnalyticsRangeKey = DashboardRangeKey | 'custom';
@@ -132,6 +134,8 @@ export type LiveAnalyticsSnapshot = {
     winRate: number;
     savingCr: number;
     openSavingCr: number;
+    openSavingInr: number;
+    openSavingChangePct: number | null;
     visits: number;
     avgTtp: number;
     reached: number[];
@@ -177,8 +181,25 @@ export function buildServerReportBody(params: ReportRunParams): Record<string, u
   let period: string = params.period || 'all';
   let fromDate = params.fromDate?.trim() || undefined;
   let toDate = params.toDate?.trim() || undefined;
+  let asOfDate = params.asOfDate?.trim() ? params.asOfDate.trim().slice(0, 10) : undefined;
 
-  if (period === 'last6' || period === 'last12') {
+  // Backend Report 04 (Team performance) indexes date filtering on month label `m` ("Dec-2026"),
+  // which fails lexicographical `val <= toBound` comparisons when `period !== 'all'`.
+  // Pass `period: 'all'` with `fromDate` (for `new` leads count) and omit `toDate` so all rows load.
+  if (params.reportNo === 4 && period !== 'all') {
+    const computed =
+      period === 'custom' && fromDate && toDate
+        ? ([fromDate.slice(0, 10), toDate.slice(0, 10)] as [string, string])
+        : periodRange(period as ReportPeriodKey, undefined, refDate);
+    period = 'all';
+    if (computed) {
+      fromDate = computed[0];
+      toDate = undefined;
+      if (!asOfDate) asOfDate = computed[1];
+    } else {
+      toDate = undefined;
+    }
+  } else if (period === 'last6' || period === 'last12') {
     const computed = periodRange(period, undefined, refDate);
     if (computed) {
       period = 'custom';
@@ -194,7 +215,7 @@ export function buildServerReportBody(params: ReportRunParams): Record<string, u
   const body: Record<string, unknown> = { period };
   if (fromDate) body.fromDate = fromDate;
   if (toDate) body.toDate = toDate;
-  if (params.asOfDate?.trim()) body.asOfDate = params.asOfDate.trim().slice(0, 10);
+  if (asOfDate) body.asOfDate = asOfDate;
   if (params.stateId) body.stateId = params.stateId;
   if (params.ownerId) body.ownerId = params.ownerId;
   if (params.officeId) body.officeId = params.officeId;
@@ -241,7 +262,7 @@ export async function runServerReport(
   asV101: V101ReportDef;
 }> {
   const idStr = String(reportId);
-  const body = buildServerReportBody(params);
+  const body = buildServerReportBody({ ...params, reportNo: Number(reportId) });
   const [defRes, runRes] = await Promise.all([
     getServerReportDefinition(idStr, signal).catch(() => null),
     request<{ data: ServerReportRunResult }>(`/reports/${encodeURIComponent(idStr)}/run`, {
@@ -302,7 +323,7 @@ export async function exportServerReport(
   title: string,
 ): Promise<string | null> {
   const idStr = String(reportId);
-  const body = { ...buildServerReportBody(params), format };
+  const body = { ...buildServerReportBody({ ...params, reportNo: Number(reportId) }), format };
   const res = await request<{ data: ServerReportExportJob }>(`/reports/${encodeURIComponent(idStr)}/export`, {
     method: 'POST',
     body: JSON.stringify(body),
@@ -497,7 +518,9 @@ export async function fetchLiveAnalyticsSnapshot(
     customFrom?: string;
     customTo?: string;
     stateFilter: string;
+    stateId?: string;
     ownerFilter: string;
+    ownerId?: string;
     priceBasisId?: string | 'latest';
     permissions?: ModulePermission[];
     roleKey?: string;
@@ -507,7 +530,7 @@ export async function fetchLiveAnalyticsSnapshot(
   const perms = opts.permissions || [];
   const roleKey = opts.roleKey || 'MEMBER';
   const todayStr = istTodayString();
-  const dashRange: DashboardRangeKey = opts.range === 'custom' ? '6' : opts.range;
+  const dashRange: DashboardRangeKey | 'custom' = opts.range === 'custom' ? 'custom' : opts.range;
 
   const canLeads = hasModuleAccess(perms, roleKey, 'leads');
   const canVisits = hasModuleAccess(perms, roleKey, 'field') || hasModuleAccess(perms, roleKey, 'visits');
@@ -518,11 +541,18 @@ export async function fetchLiveAnalyticsSnapshot(
 
   const dashPromise =
     opts.range === 'custom' && opts.customFrom && opts.customTo
-      ? request<{ data: DashboardPayload }>(
-          `/dashboard?range=custom&fromDate=${encodeURIComponent(opts.customFrom)}&toDate=${encodeURIComponent(opts.customTo)}`,
-          { signal },
-        ).catch(() => null)
-      : getDashboard(dashRange, signal).catch(() => null);
+      ? getDashboard('custom', {
+          fromDate: opts.customFrom,
+          toDate: opts.customTo,
+          stateId: opts.stateId,
+          ownerId: opts.ownerId,
+          signal,
+        }).catch(() => null)
+      : getDashboard(dashRange as DashboardRangeKey, {
+          stateId: opts.stateId,
+          ownerId: opts.ownerId,
+          signal,
+        }).catch(() => null);
 
   const [
     dashRes,
@@ -537,7 +567,6 @@ export async function fetchLiveAnalyticsSnapshot(
     employeesRes,
     priceBasesRes,
     vendorsRes,
-    quotesRes,
     itemsRes,
   ] = await Promise.all([
     dashPromise,
@@ -552,9 +581,30 @@ export async function fetchLiveAnalyticsSnapshot(
     canEmployees ? fetchPaged<ServerEmployee>('/employees', signal).catch(() => [] as ServerEmployee[]) : Promise.resolve([] as ServerEmployee[]),
     listPriceBases({}, signal).catch(() => [] as ServerPriceBasis[]),
     canVendors ? fetchPaged<ServerVendor>('/vendors', signal).catch(() => [] as ServerVendor[]) : Promise.resolve([] as ServerVendor[]),
-    canVendors ? fetchPaged<ServerVendorQuote>('/quotes', signal).catch(() => [] as ServerVendorQuote[]) : Promise.resolve([] as ServerVendorQuote[]),
     canItems ? fetchPaged<{ id: string; name?: string }>('/items', signal).catch(() => [] as Array<{ id: string; name?: string }>) : Promise.resolve([] as Array<{ id: string; name?: string }>),
   ]);
+
+  // Backend exposes quotes per vendor (/vendors/:id/quotes) rather than a flat /quotes list endpoint.
+  const quotesRes: ServerVendorQuote[] = [];
+  if (canVendors && vendorsRes.length > 0) {
+    const quoteBatches = await Promise.all(
+      vendorsRes.slice(0, 60).map(async v => {
+        const rows = await fetchPaged<ServerVendorQuote>(
+          `/vendors/${encodeURIComponent(v.id)}/quotes`,
+          signal,
+        ).catch(() => [] as ServerVendorQuote[]);
+        return rows.map(q => (q.vendorId ? q : { ...q, vendorId: v.id }));
+      }),
+    );
+    const seenQuoteIds = new Set<string>();
+    for (const batch of quoteBatches) {
+      for (const q of batch) {
+        if (!q || (q.id && seenQuoteIds.has(q.id))) continue;
+        if (q.id) seenQuoteIds.add(q.id);
+        quotesRes.push(q);
+      }
+    }
+  }
 
   const dashboard = dashRes?.data ?? null;
   const referenceToday = dashboard?.date || todayStr;
@@ -617,7 +667,15 @@ export async function fetchLiveAnalyticsSnapshot(
     const selBench = fuelCode ? selectedBenchmarks[fuelCode] : undefined;
     const curBench = fuelCode ? latestBenchmarks[fuelCode] : undefined;
     // Adjust monthly saving by exact LPG price delta + fuel benchmark delta when known
-    const lpgCostDelta = (latestLpg - selectedLpg) * kg;
+    const latestEffLpg =
+      latestBasis.internalNetOffPerKg != null && selectedBasis.internalNetOffPerKg != null
+        ? latestLpg - toNumber(latestBasis.internalNetOffPerKg, 0)
+        : latestLpg;
+    const selectedEffLpg =
+      latestBasis.internalNetOffPerKg != null && selectedBasis.internalNetOffPerKg != null
+        ? selectedLpg - toNumber(selectedBasis.internalNetOffPerKg, 0)
+        : selectedLpg;
+    const lpgCostDelta = (latestEffLpg - selectedEffLpg) * kg;
     const convFactor = toNumber(fuel?.lpgConversionFactor, 0);
     const units = convFactor > 0 ? kg / convFactor : 0;
     const benchDelta =
@@ -663,12 +721,15 @@ export async function fetchLiveAnalyticsSnapshot(
   const curWonRows = filteredLeads.filter(l => isStageWon(stageMap.get(l.stageId || '')) && inDateRange(l.wonAt || l.updatedAt, period.from, period.to));
   const prvWonRows = filteredLeads.filter(l => isStageWon(stageMap.get(l.stageId || '')) && inDateRange(l.wonAt || l.updatedAt, period.previousFrom, period.previousTo));
 
-  const visibleLeadIds = new Set(filteredLeads.map(l => l.id));
+  const allLeadById = new Map(allLeads.map(l => [l.id, l]));
   const isProposalSent = (p: ServerProposalRecord) =>
     ['sent', 'accepted', 'approved', 'won'].includes(String(p.status || '').toLowerCase());
   const proposalDate = (p: ServerProposalRecord) => p.sentAt || p.updatedAt || p.createdAt;
   const proposalMatchesScope = (p: ServerProposalRecord) => {
-    if (opts.stateFilter !== 'all' && p.leadId && !visibleLeadIds.has(p.leadId)) return false;
+    const linked = p.leadId ? allLeadById.get(p.leadId) : undefined;
+    const pStateId = (p as { stateId?: string }).stateId;
+    const pState = (linked ? leadStateName(linked) : '') || (pStateId ? stateMap.get(pStateId) || '' : '') || ownerStateName(p.ownerId);
+    if (opts.stateFilter !== 'all' && pState !== opts.stateFilter) return false;
     if (opts.ownerFilter !== 'all') {
       const pOwner = p.ownerId ? empMap.get(p.ownerId)?.fullName : '';
       if (pOwner !== opts.ownerFilter) return false;
@@ -683,6 +744,7 @@ export async function fetchLiveAnalyticsSnapshot(
   const curPropLeadRefs: LiveAnalyticsLeadRef[] = curPropRows.map(p => {
     const matched = p.leadId ? propLeadMap.get(p.leadId) : undefined;
     if (matched) return leadRef(matched);
+    const pStateId = (p as { stateId?: string }).stateId;
     return {
       id: p.leadId || p.id,
       code: p.code || p.id,
@@ -690,7 +752,7 @@ export async function fetchLiveAnalyticsSnapshot(
       seg: 'ind',
       stage: String(p.status || 'Sent'),
       owner: (p.ownerId ? empMap.get(p.ownerId)?.fullName : '') || '—',
-      state: '—',
+      state: (pStateId ? stateMap.get(pStateId) : '') || ownerStateName(p.ownerId) || '—',
     };
   });
 
@@ -714,11 +776,16 @@ export async function fetchLiveAnalyticsSnapshot(
     .filter(l => !['On Hold', 'Lost'].includes(String(stageMap.get(l.stageId || '')?.code || '')))
     .reduce((sum, l) => sum + leadMonthlySavingAtBasis(l) * 12, 0);
 
+  const curPropByLeadId = new Map<string, ServerProposalRecord>();
+  for (const p of curPropRows) {
+    if (p.leadId && !curPropByLeadId.has(p.leadId)) curPropByLeadId.set(p.leadId, p);
+  }
   const daysToPropVals = filteredLeads
-    .filter(l => l.createdAt && (l.proposalSentAt || curPropRows.some(p => p.leadId === l.id)))
     .map(l => {
-      const prop = curPropRows.find(p => p.leadId === l.id);
-      const pDate = String(l.proposalSentAt || proposalDate(prop!) || '').slice(0, 10);
+      const prop = curPropByLeadId.get(l.id);
+      const sentInRange = l.proposalSentAt && inDateRange(l.proposalSentAt, period.from, period.to);
+      if (!prop && !sentInRange) return null;
+      const pDate = String(prop ? proposalDate(prop) : l.proposalSentAt || '').slice(0, 10);
       const cDate = String(l.createdAt || '').slice(0, 10);
       if (!pDate || !cDate) return null;
       return Math.max(0, Math.round((parseUtcDate(pDate).getTime() - parseUtcDate(cDate).getTime()) / 86400000));
@@ -728,8 +795,10 @@ export async function fetchLiveAnalyticsSnapshot(
     ? Number((daysToPropVals.reduce((s, x) => s + x, 0) / daysToPropVals.length).toFixed(1))
     : 0;
 
-  const isUnfiltered = opts.stateFilter === 'all' && opts.ownerFilter === 'all' && !usingHistoricalBasis;
-  const useDashDirect = Boolean(isUnfiltered && dashboard?.sales?.leadsCreated);
+  const canUseFilteredDash =
+    (opts.stateFilter === 'all' || Boolean(opts.stateId)) &&
+    (opts.ownerFilter === 'all' || Boolean(opts.ownerId));
+  const useDashDirect = Boolean(!usingHistoricalBasis && canUseFilteredDash && dashboard?.sales?.leadsCreated);
 
   const createdCount = useDashDirect ? dashboard!.sales.leadsCreated.value : curCreatedRows.length;
   const proposalsCount = useDashDirect ? dashboard!.sales.proposalsSent.value : curPropRows.length;
@@ -738,7 +807,9 @@ export async function fetchLiveAnalyticsSnapshot(
   const prevProposalsCount = useDashDirect ? dashboard!.sales.proposalsSent.previous : prvPropRows.length;
   const prevWonCount = useDashDirect ? dashboard!.sales.won.previous : prvWonRows.length;
   const prevWinRate = prevProposalsCount ? Math.round((prevWonCount / prevProposalsCount) * 100) : 0;
-  const effectiveOpenSavingCr = (useDashDirect ? dashboard!.sales.annualSaving.value : openAnnualSaving) / 1e7;
+  const effectiveOpenSavingInr = useDashDirect ? dashboard!.sales.annualSaving.value : openAnnualSaving;
+  const effectiveOpenSavingCr = effectiveOpenSavingInr / 1e7;
+  const openSavingChangePct = useDashDirect ? (dashboard!.sales.annualSaving.percent ?? null) : null;
 
   // Funnel stages (reached in range + total snapshot counts)
   const funnelBase = filteredLeads;
@@ -1008,6 +1079,8 @@ export async function fetchLiveAnalyticsSnapshot(
       winRate,
       savingCr: Number((useDashDirect ? dashboard!.sales.annualSaving.value / 1e7 : openAnnualSaving / 1e7).toFixed(1)),
       openSavingCr: Number(effectiveOpenSavingCr.toFixed(1)),
+      openSavingInr: Math.round(effectiveOpenSavingInr),
+      openSavingChangePct,
       visits: curVisits.length,
       avgTtp,
       reached,

@@ -111,6 +111,10 @@ export const BUNDLED_FONTS = {
 } as const;
 
 export const V101Images = {
+  gridAppIcon: require('../../assets/icon.png'),
+  gridAdaptiveIcon: require('../../assets/adaptive-icon.png'),
+  gridMonochromeIcon: require('../../assets/adaptive-icon-monochrome.png'),
+  gridNotificationIcon: require('../../assets/notification-icon.png'),
   headerLogo: require('../design/assets/1126ac34e838.png'),
   customerLogo: require('../design/assets/3821198d0c96.png'),
   ceLogo: require('../../assets/images/ce-logo.png'),

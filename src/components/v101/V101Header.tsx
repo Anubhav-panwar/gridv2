@@ -64,8 +64,8 @@ export function V101Header({
   const unreadCount = isPreview ? previewUnreadCount : (realNotifications.totalUnreadCount ?? 0);
 
   const displayAvatar = showAvatar ?? (!rightText && !showMore && !showFilter);
-  const mark = path === '/leads' || path === '/vendors' || path === '/proposal';
-  const showLogo = !showBack || ['/people','/dashboard','/announcements','/leaves','/timings','/inventory','/inventory/deliveries','/inventory/request','/inventory/pod','/followups','/proposal'].includes(path);
+  const mark = path !== '/today' && path !== '/';
+  const showLogo = !showBack;
   const headerTopPad = __DEV__ && isPreview ? 2 : Math.max(insets.top, 6) + 2;
 
   return (
@@ -177,8 +177,8 @@ const styles = StyleSheet.create({
     marginLeft: -4,
   },
   logo: {
-    width: 32,
-    height: 26,
+    width: 42,
+    height: 34,
   },
   title: {
     fontFamily: FontFamily.bold,
@@ -195,9 +195,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#FFFFFF',
-    borderWidth: 1,
-    borderColor: Colors.border,
+    backgroundColor: '#F2F4F3',
     alignItems: 'center',
     justifyContent: 'center',
     position: 'relative',

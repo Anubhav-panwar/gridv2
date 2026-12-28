@@ -240,6 +240,53 @@ function compact<T extends Record<string, unknown>>(obj: T): Partial<T> {
   return out as Partial<T>;
 }
 
+function stringifyOptionalField(value: unknown): string | undefined {
+  if (value === undefined || value === null) return undefined;
+  const trimmed = String(value).trim();
+  return trimmed.length > 0 ? trimmed : undefined;
+}
+
+/**
+ * Coerces ProposalWritePayload fields whose backend Zod schema (`validateBody`)
+ * expects strings rather than raw JS numbers (`installationDays`, `discount`,
+ * `cylinderCountOverride`, `vaporiserCountOverride`, `equipment[].capacity`),
+ * then strips null/undefined/empty values.
+ */
+export function sanitizeProposalWritePayload<T extends Partial<ProposalWritePayload> & Record<string, unknown>>(
+  payload: T,
+): Partial<T> {
+  const out: Record<string, unknown> = { ...payload };
+  for (const key of [
+    'cylinderCountOverride',
+    'vaporiserCountOverride',
+    'installationDays',
+    'discount',
+  ] as const) {
+    if (key in out) {
+      out[key] = stringifyOptionalField(out[key]);
+    }
+  }
+  if (Array.isArray(out.equipment)) {
+    out.equipment = out.equipment
+      .map(item => {
+        if (!item || typeof item !== 'object') return item;
+        const rec = item as Record<string, unknown>;
+        return compact({
+          ...rec,
+          capacity: stringifyOptionalField(rec.capacity),
+          make: stringifyOptionalField(rec.make),
+          otherName: stringifyOptionalField(rec.otherName),
+          specifications:
+            typeof rec.specifications === 'string'
+              ? stringifyOptionalField(rec.specifications)
+              : rec.specifications,
+        });
+      })
+      .filter(entry => entry && typeof entry === 'object' && Object.keys(entry).length > 0);
+  }
+  return compact(out) as Partial<T>;
+}
+
 const DOC_MIME: Record<'pdf' | 'docx' | 'xlsx' | 'zip', string> = {
   pdf: 'application/pdf',
   docx: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
@@ -298,14 +345,14 @@ export function getProposal(id: string, signal?: AbortSignal) {
 export function createProposal(payload: ProposalWritePayload) {
   return request<{ data: ServerProposal }>('/proposals', {
     method: 'POST',
-    body: JSON.stringify(compact(payload)),
+    body: JSON.stringify(sanitizeProposalWritePayload(payload)),
   });
 }
 
 export function updateProposal(id: string, payload: Partial<ProposalWritePayload> & { version: number }) {
   return request<{ data: ServerProposal }>(`/proposals/${encodeURIComponent(id)}`, {
     method: 'PATCH',
-    body: JSON.stringify(compact(payload)),
+    body: JSON.stringify(sanitizeProposalWritePayload(payload)),
   });
 }
 
@@ -341,7 +388,7 @@ export function previewProposalSizing(input: {
 export function previewProposalCalculation(payload: ProposalWritePayload, signal?: AbortSignal) {
   return request<{ data: ServerProposalCalcResult }>('/proposals/calculation-preview', {
     method: 'POST',
-    body: JSON.stringify(compact(payload)),
+    body: JSON.stringify(sanitizeProposalWritePayload(payload)),
     signal,
   });
 }
@@ -629,8 +676,8 @@ export function mapServerLeadToProposalPrefill(
   const opts = lookups.leadOptions;
   const fuels = opts.fuels || [];
   const units = opts.units || [];
-  const plantTypes = opts.plantTypes || [];
-  const eqTypes = opts.equipmentTypes || [];
+  const plantTypes = opts['plant-types'] || opts.plantTypes || [];
+  const eqTypes = opts['equipment-types'] || opts.equipmentTypes || [];
 
   const company = String(lead.companyName || '').trim();
   const shortName = deriveShortName(company);
@@ -935,7 +982,35 @@ export async function recordProposalSentToCustomer(params: {
 }
 
 export function formatProposalApiError(err: unknown, fallback = 'Please try again.'): string {
-  if (err instanceof ApiError) return err.message;
+  if (err instanceof ApiError) {
+    const fields = (err as ApiError & { fields?: unknown }).fields;
+    if (fields && typeof fields === 'object') {
+      const rec = fields as {
+        formErrors?: unknown[];
+        fieldErrors?: Record<string, unknown>;
+      };
+      const details: string[] = [];
+      if (Array.isArray(rec.formErrors)) {
+        for (const msg of rec.formErrors) {
+          if (typeof msg === 'string' && msg.trim()) details.push(msg.trim());
+        }
+      }
+      if (rec.fieldErrors && typeof rec.fieldErrors === 'object') {
+        for (const [field, msgs] of Object.entries(rec.fieldErrors)) {
+          if (Array.isArray(msgs) && msgs.length > 0) {
+            const firstMsg = msgs.find(m => typeof m === 'string' && m.trim());
+            if (firstMsg) details.push(`${field}: ${String(firstMsg).trim()}`);
+          } else if (typeof msgs === 'string' && msgs.trim()) {
+            details.push(`${field}: ${msgs.trim()}`);
+          }
+        }
+      }
+      if (details.length > 0) {
+        return `${err.message}: ${details.join(' · ')}`;
+      }
+    }
+    return err.message;
+  }
   if (err instanceof Error) return err.message;
   return fallback;
 }

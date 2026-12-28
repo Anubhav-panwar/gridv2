@@ -46,7 +46,9 @@ import {
   listItemRequests,
   listItems,
   rejectItemRequest,
+  type ServerItem,
   type ServerItemRequest,
+  type ServerItemStock,
 } from '../../services/inventory';
 
 function errorMessage(err: unknown, fallback = 'Please try again.'): string {
@@ -68,6 +70,7 @@ export function ServerItemsMasterScreen() {
   const [query, setQuery] = useState('');
   const [catId, setCatId] = useState('ALL');
   const [subId, setSubId] = useState('ALL');
+  const [serialOnly, setSerialOnly] = useState(false);
   const [sheet, setSheet] = useState<'cat' | 'sub' | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
@@ -123,13 +126,14 @@ export function ServerItemsMasterScreen() {
     return items.filter(it => {
       if (catId !== 'ALL' && it.categoryId !== catId) return false;
       if (subId !== 'ALL' && it.subcategoryId !== subId) return false;
+      if (serialOnly && !it.serialTracked) return false;
       if (q) {
         const hay = `${it.name} ${it.sku || ''} ${it.hsnCode || ''} ${it.code || ''} ${catById.get(it.categoryId) || ''} ${subById.get(it.subcategoryId) || ''}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
     });
-  }, [items, catId, subId, query, catById, subById]);
+  }, [items, catId, subId, serialOnly, query, catById, subById]);
 
   if (!canItems) {
     return (
@@ -146,56 +150,111 @@ export function ServerItemsMasterScreen() {
 
   return (
     <View style={styles.root}>
-      <V101Header
-        title="Items"
-        showBack
-        rightText="Export"
-        onRightText={() =>
-          exportTables(
-            [
-              {
-                title: 'Items Catalogue',
-                columns: ['Name', 'SKU', 'HSN', 'Category', 'Sub-category', 'Unit', 'Purchase cost', 'Selling price'],
-                rows: filtered.map(it => [
-                  it.name,
-                  it.sku || it.code || '',
-                  it.hsnCode || '',
-                  catById.get(it.categoryId) || '',
-                  subById.get(it.subcategoryId) || '',
-                  unitById.get(it.unitId) || '',
-                  Number(it.purchaseCost || 0),
-                  it.sellingPrice != null ? Number(it.sellingPrice) : '',
-                ]),
-              },
-            ],
-            'xlsx',
-          )
-        }
-      />
+      <V101Header title="Items" showBack showSearch showAvatar={false} />
 
       <View style={styles.top}>
+        <BreadcrumbBar parts={['Vendors', 'Items']} />
+        <Text style={styles.eyebrow}>SYNCED FROM ZOHO BOOKS</Text>
+
+        {(() => {
+          const total = itemsQ.data?.meta?.total ?? items.length;
+          const catCount = lookups?.categories.length ?? 0;
+          const serialCnt = items.filter(it => it.serialTracked).length;
+          return (
+            <View style={styles.kpiGrid2}>
+              <View style={styles.kpiCell2}>
+                <Text style={styles.kpiVal2}>{total}</Text>
+                <Text style={styles.kpiLbl2}>ITEMS</Text>
+                <Text style={styles.kpiSub2} numberOfLines={1}>{items.length} loaded in view</Text>
+              </View>
+              <View style={styles.kpiCell2}>
+                <Text style={styles.kpiVal2}>{catCount}</Text>
+                <Text style={styles.kpiLbl2}>CATEGORIES</Text>
+                <Text style={styles.kpiSub2} numberOfLines={1}>Admin can re-assign</Text>
+              </View>
+              <View style={styles.kpiCell2}>
+                <Text style={[styles.kpiVal2, { color: Colors.primary }]}>{serialCnt}</Text>
+                <Text style={styles.kpiLbl2}>SERIAL TRACKED</Text>
+                <Text style={styles.kpiSub2} numberOfLines={1}>unit serials on dispatch</Text>
+              </View>
+              <View style={styles.kpiCell2}>
+                <Text style={[styles.kpiVal2, pendingCount > 0 && { color: Colors.red }]}>{pendingCount}</Text>
+                <Text style={styles.kpiLbl2}>NEW ITEM REQUESTS</Text>
+                <Text style={styles.kpiSub2} numberOfLines={1}>awaiting Admin approval</Text>
+              </View>
+            </View>
+          );
+        })()}
+
         <SearchBar value={query} onChangeText={setQuery} placeholder="Search items by name, SKU, HSN…" />
+
+        <View style={styles.ddRow}>
+          <Pressable style={styles.ddCol} onPress={() => setSheet('cat')}>
+            <Text style={styles.ddLbl}>CATEGORY</Text>
+            <View style={[styles.ddBox, catId !== 'ALL' && styles.ddBoxOn]}>
+              <Text style={styles.ddVal} numberOfLines={1}>{catId === 'ALL' ? 'All categories' : catById.get(catId) || catId}</Text>
+              <Feather name="chevron-down" size={14} color={Colors.textMuted} />
+            </View>
+          </Pressable>
+          <Pressable style={styles.ddCol} onPress={() => setSheet('sub')}>
+            <Text style={styles.ddLbl}>SUB-CATEGORY</Text>
+            <View style={[styles.ddBox, subId !== 'ALL' && styles.ddBoxOn]}>
+              <Text style={styles.ddVal} numberOfLines={1}>{subId === 'ALL' ? 'All sub-categories' : subById.get(subId) || subId}</Text>
+              <Feather name="chevron-down" size={14} color={Colors.textMuted} />
+            </View>
+          </Pressable>
+        </View>
+
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
           <FilterChip
-            label={catId === 'ALL' ? 'All categories' : catById.get(catId) || catId}
-            active={catId !== 'ALL'}
-            chevron
-            onPress={() => setSheet('cat')}
-          />
-          <FilterChip
-            label={subId === 'ALL' ? 'All sub-categories' : subById.get(subId) || subId}
-            active={subId !== 'ALL'}
-            chevron
-            onPress={() => setSheet('sub')}
+            label="Serial tracked"
+            active={serialOnly}
+            onPress={() => setSerialOnly(v => !v)}
           />
           <FilterChip
             label={`New item requests${pendingCount ? ` (${pendingCount})` : ''}`}
             active={pendingCount > 0}
             onPress={() => router.push('/(app)/items/new-request')}
           />
+          {catId !== 'ALL' || subId !== 'ALL' || serialOnly || query.trim() ? (
+            <FilterChip
+              label="Clear filters"
+              onPress={() => {
+                setCatId('ALL');
+                setSubId('ALL');
+                setSerialOnly(false);
+                setQuery('');
+              }}
+            />
+          ) : null}
+          <FilterChip
+            label="Download Excel"
+            icon="download"
+            onPress={() =>
+              exportTables(
+                [
+                  {
+                    title: 'Items Catalogue',
+                    columns: ['Name', 'SKU', 'HSN', 'Category', 'Sub-category', 'Unit', 'Purchase cost', 'Selling price'],
+                    rows: filtered.map(it => [
+                      it.name,
+                      it.sku || it.code || '',
+                      it.hsnCode || '',
+                      catById.get(it.categoryId) || '',
+                      subById.get(it.subcategoryId) || '',
+                      unitById.get(it.unitId) || '',
+                      Number(it.purchaseCost || 0),
+                      it.sellingPrice != null ? Number(it.sellingPrice) : '',
+                    ]),
+                  },
+                ],
+                'xlsx',
+              )
+            }
+          />
         </ScrollView>
         <Text style={styles.count}>
-          Showing {filtered.length} of {itemsQ.data?.meta?.total ?? items.length} items
+          Showing {filtered.length} of {itemsQ.data?.meta?.total ?? items.length} items · Zoho rates stay as reference; PO prices come from vendor quotes.
         </Text>
       </View>
 
@@ -273,7 +332,8 @@ export function ServerItemsMasterScreen() {
 // ─── 2. Item Detail Screen ────────────────────────────────────────────────────
 
 export function ServerItemDetailScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const params = useLocalSearchParams<{ id?: string | string[] }>();
+  const id = Array.isArray(params.id) ? params.id[0] : params.id;
   const user = useAuthStore(s => s.user);
   const permissions = useAuthStore(s => s.permissions);
   const roleKey = user?.role.key || 'MEMBER';
@@ -310,15 +370,57 @@ export function ServerItemDetailScreen() {
     enabled: Boolean(id),
   });
 
-  const item = itemQ.data?.data;
+  const rawItemData = itemQ.data as { data?: ServerItem } | ServerItem | undefined;
+  const item =
+    rawItemData && typeof rawItemData === 'object' && 'data' in rawItemData && rawItemData.data
+      ? rawItemData.data
+      : rawItemData && typeof rawItemData === 'object' && 'id' in rawItemData
+        ? (rawItemData as ServerItem)
+        : undefined;
   const lookups = lookupsQ.data;
-  const stock = stockQ.data?.data;
+  const rawStockData = stockQ.data as { data?: ServerItemStock } | ServerItemStock | undefined;
+  const stock =
+    rawStockData && typeof rawStockData === 'object' && 'data' in rawStockData && rawStockData.data
+      ? rawStockData.data
+      : rawStockData && typeof rawStockData === 'object' && 'onHand' in rawStockData
+        ? (rawStockData as ServerItemStock)
+        : undefined;
   const quotes = [...(quotesQ.data?.data || [])].sort((a, b) => Number(a.unitPrice) - Number(b.unitPrice));
   const vendorById = useMemo(
     () => new Map((vendorsQ.data?.data || []).map(v => [v.id, v])),
     [vendorsQ.data?.data],
   );
   const linkedReqs = reqsQ.data?.data || [];
+
+  if (!id) {
+    return (
+      <View style={styles.root}>
+        <V101Header title="Item details" showBack showBell={false} />
+        <View style={styles.emptyWrap}>
+          <Text style={styles.emptyTitle}>Missing item ID</Text>
+          <Text style={styles.emptySub}>Select an item from Items master to view its details.</Text>
+        </View>
+      </View>
+    );
+  }
+
+  if (itemQ.isError) {
+    return (
+      <View style={styles.root}>
+        <V101Header title="Item details" showBack showBell={false} />
+        <View style={styles.emptyWrap}>
+          <Text style={styles.emptyTitle}>Unable to open item</Text>
+          <Text style={styles.emptySub}>{errorMessage(itemQ.error)}</Text>
+          <PrimaryButton
+            small
+            label="Retry"
+            style={{ marginTop: 12 }}
+            onPress={() => void itemQ.refetch()}
+          />
+        </View>
+      </View>
+    );
+  }
 
   if (itemQ.isLoading || !item) {
     return (
@@ -331,18 +433,19 @@ export function ServerItemDetailScreen() {
     );
   }
 
-  const catName = lookups?.categories.find(c => c.id === item.categoryId)?.name || item.categoryId;
-  const subName = lookups?.subcategories.find(s => s.id === item.subcategoryId)?.name || item.subcategoryId;
-  const unitName = lookups?.units.find(u => u.id === item.unitId)?.name || item.unitId;
+  const catName = lookups?.categories.find(c => c.id === item.categoryId)?.name || item.categoryId || 'Category';
+  const subName = lookups?.subcategories.find(s => s.id === item.subcategoryId)?.name || item.subcategoryId || 'Sub-category';
+  const unitName = lookups?.units.find(u => u.id === item.unitId)?.name || item.unitId || 'Unit';
+  const itemTitle = item.name || item.code || item.id;
 
   return (
     <View style={styles.root}>
       <V101Header title="Item details" showBack showBell={false} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: 40 }]}>
-        <BreadcrumbBar parts={['Items', catName, item.name.slice(0, 22)]} />
+        <BreadcrumbBar parts={['Items', catName, String(itemTitle).slice(0, 22)]} />
 
         <V101Card highlight>
-          <Text style={styles.title}>{item.name}</Text>
+          <Text style={styles.title}>{itemTitle}</Text>
           <Text style={styles.sub}>{catName} › {subName}</Text>
         </V101Card>
 
@@ -573,6 +676,11 @@ export function ServerNewItemRequestsScreen() {
       <V101Header title="New item requests" showBack showBell={false} />
 
       <View style={styles.top}>
+        <Text style={styles.explainer}>
+          {isAdmin
+            ? 'Items submitted from Vendors or Quotations · approve to add directly to the Items master.'
+            : 'Submit a new item request when a quoted item is not yet in the Zoho master.'}
+        </Text>
         <SegmentedTabs
           small
           value={tab}
@@ -719,7 +827,7 @@ export function ServerNewItemRequestsScreen() {
                       if (editSell.trim() && Number.isFinite(numSell) && numSell > 0) {
                         edits.sellingPrice = numSell;
                       }
-                      await approveItemRequest(reviewItem.id, reviewItem.version, edits);
+                      await approveItemRequest(reviewItem.id, reviewItem.version, { edits });
                       setReviewItem(null);
                       await invalidate();
                       Alert.alert('Approved', 'Item added to master catalogue.');
@@ -853,8 +961,21 @@ export function ServerNewItemRequestsScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   top: { padding: 14, paddingBottom: 10, backgroundColor: '#FFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
+  eyebrow: { fontFamily: FontFamily.bold, fontSize: 10, letterSpacing: 0.7, color: Colors.primary, textTransform: 'uppercase', marginBottom: 6 },
+  explainer: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, lineHeight: 16, marginBottom: 8 },
+  kpiGrid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 8 },
+  kpiCell2: { width: '48.7%', backgroundColor: Colors.cream, borderRadius: 14, padding: 9 },
+  kpiVal2: { fontFamily: FontFamily.extraBold, fontSize: 18, color: Colors.text, lineHeight: 22 },
+  kpiLbl2: { fontFamily: FontFamily.bold, fontSize: 8.5, color: Colors.textMuted, letterSpacing: 0.4, marginTop: 2 },
+  kpiSub2: { fontFamily: FontFamily.regular, fontSize: 10, color: Colors.textLight, marginTop: 2 },
+  ddRow: { flexDirection: 'row', gap: 8, marginTop: 8 },
+  ddCol: { flex: 1 },
+  ddLbl: { fontFamily: FontFamily.bold, fontSize: 9.5, color: Colors.textMuted, marginBottom: 4, letterSpacing: 0.3 },
+  ddBox: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', backgroundColor: '#FFF', borderWidth: 1, borderColor: Colors.border, borderRadius: 12, paddingHorizontal: 10, paddingVertical: 8, gap: 4 },
+  ddBoxOn: { borderColor: Colors.primary },
+  ddVal: { flex: 1, fontFamily: FontFamily.medium, fontSize: 12, color: Colors.text },
   chips: { flexDirection: 'row', gap: 6, marginTop: 10 },
   count: { fontFamily: FontFamily.medium, fontSize: 11, color: Colors.textMuted, marginTop: 8 },
   content: { padding: 14, paddingBottom: 92 },
@@ -862,7 +983,7 @@ const styles = StyleSheet.create({
   emptyWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 8 },
   emptyTitle: { fontFamily: FontFamily.bold, fontSize: 16, color: Colors.text },
   emptySub: { fontFamily: FontFamily.regular, fontSize: 13, color: Colors.textMuted, textAlign: 'center' },
-  card: { backgroundColor: '#FFF', borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border, padding: 12, marginBottom: 8 },
+  card: { backgroundColor: Colors.cream, borderRadius: 16, borderWidth: 0, padding: 13, marginBottom: 9 },
   title: { flex: 1, fontFamily: FontFamily.bold, fontSize: 13.5, color: Colors.text },
   rate: { fontFamily: FontFamily.monoMedium, fontSize: 13, color: Colors.primary },
   sub: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 3 },

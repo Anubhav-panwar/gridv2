@@ -54,6 +54,7 @@ import {
   createLead,
   getLeadReferenceLookups,
   previewLeadEstimate,
+  resolveArchivedLeadMasterOptions,
   resolveLeadTypeId,
   toNumber,
   updateLead,
@@ -109,7 +110,27 @@ export function ServerIndustrialLeadForm({
     enabled: !!user?.id,
   });
   const lookups = lookupsQuery.data;
-  const options = lookups?.options;
+  const baseOptions = lookups?.options;
+
+  const archivedQuery = useQuery({
+    queryKey: ['lead-archived-masters', editLead?.id, !!baseOptions],
+    queryFn: ({ signal }) => resolveArchivedLeadMasterOptions(editLead, baseOptions, signal),
+    enabled: isEdit && !!baseOptions && !!editLead,
+  });
+
+  const options = useMemo(() => {
+    if (!baseOptions) return undefined;
+    const arch = archivedQuery.data;
+    if (!arch || (!arch.extraPlants.length && !arch.extraEquipment.length && !arch.extraFuels.length)) {
+      return baseOptions;
+    }
+    return {
+      ...baseOptions,
+      'plant-types': [...(baseOptions['plant-types'] || []), ...arch.extraPlants],
+      'equipment-types': [...(baseOptions['equipment-types'] || []), ...arch.extraEquipment],
+      fuels: [...(baseOptions.fuels || []), ...arch.extraFuels],
+    };
+  }, [baseOptions, archivedQuery.data]);
 
   const resolvedLeadTypeId =
     editLead?.leadTypeId || initialLeadTypeId || resolveLeadTypeId(options, 'ind') || '';
@@ -235,13 +256,19 @@ export function ServerIndustrialLeadForm({
     const mappings = (options?.['plant-equipment-mappings'] || []).filter(
       m => m.plantTypeId === plantTypeId,
     );
+    const savedSet = new Set(
+      (editLead?.equipment || [])
+        .map(e => e.equipmentTypeId)
+        .filter((id): id is string => !!id),
+    );
     if (mappings.length) {
       const ids = new Set(mappings.map(m => m.equipmentTypeId));
       const matched = allEq.filter(e => ids.has(e.id));
-      if (matched.length) return matched;
+      const preserved = allEq.filter(e => !ids.has(e.id) && savedSet.has(e.id));
+      if (matched.length || preserved.length) return [...matched, ...preserved];
     }
     return allEq;
-  }, [options, plantTypeId]);
+  }, [options, plantTypeId, editLead?.equipment]);
 
   const stateName = lookups?.states.find(s => s.id === stateId)?.name || resolvedStateName || 'Select state';
   const plantObj = options?.['plant-types']?.find(p => p.id === plantTypeId);
@@ -661,6 +688,8 @@ export function ServerIndustrialLeadForm({
         client.invalidateQueries({ queryKey: ['lead', result.id] }),
         client.invalidateQueries({ queryKey: ['today'] }),
         client.invalidateQueries({ queryKey: ['dashboard'] }),
+        client.invalidateQueries({ queryKey: ['master-other-queue'] }),
+        client.invalidateQueries({ queryKey: ['masters-sync'] }),
       ]);
 
       if (isEdit) {
@@ -678,17 +707,34 @@ export function ServerIndustrialLeadForm({
   const plantPickerOptions = useMemo(() => {
     const allEq = options?.['equipment-types'] || [];
     const mappings = options?.['plant-equipment-mappings'] || [];
-    return (options?.['plant-types'] || []).map(p => {
+    const plants = options?.['plant-types'] || [];
+    const primaryCount = plants.filter(
+      p => !/other/i.test(`${p.code || ''} ${p.name || ''}`) && p.active !== false && Number(p.sortOrder ?? 0) < 23,
+    ).length;
+    const moreCount = plants.filter(
+      p => !/other/i.test(`${p.code || ''} ${p.name || ''}`) && p.active !== false && Number(p.sortOrder ?? 0) >= 23,
+    ).length;
+
+    return plants.map(p => {
       const mappedNames = mappings
         .filter(m => m.plantTypeId === p.id)
         .map(m => allEq.find(e => e.id === m.equipmentTypeId)?.name)
         .filter((x): x is string => !!x);
       const isOther = /other/i.test(`${p.code || ''} ${p.name || ''}`);
+      const isArchived = p.active === false;
+      const isMore = !isOther && !isArchived && Number(p.sortOrder ?? 0) >= 23;
+      const group = isOther
+        ? 'Other'
+        : isArchived
+          ? 'Saved on lead'
+          : isMore
+            ? `More plant types · ${moreCount}`
+            : `Plant types · ${primaryCount}`;
       return {
         value: p.id,
         label: p.name || p.code || p.id,
-        group: isOther ? 'Other' : `Plant types · ${(options?.['plant-types'] || []).length}`,
-        sub: isOther ? 'equipment typed too' : mappedNames.join(' · ') || undefined,
+        group,
+        sub: isOther ? 'equipment typed too' : isArchived ? 'Saved previously' : mappedNames.join(' · ') || undefined,
       };
     });
   }, [options]);
@@ -756,7 +802,7 @@ export function ServerIndustrialLeadForm({
   const estScore = Math.round(toNumber(liveEst?.score, 0));
 
   const isOtherPlant = plantOtherNeeded(plantObj);
-  const gstinValid = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstin.trim().toUpperCase());
+  const gstinValid = /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z]{1}[1-9A-Z]{1}Z[0-9A-Z]{1}$/.test(gstin.replace(/[\s\-_]/g, '').toUpperCase());
 
   return (
     <View style={styles.root}>
@@ -957,6 +1003,9 @@ export function ServerIndustrialLeadForm({
                 onChangeText={setOtherEquip}
                 placeholder="Write the equipment"
               />
+              <Text style={styles.helperTxt}>
+                Saved on this lead and queued for Admin in Masters
+              </Text>
 
               <Text style={styles.lbl}>Daily consumption ({activeUnitCode}/day)</Text>
               <View style={styles.rangeRow}>
@@ -1195,7 +1244,15 @@ export function ServerIndustrialLeadForm({
               returnKeyType="search"
               onSubmitEditing={() => void searchAddressOnMap()}
             />
+            {mapSearch.length > 0 ? (
+              <Pressable onPress={() => setMapSearch('')} hitSlop={8} accessibilityLabel="Clear address search">
+                <Feather name="x-circle" size={14} color={Colors.textLight} />
+              </Pressable>
+            ) : null}
           </View>
+          <Text style={styles.helperTxt}>
+            Visits are checked against this 200 m pin. You or a manager can adjust it later; earlier visits keep their coordinates.
+          </Text>
 
           <V101Card style={{ marginTop: 10 }}>
             <KvRow
@@ -1751,7 +1808,7 @@ function PreviewNewIndustrialLeadScreen({ src }: { src?: string }) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   stepBar: { flexDirection: 'row', gap: 6, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#FFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   stepSeg: { flex: 1, height: 4, borderRadius: 2, backgroundColor: Colors.border },
   stepSegOn: { backgroundColor: Colors.primary },

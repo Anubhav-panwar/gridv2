@@ -235,9 +235,15 @@ function ServerPermissionsScreen() {
     }
   }
 
+  React.useEffect(() => {
+    if (!uOfficeId && adminQuery.data?.offices?.length) {
+      setUOfficeId(adminQuery.data.offices[0].id);
+    }
+  }, [uOfficeId, adminQuery.data?.offices]);
+
   async function handleCreateUser() {
-    if (!uName.trim() || !uEmail.trim() || !uRoleId) {
-      Alert.alert('Missing fields', 'Full name, work email, and role are required.');
+    if (!uName.trim() || !uEmail.trim() || !uRoleId || !uOfficeId) {
+      Alert.alert('Missing fields', 'Full name, work email, role, and office are required.');
       return;
     }
     if (!isValidEmail(uEmail)) {
@@ -259,7 +265,7 @@ function ServerPermissionsScreen() {
         workEmail: uEmail.trim(),
         phone: uPhone.trim() || undefined,
         roleId: uRoleId,
-        officeId: uOfficeId || undefined,
+        officeId: uOfficeId,
         reportingManagerId: uManagerId || undefined,
         password: adminQuery.data?.passwordLoginEnabled && uPassword ? uPassword : undefined,
       });
@@ -300,7 +306,11 @@ function ServerPermissionsScreen() {
       if (target.employeeId && target.version != null) {
         await updateEmployeeStatus(target.employeeId, nextActive, target.version);
       } else {
-        await updateEmployeeAccess(empId, { active: nextActive });
+        await updateEmployeeAccess(empId, {
+          active: nextActive,
+          roleId: target.roleId || roles[0]?.id || '',
+          version: Number(target.version ?? 1),
+        });
       }
       await queryClient.invalidateQueries({ queryKey: ['admin-permissions'] });
       setEditingUser(null);
@@ -613,9 +623,9 @@ function ServerPermissionsScreen() {
               <Feather name="chevron-down" size={14} color={Colors.textMuted} />
             </Pressable>
 
-            <Text style={styles.lbl}>OFFICE</Text>
+            <Text style={styles.lbl}>OFFICE *</Text>
             <Pressable style={styles.pickerBtn} onPress={() => setUserPicker('office')}>
-              <Text style={styles.pickerTxt}>{(adminQuery.data?.offices || []).find(o => o.id === uOfficeId)?.name || 'Any office'}</Text>
+              <Text style={styles.pickerTxt}>{(adminQuery.data?.offices || []).find(o => o.id === uOfficeId)?.name || 'Select office'}</Text>
               <Feather name="chevron-down" size={14} color={Colors.textMuted} />
             </Pressable>
 
@@ -658,9 +668,9 @@ function ServerPermissionsScreen() {
         />
         <PickerSheet
           visible={userPicker === 'office'}
-          title="Select office"
+          title="Select office *"
           selected={uOfficeId}
-          options={[{ value: '', label: 'Any office' }, ...(adminQuery.data?.offices || []).map(o => ({ value: o.id, label: o.name }))]}
+          options={(adminQuery.data?.offices || []).map(o => ({ value: o.id, label: o.name }))}
           onSelect={setUOfficeId}
           onClose={() => setUserPicker(null)}
         />

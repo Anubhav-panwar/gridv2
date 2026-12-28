@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { router, useLocalSearchParams } from 'expo-router';
-import { ActivityIndicator, Alert, Image, Linking, ScrollView, Share, Text, View } from 'react-native';
+import { ActivityIndicator, Alert, Image, Linking, Pressable, ScrollView, Share, Text, View } from 'react-native';
+import { Feather } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { Colors, FontFamily, V101Images } from '../../../src/components/theme';
 import { V101Header } from '../../../src/components/v101/V101Header';
@@ -56,7 +57,7 @@ function ServerEstimateScreen() {
 
   if (leadQuery.isPending) {
     return (
-      <View style={{ flex: 1, backgroundColor: Colors.background }}>
+      <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
         <V101Header title="Estimate" showBack showAvatar={false} showBell={false} />
         <View style={{ padding: 28, alignItems: 'center' }}>
           <ActivityIndicator color={Colors.primary} />
@@ -70,7 +71,7 @@ function ServerEstimateScreen() {
 
   if (leadQuery.isError || !lead) {
     return (
-      <View style={{ flex: 1, backgroundColor: Colors.background }}>
+      <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
         <V101Header title="Lead not found" showBack showAvatar={false} showBell={false} />
         <View style={{ padding: 20 }}>
           <Text style={{ color: Colors.textMuted }}>
@@ -99,7 +100,7 @@ function ServerEstimateScreen() {
   const back = () => (customer && share !== '1' ? setCustomer(false) : router.back());
 
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.background }}>
+    <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
       <V101Header
         title={customer ? 'Share' : `Estimate · ${displayCode}`}
         showBack
@@ -109,7 +110,7 @@ function ServerEstimateScreen() {
       />
       <ScrollView contentContainerStyle={{ padding: 14, gap: 12 }}>
         <BreadcrumbBar parts={['Leads', displayCode, customer ? 'Share' : 'Estimate']} />
-        <V101Card>
+        <V101Card style={customer ? { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: Colors.border } : undefined}>
           {customer ? (
             <Image source={V101Images.brandLogo} style={{ width: 92, height: 74, marginBottom: 10 }} resizeMode="contain" />
           ) : null}
@@ -154,29 +155,40 @@ function ServerEstimateScreen() {
         ) : null}
 
         {customer ? (
-          <>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <PrimaryButton
-                style={{ flex: 1 }}
-                label="WhatsApp"
-                onPress={() => openExternalWhatsApp(lead.phone || undefined, message)}
-              />
-              <PrimaryButton
-                style={{ flex: 1 }}
-                label="Email"
-                variant="outline"
-                onPress={() =>
-                  void Linking.openURL(
-                    `mailto:${encodeURIComponent(lead.email || '')}?subject=${encodeURIComponent(table.title)}&body=${encodeURIComponent(message)}`,
-                  ).catch(fail)
-                }
-              />
-            </View>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <PrimaryButton style={{ flex: 1 }} label="Save PDF" variant="outline" onPress={() => void exportTables([table], 'pdf')} />
-              <PrimaryButton style={{ flex: 1 }} label="More" variant="outline" onPress={() => void Share.share({ message }).catch(fail)} />
-            </View>
-          </>
+          <View style={{ flexDirection: 'row', gap: 6 }}>
+            <Pressable
+              style={{ flex: 1, backgroundColor: '#25D366', borderRadius: 12, paddingVertical: 10, alignItems: 'center', gap: 4 }}
+              onPress={() => openExternalWhatsApp(lead.phone || undefined, message)}
+            >
+              <Feather name="message-circle" size={16} color="#FFFFFF" />
+              <Text style={{ fontFamily: FontFamily.semibold, fontSize: 10.5, color: '#FFFFFF' }}>WhatsApp</Text>
+            </Pressable>
+            <Pressable
+              style={{ flex: 1, backgroundColor: Colors.cream, borderRadius: 12, paddingVertical: 10, alignItems: 'center', gap: 4 }}
+              onPress={() =>
+                void Linking.openURL(
+                  `mailto:${encodeURIComponent(lead.email || '')}?subject=${encodeURIComponent(table.title)}&body=${encodeURIComponent(message)}`,
+                ).catch(fail)
+              }
+            >
+              <Feather name="mail" size={16} color={Colors.text} />
+              <Text style={{ fontFamily: FontFamily.semibold, fontSize: 10.5, color: Colors.text }}>Email</Text>
+            </Pressable>
+            <Pressable
+              style={{ flex: 1, backgroundColor: Colors.cream, borderRadius: 12, paddingVertical: 10, alignItems: 'center', gap: 4 }}
+              onPress={() => void exportTables([table], 'pdf')}
+            >
+              <Feather name="file-text" size={16} color={Colors.text} />
+              <Text style={{ fontFamily: FontFamily.semibold, fontSize: 10.5, color: Colors.text }}>Save PDF</Text>
+            </Pressable>
+            <Pressable
+              style={{ flex: 1, backgroundColor: Colors.cream, borderRadius: 12, paddingVertical: 10, alignItems: 'center', gap: 4 }}
+              onPress={() => void Share.share({ message }).catch(fail)}
+            >
+              <Feather name="more-horizontal" size={16} color={Colors.text} />
+              <Text style={{ fontFamily: FontFamily.semibold, fontSize: 10.5, color: Colors.text }}>More</Text>
+            </Pressable>
+          </View>
         ) : (
           <PrimaryButton label="Share estimate" onPress={() => setCustomer(true)} />
         )}
@@ -195,11 +207,11 @@ function PreviewEstimateScreen() {
   const fail = () => Alert.alert('Sharing unavailable', 'Choose another app or save a PDF.');
   const back = () => (customer && share !== '1' ? setCustomer(false) : router.back());
   return (
-    <View style={{ flex: 1, backgroundColor: Colors.background }}>
+    <View style={{ flex: 1, backgroundColor: '#FFFFFF' }}>
       <V101Header title={customer ? 'Share' : 'Estimate · ' + id} showBack onBack={back} showAvatar={false} showBell={false} />
       <ScrollView contentContainerStyle={{ padding: 14, gap: 12 }}>
         <BreadcrumbBar parts={['Leads', id, customer ? 'Share' : 'Estimate']} />
-        <V101Card>
+        <V101Card style={customer ? { backgroundColor: '#FFFFFF', borderWidth: 1, borderColor: Colors.border } : undefined}>
           {customer ? <Image source={V101Images.brandLogo} style={{ width: 92, height: 74, marginBottom: 10 }} resizeMode="contain" /> : null}
           <Text style={{ fontFamily: FontFamily.bold, color: Colors.text }}>{table.title}</Text>
           <Text style={{ color: Colors.textMuted, marginVertical: 8 }}>{[lead.equip, lead.city, lead.state].filter(Boolean).join(' · ')}</Text>
@@ -218,16 +230,24 @@ function PreviewEstimateScreen() {
           </V101Card>
         )}
         {customer ? (
-          <>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <PrimaryButton style={{ flex: 1 }} label="WhatsApp" onPress={() => openExternalWhatsApp(lead.phone, message)} />
-              <PrimaryButton style={{ flex: 1 }} label="Email" variant="outline" onPress={() => void Linking.openURL('mailto:' + encodeURIComponent(lead.email || '') + '?subject=' + encodeURIComponent(table.title) + '&body=' + encodeURIComponent(message)).catch(fail)} />
-            </View>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
-              <PrimaryButton style={{ flex: 1 }} label="Save PDF" variant="outline" onPress={() => void exportTables([table], 'pdf')} />
-              <PrimaryButton style={{ flex: 1 }} label="More" variant="outline" onPress={() => void Share.share({ message }).catch(fail)} />
-            </View>
-          </>
+          <View style={{ flexDirection: 'row', gap: 6 }}>
+            <Pressable style={{ flex: 1, backgroundColor: '#25D366', borderRadius: 12, paddingVertical: 10, alignItems: 'center', gap: 4 }} onPress={() => openExternalWhatsApp(lead.phone, message)}>
+              <Feather name="message-circle" size={16} color="#FFFFFF" />
+              <Text style={{ fontFamily: FontFamily.semibold, fontSize: 10.5, color: '#FFFFFF' }}>WhatsApp</Text>
+            </Pressable>
+            <Pressable style={{ flex: 1, backgroundColor: Colors.cream, borderRadius: 12, paddingVertical: 10, alignItems: 'center', gap: 4 }} onPress={() => void Linking.openURL('mailto:' + encodeURIComponent(lead.email || '') + '?subject=' + encodeURIComponent(table.title) + '&body=' + encodeURIComponent(message)).catch(fail)}>
+              <Feather name="mail" size={16} color={Colors.text} />
+              <Text style={{ fontFamily: FontFamily.semibold, fontSize: 10.5, color: Colors.text }}>Email</Text>
+            </Pressable>
+            <Pressable style={{ flex: 1, backgroundColor: Colors.cream, borderRadius: 12, paddingVertical: 10, alignItems: 'center', gap: 4 }} onPress={() => void exportTables([table], 'pdf')}>
+              <Feather name="file-text" size={16} color={Colors.text} />
+              <Text style={{ fontFamily: FontFamily.semibold, fontSize: 10.5, color: Colors.text }}>Save PDF</Text>
+            </Pressable>
+            <Pressable style={{ flex: 1, backgroundColor: Colors.cream, borderRadius: 12, paddingVertical: 10, alignItems: 'center', gap: 4 }} onPress={() => void Share.share({ message }).catch(fail)}>
+              <Feather name="more-horizontal" size={16} color={Colors.text} />
+              <Text style={{ fontFamily: FontFamily.semibold, fontSize: 10.5, color: Colors.text }}>More</Text>
+            </Pressable>
+          </View>
         ) : (
           <PrimaryButton label="Share estimate" onPress={() => setCustomer(true)} />
         )}

@@ -164,11 +164,13 @@ export async function saveRolePermissions(
   version: number,
   permissions: ModulePermission[],
 ): Promise<ServerRole> {
-  const clean = permissions.map(p => ({
-    moduleCode: p.moduleCode,
-    scope: p.scope,
-    actions: p.scope === 'none' ? [] : Array.from(new Set(p.actions)),
-  }));
+  const clean = permissions
+    .filter(p => p.scope !== 'none' && Array.isArray(p.actions) && p.actions.length > 0)
+    .map(p => ({
+      moduleCode: p.moduleCode,
+      scope: p.scope as 'own' | 'team' | 'all',
+      actions: Array.from(new Set(p.actions)),
+    }));
   const res = await request<{ data: ServerRole }>(
     `/roles/${encodeURIComponent(roleId)}/permissions`,
     {
@@ -250,13 +252,19 @@ export async function updateEmployeeStatus(
 
 export async function updateEmployeeAccess(
   employeeId: string,
-  body: { active?: boolean; roleId?: string; reason?: string },
+  body: { active?: boolean; roleId: string; reportingManagerId?: string | null; version: number },
 ) {
+  const payload: Record<string, unknown> = {
+    roleId: body.roleId,
+    version: Number(body.version) || 1,
+  };
+  if (body.active !== undefined) payload.active = body.active;
+  if (body.reportingManagerId !== undefined) payload.reportingManagerId = body.reportingManagerId;
   const res = await request<{ data: unknown }>(
     `/employees/${encodeURIComponent(employeeId)}/access`,
     {
       method: 'PATCH',
-      body: JSON.stringify(body),
+      body: JSON.stringify(payload),
     },
   );
   return res.data;
@@ -622,29 +630,43 @@ export async function listLeavePolicies(signal?: AbortSignal): Promise<LeavePoli
 export async function updateLeavePolicy(
   leaveTypeId: string,
   body: {
-    annualQuotaDays: number;
+    annualEntitlement?: number;
+    annualQuotaDays?: number;
+    accrualMethod?: string;
     carryForwardLimit?: number;
     effectiveFrom: string;
-    active?: boolean;
     version?: number;
   },
 ) {
+  const annualEntitlement = body.annualEntitlement ?? body.annualQuotaDays ?? 0;
+  const payload: Record<string, unknown> = {
+    annualEntitlement,
+    accrualMethod: body.accrualMethod || 'yearly',
+    effectiveFrom: body.effectiveFrom,
+  };
+  if (body.carryForwardLimit !== undefined) payload.carryForwardLimit = body.carryForwardLimit;
+  if (body.version != null) payload.version = body.version;
   const res = await request<{ data: LeavePolicyRecord }>(
     `/settings/leave-policy/${encodeURIComponent(leaveTypeId)}`,
     {
       method: 'PUT',
-      body: JSON.stringify(body),
+      body: JSON.stringify(payload),
     },
   );
   return res?.data;
 }
 
 export async function getNumberingSetting(documentType: string, signal?: AbortSignal) {
-  const res = await request<{ data: Record<string, unknown> }>(
-    `/settings/numbering/${encodeURIComponent(documentType)}`,
+  const res = await request<{ data: Array<Record<string, unknown>> | Record<string, unknown> }>(
+    '/settings/numbering',
     { signal },
   );
-  return res?.data || {};
+  const rows = Array.isArray(res?.data) ? res.data : [];
+  return (
+    rows.find(
+      r => String(r.documentType || r.code || '').toLowerCase() === documentType.toLowerCase(),
+    ) || {}
+  );
 }
 
 export async function updateNumberingSetting(documentType: string, body: Record<string, unknown>) {

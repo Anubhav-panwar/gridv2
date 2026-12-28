@@ -263,12 +263,15 @@ export function ServerStockScreen() {
       <V101Header
         title="Stock & deliveries"
         showBack
-        showBell={false}
+        showBell
         rightText={isMgr || canWriteInv ? 'Stock In/Out' : undefined}
         onRightText={isMgr || canWriteInv ? () => openActionModal('grn') : undefined}
       />
 
       <View style={styles.top}>
+        <Text style={styles.explainer}>
+          Stock on hand, reserved &amp; free across LB Nagar and Dulapally · trace burner, vaporiser &amp; regulator serials.
+        </Text>
         {whTabs.length > 1 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
             {whTabs.map(t => (
@@ -818,6 +821,7 @@ export function ServerDeliveriesScreen() {
 
   const [filter, setFilter] = useState<'action' | 'transit' | 'done'>('action');
   const [whFilter, setWhFilter] = useState<string>('ALL');
+  const [moveSearch, setMoveSearch] = useState('');
   const [rejectMove, setRejectMove] = useState<ServerInventoryMovement | null>(null);
   const [rejectReason, setRejectReason] = useState('');
   const [returnMove, setReturnMove] = useState<ServerInventoryMovement | null>(null);
@@ -863,6 +867,14 @@ export function ServerDeliveriesScreen() {
         m.destinationWarehouseId === whFilter;
       if (!matchesWh) return false;
     }
+    const q = moveSearch.trim().toLowerCase();
+    if (q) {
+      const itemNames = (m.lines || [])
+        .map(l => `${itemById.get(l.itemId)?.name || l.itemId} ${(l.serialNumbers || []).join(' ')}`)
+        .join(' ');
+      const hay = `${m.code || m.id} ${m.challanNumber || ''} ${m.type} ${m.purpose || ''} ${m.reason || ''} ${m.notes || ''} ${itemNames}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
     if (filter === 'action') return m.status === 'requested' || m.status === 'pending' || m.status === 'approved';
     if (filter === 'transit') return m.status === 'dispatched';
     return m.status === 'delivered' || m.status === 'posted' || m.status === 'rejected' || m.status === 'cancelled';
@@ -895,6 +907,9 @@ export function ServerDeliveriesScreen() {
         }}
       />
       <View style={styles.top}>
+        <Text style={styles.explainer}>
+          Warehouse issues, customer dispatches, POD signatures &amp; Manager/Admin approvals.
+        </Text>
         <SegmentedTabs
           small
           value={filter}
@@ -905,12 +920,24 @@ export function ServerDeliveriesScreen() {
             { key: 'done', label: 'History' },
           ]}
         />
+        <View style={{ marginTop: 8 }}>
+          <SearchBar value={moveSearch} onChangeText={setMoveSearch} placeholder="Search challan, customer, item or serial…" />
+        </View>
         {warehouses.length > 0 ? (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6, marginTop: 8 }}>
             <FilterChip label="All warehouses" active={whFilter === 'ALL'} onPress={() => setWhFilter('ALL')} />
             {warehouses.map(w => (
               <FilterChip key={w.id} label={w.name} active={whFilter === w.id} onPress={() => setWhFilter(w.id)} />
             ))}
+            {whFilter !== 'ALL' || moveSearch.trim() ? (
+              <FilterChip
+                label="Clear"
+                onPress={() => {
+                  setWhFilter('ALL');
+                  setMoveSearch('');
+                }}
+              />
+            ) : null}
           </ScrollView>
         ) : null}
       </View>
@@ -1523,6 +1550,10 @@ export function ServerDispatchScreen() {
       Alert.alert('Required', 'Vehicle number and driver name are required.');
       return;
     }
+    if (ewb.trim() && !/^\d{12}$/.test(ewb.trim())) {
+      Alert.alert('Invalid e-way bill', 'E-way bill number must be exactly 12 digits.');
+      return;
+    }
     for (let idx = 0; idx < move.lines.length; idx++) {
       const l = move.lines[idx];
       const itemObj = lookups?.items.find(i => i.id === l.itemId);
@@ -1855,8 +1886,9 @@ export function ServerPodScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   top: { padding: 14, paddingBottom: 10, backgroundColor: '#FFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
+  explainer: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, lineHeight: 16, marginBottom: 8 },
   content: { padding: 14, paddingBottom: 40 },
   loadingWrap: { padding: 40, alignItems: 'center', gap: 10 },
   emptyWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 8 },
@@ -1870,7 +1902,7 @@ const styles = StyleSheet.create({
   itemName: { flex: 1, fontFamily: FontFamily.bold, fontSize: 13.5, color: Colors.text, marginBottom: 4 },
   sub: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted, marginTop: 1 },
   party: { fontFamily: FontFamily.bold, fontSize: 15, color: Colors.text, marginTop: 3 },
-  linesBox: { marginTop: 8, backgroundColor: Colors.cream, borderRadius: Radius.sm, padding: 8, gap: 2 },
+  linesBox: { marginTop: 8, backgroundColor: '#FFFFFF', borderRadius: 10, borderWidth: 1, borderColor: Colors.border, padding: 8, gap: 2 },
   lineItem: { fontFamily: FontFamily.medium, fontSize: 12, color: Colors.textInk },
   podLine: { fontFamily: FontFamily.semibold, fontSize: 11.5, color: Colors.primary, marginTop: 8 },
   rejLine: { fontFamily: FontFamily.semibold, fontSize: 11.5, color: Colors.red, marginTop: 6 },

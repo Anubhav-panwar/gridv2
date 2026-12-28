@@ -1,7 +1,12 @@
 /**
  * Field Activity & App Offline Sync Screen (`app/(app)/sync.tsx`).
- * Displays live SQLite GPS point queue, offline check-ins / visit logs / media queue,
- * persistent sync preferences, and manual "Sync now" trigger against live endpoints.
+ * Matches the Sync & offline mockup card structure (Phone #7):
+ * - Header right link: Sync now
+ * - Synced status highlight card + schedule description
+ * - Expandable Upload queue · N card
+ * - Expandable Conflicts · N card (with retry if failed actions exist)
+ * - Expandable On this phone card (Leads · vendors · items, cached masters, Photos & files, Encryption, Sync switches)
+ * - Outline Clear cached files button
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
@@ -19,15 +24,14 @@ import {
 import { router } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { useQueryClient } from '@tanstack/react-query';
-import { Colors, FontFamily } from '../../src/components/theme';
+import { canEditMasters, hasModuleAccess } from '../../src/auth/roles';
+import { useAuthStore } from '../../src/auth/store';
+import { Colors, FontFamily, inr } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import {
   BreadcrumbBar,
-  KvRow,
-  PrimaryButton,
-  SectionLabel,
+  FoldableCard,
   TagPill,
-  V101Card,
 } from '../../src/components/v101/V101UI';
 import { usePreviewStore } from '../../src/mocks/preview-store';
 import { V101_MASTER_ITEMS, useV101Store } from '../../src/v101/store';
@@ -42,12 +46,20 @@ import {
   getCachedMediaBytes,
   getSyncPreferences,
   listOfflineFieldActions,
+  retryFailedOfflineActions,
   setSyncPreference,
   syncOfflineFieldQueue,
   type OfflineFieldActionRow,
   type SyncPreferences,
 } from '../../src/field-activity/offlineQueue';
 import { formatClockIst } from '../../src/services/fieldActivity';
+import {
+  acknowledgeRevisionHash,
+  formatRelativeSyncAge,
+  readCachedMastersSnapshot,
+  syncMastersSnapshot,
+  type MastersSnapshot,
+} from '../../src/services/masterSync';
 
 export default function SyncScreen() {
   const isPreview = usePreviewStore(s => s.isPreview);
@@ -55,10 +67,29 @@ export default function SyncScreen() {
   return <ServerSyncScreen />;
 }
 
+function SyncKv({ label, value, mono }: { label: string; value: string; mono?: boolean }) {
+  return (
+    <View style={styles.kvRow}>
+      <Text style={styles.kvLbl}>{label}</Text>
+      <Text style={[styles.kvVal, mono && { fontFamily: FontFamily.monoMedium }]} numberOfLines={2}>
+        {value}
+      </Text>
+    </View>
+  );
+}
+
 function ServerSyncScreen() {
   const queryClient = useQueryClient();
+  const user = useAuthStore(s => s.user);
+  const permissions = useAuthStore(s => s.permissions);
+  const roleKey = user?.role?.key || 'MEMBER';
+  const isAdmin = canEditMasters(roleKey);
+  const canReadField = hasModuleAccess(permissions, roleKey, 'field');
+
   const [trackingState, setTrackingState] = useState<LocalTrackingState | null>(null);
   const [queuedActions, setQueuedActions] = useState<OfflineFieldActionRow[]>([]);
+  const [mastersSnap, setMastersSnap] = useState<MastersSnapshot | null>(null);
+  const [mastersChanged, setMastersChanged] = useState(false);
   const [prefs, setPrefs] = useState<SyncPreferences>({
     syncMobileData: true,
     wifiPhotosOnly: false,
@@ -69,58 +100,85 @@ function ServerSyncScreen() {
   const [loading, setLoading] = useState(true);
   const [syncing, setSyncing] = useState(false);
 
-  const refreshQueueState = useCallback(async () => {
+  const refreshQueueState = useCallback(async (fetchMastersDelta = false) => {
     try {
-      const [track, actions, syncPrefs, bytes] = await Promise.all([
+      const [track, actions, syncPrefs, bytes, cachedSnap] = await Promise.all([
         getLocalTrackingState(),
         listOfflineFieldActions(false),
         getSyncPreferences(),
         getCachedMediaBytes(),
+        readCachedMastersSnapshot(),
       ]);
       setTrackingState(track);
       setQueuedActions(actions);
       setPrefs(syncPrefs);
       setMediaBytes(bytes);
+      if (cachedSnap) setMastersSnap(cachedSnap);
+
+      if (fetchMastersDelta || !cachedSnap) {
+        const res = await syncMastersSnapshot({ permissions, roleKey }).catch(() => null);
+        if (res?.snapshot) {
+          setMastersSnap(res.snapshot);
+          setMastersChanged(res.changed);
+        }
+      }
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [permissions, roleKey]);
 
   useEffect(() => {
-    void refreshQueueState();
+    void refreshQueueState(true);
   }, [refreshQueueState]);
 
   async function handleSyncNow() {
     setSyncing(true);
     try {
-      const [locRes, actionRes] = await Promise.all([
-        syncAllLocationQueues(),
-        syncOfflineFieldQueue({ force: true }),
+      const [locRes, actionRes, mastersRes] = await Promise.all([
+        canReadField
+          ? syncAllLocationQueues().catch(() => ({ synchronized: 0, fieldAccepted: 0, pending: 0, fieldPending: 0, error: undefined }))
+          : Promise.resolve({ synchronized: 0, fieldAccepted: 0, pending: 0, fieldPending: 0, error: undefined }),
+        canReadField
+          ? syncOfflineFieldQueue({ force: true })
+          : Promise.resolve({ synced: 0, pending: 0, failed: 0, lastError: undefined }),
+        syncMastersSnapshot({ permissions, roleKey }).catch(() => null),
       ]);
+      if (mastersRes?.snapshot) {
+        await acknowledgeRevisionHash(mastersRes.snapshot.revisionHash);
+        setMastersSnap(mastersRes.snapshot);
+        setMastersChanged(false);
+      }
+
       const nowIso = new Date().toISOString();
       const err = actionRes.lastError || locRes.error || null;
       await setSyncPreference('lastSyncAt', nowIso);
       await setSyncPreference('lastSyncError', err);
       await clearSyncedOfflineActions();
-      await queryClient.invalidateQueries({ queryKey: ['field-activity'] });
-      await queryClient.invalidateQueries({ queryKey: ['today'] });
-      await queryClient.invalidateQueries({ queryKey: ['dashboard'] });
-      await queryClient.invalidateQueries({ queryKey: ['leads'] });
-      await refreshQueueState();
+      await Promise.all([
+        queryClient.invalidateQueries({ queryKey: ['masters-sync'] }),
+        queryClient.invalidateQueries({ queryKey: ['master'] }),
+        queryClient.invalidateQueries({ queryKey: ['lead-lookups'] }),
+        queryClient.invalidateQueries({ queryKey: ['lead-options'] }),
+        queryClient.invalidateQueries({ queryKey: ['field-activity'] }),
+        queryClient.invalidateQueries({ queryKey: ['today'] }),
+        queryClient.invalidateQueries({ queryKey: ['dashboard'] }),
+        queryClient.invalidateQueries({ queryKey: ['leads'] }),
+      ]);
+      await refreshQueueState(false);
 
       const totalUploaded = (locRes.synchronized || 0) + (locRes.fieldAccepted || 0) + (actionRes.synced || 0);
       const remaining = (locRes.pending || 0) + (locRes.fieldPending || 0) + (actionRes.pending || 0) + (actionRes.failed || 0);
       if (err) {
         Alert.alert(
           'Partial sync',
-          `Synced ${totalUploaded} item(s); ${remaining} still queued (${err}).`,
+          `Uploaded ${totalUploaded} item(s) and refreshed masters; ${remaining} still queued (${err}).`,
         );
       } else {
         Alert.alert(
           'Sync complete',
           totalUploaded > 0
-            ? `Uploaded ${actionRes.synced} field action(s) and ${Math.max(locRes.synchronized, locRes.fieldAccepted || 0)} GPS point(s).`
-            : 'All GPS points, visits, and attachments are up to date.',
+            ? `Uploaded ${actionRes.synced} field action(s) and ${Math.max(locRes.synchronized, locRes.fieldAccepted || 0)} GPS point(s). Masters are up to date.`
+            : 'All offline queues, GPS points, and master picklists are up to date.',
         );
       }
     } catch (e) {
@@ -135,111 +193,129 @@ function ServerSyncScreen() {
     trackingState?.fieldPendingCount ?? 0,
   );
   const failedActions = queuedActions.filter(a => a.status === 'failed');
-  const totalQueued = pendingGpsCount + queuedActions.length;
+  const queueTotal = queuedActions.length + (pendingGpsCount > 0 ? 1 : 0);
   const cacheLabel =
     mediaBytes > 1024 * 1024
       ? `${(mediaBytes / (1024 * 1024)).toFixed(1)} MB`
       : `${Math.max(0, Math.round(mediaBytes / 1024))} KB`;
 
+  const lastSyncDisplay = formatRelativeSyncAge(prefs.lastSyncAt || mastersSnap?.syncedAt);
+
   return (
     <View style={styles.screen}>
-      <V101Header title="Sync & Offline Queue" showBack onBack={() => router.back()} />
+      <V101Header
+        title="Sync"
+        showBack
+        onBack={() => router.back()}
+        showBell={false}
+        showAvatar={false}
+        rightText={syncing ? 'Syncing…' : 'Sync now'}
+        onRightText={syncing ? undefined : () => void handleSyncNow()}
+      />
 
       <ScrollView
         contentContainerStyle={styles.scrollContent}
-        refreshControl={<RefreshControl refreshing={loading} onRefresh={() => void refreshQueueState()} tintColor={Colors.primary} />}
+        refreshControl={
+          <RefreshControl
+            refreshing={loading}
+            onRefresh={() => void refreshQueueState(true)}
+            tintColor={Colors.primary}
+          />
+        }
       >
-        <BreadcrumbBar parts={['More', 'Sync']} />
+        <BreadcrumbBar parts={isAdmin ? ['More', 'Admin', 'Masters', 'Sync'] : ['More', 'Masters', 'Sync']} />
 
-        <V101Card style={{ alignItems: 'center', paddingVertical: 16 }}>
-          <Text style={styles.sub}>Last synced</Text>
-          <Text style={styles.bigVal}>
-            {prefs.lastSyncAt ? formatClockIst(prefs.lastSyncAt) : 'Not synced yet'}
-          </Text>
+        {syncing ? <ActivityIndicator color={Colors.primary} style={{ marginBottom: 8 }} /> : null}
+
+        <FoldableCard
+          highlight
+          title={`${lastSyncDisplay} · ${prefs.syncMobileData ? 'Online' : 'Wi-Fi'}`}
+          rightMeta={mastersChanged ? 'Update ready' : undefined}
+          defaultCollapsed={false}
+        >
           <Text style={styles.sub}>
-            {totalQueued === 0
-              ? 'Everything is synced with Grid'
-              : `${queuedActions.length} queued action(s) · ${pendingGpsCount} queued GPS point(s)`}
+            Delta sync every 15 min and on app open · masters daily at 22:00
           </Text>
-        </V101Card>
+          {prefs.lastSyncAt ? (
+            <Text style={[styles.sub, { marginTop: 4 }]}>
+              {`Last upload check: ${formatClockIst(prefs.lastSyncAt)}`}
+            </Text>
+          ) : null}
+        </FoldableCard>
 
-        <PrimaryButton
-          icon="refresh-cw"
-          label={syncing ? 'Syncing…' : 'Sync now'}
-          disabled={syncing}
-          onPress={() => void handleSyncNow()}
-        />
-
-        {syncing && <ActivityIndicator color={Colors.primary} style={{ marginTop: 10 }} />}
-
-        <Text style={[styles.sub, { marginTop: 8 }]}>
-          GPS points and offline check-ins / visit logs are saved in encrypted local SQLite and retry automatically when signal returns.
-        </Text>
-
-        <SectionLabel>{`Offline GPS route queue · ${pendingGpsCount}`}</SectionLabel>
-        <V101Card>
-          <KvRow
-            label="Tracking session"
-            value={trackingState?.activeSessionId ? 'Active' : 'Idle'}
-            mono
-          />
-          <KvRow
-            label="Background GPS interval"
-            value={`${Math.round((trackingState?.intervalMs ?? 30000) / 1000)}s`}
-            mono
-          />
-          <KvRow
-            label="Queued / unsent GPS points"
-            value={`${trackingState?.pendingCount ?? 0} live · ${trackingState?.fieldPendingCount ?? 0} route`}
-            mono
-          />
-        </V101Card>
-
-        <SectionLabel>{`Offline action & media queue · ${queuedActions.length}`}</SectionLabel>
-        {queuedActions.length === 0 ? (
-          <V101Card>
-            <Text style={styles.sub}>No offline check-ins, visits, photos, or voice notes waiting.</Text>
-          </V101Card>
-        ) : (
-          <V101Card style={{ paddingVertical: 4 }}>
-            {queuedActions.map((act, idx) => (
-              <View
-                key={act.id}
-                style={[styles.row, idx === queuedActions.length - 1 && { borderBottomWidth: 0 }]}
-              >
-                <View style={{ flex: 1, marginRight: 8 }}>
-                  <Text style={styles.title}>{act.title}</Text>
-                  <Text style={styles.sub}>
-                    {act.kind} · {formatClockIst(act.createdAt)}
-                    {act.retryCount > 0 ? ` · ${act.retryCount} retr${act.retryCount === 1 ? 'y' : 'ies'}` : ''}
-                  </Text>
-                  {act.lastError ? (
-                    <Text style={[styles.sub, { color: Colors.red }]}>{act.lastError}</Text>
-                  ) : null}
-                </View>
-                <TagPill
-                  label={act.status === 'failed' ? 'Needs retry' : 'Queued'}
-                  tone={act.status === 'failed' ? 'ter' : 'gld'}
+        <FoldableCard title={`Upload queue · ${queueTotal}`} defaultCollapsed={false}>
+          {queueTotal === 0 ? (
+            <Text style={styles.sub}>No offline check-ins, visits, GPS batches, or media waiting to upload.</Text>
+          ) : (
+            <View>
+              {pendingGpsCount > 0 ? (
+                <SyncKv
+                  label="GPS route points"
+                  value={`${pendingGpsCount} buffered`}
+                  mono
                 />
-              </View>
-            ))}
-          </V101Card>
-        )}
+              ) : null}
+              {queuedActions.map(act => (
+                <View key={act.id} style={styles.kvRow}>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.kvLbl}>{act.kind}</Text>
+                    {act.lastError ? (
+                      <Text style={[styles.sub, { color: Colors.red }]}>{act.lastError}</Text>
+                    ) : null}
+                  </View>
+                  <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                    <Text style={styles.kvVal}>{act.title}</Text>
+                    {act.status === 'failed' ? <TagPill label="Retry" tone="ter" /> : null}
+                  </View>
+                </View>
+              ))}
+            </View>
+          )}
+        </FoldableCard>
 
-        <SectionLabel>{`Sync issues · ${failedActions.length}`}</SectionLabel>
-        <Text style={styles.sub}>
-          {failedActions.length === 0
-            ? 'No failed offline actions. Tap Sync now anytime after returning from low-network areas.'
-            : `${failedActions.length} action(s) returned a server error. Tap Sync now to retry or inspect them above.`}
-        </Text>
+        <FoldableCard title={`Conflicts · ${failedActions.length}`} defaultCollapsed={false}>
+          <Text style={styles.sub}>
+            If two people edit the same lead offline, the later server write wins and both edits are kept in the timeline.
+          </Text>
+          {failedActions.length > 0 ? (
+            <Pressable
+              style={styles.retryBtn}
+              onPress={() => {
+                void (async () => {
+                  await retryFailedOfflineActions();
+                  await handleSyncNow();
+                })();
+              }}
+            >
+              <Text style={styles.retryBtnTxt}>{`Retry ${failedActions.length} item(s)`}</Text>
+            </Pressable>
+          ) : null}
+        </FoldableCard>
 
-        <SectionLabel>On this phone</SectionLabel>
-        <V101Card style={{ paddingVertical: 6 }}>
-          <KvRow label="Queued media on disk" value={cacheLabel} mono />
-          <KvRow label="Storage" value="SQLite · persistent media directory" />
+        <FoldableCard title="On this phone" defaultCollapsed={false}>
+          <SyncKv
+            label="Leads · vendors · items"
+            value={
+              mastersSnap
+                ? `${inr(mastersSnap.leadsTotal)} · ${inr(mastersSnap.vendorsTotal)} · ${inr(mastersSnap.itemsTotal)}`
+                : 'Syncing…'
+            }
+            mono
+          />
+          <SyncKv
+            label="Masters cached"
+            value={
+              mastersSnap
+                ? `${mastersSnap.primaryPlantsCount} plants · ${mastersSnap.equipmentCount} equip · ${mastersSnap.fuelCount} fuels`
+                : 'Syncing…'
+            }
+            mono
+          />
+          <SyncKv label="Photos & files" value={`${cacheLabel} · cleared after 30 days`} />
+          <SyncKv label="Encryption" value="SQLite local store · SecureStore keys" />
           <View style={styles.switchRow}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.title}>Sync on mobile data</Text>
+              <Text style={styles.switchTitle}>Sync on mobile data</Text>
               <Text style={styles.sub}>off = Wi-Fi only</Text>
             </View>
             <Switch
@@ -251,9 +327,9 @@ function ServerSyncScreen() {
               trackColor={{ true: Colors.primary }}
             />
           </View>
-          <View style={[styles.switchRow, { borderBottomWidth: 0 }]}>
+          <View style={[styles.switchRow, { borderBottomWidth: 0, paddingBottom: 0 }]}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.title}>Photos on Wi-Fi only</Text>
+              <Text style={styles.switchTitle}>Photos on Wi-Fi only</Text>
               <Text style={styles.sub}>saves mobile data</Text>
             </View>
             <Switch
@@ -265,17 +341,15 @@ function ServerSyncScreen() {
               trackColor={{ true: Colors.primary }}
             />
           </View>
-        </V101Card>
+        </FoldableCard>
 
-        <PrimaryButton
-          variant="outline"
-          icon="trash-2"
+        <Pressable
+          style={[styles.clearBtn, mediaBytes === 0 && { opacity: 0.55 }]}
           disabled={mediaBytes === 0}
-          label={mediaBytes > 0 ? `Clear synced media cache · ${cacheLabel}` : 'No synced cache to clear'}
           onPress={() => {
             void (async () => {
               const removed = await clearSyncedMediaCache();
-              await refreshQueueState();
+              await refreshQueueState(false);
               Alert.alert(
                 'Cache cleaned',
                 removed > 0
@@ -284,7 +358,11 @@ function ServerSyncScreen() {
               );
             })();
           }}
-        />
+        >
+          <Text style={styles.clearBtnTxt}>
+            {mediaBytes > 0 ? `Clear cached files (${cacheLabel})` : 'Clear cached files'}
+          </Text>
+        </Pressable>
       </ScrollView>
     </View>
   );
@@ -303,93 +381,78 @@ function PreviewSyncScreen() {
 
   return (
     <View style={styles.screen}>
-      <V101Header title="Sync" showBack onBack={() => router.back()} />
+      <V101Header
+        title="Sync"
+        showBack
+        onBack={() => router.back()}
+        rightText="Sync now"
+        onRightText={() => {
+          syncAllDrafts();
+          Alert.alert('Sync Complete', 'All records and master tables are up to date.');
+        }}
+      />
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <BreadcrumbBar parts={['More', 'Sync']} />
+        <BreadcrumbBar parts={['More', 'Admin', 'Masters', 'Sync']} />
 
-        <V101Card style={{ alignItems: 'center', paddingVertical: 16 }}>
-          <Text style={styles.sub}>Last synced</Text>
-          <Text style={styles.bigVal}>{lastSyncAt}</Text>
-          <Text style={styles.sub}>{`${queued.length ? `${queued.length} queued · ` : ''}at 08:03 pm · 4G`}</Text>
-        </V101Card>
+        <FoldableCard highlight title={`${lastSyncAt} · 4G`} defaultCollapsed={false}>
+          <Text style={styles.sub}>
+            Delta sync every 15 min and on app open · masters daily at 22:00
+          </Text>
+        </FoldableCard>
 
-        <PrimaryButton
-          icon="refresh-cw"
-          label="Sync now"
-          onPress={() => {
-            syncAllDrafts();
-            Alert.alert('Sync Complete', 'All records and master tables are up to date.');
-          }}
-        />
-
-        <Text style={[styles.sub, { marginTop: 8 }]}>
-          Changes sync every 15 min and when the app opens · masters refresh every night at 10:00 pm.
-        </Text>
-
-        <SectionLabel>{`Upload queue · ${queued.length}`}</SectionLabel>
-        {queued.length === 0 ? (
-          <V101Card>
+        <FoldableCard title={`Upload queue · ${queued.length}`} defaultCollapsed={false}>
+          {queued.length === 0 ? (
             <Text style={styles.sub}>Everything is in Grid</Text>
-          </V101Card>
-        ) : (
-          <V101Card style={{ paddingVertical: 4 }}>
-            {queued.map((d, idx) => (
-              <Pressable
-                key={d.id}
-                style={[styles.row, idx === queued.length - 1 && { borderBottomWidth: 0 }]}
-                onPress={() => router.push('/(app)/drafts')}
-              >
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.title}>{d.kind}</Text>
-                  <Text style={styles.sub}>{d.title}</Text>
-                </View>
-                <Feather name="chevron-right" size={14} color={Colors.textLight} />
+          ) : (
+            queued.map(d => (
+              <Pressable key={d.id} onPress={() => router.push('/(app)/drafts')}>
+                <SyncKv label={d.kind} value={d.title} />
               </Pressable>
-            ))}
-          </V101Card>
-        )}
+            ))
+          )}
+        </FoldableCard>
 
-        <SectionLabel>Conflicts · 0</SectionLabel>
-        <Text style={styles.sub}>
-          If two people edit the same lead offline, the later save wins and both edits stay in the timeline.
-        </Text>
+        <FoldableCard title="Conflicts · 0" defaultCollapsed={false}>
+          <Text style={styles.sub}>
+            If two people edit the same lead offline, the later server write wins and both edits are kept in the timeline.
+          </Text>
+        </FoldableCard>
 
-        <SectionLabel>On this phone</SectionLabel>
-        <V101Card style={{ paddingVertical: 6 }}>
-          <KvRow
+        <FoldableCard title="On this phone" defaultCollapsed={false}>
+          <SyncKv
             label="Leads · vendors · items"
             value={`${leads.length} · ${vendorsDir.length} · ${V101_MASTER_ITEMS.length}`}
             mono
           />
-          <KvRow label="Photos & files" value={`${cacheMb} MB`} mono />
-          <KvRow label="Encryption" value="SQLCipher · device keystore" />
+          <SyncKv label="Photos & files" value={`${cacheMb} MB · cleared after 30 days`} />
+          <SyncKv label="Encryption" value="SQLCipher · device keystore" />
           <View style={styles.switchRow}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.title}>Sync on mobile data</Text>
+              <Text style={styles.switchTitle}>Sync on mobile data</Text>
               <Text style={styles.sub}>off = Wi-Fi only</Text>
             </View>
             <Switch value={syncMobileData} onValueChange={setSyncMobileData} trackColor={{ true: Colors.primary }} />
           </View>
-          <View style={[styles.switchRow, { borderBottomWidth: 0 }]}>
+          <View style={[styles.switchRow, { borderBottomWidth: 0, paddingBottom: 0 }]}>
             <View style={{ flex: 1 }}>
-              <Text style={styles.title}>Photos on Wi-Fi only</Text>
+              <Text style={styles.switchTitle}>Photos on Wi-Fi only</Text>
               <Text style={styles.sub}>saves mobile data</Text>
             </View>
             <Switch value={wifiPhotosOnly} onValueChange={setWifiPhotosOnly} trackColor={{ true: Colors.primary }} />
           </View>
-        </V101Card>
+        </FoldableCard>
 
-        <PrimaryButton
-          variant="outline"
-          icon="trash-2"
+        <Pressable
+          style={[styles.clearBtn, cacheMb === 0 && { opacity: 0.55 }]}
           disabled={cacheMb === 0}
-          label={cacheMb ? `Clear cached files · ${cacheMb} MB` : 'Cache cleared'}
           onPress={() => {
             setCacheMb(0);
             Alert.alert('Cleared', 'Offline photo cache freed.');
           }}
-        />
+        >
+          <Text style={styles.clearBtnTxt}>Clear cached files</Text>
+        </Pressable>
       </ScrollView>
     </View>
   );
@@ -398,23 +461,46 @@ function PreviewSyncScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: Colors.surface },
   scrollContent: { padding: 14, paddingBottom: 36 },
-  bigVal: { fontFamily: FontFamily.bold, fontSize: 22, color: Colors.primary, marginVertical: 4 },
   title: { fontFamily: FontFamily.bold, fontSize: 13, color: Colors.text },
-  sub: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 1 },
-  row: {
+  sub: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 2, lineHeight: 16 },
+  kvRow: {
     flexDirection: 'row',
-    alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    alignItems: 'center',
+    gap: 10,
+    paddingVertical: 3.5,
   },
+  kvLbl: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted },
+  kvVal: { fontFamily: FontFamily.semibold, fontSize: 11.5, color: Colors.text, textAlign: 'right', maxWidth: '64%' },
+  switchTitle: { fontFamily: FontFamily.semibold, fontSize: 12, color: Colors.text },
   switchRow: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'space-between',
-    paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
+    paddingVertical: 7,
+    marginTop: 4,
+    borderTopWidth: StyleSheet.hairlineWidth,
+    borderTopColor: Colors.border,
   },
+  clearBtn: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 14,
+    paddingVertical: 11,
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginTop: 4,
+  },
+  clearBtnTxt: { fontFamily: FontFamily.bold, fontSize: 13, color: Colors.textInk },
+  retryBtn: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 10,
+    paddingVertical: 8,
+    alignItems: 'center',
+    marginTop: 8,
+  },
+  retryBtnTxt: { fontFamily: FontFamily.bold, fontSize: 12, color: Colors.primary },
 });

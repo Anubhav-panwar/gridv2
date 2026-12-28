@@ -249,6 +249,18 @@ export default function SystemActivityScreen() {
             active
             onPress={() => setSortOrder(s => (s === 'desc' ? 'asc' : 'desc'))}
           />
+          {moduleCode || officeId || actorId || search.trim() ? (
+            <FilterChip
+              label="Clear"
+              onPress={() => {
+                setModuleCode('');
+                setOfficeId('');
+                setActorId('');
+                setSearch('');
+                setPage(1);
+              }}
+            />
+          ) : null}
         </ScrollView>
 
         <View style={styles.rowBetween}>

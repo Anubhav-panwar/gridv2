@@ -19,16 +19,13 @@ import { Feather } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { useAuthStore } from '../../src/auth/store';
 import { canManageTeam } from '../../src/auth/roles';
-import { Colors, FontFamily, Radius, formatTime12 } from '../../src/components/theme';
+import { Colors, FontFamily, formatTime12 } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import {
   AvatarCircle,
-  BreadcrumbBar,
-  FilterChip,
   KpiTile,
   PrimaryButton,
   SearchBar,
-  SectionLabel,
   SegmentedTabs,
   TagPill,
   V101Card,
@@ -46,12 +43,51 @@ import {
   formatClockInTimezone,
   type DirectoryEmployeeEntry,
   type PeopleAttFilter,
-  type PeopleRoleFilter,
+  type PeopleSortKey,
 } from '../../src/services/directory';
 
-type PeopleTab = 'dir' | 'att' | 'org';
-type PreviewTab = 'dir' | 'att';
+type PeopleTab = 'dir' | 'att';
 type AttFilter = PeopleAttFilter;
+
+const SORT_OPTIONS: Array<{ key: PeopleSortKey; label: string }> = [
+  { key: 'name', label: 'Name' },
+  { key: 'status', label: 'Status' },
+  { key: 'checkin', label: 'Check-in' },
+  { key: 'office', label: 'Office' },
+];
+
+function SortStrip({
+  sortBy,
+  sortDir,
+  onSelect,
+}: {
+  sortBy: PeopleSortKey;
+  sortDir: 'asc' | 'desc';
+  onSelect: (key: PeopleSortKey) => void;
+}) {
+  return (
+    <View style={styles.sortBar}>
+      <Text style={styles.sortLabel}>Sort</Text>
+      <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.sortChips}>
+        {SORT_OPTIONS.map(opt => {
+          const active = sortBy === opt.key;
+          return (
+            <Pressable
+              key={opt.key}
+              style={[styles.sortChip, active && styles.sortChipActive]}
+              onPress={() => onSelect(opt.key)}
+            >
+              <Text style={[styles.sortChipTxt, active && styles.sortChipTxtActive]}>
+                {opt.label}
+                {active && sortDir === 'desc' ? ' ↓' : ''}
+              </Text>
+            </Pressable>
+          );
+        })}
+      </ScrollView>
+    </View>
+  );
+}
 
 export const PX_META: Record<string, { title: string; ph: string; em: string; join: string; base: string }> = {
   'Rajender Reddy': { title: 'Founder & Managing Director', ph: '+91 90000 10001', em: 'rajender@clearenergy.ai', join: '2021-01-04', base: 'Hyderabad, Telangana' },
@@ -126,13 +162,20 @@ export default function PeopleScreen() {
 function ServerPeopleScreen() {
   const params = useLocalSearchParams<{ tab?: string }>();
   const user = useAuthStore(s => s.user);
+  const isManager = canManageTeam(user?.role?.key || 'MEMBER');
   const initialTab: PeopleTab =
-    params.tab === 'att' || params.tab === 'org' ? params.tab : 'dir';
+    params.tab === 'att'
+      ? 'att'
+      : params.tab === 'dir'
+      ? 'dir'
+      : isManager
+      ? 'att'
+      : 'dir';
 
   const [tab, setTab] = useState<PeopleTab>(initialTab);
   const [attFilter, setAttFilter] = useState<AttFilter>('');
-  const [roleFilter, setRoleFilter] = useState<PeopleRoleFilter>('All');
-  const [officeFilter, setOfficeFilter] = useState<string>('All');
+  const [sortBy, setSortBy] = useState<PeopleSortKey>('name');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [query, setQuery] = useState('');
 
   const directoryQuery = useQuery({
@@ -151,29 +194,21 @@ function ServerPeopleScreen() {
       filterDirectoryEntries(entries, {
         tab,
         query: tab === 'dir' ? query : '',
-        roleFilter: tab === 'dir' ? roleFilter : 'All',
-        officeId: tab === 'dir' ? officeFilter : 'All',
         attFilter,
+        sortBy,
+        sortDir,
       }),
-    [entries, tab, query, roleFilter, officeFilter, attFilter],
+    [entries, tab, query, attFilter, sortBy, sortDir],
   );
 
-  // Build Reporting Hierarchy sections for Org Chart tab
-  const orgGroups = useMemo(() => {
-    const byId = new Map(entries.map(e => [e.id, e]));
-    const childrenByMgr = new Map<string, DirectoryEmployeeEntry[]>();
-    const roots: DirectoryEmployeeEntry[] = [];
-    for (const e of entries) {
-      if (e.managerId && byId.has(e.managerId) && e.managerId !== e.id) {
-        const list = childrenByMgr.get(e.managerId) || [];
-        list.push(e);
-        childrenByMgr.set(e.managerId, list);
-      } else {
-        roots.push(e);
-      }
+  const handleSortPress = (key: PeopleSortKey) => {
+    if (sortBy === key) {
+      setSortDir(d => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortBy(key);
+      setSortDir('asc');
     }
-    return { roots, childrenByMgr };
-  }, [entries]);
+  };
 
   const openProfile = (entry: DirectoryEmployeeEntry) => {
     router.push({
@@ -189,16 +224,14 @@ function ServerPeopleScreen() {
       if (inClock) {
         return `in ${inClock}${outClock ? ` · out ${outClock}` : ' · on duty'} · ${entry.whereText}`;
       }
-      return `no check-in · ${entry.whereText}`;
+      return 'no check-in';
     }
-    const parts = [entry.designation, entry.whereText];
-    if (entry.managerName !== '—') parts.push(`↳ ${entry.managerName}`);
-    return parts.filter(Boolean).join(' · ');
+    return [entry.designation, entry.whereText].filter(Boolean).join(' · ');
   };
 
   return (
     <View style={styles.screen}>
-      <V101Header title="People" showBack onBack={() => router.back()} />
+      <V101Header title="People" showBack showBell showAvatar onBack={() => router.back()} />
 
       <ScrollView
         contentContainerStyle={styles.scrollContent}
@@ -210,8 +243,6 @@ function ServerPeopleScreen() {
           />
         }
       >
-        <BreadcrumbBar parts={['More', 'People']} />
-
         <SegmentedTabs<PeopleTab>
           value={tab}
           onChange={v => {
@@ -221,7 +252,6 @@ function ServerPeopleScreen() {
           options={[
             { key: 'dir', label: 'Directory' },
             { key: 'att', label: 'Today' },
-            { key: 'org', label: 'Org chart' },
           ]}
         />
 
@@ -245,91 +275,10 @@ function ServerPeopleScreen() {
               onPress={() => void directoryQuery.refetch()}
             />
           </V101Card>
-        ) : tab === 'org' ? (
-          <View style={{ marginTop: 10 }}>
-            <SectionLabel right={`${entries.length} members`}>Reporting hierarchy</SectionLabel>
-            {orgGroups.roots.length === 0 ? (
-              <V101Card>
-                <Text style={styles.emptyText}>No reporting hierarchy records available.</Text>
-              </V101Card>
-            ) : (
-              orgGroups.roots.map(root => {
-                const reports = orgGroups.childrenByMgr.get(root.id) || [];
-                return (
-                  <V101Card key={root.id} style={{ paddingVertical: 8 }}>
-                    <Pressable style={styles.orgParentRow} onPress={() => openProfile(root)}>
-                      <AvatarCircle name={root.fullName} size={36} color={root.avatarColor} />
-                      <View style={{ flex: 1 }}>
-                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                          <Text style={styles.name}>{root.fullName}</Text>
-                          <TagPill label={root.role.name} tone={root.role.tone} />
-                        </View>
-                        <Text style={styles.sub} numberOfLines={1}>
-                          {`${root.designation} · ${root.whereText}`}
-                        </Text>
-                      </View>
-                      <TagPill label={root.attendance.label} tone={root.attendance.tone} />
-                    </Pressable>
-
-                    {reports.length > 0 ? (
-                      <View style={styles.orgChildrenWrap}>
-                        {reports.map((child, idx) => {
-                          const subReports = orgGroups.childrenByMgr.get(child.id) || [];
-                          return (
-                            <View key={child.id}>
-                              <Pressable
-                                style={[
-                                  styles.orgChildRow,
-                                  idx === reports.length - 1 && subReports.length === 0 && { borderBottomWidth: 0 },
-                                ]}
-                                onPress={() => openProfile(child)}
-                              >
-                                <View style={styles.orgBranchLine} />
-                                <AvatarCircle name={child.fullName} size={30} color={child.avatarColor} />
-                                <View style={{ flex: 1 }}>
-                                  <Text style={styles.name}>{child.fullName}</Text>
-                                  <Text style={styles.sub} numberOfLines={1}>
-                                    {`${child.designation} · ${child.role.name}${subReports.length ? ` · ${subReports.length} reports` : ''}`}
-                                  </Text>
-                                </View>
-                                <TagPill label={child.attendance.label} tone={child.attendance.tone} />
-                                <Feather name="chevron-right" size={14} color={Colors.textLight} />
-                              </Pressable>
-                              {subReports.map((leaf, leafIdx) => (
-                                <Pressable
-                                  key={leaf.id}
-                                  style={[
-                                    styles.orgLeafRow,
-                                    idx === reports.length - 1 && leafIdx === subReports.length - 1 && { borderBottomWidth: 0 },
-                                  ]}
-                                  onPress={() => openProfile(leaf)}
-                                >
-                                  <View style={styles.orgBranchLine} />
-                                  <AvatarCircle name={leaf.fullName} size={26} color={leaf.avatarColor} />
-                                  <View style={{ flex: 1 }}>
-                                    <Text style={styles.name}>{leaf.fullName}</Text>
-                                    <Text style={styles.sub} numberOfLines={1}>
-                                      {`${leaf.designation} · ${leaf.whereText}`}
-                                    </Text>
-                                  </View>
-                                  <TagPill label={leaf.attendance.label} tone={leaf.attendance.tone} />
-                                </Pressable>
-                              ))}
-                            </View>
-                          );
-                        })}
-                      </View>
-                    ) : null}
-                  </V101Card>
-                );
-              })
-            )}
-          </View>
         ) : (
           <>
             {tab === 'att' ? (
               <View style={{ marginTop: 10 }}>
-                <SectionLabel right={bundle?.todayDate}>{`Daily status · ${kpis.total} scheduled`}</SectionLabel>
                 <View style={styles.kpiGrid}>
                   <KpiTile
                     label="Checked in"
@@ -372,75 +321,37 @@ function ServerPeopleScreen() {
                 <SearchBar
                   value={query}
                   onChangeText={setQuery}
-                  placeholder="Name, title, role, office or city"
+                  placeholder="Name, title or city"
                 />
-                <ScrollView
-                  horizontal
-                  showsHorizontalScrollIndicator={false}
-                  contentContainerStyle={styles.chipStrip}
-                >
-                  {(['All', 'Admin', 'Manager', 'Member'] as PeopleRoleFilter[]).map(r => (
-                    <FilterChip
-                      key={r}
-                      label={r === 'All' ? 'Everyone' : `${r}s`}
-                      active={roleFilter === r}
-                      onPress={() => setRoleFilter(r)}
-                    />
-                  ))}
-                  {(bundle?.offices || []).length > 1 ? (
-                    <>
-                      <View style={styles.chipSep} />
-                      <FilterChip
-                        label="All offices"
-                        active={officeFilter === 'All'}
-                        onPress={() => setOfficeFilter('All')}
-                      />
-                      {(bundle?.offices || []).map(off => (
-                        <FilterChip
-                          key={off.id}
-                          label={off.name}
-                          active={officeFilter === off.id}
-                          onPress={() => setOfficeFilter(cur => (cur === off.id ? 'All' : off.id))}
-                        />
-                      ))}
-                    </>
-                  ) : null}
-                </ScrollView>
               </View>
             )}
 
-            <SectionLabel right={`${filtered.length} ${filtered.length === 1 ? 'person' : 'people'}`}>
-              {tab === 'att' ? 'Attendance today' : 'Team directory'}
-            </SectionLabel>
+            <SortStrip sortBy={sortBy} sortDir={sortDir} onSelect={handleSortPress} />
 
-            <V101Card style={{ paddingVertical: 4 }}>
-              {filtered.length === 0 ? (
+            {filtered.length === 0 ? (
+              <V101Card style={{ marginTop: 4 }}>
                 <Text style={styles.emptyText}>
-                  {tab === 'att' ? 'Nobody matches this attendance filter.' : 'Nobody matches your filters.'}
+                  {tab === 'att' ? 'Nobody matches this attendance filter.' : 'Nobody matches your search.'}
                 </Text>
-              ) : (
-                filtered.map((entry, idx) => (
-                  <Pressable
-                    key={entry.id}
-                    style={[styles.personRow, idx === filtered.length - 1 && { borderBottomWidth: 0 }]}
-                    onPress={() => openProfile(entry)}
-                  >
-                    <AvatarCircle name={entry.fullName} size={36} color={entry.avatarColor} />
-                    <View style={{ flex: 1 }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                        <Text style={styles.name}>{entry.fullName}</Text>
-                        <TagPill label={entry.role.name} tone={entry.role.tone} />
-                      </View>
-                      <Text style={styles.sub} numberOfLines={1}>
-                        {renderPersonSubtitle(entry)}
-                      </Text>
-                    </View>
-                    <TagPill label={entry.attendance.label} tone={entry.attendance.tone} />
-                    <Feather name="chevron-right" size={14} color={Colors.textLight} />
-                  </Pressable>
-                ))
-              )}
-            </V101Card>
+              </V101Card>
+            ) : (
+              filtered.map(entry => (
+                <Pressable
+                  key={entry.id}
+                  style={styles.personCard}
+                  onPress={() => openProfile(entry)}
+                >
+                  <AvatarCircle name={entry.fullName} size={32} color={entry.avatarColor} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.name}>{entry.fullName}</Text>
+                    <Text style={styles.sub} numberOfLines={2}>
+                      {renderPersonSubtitle(entry)}
+                    </Text>
+                  </View>
+                  <TagPill label={entry.attendance.label.toUpperCase()} tone={entry.attendance.tone} />
+                </Pressable>
+              ))
+            )}
           </>
         )}
       </ScrollView>
@@ -454,9 +365,20 @@ function PreviewPeopleScreen() {
   const me = personForRole(user?.role.key);
   const { timings, absentUsers } = useV101Store();
 
-  const [tab, setTab] = useState<PreviewTab>('dir');
+  const [tab, setTab] = useState<PeopleTab>(isManager ? 'att' : 'dir');
   const [attFilter, setAttFilter] = useState<AttFilter>('');
+  const [sortBy, setSortBy] = useState<PeopleSortKey>('name');
+  const [sortDir, setSortDir] = useState<'asc' | 'desc'>('asc');
   const [query, setQuery] = useState('');
+
+  const handleSortPress = (key: PeopleSortKey) => {
+    if (sortBy === key) {
+      setSortDir(d => (d === 'asc' ? 'desc' : 'asc'));
+    } else {
+      setSortBy(key);
+      setSortDir('asc');
+    }
+  };
 
   const counts = useMemo(() => {
     let inn = 0;
@@ -475,6 +397,8 @@ function PreviewPeopleScreen() {
 
   const rows = useMemo(() => {
     const q = query.trim().toLowerCase();
+    const mult = sortDir === 'desc' ? -1 : 1;
+    const statusOrder: Record<string, number> = { present: 0, late: 1, leave: 2, absent: 3 };
     return V101_PEOPLE.filter(p => {
       const meta = PX_META[p.n];
       if (tab === 'att') {
@@ -486,17 +410,32 @@ function PreviewPeopleScreen() {
       }
       if (!q) return true;
       return `${p.n} ${meta?.title || p.t} ${meta?.base || p.o}`.toLowerCase().includes(q);
+    }).sort((a, b) => {
+      const attA = getTodayAtt(a.n, timings, absentUsers);
+      const attB = getTodayAtt(b.n, timings, absentUsers);
+      if (sortBy === 'status') {
+        const diff = (statusOrder[attA.st] ?? 9) - (statusOrder[attB.st] ?? 9);
+        if (diff !== 0) return diff * mult;
+      } else if (sortBy === 'checkin') {
+        if (!attA.inT && !attB.inT) return a.n.localeCompare(b.n);
+        if (!attA.inT) return 1;
+        if (!attB.inT) return -1;
+        const diff = toMin(attA.inT) - toMin(attB.inT);
+        if (diff !== 0) return diff * mult;
+      } else if (sortBy === 'office') {
+        const diff = a.o.localeCompare(b.o);
+        if (diff !== 0) return diff * mult;
+      }
+      return a.n.localeCompare(b.n) * (sortBy === 'name' ? mult : 1);
     });
-  }, [tab, attFilter, query, timings, absentUsers, isManager, me.n]);
+  }, [tab, attFilter, query, timings, absentUsers, isManager, me.n, sortBy, sortDir]);
 
   return (
     <View style={styles.screen}>
-      <V101Header title="People" showBack onBack={() => router.back()} />
+      <V101Header title="People" showBack showBell showAvatar onBack={() => router.back()} />
 
       <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
-        <BreadcrumbBar parts={['More', 'People']} />
-
-        <SegmentedTabs<PreviewTab>
+        <SegmentedTabs<PeopleTab>
           value={tab}
           onChange={v => {
             setTab(v);
@@ -553,98 +492,100 @@ function PreviewPeopleScreen() {
           </View>
         )}
 
-        <V101Card style={{ marginTop: 8, paddingVertical: 4 }}>
-          {rows.length === 0 ? (
+        <SortStrip sortBy={sortBy} sortDir={sortDir} onSelect={handleSortPress} />
+
+        {rows.length === 0 ? (
+          <V101Card style={{ marginTop: 4 }}>
             <Text style={styles.emptyText}>Nobody matches</Text>
-          ) : (
-            rows.map((p, idx) => {
-              const a = getTodayAtt(p.n, timings, absentUsers);
-              const meta = PX_META[p.n];
-              const whereTxt = /Field|Site/.test(meta?.title || p.t)
-                ? `Field · ${(meta?.base || p.o).split(',')[0]}`
-                : p.o;
-              return (
-                <Pressable
-                  key={p.n}
-                  style={[styles.personRow, idx === rows.length - 1 && { borderBottomWidth: 0 }]}
-                  onPress={() => router.push({ pathname: '/(app)/profile', params: { name: p.n } })}
-                >
-                  <AvatarCircle name={p.n} size={34} color={p.c} />
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.name}>{p.n}</Text>
-                    <Text style={styles.sub} numberOfLines={1}>
-                      {tab === 'att'
-                        ? a.inT
-                          ? `in ${formatTime12(a.inT)}${a.outT ? ` · out ${formatTime12(a.outT)}` : ' · on duty'} · ${whereTxt}`
-                          : `no check-in · ${whereTxt}`
-                        : `${meta?.title || p.t} · ${whereTxt}`}
-                    </Text>
-                  </View>
-                  <TagPill label={a.label} tone={a.tone} />
-                  <Feather name="chevron-right" size={14} color={Colors.textLight} />
-                </Pressable>
-              );
-            })
-          )}
-        </V101Card>
+          </V101Card>
+        ) : (
+          rows.map(p => {
+            const a = getTodayAtt(p.n, timings, absentUsers);
+            const meta = PX_META[p.n];
+            const whereTxt = /Field|Site/.test(meta?.title || p.t)
+              ? `Field · ${(meta?.base || p.o).split(',')[0]}`
+              : p.o;
+            return (
+              <Pressable
+                key={p.n}
+                style={styles.personCard}
+                onPress={() => router.push({ pathname: '/(app)/profile', params: { name: p.n } })}
+              >
+                <AvatarCircle name={p.n} size={32} color={p.c} />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.name}>{p.n}</Text>
+                  <Text style={styles.sub} numberOfLines={2}>
+                    {tab === 'att'
+                      ? a.inT
+                        ? `in ${formatTime12(a.inT)}${a.outT ? ` · out ${formatTime12(a.outT)}` : ' · on duty'} · ${whereTxt}`
+                        : 'no check-in'
+                      : `${meta?.title || p.t} · ${whereTxt}`}
+                  </Text>
+                </View>
+                <TagPill label={a.label.toUpperCase()} tone={a.tone} />
+              </Pressable>
+            );
+          })
+        )}
       </ScrollView>
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Colors.surface },
+  screen: { flex: 1, backgroundColor: '#FFFFFF' },
   scrollContent: { padding: 14, paddingBottom: 36 },
   centerBox: { paddingVertical: 32, alignItems: 'center', gap: 10 },
   loadingText: { fontFamily: FontFamily.regular, fontSize: 12.5, color: Colors.textMuted },
   kpiGrid: { flexDirection: 'row', gap: 8 },
-  chipStrip: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 8, paddingBottom: 4 },
-  chipSep: { width: 1, height: 18, backgroundColor: Colors.border, marginHorizontal: 2 },
-  personRow: {
+  sortBar: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
+    marginTop: 10,
+    marginBottom: 10,
+  },
+  sortLabel: {
+    fontFamily: FontFamily.semibold,
+    fontSize: 11,
+    color: '#8A8270',
+    letterSpacing: 0.2,
+  },
+  sortChips: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  sortChip: {
+    paddingHorizontal: 11,
+    paddingVertical: 5,
+    borderRadius: 12,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#DED6C4',
+  },
+  sortChipActive: {
+    backgroundColor: Colors.primary,
+    borderColor: Colors.primary,
+  },
+  sortChipTxt: {
+    fontFamily: FontFamily.medium,
+    fontSize: 11.5,
+    color: '#3B3A36',
+  },
+  sortChipTxtActive: {
+    fontFamily: FontFamily.semibold,
+    color: '#FFFFFF',
+  },
+  personCard: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
+    borderWidth: 1,
+    borderColor: Colors.borderWarm,
+    paddingHorizontal: 12,
     paddingVertical: 10,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  orgParentRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 10,
-    paddingVertical: 6,
-  },
-  orgChildrenWrap: {
-    marginTop: 6,
-    marginLeft: 16,
-    borderLeftWidth: 1.5,
-    borderLeftColor: Colors.border,
-    paddingLeft: 10,
-  },
-  orgChildRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  orgLeafRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    paddingVertical: 7,
-    paddingLeft: 18,
-    borderBottomWidth: 1,
-    borderBottomColor: Colors.border,
-  },
-  orgBranchLine: {
-    width: 10,
-    height: 1.5,
-    backgroundColor: Colors.border,
-    marginLeft: -10,
+    marginBottom: 8,
   },
   name: { fontFamily: FontFamily.bold, fontSize: 13, color: Colors.text },
-  sub: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 1 },
+  sub: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textMuted, marginTop: 1 },
   emptyText: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted, paddingVertical: 16, textAlign: 'center' },
 });

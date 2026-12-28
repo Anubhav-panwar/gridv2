@@ -181,6 +181,10 @@ export default function OfficesScreen() {
       Alert.alert('Invalid office details', err);
       return;
     }
+    if (!form.address.trim()) {
+      Alert.alert('Address required', 'Enter the office street/park address.');
+      return;
+    }
     setSaving(true);
     try {
       if (form.editing) {
@@ -363,7 +367,7 @@ export default function OfficesScreen() {
               placeholderTextColor={Colors.textLight}
             />
 
-            <Text style={styles.lbl}>ADDRESS</Text>
+            <Text style={styles.lbl}>ADDRESS *</Text>
             <TextInput
               style={styles.input}
               value={form.address}

@@ -945,7 +945,7 @@ function PreviewNewRetailLeadScreen({ src }: { src?: string }) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   content: { padding: 14, paddingBottom: 42 },
   eyebrow: { fontFamily: FontFamily.bold, fontSize: 10.5, letterSpacing: 0.7, color: Colors.primary, marginBottom: 4 },
   secHdr: { fontFamily: FontFamily.bold, fontSize: 12.5, textTransform: 'uppercase', color: Colors.primary, marginTop: 16, marginBottom: 8 },

@@ -217,8 +217,26 @@ export type TodayPayload = DashboardPayload & {
   inventoryApprovals: ServerInventoryMove[];
 };
 
-export function getDashboard(range: DashboardRangeKey, signal?: AbortSignal) {
-  return request<{ data: DashboardPayload }>(`/dashboard?range=${encodeURIComponent(range)}`, { signal });
+export function getDashboard(
+  range: DashboardRangeKey | 'custom',
+  signalOrOpts?: AbortSignal | { stateId?: string; ownerId?: string; officeId?: string; fromDate?: string; toDate?: string; signal?: AbortSignal },
+) {
+  const opts =
+    signalOrOpts && 'stateId' in signalOrOpts ||
+    (signalOrOpts && 'ownerId' in signalOrOpts) ||
+    (signalOrOpts && 'officeId' in signalOrOpts) ||
+    (signalOrOpts && 'fromDate' in signalOrOpts) ||
+    (signalOrOpts && 'toDate' in signalOrOpts) ||
+    (signalOrOpts && 'signal' in signalOrOpts)
+      ? (signalOrOpts as { stateId?: string; ownerId?: string; officeId?: string; fromDate?: string; toDate?: string; signal?: AbortSignal })
+      : { signal: signalOrOpts as AbortSignal | undefined };
+  const sp = new URLSearchParams({ range: String(range || '6') });
+  if (opts.fromDate) sp.set('fromDate', opts.fromDate);
+  if (opts.toDate) sp.set('toDate', opts.toDate);
+  if (opts.stateId) sp.set('stateId', opts.stateId);
+  if (opts.ownerId) sp.set('ownerId', opts.ownerId);
+  if (opts.officeId) sp.set('officeId', opts.officeId);
+  return request<{ data: DashboardPayload }>(`/dashboard?${sp.toString()}`, { signal: opts.signal });
 }
 
 export function getToday(signal?: AbortSignal) {

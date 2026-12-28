@@ -139,21 +139,26 @@ function PreviewFieldActivityScreen() {
     return () => clearInterval(t);
   }, [fieldDuty, visitOnSite]);
 
-  // Route replay timer
+  // Route replay timer (smooth 80ms frame steps)
   useEffect(() => {
     if (!playing) return;
     const t = setInterval(() => {
       setReplayProgress(p => {
-        const next = p + 0.08;
+        const next = Math.min(1, Number((p + 0.015).toFixed(3)));
         if (next >= 1) {
           setPlaying(false);
           return 1;
         }
         return next;
       });
-    }, 350);
+    }, 80);
     return () => clearInterval(t);
   }, [playing]);
+
+  const personDayRepsById = useMemo(
+    () => new Map(FIELD_REPS.map(r => [r.id, [r]])),
+    [],
+  );
 
   const nareshState: 'missed' | 'reminded' | 'absent' = absentUsers.naresh
     ? 'absent'
@@ -275,7 +280,7 @@ function PreviewFieldActivityScreen() {
         </View>
 
         <TeamRouteMapCanvas
-          reps={[rep]}
+          reps={personDayRepsById.get(rep.id) || FIELD_REPS}
           selectedId={rep.id}
           replayProgress={replayProgress}
           legendText={`Route replay · ${Math.round(replayProgress * 100)}%`}
@@ -290,7 +295,7 @@ function PreviewFieldActivityScreen() {
               if (playing) {
                 setPlaying(false);
               } else {
-                setReplayProgress(0.15);
+                if (replayProgress >= 0.99) setReplayProgress(0);
                 setPlaying(true);
               }
             }}

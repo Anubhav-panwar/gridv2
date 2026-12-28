@@ -46,6 +46,7 @@ import {
   createLead,
   getLeadReferenceLookups,
   previewLeadEstimate,
+  resolveArchivedLeadMasterOptions,
   resolveLeadTypeId,
   toNumber,
   updateLead,
@@ -104,7 +105,27 @@ export function ServerTeaasLeadForm({
     enabled: !!user?.id,
   });
   const lookups = lookupsQuery.data;
-  const options = lookups?.options;
+  const baseOptions = lookups?.options;
+
+  const archivedQuery = useQuery({
+    queryKey: ['lead-archived-masters-teaas', editLead?.id, !!baseOptions],
+    queryFn: ({ signal }) => resolveArchivedLeadMasterOptions(editLead, baseOptions, signal),
+    enabled: isEdit && !!baseOptions && !!editLead,
+  });
+
+  const options = useMemo(() => {
+    if (!baseOptions) return undefined;
+    const arch = archivedQuery.data;
+    if (!arch || (!arch.extraPlants.length && !arch.extraEquipment.length && !arch.extraFuels.length)) {
+      return baseOptions;
+    }
+    return {
+      ...baseOptions,
+      'plant-types': [...(baseOptions['plant-types'] || []), ...arch.extraPlants],
+      'equipment-types': [...(baseOptions['equipment-types'] || []), ...arch.extraEquipment],
+      fuels: [...(baseOptions.fuels || []), ...arch.extraFuels],
+    };
+  }, [baseOptions, archivedQuery.data]);
 
   const resolvedLeadTypeId =
     editLead?.leadTypeId || initialLeadTypeId || resolveLeadTypeId(options, 'teaas') || '';
@@ -416,6 +437,8 @@ export function ServerTeaasLeadForm({
         client.invalidateQueries({ queryKey: ['lead', saved.id] }),
         client.invalidateQueries({ queryKey: ['today'] }),
         client.invalidateQueries({ queryKey: ['dashboard'] }),
+        client.invalidateQueries({ queryKey: ['master-other-queue'] }),
+        client.invalidateQueries({ queryKey: ['masters-sync'] }),
       ]);
 
       if (isEdit) {
@@ -519,8 +542,10 @@ export function ServerTeaasLeadForm({
           </View>
 
           {teq.map((e, idx) => {
-            const eqLabel = eqTypes.find(x => x.id === e.equipmentTypeId)?.name || 'Equipment';
+            const eqObj = eqTypes.find(x => x.id === e.equipmentTypeId);
+            const eqLabel = eqObj?.name || 'Equipment';
             const steamMode = isSteamEquipment(e.equipmentTypeId);
+            const showOtherName = !!e.otherName || /other/i.test(`${eqObj?.code || ''} ${eqLabel}`);
             return (
               <V101Card key={idx}>
                 <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 6 }}>
@@ -529,6 +554,17 @@ export function ServerTeaasLeadForm({
                     <Text style={{ color: Colors.red, fontSize: 12, fontFamily: FontFamily.semibold }}>Remove</Text>
                   </Pressable>
                 </View>
+                {showOtherName ? (
+                  <>
+                    <Text style={styles.lbl}>Custom equipment name (queued for Admin)</Text>
+                    <TextInput
+                      style={styles.input}
+                      value={e.otherName}
+                      onChangeText={v => setTeq(cur => cur.map((x, k) => (k === idx ? { ...x, otherName: v } : x)))}
+                      placeholder="Write the equipment"
+                    />
+                  </>
+                ) : null}
                 <View style={styles.row2}>
                   {steamMode ? (
                     <View style={{ flex: 1 }}>
@@ -645,7 +681,16 @@ export function ServerTeaasLeadForm({
       <PickerSheet
         visible={picker === 'plant'}
         title="Industry"
-        options={(options?.['plant-types'] || []).map(p => ({ value: p.id, label: p.name || p.code || p.id }))}
+        options={(options?.['plant-types'] || []).map(p => {
+          const isOther = /other/i.test(`${p.code || ''} ${p.name || ''}`);
+          const isArchived = p.active === false;
+          const isMore = !isOther && !isArchived && Number(p.sortOrder ?? 0) >= 23;
+          return {
+            value: p.id,
+            label: p.name || p.code || p.id,
+            group: isOther ? 'Other' : isArchived ? 'Saved on lead' : isMore ? 'More plant types' : 'Plant types',
+          };
+        })}
         selected={plantTypeId}
         onSelect={setPlantTypeId}
         onClose={() => setPicker(null)}
@@ -827,6 +872,28 @@ function PreviewNewTeaasLeadScreen({ src }: { src?: string }) {
           </View>
         </View>
 
+        <Text style={styles.secHdr}>Contact (mobile or email *)</Text>
+        <View style={styles.row2}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.lbl}>Contact person</Text>
+            <TextInput style={styles.input} value={contact} onChangeText={setContact} placeholder="Plant head name" />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.lbl}>Designation</Text>
+            <TextInput style={styles.input} value={desig} onChangeText={setDesig} placeholder="Director / Manager" />
+          </View>
+        </View>
+        <View style={styles.row2}>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.lbl}>Mobile</Text>
+            <TextInput style={styles.input} keyboardType="phone-pad" value={phone} onChangeText={setPhone} placeholder="+91 98..." />
+          </View>
+          <View style={{ flex: 1 }}>
+            <Text style={styles.lbl}>Email</Text>
+            <TextInput style={styles.input} keyboardType="email-address" autoCapitalize="none" value={email} onChangeText={setEmail} placeholder="name@company.com" />
+          </View>
+        </View>
+
         <Text style={styles.lbl}>Industry *</Text>
         <Pressable style={styles.selectBox} onPress={() => setPicker('plant')}>
           <Text style={styles.selectTxt}>{plant}</Text>
@@ -985,7 +1052,7 @@ function PreviewNewTeaasLeadScreen({ src }: { src?: string }) {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   content: { padding: 14, paddingBottom: 42 },
   eyebrow: { fontFamily: FontFamily.bold, fontSize: 10.5, letterSpacing: 0.7, color: Colors.primary, marginBottom: 4 },
   secHdr: { fontFamily: FontFamily.bold, fontSize: 12.5, textTransform: 'uppercase', color: Colors.primary },

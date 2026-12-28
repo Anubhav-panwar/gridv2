@@ -27,13 +27,13 @@ export function WhatsAppIcon({ size = 16, color = '#FFFFFF' }: { size?: number; 
 
 export type TagTone = 'grn' | 'ter' | 'gld' | 'blue' | 'gry' | 'violet';
 
-const TAG_MAP: Record<TagTone, { bg: string; fg: string }> = {
-  grn: { bg: Colors.primarySoft, fg: Colors.primary },
-  ter: { bg: Colors.terracottaSoft, fg: Colors.red },
-  gld: { bg: Colors.goldSoft, fg: Colors.amber },
-  blue: { bg: Colors.blueSoft, fg: Colors.blue },
-  gry: { bg: Colors.soft, fg: Colors.textMuted },
-  violet: { bg: Colors.violetSoft, fg: Colors.violet },
+const TAG_MAP: Record<TagTone, { bg: string; fg: string; border: string }> = {
+  grn: { bg: Colors.primarySoft, fg: Colors.primary, border: '#BFD6C9' },
+  ter: { bg: Colors.terracottaSoft, fg: Colors.red, border: '#F1BFC7' },
+  gld: { bg: Colors.goldSoft, fg: Colors.amber, border: '#E8D6A6' },
+  blue: { bg: Colors.blueSoft, fg: Colors.blue, border: '#C5D8EF' },
+  gry: { bg: Colors.creamWarm, fg: Colors.textMuted, border: Colors.borderWarm },
+  violet: { bg: Colors.violetSoft, fg: Colors.violet, border: '#D4C0EE' },
 };
 
 export function toneForBand(band?: string): TagTone {
@@ -55,7 +55,7 @@ export function toneForStage(st?: string): TagTone {
 export function TagPill({ label, tone = 'grn', style }: { label: string; tone?: TagTone; style?: StyleProp<ViewStyle> }) {
   const c = TAG_MAP[tone] || TAG_MAP.gry;
   return (
-    <View style={[styles.tagPill, { backgroundColor: c.bg }, style]}>
+    <View style={[styles.tagPill, { backgroundColor: c.bg, borderColor: c.border }, style]}>
       <Text style={[styles.tagText, { color: c.fg }]} numberOfLines={1}>{label}</Text>
     </View>
   );
@@ -68,23 +68,39 @@ export function SegmentedTabs<T extends string>({
   value,
   onChange,
   small,
+  variant = 'primary',
 }: {
   options: Array<{ key: T; label: string; badge?: string | number }>;
   value: T;
   onChange: (key: T) => void;
   small?: boolean;
+  variant?: 'primary' | 'card';
 }) {
+  const isCard = variant === 'card';
   return (
-    <View style={[styles.segTrack, small && styles.segTrackSm]}>
+    <View style={[styles.segTrack, isCard && styles.segTrackCard, small && styles.segTrackSm]}>
       {options.map(opt => {
         const active = opt.key === value;
         return (
           <Pressable
             key={opt.key}
-            style={[styles.segTab, active && styles.segTabActive, small && styles.segTabSm]}
+            style={[
+              styles.segTab,
+              active && (isCard ? styles.segTabActiveCard : styles.segTabActive),
+              small && styles.segTabSm,
+            ]}
             onPress={() => onChange(opt.key)}
           >
-            <Text style={[styles.segLabel, active && styles.segLabelActive, small && { fontSize: 11 }]} numberOfLines={1}>
+            <Text
+              style={[
+                styles.segLabel,
+                active && (isCard ? styles.segLabelActiveCard : styles.segLabelActive),
+                small && { fontSize: 11 },
+              ]}
+              numberOfLines={1}
+              adjustsFontSizeToFit
+              minimumFontScale={0.82}
+            >
               {opt.label}
               {opt.badge !== undefined ? `  ${opt.badge}` : ''}
             </Text>
@@ -114,14 +130,14 @@ export function FilterChip({
 }) {
   return (
     <Pressable style={[styles.chip, active && styles.chipActive]} onPress={onPress}>
-      {icon ? <Feather name={icon} size={12} color={active ? '#FFF' : Colors.textMuted} /> : null}
+      {icon ? <Feather name={icon} size={12} color={active ? Colors.primary : Colors.textMuted} /> : null}
       <Text style={[styles.chipLabel, active && styles.chipLabelActive]} numberOfLines={1}>{label}</Text>
       {badge !== undefined && badge !== 0 ? (
-        <View style={[styles.chipBadge, active && { backgroundColor: 'rgba(255,255,255,0.22)' }]}>
+        <View style={[styles.chipBadge, active && styles.chipBadgeActive]}>
           <Text style={styles.chipBadgeText}>{badge}</Text>
         </View>
       ) : null}
-      {chevron ? <Feather name="chevron-down" size={12} color={active ? '#FFF' : Colors.textMuted} /> : null}
+      {chevron ? <Feather name="chevron-down" size={12} color={active ? Colors.primary : Colors.textMuted} /> : null}
     </Pressable>
   );
 }
@@ -135,19 +151,22 @@ export function SearchBar({
   onChangeText: (t: string) => void;
   placeholder?: string;
 }) {
+  const [focused, setFocused] = useState(false);
   return (
-    <View style={styles.searchWrap}>
-      <Feather name="search" size={14} color={Colors.textMuted} />
+    <View style={[styles.searchWrap, focused && styles.searchWrapFocused]}>
+      <Feather name="search" size={14} color={focused ? Colors.primary : Colors.textMuted} />
       <TextInput
         style={styles.searchInput}
         value={value}
         onChangeText={onChangeText}
+        onFocus={() => setFocused(true)}
+        onBlur={() => setFocused(false)}
         placeholder={placeholder}
         placeholderTextColor={Colors.textLight}
         returnKeyType="search"
       />
       {value.length > 0 && (
-        <Pressable onPress={() => onChangeText('')} hitSlop={8}>
+        <Pressable onPress={() => onChangeText('')} hitSlop={8} accessibilityLabel="Clear search">
           <Feather name="x-circle" size={14} color={Colors.textLight} />
         </Pressable>
       )}
@@ -262,7 +281,7 @@ export function KpiTile({
   style?: StyleProp<ViewStyle>;
 }) {
   const bgMap = {
-    default: Colors.cream,
+    default: Colors.creamWarm,
     green: Colors.primarySoft,
     red: Colors.terracottaSoft,
     amber: Colors.goldSoft,
@@ -536,6 +555,7 @@ const styles = StyleSheet.create({
     paddingHorizontal: 7,
     paddingVertical: 3,
     alignSelf: 'flex-start',
+    borderWidth: 1,
   },
   tagText: {
     fontFamily: FontFamily.bold,
@@ -545,10 +565,16 @@ const styles = StyleSheet.create({
   },
   segTrack: {
     flexDirection: 'row',
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.creamWarm,
     borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: Colors.borderWarm,
     padding: 3,
     gap: 2,
+  },
+  segTrackCard: {
+    borderWidth: 0,
+    backgroundColor: '#F1EFE8',
   },
   segTrackSm: {
     borderRadius: Radius.sm,
@@ -556,16 +582,20 @@ const styles = StyleSheet.create({
   },
   segTab: {
     flex: 1,
-    paddingVertical: 8,
+    paddingVertical: 7,
     paddingHorizontal: 8,
-    borderRadius: Radius.sm + 2,
+    borderRadius: 9,
     alignItems: 'center',
     justifyContent: 'center',
   },
   segTabSm: {
-    paddingVertical: 6,
+    paddingVertical: 5,
+    paddingHorizontal: 4,
   },
   segTabActive: {
+    backgroundColor: Colors.primary,
+  },
+  segTabActiveCard: {
     backgroundColor: '#FFFFFF',
     shadowColor: '#000',
     shadowOffset: { width: 0, height: 1 },
@@ -579,53 +609,64 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
   },
   segLabelActive: {
-    color: Colors.primary,
+    color: '#FFFFFF',
+    fontFamily: FontFamily.bold,
+  },
+  segLabelActiveCard: {
+    color: Colors.text,
     fontFamily: FontFamily.bold,
   },
   chip: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 5,
-    paddingHorizontal: 11,
-    paddingVertical: 6,
+    paddingHorizontal: 10,
+    paddingVertical: 5,
     borderRadius: Radius.pill,
     borderWidth: 1,
     borderColor: Colors.border,
     backgroundColor: '#FFFFFF',
   },
   chipActive: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.primarySoft,
     borderColor: Colors.primary,
   },
   chipLabel: {
     fontFamily: FontFamily.semibold,
-    fontSize: 11.5,
+    fontSize: 11,
     color: Colors.text,
   },
   chipLabelActive: {
-    color: '#FFFFFF',
+    color: Colors.primary,
+    fontFamily: FontFamily.bold,
   },
   chipBadge: {
-    backgroundColor: Colors.primary,
+    backgroundColor: Colors.terracottaSoft,
     borderRadius: 99,
     paddingHorizontal: 5,
     paddingVertical: 1,
   },
+  chipBadgeActive: {
+    backgroundColor: Colors.terracottaSoft,
+  },
   chipBadgeText: {
     fontFamily: FontFamily.bold,
     fontSize: 9.5,
-    color: '#FFFFFF',
+    color: Colors.terracotta,
   },
   searchWrap: {
     flexDirection: 'row',
     alignItems: 'center',
     gap: 8,
     backgroundColor: '#FFFFFF',
-    borderRadius: Radius.pill,
+    borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: '#E1E6E3',
-    paddingHorizontal: 12,
+    borderColor: Colors.border,
+    paddingHorizontal: 11,
     paddingVertical: 8,
+  },
+  searchWrapFocused: {
+    borderColor: Colors.primary,
   },
   searchInput: {
     flex: 1,
@@ -639,12 +680,12 @@ const styles = StyleSheet.create({
     borderRadius: Radius.lg,
     padding: 13,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: Colors.borderWarm,
     marginBottom: 10,
   },
   cardHighlight: {
     backgroundColor: Colors.primarySoft,
-    borderColor: Colors.borderSoft,
+    borderColor: Colors.primary,
   },
   foldHeader: {
     flexDirection: 'row',
@@ -686,8 +727,9 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   kpiTile: {
-    borderRadius: Radius.lg,
-    padding: 12,
+    borderRadius: 14,
+    paddingVertical: 9,
+    paddingHorizontal: 10,
     gap: 2,
   },
   kpiActive: {
@@ -696,28 +738,31 @@ const styles = StyleSheet.create({
   },
   kpiLabel: {
     fontFamily: FontFamily.bold,
-    fontSize: 9.5,
-    letterSpacing: 0.5,
+    fontSize: 9,
+    letterSpacing: 0.45,
     textTransform: 'uppercase',
     color: Colors.textMuted,
   },
   kpiValue: {
-    fontFamily: FontFamily.bold,
-    fontSize: 20,
+    fontFamily: FontFamily.extraBold,
+    fontSize: 19,
+    letterSpacing: -0.3,
     marginTop: 2,
   },
   kpiSub: {
     fontFamily: FontFamily.regular,
-    fontSize: 10.5,
+    fontSize: 10,
     color: Colors.textMuted,
   },
   serifTitle: {
-    fontFamily: FontFamily.serifBold,
+    fontFamily: FontFamily.extraBold,
+    letterSpacing: -0.3,
     color: Colors.text,
-    lineHeight: 28,
+    lineHeight: 26,
   },
   serifEmphasis: {
-    fontFamily: FontFamily.serifItalic,
+    fontFamily: FontFamily.extraBold,
+    fontStyle: 'normal',
   },
   crumbRow: {
     flexDirection: 'row',
@@ -788,7 +833,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     gap: 7,
     backgroundColor: Colors.primary,
-    borderRadius: Radius.pill,
+    borderRadius: 14,
     paddingVertical: 11,
     paddingHorizontal: 16,
   },

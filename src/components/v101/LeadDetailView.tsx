@@ -88,6 +88,7 @@ import {
   listLeadReminders,
   listLeadVisits,
   removeCommentReaction,
+  resolveArchivedLeadMasterOptions,
   scoreBreakdownRows,
   segmentForLeadTypeId,
   toNumber,
@@ -214,7 +215,27 @@ function ServerLeadDetailView({ id }: { id?: string }) {
 
   const lead = leadQuery.data?.data;
   const lookups = lookupsQuery.data;
-  const options = lookups?.options;
+  const baseOptions = lookups?.options;
+
+  const archivedQuery = useQuery({
+    queryKey: ['lead-archived-masters-detail', lead?.id, !!baseOptions],
+    queryFn: ({ signal }) => resolveArchivedLeadMasterOptions(lead, baseOptions, signal),
+    enabled: !!lead && !!baseOptions,
+  });
+
+  const options = useMemo(() => {
+    if (!baseOptions) return undefined;
+    const arch = archivedQuery.data;
+    if (!arch || (!arch.extraPlants.length && !arch.extraEquipment.length && !arch.extraFuels.length)) {
+      return baseOptions;
+    }
+    return {
+      ...baseOptions,
+      'plant-types': [...(baseOptions['plant-types'] || []), ...arch.extraPlants],
+      'equipment-types': [...(baseOptions['equipment-types'] || []), ...arch.extraEquipment],
+      fuels: [...(baseOptions.fuels || []), ...arch.extraFuels],
+    };
+  }, [baseOptions, archivedQuery.data]);
 
   const empNameById = useMemo(() => {
     const map = new Map<string, string>();
@@ -879,7 +900,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
                       ]}
                     >
                       {isDone
-                        ? `✓ ${label} done`
+                        ? `✓ ${label}`
                         : isCurrent
                           ? `✓ ${label}`
                           : `${label} —`}
@@ -955,7 +976,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
 
         <Pressable style={styles.estGridCard} onPress={() => estimate(false)}>
           <View style={styles.estGridRow}>
-            <View style={styles.estGridCell}>
+            <View style={[styles.estGridCell, { backgroundColor: Colors.primarySoft }]}>
               <Text style={styles.estGridVal}>
                 {seg === 'retail'
                   ? dealYr > 0 ? formatLakhCrore(dealYr) : '—'
@@ -965,7 +986,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
                 {seg === 'retail' ? 'DEAL VALUE / YEAR' : 'SAVING / MONTH'}
               </Text>
             </View>
-            <View style={styles.estGridCell}>
+            <View style={[styles.estGridCell, { backgroundColor: Colors.primarySoft }]}>
               <Text style={styles.estGridVal}>
                 {savMo > 0 ? formatLakhCrore(savMo * 12) : '—'}
               </Text>
@@ -2386,13 +2407,13 @@ function formatElapsed(sec: number): string {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   content: { padding: 14, paddingBottom: 42 },
   hero: { borderRadius: Radius.lg, padding: 14, marginBottom: 8 },
   eyebrow: { fontFamily: FontFamily.bold, fontSize: 10.5, letterSpacing: 0.6, color: Colors.primary, textTransform: 'uppercase', marginBottom: 3 },
   badgeRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 },
   estBanner: { backgroundColor: Colors.primarySoft, borderRadius: Radius.lg, padding: 12, marginBottom: 10 },
-  estMain: { fontFamily: FontFamily.serifBold, fontSize: 22, color: Colors.primary },
+  estMain: { fontFamily: FontFamily.extraBold, fontSize: 20, color: Colors.primary },
   estSub: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted, marginTop: 1 },
   kpiGrid: { marginBottom: 10 },
   kpiRow: { flexDirection: 'row', gap: 8 },
@@ -2415,17 +2436,17 @@ const styles = StyleSheet.create({
   checkinChipTxt: { fontFamily: FontFamily.semibold, fontSize: 11, color: Colors.text },
   stagePillsWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
   stagePill: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: Radius.pill, backgroundColor: 'rgba(255,255,255,0.7)', borderWidth: 1, borderColor: Colors.border },
-  stagePillDone: { backgroundColor: '#FFFFFF', borderColor: Colors.borderStrong },
-  stagePillCurrent: { backgroundColor: '#E5F2EB', borderColor: Colors.primary, borderWidth: 1.5 },
+  stagePillDone: { backgroundColor: Colors.primarySoft, borderColor: Colors.primary },
+  stagePillCurrent: { backgroundColor: Colors.primary, borderColor: Colors.primary, borderWidth: 1 },
   stagePillTxt: { fontFamily: FontFamily.medium, fontSize: 11, color: Colors.textMuted },
-  stagePillTxtDone: { color: Colors.text, fontFamily: FontFamily.semibold },
-  stagePillTxtCurrent: { color: Colors.primary, fontFamily: FontFamily.bold },
-  estGridCard: { backgroundColor: '#FFF', borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border, padding: 12, marginTop: 8 },
-  estGridRow: { flexDirection: 'row', gap: 10 },
-  estGridCell: { flex: 1, backgroundColor: Colors.background, borderRadius: Radius.md, padding: 10 },
-  estGridVal: { fontFamily: FontFamily.serifBold, fontSize: 19, color: Colors.primary },
-  estGridValDark: { fontFamily: FontFamily.serifBold, fontSize: 18, color: Colors.text },
-  estGridLbl: { fontFamily: FontFamily.bold, fontSize: 9.5, letterSpacing: 0.5, color: Colors.textMuted, marginTop: 2 },
+  stagePillTxtDone: { color: Colors.primary, fontFamily: FontFamily.semibold },
+  stagePillTxtCurrent: { color: '#FFFFFF', fontFamily: FontFamily.bold },
+  estGridCard: { marginTop: 8 },
+  estGridRow: { flexDirection: 'row', gap: 8 },
+  estGridCell: { flex: 1, backgroundColor: Colors.cream, borderRadius: 14, padding: 9 },
+  estGridVal: { fontFamily: FontFamily.extraBold, fontSize: 18, color: Colors.primary },
+  estGridValDark: { fontFamily: FontFamily.extraBold, fontSize: 17, color: Colors.text },
+  estGridLbl: { fontFamily: FontFamily.bold, fontSize: 8.5, letterSpacing: 0.45, color: Colors.textMuted, marginTop: 2 },
   visitRuleTxt: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted, lineHeight: 17 },
   mapsLinkTxt: { fontFamily: FontFamily.semibold, fontSize: 12.5, color: Colors.primary, textDecorationLine: 'underline' },
   stageSheetSub: { fontFamily: FontFamily.regular, fontSize: 12.5, color: Colors.textMuted, marginBottom: 10, lineHeight: 17 },

@@ -283,7 +283,17 @@ function ServerTimingsScreen() {
 
   return (
     <View style={styles.screen}>
-      <V101Header title="Reporting timings" showBack onBack={() => router.back()} />
+      <V101Header
+        title="Reporting timings"
+        showBack
+        showBell={false}
+        onBack={() => router.back()}
+        rightText={selectMode ? 'Done' : 'Select'}
+        onRightText={() => {
+          setSelectMode(v => !v);
+          setSelectedIds([]);
+        }}
+      />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         refreshControl={
@@ -298,10 +308,10 @@ function ServerTimingsScreen() {
         <SearchBar value={query} onChangeText={setQuery} placeholder="Search person, office, or role…" />
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-          {(['All', 'Member', 'Manager', 'Admin'] as const).map(r => (
+          {(['All', 'Admin', 'Manager', 'Member'] as const).map(r => (
             <FilterChip
               key={r}
-              label={`${r}s`.replace('Alls', 'All')}
+              label={r === 'All' ? 'Everyone' : `${r}s`}
               active={roleFilter === r}
               onPress={() => setRoleFilter(r)}
             />
@@ -628,6 +638,7 @@ function PreviewTimingsScreen() {
       <V101Header
         title="Reporting timings"
         showBack
+        showBell={false}
         onBack={() => router.back()}
         rightText={selectMode ? 'Done' : 'Select'}
         onRightText={() => {

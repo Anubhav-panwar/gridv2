@@ -1,12 +1,12 @@
 /**
  * V101 Reports & Analytics (`app/(app)/reports.tsx`).
  * Live mode connects to `/reports/*`, `/dashboard`, `/leads`, `/proposals`, `/visits`,
- * `/vendors`, `/quotes`, and `/price-bases` for all 4 analytics segments + 17 reports,
- * with custom dates, state/engineer filters, price-basis history selector,
- * Chart/Table toggles, and Excel (.xlsx) / CSV (.csv) / PDF downloads.
+ * `/vendors`, `/vendors/:id/quotes`, and `/price-bases` for all 4 analytics segments + 17 reports
+ * (shown below Screen Totals Parity in Overview), with custom dates, state/engineer filters,
+ * price-basis history selector, Chart/Table toggles, and Excel (.xlsx) / CSV (.csv) / PDF downloads.
  */
 
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -26,7 +26,7 @@ import { useQuery } from '@tanstack/react-query';
 import { useAuthStore } from '../../src/auth/store';
 import { canManageTeam, hasModuleAccess } from '../../src/auth/roles';
 import { usePreviewStore } from '../../src/mocks/preview-store';
-import { Colors, FontFamily, Radius, formatDMY } from '../../src/components/theme';
+import { Colors, FontFamily, Radius, formatDMY, inr } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import { PickerSheet } from '../../src/components/v101/V101Sheets';
 import {
@@ -59,7 +59,7 @@ import {
 import { ReportFilters } from '../../src/components/v101/ReportFilters';
 import { exportTables, type ExportFormat } from '../../src/lib/exportTables';
 import type { Table } from '../../src/v101/documents';
-import { istTodayString } from '../../src/checkins/utils';
+import { formatSavingCrore } from '../../src/services/dashboard';
 import {
   ANALYTICS_RANGE_OPTIONS,
   buildServerReportTables,
@@ -72,9 +72,10 @@ import {
   type ServerReportRunResult,
 } from '../../src/services/reports';
 import { listPriceBases } from '../../src/services/priceBases';
-import { isValidIsoDate, validateDateRange } from '../../src/utils/validation';
+import { istTodayString } from '../../src/checkins/utils';
+import { validateDateRange } from '../../src/utils/validation';
 
-type ReportsTab = 'overview' | 'pipeline' | 'field' | 'vendors' | 'library';
+type ReportsTab = 'overview' | 'pipeline' | 'field' | 'vendors';
 
 const DAYS_HEADER = ['8-10', '10-12', '12-2', '2-4', '4-6'];
 const DAYS_ROWS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -193,9 +194,20 @@ function ServerReportsScreen() {
   const [repSortOrder, setRepSortOrder] = useState<'asc' | 'desc'>('asc');
   const [repPicker, setRepPicker] = useState<'sort' | 'asOf' | null>(null);
   const [repTableView, setRepTableView] = useState(false);
+  const [knownStates, setKnownStates] = useState<Array<{ id: string; name: string }>>([]);
+  const [knownOwners, setKnownOwners] = useState<Array<{ id: string; name: string; stateName: string }>>([]);
+
+  const selectedStateId = useMemo(
+    () => (stateFilter === 'all' ? undefined : knownStates.find(s => s.name === stateFilter)?.id),
+    [stateFilter, knownStates],
+  );
+  const selectedOwnerId = useMemo(
+    () => (ownerFilter === 'all' ? undefined : knownOwners.find(o => o.name === ownerFilter)?.id),
+    [ownerFilter, knownOwners],
+  );
 
   const analyticsQuery = useQuery({
-    queryKey: ['reports-analytics', user?.id, range, customFrom, customTo, stateFilter, ownerFilter, priceBasisId],
+    queryKey: ['reports-analytics', user?.id, range, customFrom, customTo, stateFilter, selectedStateId || '', ownerFilter, selectedOwnerId || '', priceBasisId],
     queryFn: ({ signal }) =>
       fetchLiveAnalyticsSnapshot(
         {
@@ -203,7 +215,9 @@ function ServerReportsScreen() {
           customFrom,
           customTo,
           stateFilter,
+          stateId: selectedStateId,
           ownerFilter,
+          ownerId: selectedOwnerId,
           priceBasisId,
           permissions,
           roleKey,
@@ -213,9 +227,16 @@ function ServerReportsScreen() {
     enabled: !!user?.id,
   });
 
+  useEffect(() => {
+    const d = analyticsQuery.data;
+    if (!d) return;
+    if (d.statesList?.length) setKnownStates(d.statesList);
+    if (d.ownersList?.length) setKnownOwners(d.ownersList);
+  }, [analyticsQuery.data]);
+
   const catalogQuery = useQuery({
     queryKey: ['reports-catalog', user?.id],
-    queryFn: ({ signal }) => listServerReports('', signal).catch(() => []),
+    queryFn: ({ signal }) => listServerReports('', signal),
     enabled: !!user?.id,
   });
 
@@ -229,16 +250,23 @@ function ServerReportsScreen() {
   const priceBases = priceBasesQuery.data || snap?.priceBases || [];
 
   const catalogItems = useMemo(() => {
-    const serverMap = new Map((catalogQuery.data || []).map(x => [Number(x.id), x]));
+    const fallbackByNo = new Map(ALL_REPORTS.map(r => [r.no, r]));
+    const source = catalogQuery.data
+      ? [...catalogQuery.data]
+          .map(srv => {
+            const no = Number(srv.id);
+            const fb = fallbackByNo.get(no);
+            return {
+              no,
+              title: srv.name || fb?.title || `Report ${srv.id}`,
+              sub: srv.description || fb?.sub || 'Live server report',
+            };
+          })
+          .filter(r => Number.isFinite(r.no) && r.no > 0)
+          .sort((a, b) => a.no - b.no)
+      : ALL_REPORTS.map(r => ({ no: r.no, title: r.title, sub: r.sub }));
     const q = repSearch.trim().toLowerCase();
-    return ALL_REPORTS.map(r => {
-      const srv = serverMap.get(r.no);
-      return {
-        no: r.no,
-        title: srv?.name || r.title,
-        sub: srv?.description || r.sub,
-      };
-    }).filter(r => !q || `${r.no} ${r.title} ${r.sub}`.toLowerCase().includes(q));
+    return source.filter(r => !q || `${r.no} ${r.title} ${r.sub}`.toLowerCase().includes(q));
   }, [catalogQuery.data, repSearch]);
 
   const ownerOptions = useMemo(() => {
@@ -384,10 +412,15 @@ function ServerReportsScreen() {
     }
   }
 
-  function openLibraryReport(repNo: number) {
-    const defaultPeriod: ReportPeriodKey = repNo === 7 || repNo === 5 ? 'today' : 'all';
+  function openLibraryReport(
+    repNo: number,
+    initialFilters?: Record<string, string>,
+    initialPeriod?: ReportPeriodKey,
+  ) {
+    const defaultPeriod: ReportPeriodKey = initialPeriod || (repNo === 7 || repNo === 5 ? 'today' : 'all');
+    const nextFilters = initialFilters || {};
     setRepPeriod(defaultPeriod);
-    setRepFilters({});
+    setRepFilters(nextFilters);
     const initialAsOf =
       snap?.activePriceBasis && PRICE_BASIS_REPORT_NOS.has(repNo) && priceBasisId !== 'latest'
         ? snap.activePriceBasis.effectiveFrom
@@ -399,7 +432,7 @@ function ServerReportsScreen() {
     void executeReport(repNo, {
       period: defaultPeriod,
       asOfDate: initialAsOf,
-      filters: {},
+      filters: nextFilters,
       sortBy: '',
       cacheChoices: true,
     });
@@ -452,15 +485,6 @@ function ServerReportsScreen() {
         ['Days to proposal', snap.cur.avgTtp, null],
       ],
     };
-    if (tab === 'library') {
-      return [
-        {
-          title: 'Report library (17 reports)',
-          columns: ['No.', 'Title', 'Description'],
-          rows: catalogItems.map(r => [String(r.no).padStart(2, '0'), r.title, r.sub]),
-        },
-      ];
-    }
     if (tab === 'vendors') {
       return [
         { title: 'Vendors by category', columns: ['Category', 'Active Vendors'], rows: snap.vendorsByCat },
@@ -510,6 +534,11 @@ function ServerReportsScreen() {
     return [
       summary,
       { title: 'Trend', columns: ['Period', 'Created', 'Won', 'Visits'], rows: snap.series.map(s => [s.label, s.created, s.won, s.visits]) },
+      {
+        title: `Report library (${catalogItems.length} reports)`,
+        columns: ['No.', 'Title', 'Description'],
+        rows: catalogItems.map(r => [String(r.no).padStart(2, '0'), r.title, r.sub]),
+      },
     ];
   }
 
@@ -566,6 +595,9 @@ function ServerReportsScreen() {
         }
       >
         <BreadcrumbBar parts={['More', 'Reports & analytics']} />
+        <Text style={[styles.cardSub, { marginBottom: 8 }]}>
+          Filter by period, state, engineer &amp; price basis, switch between chart and table, or export Excel, CSV &amp; PDF.
+        </Text>
 
         <SegmentedTabs<ReportsTab>
           small
@@ -576,11 +608,10 @@ function ServerReportsScreen() {
             { key: 'pipeline', label: 'Pipeline' },
             { key: 'field', label: 'Field' },
             { key: 'vendors', label: 'Vendors' },
-            { key: 'library', label: '17 Rpts' },
           ]}
         />
 
-        {tab !== 'vendors' && tab !== 'library' ? (
+        {tab !== 'vendors' ? (
           <View style={styles.filterBox}>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Pressable style={styles.selectPill} onPress={() => setPickerKind('range')}>
@@ -680,7 +711,7 @@ function ServerReportsScreen() {
           </View>
         ) : null}
 
-        {snap && tab !== 'library' ? (
+        {snap ? (
           <View style={[styles.scopeBanner, styles.rowBetween]}>
             <Text style={[styles.scopeTxt, { flex: 1 }]}>{snap.scopeLabel}</Text>
             {stateFilter !== 'all' || ownerFilter !== 'all' || range !== '6' || priceBasisId !== 'latest' ? (
@@ -691,12 +722,12 @@ function ServerReportsScreen() {
           </View>
         ) : null}
 
-        {analyticsQuery.isPending && tab !== 'library' ? (
+        {analyticsQuery.isPending ? (
           <V101Card>
             <ActivityIndicator color={Colors.primary} />
             <Text style={[styles.cardSub, { textAlign: 'center', marginTop: 8 }]}>Loading live analytics…</Text>
           </V101Card>
-        ) : analyticsQuery.isError && tab !== 'library' ? (
+        ) : analyticsQuery.isError ? (
           <V101Card>
             <Text style={styles.cardTitle}>Unable to load analytics</Text>
             <Text style={styles.cardSub}>
@@ -707,9 +738,11 @@ function ServerReportsScreen() {
         ) : null}
 
         {/* ── TAB 1: OVERVIEW ───────────────────────────────────────────────── */}
-        {tab === 'overview' && snap ? (
+        {tab === 'overview' ? (
           <View>
-            <View style={styles.tileGrid}>
+            {snap ? (
+              <>
+                <View style={styles.tileGrid}>
               {(() => {
                 const dCreated = trendDeltaLabel(snap.cur.created, snap.prev.created);
                 const dProp = trendDeltaLabel(snap.cur.proposals, snap.prev.proposals);
@@ -766,8 +799,22 @@ function ServerReportsScreen() {
                     </Pressable>
                     <View style={styles.kpiTile}>
                       <Text style={styles.tileLab}>Saving pipeline / yr</Text>
-                      <Text style={styles.tileVal}>{`₹${snap.cur.openSavingCr.toFixed(1)} Cr`}</Text>
-                      <Text style={styles.tileSub}>{`Open leads (${snap.cur.openLeadsSnapshot} / ${snap.cur.totalLeadsSnapshot})`}</Text>
+                      <Text style={styles.tileVal}>{formatSavingCrore(snap.cur.openSavingInr)}</Text>
+                      {snap.cur.openSavingChangePct != null ? (
+                        <Text
+                          style={[
+                            styles.tileSub,
+                            {
+                              color:
+                                snap.cur.openSavingChangePct >= 0 ? Colors.primary : Colors.terracotta,
+                            },
+                          ]}
+                        >
+                          {`${snap.cur.openSavingChangePct >= 0 ? '▲' : '▼'} ${Math.abs(snap.cur.openSavingChangePct)} % vs previous`}
+                        </Text>
+                      ) : (
+                        <Text style={styles.tileSub}>{`Open leads (${snap.cur.openLeadsSnapshot} / ${snap.cur.totalLeadsSnapshot})`}</Text>
+                      )}
                     </View>
                     <View style={styles.kpiTile}>
                       <Text style={styles.tileLab}>Visits</Text>
@@ -860,10 +907,78 @@ function ServerReportsScreen() {
                 {`Leads screen: ${snap.reconciliation.leadsTotal} total · ${snap.reconciliation.leadsOpen} open · ${snap.reconciliation.wonTotal} won · ${snap.reconciliation.visitsInRange} visits in range`}
               </Text>
               <View style={{ flexDirection: 'row', gap: 8, marginTop: 8 }}>
-                <PrimaryButton small variant="outline" label="Open Report 01 (Leads)" onPress={() => { setTab('library'); openLibraryReport(1); }} style={{ flex: 1 }} />
+                <PrimaryButton
+                  small
+                  variant="outline"
+                  label="Open Report 01 (Leads)"
+                  onPress={() => {
+                    const carry: Record<string, string> = {};
+                    if (stateFilter !== 'all') carry.state = stateFilter;
+                    if (ownerFilter !== 'all') carry.owner = ownerFilter;
+                    openLibraryReport(1, carry, 'all');
+                  }}
+                  style={{ flex: 1 }}
+                />
                 <PrimaryButton small variant="outline" label="Price history" onPress={() => router.push('/(app)/priority')} style={{ flex: 1 }} />
               </View>
             </V101Card>
+              </>
+            ) : null}
+
+            {/* ── ALL 17 REPORTS LIBRARY (BOTTOM OF OVERVIEW) ──────────────── */}
+            <SectionLabel>
+              {`Report library · ${catalogItems.length} live report${catalogItems.length === 1 ? '' : 's'}`}
+            </SectionLabel>
+            <Text style={styles.cardSub}>
+              Live server reports across every module. Tap any report for period filters, price-basis history, KPIs, and Excel/CSV/PDF downloads.
+            </Text>
+            <SearchBar value={repSearch} onChangeText={setRepSearch} placeholder="Search report number or title…" />
+            {catalogQuery.isPending ? (
+              <V101Card>
+                <ActivityIndicator color={Colors.primary} />
+                <Text style={[styles.cardSub, { textAlign: 'center', marginTop: 8 }]}>Loading live report catalog…</Text>
+              </V101Card>
+            ) : catalogQuery.isError ? (
+              <V101Card>
+                <Text style={styles.cardTitle}>Unable to load report catalog</Text>
+                <Text style={styles.cardSub}>
+                  {catalogQuery.error instanceof Error ? catalogQuery.error.message : 'Check your connection.'}
+                </Text>
+                <PrimaryButton small label="Retry" onPress={() => void catalogQuery.refetch()} style={{ marginTop: 10 }} />
+              </V101Card>
+            ) : (
+              <V101Card style={{ paddingVertical: 4 }}>
+                {catalogItems.length === 0 ? (
+                  <Text style={styles.emptyText}>No reports match that search.</Text>
+                ) : (
+                  catalogItems.map((rep, idx) => {
+                    const locked =
+                      (rep.no === 17 && !isAdmin) ||
+                      (rep.no === 12 && !canApproveReports);
+                    return (
+                      <Pressable
+                        key={rep.no}
+                        style={[styles.repRow, idx === catalogItems.length - 1 && { borderBottomWidth: 0 }]}
+                        onPress={() => openLibraryReport(rep.no)}
+                      >
+                        <View style={styles.repNumBox}>
+                          <Text style={styles.repNum}>{String(rep.no).padStart(2, '0')}</Text>
+                        </View>
+                        <View style={{ flex: 1 }}>
+                          <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                            <Text style={styles.barLab}>{rep.title}</Text>
+                            {locked ? <TagPill label={rep.no === 17 ? 'Admin' : 'Restricted'} tone="ter" /> : null}
+                            {PRICE_BASIS_REPORT_NOS.has(rep.no) ? <TagPill label="Price basis" tone="grn" /> : null}
+                          </View>
+                          <Text style={styles.cardSub} numberOfLines={2}>{rep.sub}</Text>
+                        </View>
+                        <Text style={styles.openLink}>{loadingReport === rep.no ? 'Loading…' : 'Open ›'}</Text>
+                      </Pressable>
+                    );
+                  })
+                )}
+              </V101Card>
+            )}
           </View>
         ) : null}
 
@@ -962,11 +1077,50 @@ function ServerReportsScreen() {
                   ? `At price basis ${snap.activePriceBasis.priceMonth} · ₹${Number(snap.activePriceBasis.lpgPricePerKg || 0).toFixed(2)}/kg`
                   : 'Estimated annual saving on today’s fuel bill'}
               </Text>
-              {pipelineMode === 'chart'
-                ? renderBarList(snap.savingByStage.map(s => ({ label: s.fullLabel, value: s.value, suffix: ' Cr' })))
-                : snap.savingByStage.map((s, idx) => (
-                    <KvRow key={s.fullLabel} label={s.fullLabel} value={`₹${s.value.toFixed(2)} Cr`} mono last={idx === snap.savingByStage.length - 1} />
-                  ))}
+              {pipelineMode === 'chart' ? (
+                <Svg viewBox="0 0 260 122" width="100%" height={135} style={{ marginTop: 8 }}>
+                  {(() => {
+                    const stageColors = ['#86B59C', '#68A083', '#4A8A69', '#2F7051', '#1B5E3F', '#0F3D27'];
+                    const list = snap.savingByStage;
+                    const max = Math.max(...list.map(x => x.value), 0.5);
+                    const L = 32;
+                    const W = 252;
+                    const ih = 86;
+                    const T = 10;
+                    const slot = (W - L) / Math.max(list.length, 1);
+                    const bw = Math.min(22, slot * 0.62);
+                    return (
+                      <>
+                        {[0, 0.5, 1].map(f => (
+                          <React.Fragment key={f}>
+                            <Line x1={L} x2={W} y1={T + ih - f * ih} y2={T + ih - f * ih} stroke="#E7EAE9" />
+                            <SvgText x={L - 4} y={T + ih - f * ih + 3} fontSize="8" fill="#66756D" textAnchor="end">
+                              {(max * f).toFixed(1)}
+                            </SvgText>
+                          </React.Fragment>
+                        ))}
+                        {list.map((s, i) => {
+                          const h = Math.max(s.value > 0 ? 3 : 0, (s.value / max) * ih);
+                          const x = L + i * slot + (slot - bw) / 2;
+                          const y = T + ih - h;
+                          return (
+                            <React.Fragment key={s.fullLabel}>
+                              <Rect x={x} y={y} width={bw} height={h} rx="4" fill={stageColors[i % stageColors.length]} />
+                              <SvgText x={x + bw / 2} y={112} fontSize="7.8" fill="#66756D" textAnchor="middle">
+                                {s.shortLabel}
+                              </SvgText>
+                            </React.Fragment>
+                          );
+                        })}
+                      </>
+                    );
+                  })()}
+                </Svg>
+              ) : (
+                snap.savingByStage.map((s, idx) => (
+                  <KvRow key={s.fullLabel} label={s.fullLabel} value={`₹${s.value.toFixed(2)} Cr`} mono last={idx === snap.savingByStage.length - 1} />
+                ))
+              )}
             </V101Card>
 
             <V101Card>
@@ -1210,7 +1364,21 @@ function ServerReportsScreen() {
             <V101Card highlight>
               <Text style={styles.cardTitle}>BOQ coverage</Text>
               <Text style={styles.cardSub}>Categories with an active vendor</Text>
-              <Text style={[styles.tileVal, { marginTop: 4 }]}>{`${snap.boqCoverage.covered} / ${snap.boqCoverage.total}`}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'baseline', gap: 6, marginTop: 4 }}>
+                <Text style={styles.tileVal}>{`${snap.boqCoverage.covered} / ${snap.boqCoverage.total}`}</Text>
+                <Text style={styles.cardSub}>heads covered</Text>
+              </View>
+              <View style={[styles.barTrack, { marginTop: 6, marginBottom: 6 }]}>
+                <View
+                  style={[
+                    styles.barFill,
+                    {
+                      width: `${Math.max(4, Math.min(100, Math.round((snap.boqCoverage.covered / Math.max(snap.boqCoverage.total, 1)) * 100)))}%`,
+                      backgroundColor: Colors.primary,
+                    },
+                  ]}
+                />
+              </View>
               <Text style={styles.cardSub}>
                 {snap.boqCoverage.missingCategories.length
                   ? `Without an active vendor: ${snap.boqCoverage.missingCategories.join(' · ')}`
@@ -1242,43 +1410,6 @@ function ServerReportsScreen() {
                       last={idx === snap.quoteSpread.length - 1}
                     />
                   ))}
-            </V101Card>
-          </View>
-        ) : null}
-
-        {/* ── TAB 5: ALL 17 REPORTS LIBRARY ────────────────────────────────── */}
-        {tab === 'library' ? (
-          <View>
-            <Text style={styles.cardSub}>
-              Live server reports across every module. Tap any report for period filters, price-basis history, KPIs, and Excel/CSV/PDF downloads.
-            </Text>
-            <SearchBar value={repSearch} onChangeText={setRepSearch} placeholder="Search report number or title…" />
-            <V101Card style={{ paddingVertical: 4 }}>
-              {catalogItems.map((rep, idx) => {
-                const locked =
-                  (rep.no === 17 && !isAdmin) ||
-                  (rep.no === 12 && !canApproveReports);
-                return (
-                  <Pressable
-                    key={rep.no}
-                    style={[styles.repRow, idx === catalogItems.length - 1 && { borderBottomWidth: 0 }]}
-                    onPress={() => openLibraryReport(rep.no)}
-                  >
-                    <View style={styles.repNumBox}>
-                      <Text style={styles.repNum}>{String(rep.no).padStart(2, '0')}</Text>
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                        <Text style={styles.barLab}>{rep.title}</Text>
-                        {locked ? <TagPill label={rep.no === 17 ? 'Admin' : 'Restricted'} tone="ter" /> : null}
-                        {PRICE_BASIS_REPORT_NOS.has(rep.no) ? <TagPill label="Price basis" tone="grn" /> : null}
-                      </View>
-                      <Text style={styles.cardSub} numberOfLines={2}>{rep.sub}</Text>
-                    </View>
-                    <Text style={styles.openLink}>{loadingReport === rep.no ? 'Loading…' : 'Open ›'}</Text>
-                  </Pressable>
-                );
-              })}
             </V101Card>
           </View>
         ) : null}
@@ -1675,37 +1806,95 @@ function ServerReportsScreen() {
                   return (
                     <View key={k.label} style={styles.kpiTile}>
                       <Text style={styles.tileLab}>{k.label}</Text>
-                      <Text style={styles.tileVal}>
+                      <Text style={[styles.tileVal, k.color ? { color: Colors.primary } : undefined]}>
                         {isUnavailable ? '—' : fmtReportValue(k.value, k.fmt)}
                       </Text>
+                      {k.note ? <Text style={styles.tileSub}>{k.note}</Text> : null}
                     </View>
                   );
                 })}
               </View>
 
-              {/* Server Breakdowns (Charts or Table view) */}
+              {/* Server Breakdowns (Charts or Table view, aggregating all stacked series) */}
               {(openReportRun.charts || []).map(c => {
-                const cats = (c.categories || []).filter(cat => (cat.values?.[0] || 0) > 0).slice(0, 8);
+                const seriesLabels =
+                  Array.isArray(c.series) && c.series.some(s => s !== null && s !== '')
+                    ? c.series.map(s => String(s || ''))
+                    : null;
+                const seriesColors = [Colors.primary, '#D6A63A', '#6B7280', '#2F5D8A', '#C4122F'];
+                const cats = (c.categories || [])
+                  .map(cat => {
+                    const vals = Array.isArray(cat.values) ? cat.values.map(v => Number(v || 0)) : [0];
+                    const total = vals.reduce((a, b) => a + b, 0);
+                    return { category: String(cat.category ?? '—'), vals, total };
+                  })
+                  .filter(cat => cat.total > 0)
+                  .slice(0, 8);
                 if (!cats.length) return null;
+                const maxTotal = Math.max(...cats.map(cat => cat.total), 1);
+                const fmtKind = c.fmt || 'int';
                 return (
                   <V101Card key={c.title}>
                     <Text style={styles.cardTitle}>{c.title}</Text>
-                    {repTableView
-                      ? cats.map((cat, idx) => (
-                          <KvRow
-                            key={String(cat.category)}
-                            label={String(cat.category)}
-                            value={Math.round((cat.values?.[0] || 0) * 10) / 10}
-                            mono
-                            last={idx === cats.length - 1}
-                          />
-                        ))
-                      : renderBarList(
-                          cats.map(cat => ({
-                            label: String(cat.category),
-                            value: Math.round((cat.values?.[0] || 0) * 10) / 10,
-                          })),
-                        )}
+                    {seriesLabels ? (
+                      <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 10, marginTop: 4, marginBottom: 4 }}>
+                        {seriesLabels.map((sLab, sIdx) => (
+                          <Text key={sLab + sIdx} style={[styles.tileSub, { color: seriesColors[sIdx % seriesColors.length], fontFamily: FontFamily.semibold }]}>
+                            {`● ${sLab}`}
+                          </Text>
+                        ))}
+                      </View>
+                    ) : null}
+                    {repTableView ? (
+                      cats.map((cat, idx) => (
+                        <KvRow
+                          key={cat.category}
+                          label={cat.category}
+                          value={
+                            seriesLabels && cat.vals.length > 1
+                              ? `${fmtReportValue(cat.total, fmtKind)} (${cat.vals.map(v => Math.round(v)).join(' / ')})`
+                              : fmtReportValue(cat.total, fmtKind)
+                          }
+                          mono
+                          last={idx === cats.length - 1}
+                        />
+                      ))
+                    ) : (
+                      cats.map(cat => (
+                        <View key={cat.category} style={styles.barItem}>
+                          <View style={styles.barTop}>
+                            <Text style={styles.barLab}>{cat.category}</Text>
+                            <Text style={styles.barVal}>{fmtReportValue(cat.total, fmtKind)}</Text>
+                          </View>
+                          <View style={[styles.barTrack, { flexDirection: 'row' }]}>
+                            {cat.vals.length > 1 && cat.total > 0 ? (
+                              cat.vals.map((v, vIdx) =>
+                                v > 0 ? (
+                                  <View
+                                    key={vIdx}
+                                    style={{
+                                      width: `${Math.max(2, Math.round((v / maxTotal) * 100))}%`,
+                                      height: '100%',
+                                      backgroundColor: seriesColors[vIdx % seriesColors.length],
+                                    }}
+                                  />
+                                ) : null,
+                              )
+                            ) : (
+                              <View
+                                style={[
+                                  styles.barFill,
+                                  {
+                                    width: `${Math.max(4, Math.min(100, Math.round((cat.total / maxTotal) * 100)))}%`,
+                                    backgroundColor: Colors.primary,
+                                  },
+                                ]}
+                              />
+                            )}
+                          </View>
+                        </View>
+                      ))
+                    )}
                   </V101Card>
                 );
               })}
@@ -1713,11 +1902,13 @@ function ServerReportsScreen() {
               {/* Rows preview or full horizontal Table view */}
               {repTableView ? (
                 <>
-                  <SectionLabel right={`${openReportRun.total} rows`}>Table view</SectionLabel>
+                  <SectionLabel right={`showing ${Math.min(200, openReportDef.rows.length)} of ${openReportRun.total} rows`}>Table view</SectionLabel>
                   <ScrollView horizontal showsHorizontalScrollIndicator style={{ marginBottom: 16 }}>
                     <View style={{ borderWidth: 1, borderColor: Colors.border, borderRadius: Radius.md, overflow: 'hidden', backgroundColor: '#FFF' }}>
                       {(() => {
                         const visCols = openReportDef.cols.filter(c => c[3] > 0);
+                        const isNumFmt = (t?: string) => ['int', 'num', 'inr', 'inr2', 'pct', 'dec', 'dec1', 'kg', 'km', 'min'].includes(t || '');
+                        const shownRows = openReportDef.rows.slice(0, 200);
                         return (
                           <>
                             <View style={{ flexDirection: 'row', backgroundColor: Colors.cream, borderBottomWidth: 1, borderBottomColor: Colors.border }}>
@@ -1731,7 +1922,7 @@ function ServerReportsScreen() {
                                     fontFamily: FontFamily.bold,
                                     fontSize: 10.5,
                                     color: Colors.textMuted,
-                                    textAlign: ['int', 'num', 'inr', 'pct', 'dec'].includes(c[2] || '') ? 'right' : 'left',
+                                    textAlign: isNumFmt(c[2]) ? 'right' : 'left',
                                   }}
                                   numberOfLines={1}
                                 >
@@ -1739,22 +1930,22 @@ function ServerReportsScreen() {
                                 </Text>
                               ))}
                             </View>
-                            {!openReportDef.rows.length ? (
+                            {!shownRows.length ? (
                               <Text style={[styles.emptyText, { paddingHorizontal: 10 }]}>No rows match the selected filters.</Text>
                             ) : (
-                              openReportDef.rows.slice(0, 80).map((row, rIdx) => (
+                              shownRows.map((row, rIdx) => (
                                 <View
                                   key={rIdx}
                                   style={{
                                     flexDirection: 'row',
                                     backgroundColor: rIdx % 2 === 1 ? Colors.cream : '#FFFFFF',
-                                    borderBottomWidth: rIdx === Math.min(80, openReportDef.rows.length) - 1 ? 0 : 1,
+                                    borderBottomWidth: rIdx === shownRows.length - 1 ? 0 : 1,
                                     borderBottomColor: Colors.border,
                                   }}
                                 >
                                   {visCols.map(c => {
                                     const raw = row[openReportDef.ix?.[c[0]] ?? 0];
-                                    const numCol = ['int', 'num', 'inr', 'pct', 'dec'].includes(c[2] || '');
+                                    const numCol = isNumFmt(c[2]);
                                     return (
                                       <Text
                                         key={c[0]}
@@ -1959,9 +2150,6 @@ function PreviewReportsScreen() {
         ['Days to proposal', snap.cur.avgTtp, null],
       ],
     };
-    if (tab === 'library') {
-      return [{ title: 'Report library', columns: ['Report', 'Details'], rows: filteredReports.map(r => [r.title, r.sub]) }];
-    }
     if (tab === 'vendors') {
       return [
         { title: 'Vendors by category', columns: ['Category', 'Vendors'], rows: previewVendorsByCat },
@@ -1984,7 +2172,11 @@ function PreviewReportsScreen() {
         { title: 'Savings by stage', columns: ['Stage', 'Savings (Cr)'], rows: snap.savingByStage.map(s => [s.fullLabel, s.value]) },
       ];
     }
-    return [summary, { title: 'Trend', columns: ['Period', 'Created', 'Won', 'Visits'], rows: snap.series.map(s => [s.label, s.created, s.won, s.visits]) }];
+    return [
+      summary,
+      { title: 'Trend', columns: ['Period', 'Created', 'Won', 'Visits'], rows: snap.series.map(s => [s.label, s.created, s.won, s.visits]) },
+      { title: 'Report library', columns: ['Report', 'Details'], rows: filteredReports.map(r => [r.title, r.sub]) },
+    ];
   }
 
   function exportReport(report: V101ReportDef, format: ExportFormat) {
@@ -2018,11 +2210,10 @@ function PreviewReportsScreen() {
             { key: 'pipeline', label: 'Pipeline' },
             { key: 'field', label: 'Field' },
             { key: 'vendors', label: 'Vendors' },
-            { key: 'library', label: '17 Rpts' },
           ]}
         />
 
-        {tab !== 'vendors' && tab !== 'library' ? (
+        {tab !== 'vendors' ? (
           <View style={styles.filterBox}>
             <View style={{ flexDirection: 'row', gap: 8 }}>
               <Pressable style={styles.selectPill} onPress={() => setPickerKind('range')}>
@@ -2111,6 +2302,35 @@ function PreviewReportsScreen() {
                 snap.series.map(s => <KvRow key={s.label} label={s.label} value={`${s.created} created · ${s.won} won`} mono />)
               )}
             </V101Card>
+
+            <SectionLabel>{`Report library · ${filteredReports.length} reports`}</SectionLabel>
+            <SearchBar value={repSearch} onChangeText={setRepSearch} placeholder="Search report number or title…" />
+            <V101Card style={{ paddingVertical: 4 }}>
+              {filteredReports.map((rep, idx) => (
+                <Pressable
+                  key={rep.no}
+                  style={[styles.repRow, idx === filteredReports.length - 1 && { borderBottomWidth: 0 }]}
+                  onPress={() => {
+                    if (rep.no === 17 && !isAdmin) {
+                      Alert.alert('Admin Only', 'Report 17 (Retail margin - Admin only) is restricted to Admin users.');
+                      return;
+                    }
+                    setRepPeriod('all');
+                    setRepFilters({});
+                    setOpenReport(rep);
+                  }}
+                >
+                  <View style={styles.repNumBox}>
+                    <Text style={styles.repNum}>{String(rep.no).padStart(2, '0')}</Text>
+                  </View>
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.barLab}>{rep.title}</Text>
+                    <Text style={styles.cardSub} numberOfLines={1}>{`${rep.rows.length} rows · ${rep.sub}`}</Text>
+                  </View>
+                  <Text style={styles.openLink}>Open ›</Text>
+                </Pressable>
+              ))}
+            </V101Card>
           </View>
         ) : null}
 
@@ -2182,38 +2402,6 @@ function PreviewReportsScreen() {
             <V101Card>
               <Text style={styles.cardTitle}>Price spread between quotes</Text>
               {renderBarList(previewQuoteSpread.map(([label, value, em]) => ({ label, value, em, color: Colors.amber })), 25)}
-            </V101Card>
-          </View>
-        ) : null}
-
-        {tab === 'library' ? (
-          <View>
-            <SearchBar value={repSearch} onChangeText={setRepSearch} placeholder="Search report number or title…" />
-            <V101Card style={{ paddingVertical: 4 }}>
-              {filteredReports.map((rep, idx) => (
-                <Pressable
-                  key={rep.no}
-                  style={[styles.repRow, idx === filteredReports.length - 1 && { borderBottomWidth: 0 }]}
-                  onPress={() => {
-                    if (rep.no === 17 && !isAdmin) {
-                      Alert.alert('Admin Only', 'Report 17 (Retail margin - Admin only) is restricted to Admin users.');
-                      return;
-                    }
-                    setRepPeriod('all');
-                    setRepFilters({});
-                    setOpenReport(rep);
-                  }}
-                >
-                  <View style={styles.repNumBox}>
-                    <Text style={styles.repNum}>{String(rep.no).padStart(2, '0')}</Text>
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.barLab}>{rep.title}</Text>
-                    <Text style={styles.cardSub} numberOfLines={1}>{`${rep.rows.length} rows · ${rep.sub}`}</Text>
-                  </View>
-                  <Text style={styles.openLink}>Open ›</Text>
-                </Pressable>
-              ))}
             </V101Card>
           </View>
         ) : null}
@@ -2337,10 +2525,9 @@ const styles = StyleSheet.create({
   scrollContent: { padding: 14, paddingBottom: 36 },
   filterBox: {
     backgroundColor: Colors.cream,
-    borderRadius: Radius.lg,
+    borderRadius: 16,
     padding: 10,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    borderWidth: 0,
     marginTop: 10,
     marginBottom: 6,
   },
@@ -2383,14 +2570,19 @@ const styles = StyleSheet.create({
   kpiTile: {
     width: '48.5%',
     backgroundColor: Colors.cream,
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    padding: 11,
+    borderRadius: 14,
+    borderWidth: 0,
+    padding: 9,
   },
-  tileLab: { fontFamily: FontFamily.semibold, fontSize: 10.5, color: Colors.textMuted },
-  tileVal: { fontFamily: FontFamily.bold, fontSize: 20, color: Colors.text, marginTop: 3 },
-  tileSub: { fontFamily: FontFamily.regular, fontSize: 10.5, color: Colors.textMuted, marginTop: 2 },
+  tileLab: {
+    fontFamily: FontFamily.bold,
+    fontSize: 9,
+    letterSpacing: 0.45,
+    textTransform: 'uppercase',
+    color: Colors.textMuted,
+  },
+  tileVal: { fontFamily: FontFamily.extraBold, fontSize: 18, color: Colors.text, marginTop: 2 },
+  tileSub: { fontFamily: FontFamily.regular, fontSize: 9.5, color: Colors.textMuted, marginTop: 2 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   cardTitle: { fontFamily: FontFamily.bold, fontSize: 13.5, color: Colors.text, flex: 1 },
   cardSub: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 2 },

@@ -59,6 +59,14 @@ export function SiteCheckinMapCanvas({ mode = 'onsite', height = 160 }: SitePinP
 // Original V101 road and place layer. Route and pins are drawn from the selected team.
 const teamMap = "<svg viewBox=\"100 20 800 590\" role=\"img\" width=\"100%\" height=\"100%\"><rect x=\"-200\" y=\"-200\" width=\"1400\" height=\"1040\" fill=\"#EEF1EA\"></rect><rect x=\"760\" y=\"190\" width=\"150\" height=\"90\" rx=\"14\" fill=\"#DCE8D6\"></rect><rect x=\"60\" y=\"360\" width=\"100\" height=\"70\" rx=\"12\" fill=\"#DCE8D6\"></rect><rect x=\"760\" y=\"470\" width=\"120\" height=\"70\" rx=\"12\" fill=\"#DCE8D6\"></rect><ellipse cx=\"300\" cy=\"575\" rx=\"78\" ry=\"36\" fill=\"#D3E3EA\"></ellipse><path d=\"M0 150 C 160 118, 300 196, 460 152 S 760 108, 1000 138\" fill=\"none\" stroke=\"#D3E3EA\" stroke-width=\"22\" stroke-linecap=\"round\"></path><g fill=\"none\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M180 300 L180 640\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M330 290 L330 170\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M330 290 L300 400 L250 470\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M700 420 L720 640\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M900 380 L900 180\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M80 205 L330 232 L470 222\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M690 330 L820 330 L900 300\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M40 600 L250 470\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M760 520 L1000 520\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M620 560 L840 560\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M560 95 L300 62 L0 80\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M560 95 L603 82 L650 70 L1000 40\" stroke=\"#DAE0D6\" stroke-width=\"9\"></path><path d=\"M180 300 L180 640\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M330 290 L330 170\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M330 290 L300 400 L250 470\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M700 420 L720 640\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M900 380 L900 180\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M80 205 L330 232 L470 222\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M690 330 L820 330 L900 300\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M40 600 L250 470\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M760 520 L1000 520\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M620 560 L840 560\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M560 95 L300 62 L0 80\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M560 95 L603 82 L650 70 L1000 40\" stroke=\"#FFFFFF\" stroke-width=\"6\"></path><path d=\"M560 0 L560 200 L520 280 L470 350 L430 520 L400 640\" stroke=\"#CFD6C9\" stroke-width=\"13\"></path><path d=\"M470 355 L380 430 L250 470 L100 520 L0 540\" stroke=\"#CFD6C9\" stroke-width=\"13\"></path><path d=\"M470 350 L560 430 L700 420\" stroke=\"#CFD6C9\" stroke-width=\"13\"></path><path d=\"M560 430 L620 560 L660 640\" stroke=\"#CFD6C9\" stroke-width=\"13\"></path><path d=\"M560 200 L680 300 L690 330 L700 420\" stroke=\"#CFD6C9\" stroke-width=\"13\"></path><path d=\"M560 0 L560 200 L520 280 L470 350 L430 520 L400 640\" stroke=\"#FFFFFF\" stroke-width=\"9\"></path><path d=\"M470 355 L380 430 L250 470 L100 520 L0 540\" stroke=\"#FFFFFF\" stroke-width=\"9\"></path><path d=\"M470 350 L560 430 L700 420\" stroke=\"#FFFFFF\" stroke-width=\"9\"></path><path d=\"M560 430 L620 560 L660 640\" stroke=\"#FFFFFF\" stroke-width=\"9\"></path><path d=\"M560 200 L680 300 L690 330 L700 420\" stroke=\"#FFFFFF\" stroke-width=\"9\"></path><path d=\"M0 300 L180 300 L330 290 L470 350 L700 410 L820 395 L900 380 L1000 370\" stroke=\"#E2CB8A\" stroke-width=\"18\"></path><path d=\"M0 300 L180 300 L330 290 L470 350 L700 410 L820 395 L900 380 L1000 370\" stroke=\"#F8E8B8\" stroke-width=\"12\"></path></g><g font-family=\"Inter, sans-serif\" font-size=\"22\" font-weight=\"600\" letter-spacing=\"1.2\" fill=\"#66756D\" text-anchor=\"middle\"><text x=\"450\" y=\"52\">UPPAL</text><text x=\"628\" y=\"196\">NAGOLE</text><text x=\"118\" y=\"282\">DILSUKHNAGAR</text><text x=\"356\" y=\"332\">KOTHAPET</text><text x=\"508\" y=\"388\">L.B. NAGAR</text><text x=\"560\" y=\"476\">MANSOORABAD</text><text x=\"792\" y=\"452\">VANASTHALIPURAM</text><text x=\"905\" y=\"352\">HAYATHNAGAR</text><text x=\"168\" y=\"455\">SAROORNAGAR</text><text x=\"700\" y=\"605\">B.N. REDDY NAGAR</text></g><g transform=\"matrix(1.2 0 0 1.2 560 430)\"><rect x=\"-15\" y=\"-15\" width=\"30\" height=\"30\" rx=\"7\" fill=\"#0E4A3B\"></rect><path transform=\"matrix(.75 0 0 .75 -9 -9)\" d=\"M3 21h18M5 21V7l7-4 7 4v14M9 21v-6h6v6\" fill=\"none\" stroke=\"#D6A63A\" stroke-width=\"2.4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></g></svg>";
 
+const StaticTeamRoadLayer = React.memo(function StaticTeamRoadLayer() {
+  return (
+    <View pointerEvents="none" style={StyleSheet.absoluteFill}>
+      <SvgXml xml={teamMap} width="100%" height="100%" />
+    </View>
+  );
+});
+
 export function TeamRouteMapCanvas({
   reps,
   selectedId,
@@ -76,19 +84,28 @@ export function TeamRouteMapCanvas({
 }) {
   const active = reps.find(r => r.id === selectedId) || reps[0];
   const pts = active?.pts.length ? active.pts : [[560, 430]];
-  const visiblePts =
-    replayProgress != null && replayProgress < 1
-      ? pts.slice(0, Math.max(1, Math.ceil(pts.length * replayProgress)))
-      : pts;
+  const p = replayProgress == null ? 1 : Math.max(0, Math.min(1, replayProgress));
+  let visiblePts = pts;
+  let angleDeg = 0;
+  if (p < 1 && pts.length >= 2) {
+    const exactIdx = p * (pts.length - 1);
+    const i = Math.floor(exactIdx);
+    const nextI = Math.min(pts.length - 1, i + 1);
+    const frac = exactIdx - i;
+    const a = pts[i];
+    const b = pts[nextI];
+    const hx = a[0] + (b[0] - a[0]) * frac;
+    const hy = a[1] + (b[1] - a[1]) * frac;
+    visiblePts = [...pts.slice(0, i + 1), [hx, hy]];
+    angleDeg = (Math.atan2(b[1] - a[1], b[0] - a[0]) * 180) / Math.PI + 90;
+  }
 
   const pinColor = (st: string) =>
     st === 'visit' ? Colors.primary : st === 'travel' ? Colors.blue : st === 'idle' ? Colors.gold : '#FFFFFF';
 
   return (
     <View style={[styles.wrap, { height }]}>
-      <View pointerEvents="none" style={StyleSheet.absoluteFill}>
-        <SvgXml xml={teamMap} width="100%" height="100%" />
-      </View>
+      <StaticTeamRoadLayer />
       <Svg viewBox="100 20 800 590" width="100%" height="100%">
         {/* Office pin */}
         <G transform="translate(560,430)">
@@ -159,9 +176,15 @@ export function TeamRouteMapCanvas({
                 stroke={rep.st === 'off' ? '#66756D' : '#FFFFFF'}
                 strokeWidth="5"
               />
-              <SvgText y="8" textAnchor="middle" fontSize="20" fontWeight="700" fill={fg}>
-                {rep.ini}
-              </SvgText>
+              {isSel && replayProgress != null && replayProgress < 1 && pts.length >= 2 ? (
+                <G transform={`rotate(${angleDeg})`}>
+                  <Path d="M0 -18 L13 14 L0 6 L-13 14 Z" fill="#FFFFFF" />
+                </G>
+              ) : (
+                <SvgText y="8" textAnchor="middle" fontSize="20" fontWeight="700" fill={fg}>
+                  {rep.ini}
+                </SvgText>
+              )}
             </G>
           );
         })}

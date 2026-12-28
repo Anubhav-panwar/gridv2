@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -20,14 +20,17 @@ import { Feather } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../auth/store';
 import { canManageTeam, hasModuleAccess } from '../../auth/roles';
+import { isValidIsoDate } from '../../utils/validation';
 import { Colors, FontFamily, Radius } from '../theme';
 import { V101Header } from './V101Header';
 import { TeamFieldMap } from './TeamLiveMapWebView';
 import { VisitMediaComposer, VisitMediaViewer } from './VisitMediaSection';
 import {
   AvatarCircle,
+  BreadcrumbBar,
   FilterChip,
   KpiTile,
+  KvRow,
   PrimaryButton,
   SearchBar,
   SectionLabel,
@@ -114,26 +117,51 @@ type MgrTab = 'live' | 'checkins' | 'report' | 'perf';
 type MemberTab = 'duty' | 'myday' | 'setup';
 type PerfPreset = 'today' | 'yesterday' | 'week' | '7d' | 'custom';
 
-function statusTone(st: MappedFieldRep['st']): TagTone {
-  if (st === 'visit') return 'grn';
-  if (st === 'travel') return 'blue';
-  if (st === 'idle') return 'ter';
-  return 'gry';
-}
-
-function statusLabel(st: MappedFieldRep['st']): string {
-  if (st === 'visit') return 'On a visit';
-  if (st === 'travel') return 'Moving';
-  if (st === 'idle') return 'Flag';
-  return 'Off duty';
-}
-
 function attendanceTone(status: string): TagTone {
   if (status === 'present') return 'grn';
   if (status === 'late') return 'gld';
   if (status === 'absent') return 'ter';
   if (status === 'leave') return 'blue';
   return 'gry';
+}
+
+function activityBadgeForRep(
+  rep: MappedFieldRep,
+  absentOverride?: boolean,
+): { label: string; tone: TagTone } {
+  if (absentOverride) return { label: 'Absent', tone: 'gry' };
+  if (rep.activeVisit || rep.st === 'visit') return { label: 'On visit', tone: 'grn' };
+  if (rep.unplannedStops.length > 0) {
+    return {
+      label: rep.idle !== '0m' ? `Stopped · ${rep.idle}` : 'Stopped',
+      tone: 'gld',
+    };
+  }
+  if (rep.missingSignal) {
+    return {
+      label: rep.signalAgeMinutes != null ? `No signal · ${formatSignalAge(rep.signalAgeMinutes)}` : 'No signal',
+      tone: 'gry',
+    };
+  }
+  if (!rep.attendance.checkInAt) {
+    if (rep.attendance.status === 'leave') return { label: 'On leave', tone: 'blue' };
+    if (rep.attendance.status === 'off' || rep.attendance.status === 'holiday') {
+      return { label: rep.attendanceBadge, tone: 'gry' };
+    }
+    return { label: 'Not in', tone: 'ter' };
+  }
+  if (rep.st === 'travel') return { label: 'Moving', tone: 'blue' };
+  if (rep.attendance.checkOutAt) return { label: 'Checked out', tone: 'gry' };
+  if (rep.attendance.status === 'late') return { label: `Late · ${rep.lateMinutes}m`, tone: 'gld' };
+  return { label: rep.isInOffice ? 'In office' : 'On duty', tone: 'grn' };
+}
+
+function formatHmsTimer(totalMinutes: number): string {
+  const safeSecs = Math.max(0, Math.round(totalMinutes * 60));
+  const h = Math.floor(safeSecs / 3600);
+  const m = Math.floor((safeSecs % 3600) / 60);
+  const s = safeSecs % 60;
+  return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
 }
 
 async function readDeviceGps(): Promise<{
@@ -190,6 +218,10 @@ export function ServerFieldActivityScreen() {
   const [customFromDate, setCustomFromDate] = useState(shiftIsoDate(today, -6));
   const [customToDate, setCustomToDate] = useState(today);
   const [expandedPerfIds, setExpandedPerfIds] = useState<Record<string, boolean>>({});
+  const [absentOverrideIds, setAbsentOverrideIds] = useState<Record<string, boolean>>({});
+  const [showAllReportVisits, setShowAllReportVisits] = useState(false);
+  const [eodExpanded, setEodExpanded] = useState(false);
+  const [replayTrackWidth, setReplayTrackWidth] = useState(1);
   const [replay, setReplay] = useState(1);
   const [playingReplay, setPlayingReplay] = useState(false);
 
@@ -421,7 +453,7 @@ export function ServerFieldActivityScreen() {
     }
   }, [lookups, outcomeId, nextStepTypeId]);
 
-  // Replay timer animation when user presses Play
+  // Replay timer animation when user presses Play (smooth 80ms frame steps)
   useEffect(() => {
     if (!playingReplay) return;
     const id = setInterval(() => {
@@ -430,11 +462,17 @@ export function ServerFieldActivityScreen() {
           setPlayingReplay(false);
           return 1;
         }
-        return Math.min(1, Number((prev + 0.08).toFixed(2)));
+        return Math.min(1, Number((prev + 0.014).toFixed(3)));
       });
-    }, 350);
+    }, 80);
     return () => clearInterval(id);
   }, [playingReplay]);
+
+  // Reset replay animation cleanly when switching to another employee's day
+  useEffect(() => {
+    setPlayingReplay(false);
+    setReplay(1);
+  }, [personDayId]);
 
   // Live WebSocket /tracking updates while Manager views Live Map
   useEffect(() => {
@@ -696,6 +734,18 @@ export function ServerFieldActivityScreen() {
   const myRep = useMemo(
     () => todayReps.find(r => r.employeeId === myEmployeeId) || todayReps[0],
     [todayReps, myEmployeeId],
+  );
+
+  const noopSelect = useCallback(() => {}, []);
+  const officesList = useMemo(() => lookups?.offices || [], [lookups?.offices]);
+  const activePersonDayList = useMemo(
+    () => (activePersonDayRep ? [activePersonDayRep] : []),
+    [activePersonDayRep],
+  );
+  const myRepList = useMemo(() => (myRep ? [myRep] : []), [myRep]);
+  const filteredLiveReps = useMemo(
+    () => todayReps.filter(r => (liveFilter === 'all' ? true : r.st === liveFilter)),
+    [todayReps, liveFilter],
   );
 
   useEffect(() => {
@@ -1168,6 +1218,10 @@ export function ServerFieldActivityScreen() {
       Alert.alert('Next step required', 'Choose a next step type or enter a next step note before checkout.');
       return;
     }
+    if (followUpDate.trim() && !isValidIsoDate(followUpDate)) {
+      Alert.alert('Invalid follow-up date', 'Enter follow-up date as YYYY-MM-DD (e.g. 2026-12-30).');
+      return;
+    }
     runAction('Saving visit log, media & checking out…', async () => {
       const gps = await readDeviceGps();
       if (gps) setLiveGps(gps);
@@ -1481,7 +1535,7 @@ export function ServerFieldActivityScreen() {
   if (!canReadField && !canReadAttendance) {
     return (
       <View style={styles.screen}>
-        <V101Header title="Field activity" />
+        <V101Header title="Field Activity" />
         <View style={styles.emptyBox}>
           <Feather name="shield" size={28} color={Colors.textMuted} />
           <Text style={styles.emptyTitle}>No field activity access</Text>
@@ -1493,6 +1547,86 @@ export function ServerFieldActivityScreen() {
     );
   }
 
+  // ─── Shared Timeline Card Renderer (088 / 090 / 095) ───────────────────────
+
+  const renderTimelineList = (targetRep: MappedFieldRep) => {
+    if (targetRep.tl.length === 0) {
+      return (
+        <V101Card>
+          <Text style={styles.cardSub}>No timeline events logged yet.</Text>
+        </V101Card>
+      );
+    }
+    return (
+      <View style={{ marginTop: 4 }}>
+        {targetRep.tl.map((item, idx) => {
+          const title = item[1];
+          const desc = item[2];
+          const isFlag = /stop|Flag/i.test(title);
+          const isDrive = /^Drive\b/i.test(title);
+          const isPunch = /^Checked in|^Ended day/i.test(title);
+          const tintBg = isFlag
+            ? Colors.goldSoft
+            : isDrive
+              ? Colors.blueSoft
+              : isPunch
+                ? Colors.cream
+                : Colors.primarySoft;
+          const dotColor = isFlag
+            ? Colors.amber
+            : isDrive
+              ? Colors.blue
+              : isPunch
+                ? Colors.textLight
+                : Colors.primary;
+          const rightBadge = /ON SITE/i.test(desc) || /\(On site now\)/i.test(title)
+            ? 'ON SITE'
+            : title.match(/(\d+m|\d+\s*min|\d+h\s*\d+m)/i)?.[0]?.toUpperCase() ||
+              desc.match(/^[^·]*·\s*([0-9]+\s*(?:min|m|h(?:\s*[0-9]+m)?))/i)?.[1]?.toUpperCase() ||
+              '';
+
+          return (
+            <View key={idx} style={styles.tlCardRow}>
+              <Text style={styles.tlSideTime}>{item[0]}</Text>
+              <View style={styles.tlDotCol}>
+                <View style={[styles.tlDot, { backgroundColor: dotColor }]} />
+                {idx < targetRep.tl.length - 1 && <View style={styles.tlLine} />}
+              </View>
+              <View style={[styles.tlColorCard, { backgroundColor: tintBg }]}>
+                <View style={styles.rowBetween}>
+                  <Text style={[styles.tlTitle, { flex: 1 }]} numberOfLines={2}>
+                    {isDrive ? 'Drive' : title.replace(/\s*\(On site now\)/i, '')}
+                  </Text>
+                  {rightBadge ? (
+                    <Text
+                      style={[
+                        styles.tlDurBadge,
+                        {
+                          color: isFlag
+                            ? Colors.amber
+                            : isDrive
+                              ? Colors.blue
+                              : Colors.primary,
+                        },
+                      ]}
+                    >
+                      {rightBadge}
+                    </Text>
+                  ) : null}
+                </View>
+                {desc ? (
+                  <Text style={[styles.cardSub, { marginTop: 2 }]}>
+                    {isDrive ? `${title.replace(/^Drive\s*/i, '')} · ${desc}` : desc}
+                  </Text>
+                ) : null}
+              </View>
+            </View>
+          );
+        })}
+      </View>
+    );
+  };
+
   // ─── Shared Person Day Drill-down Renderer (090 / 095) ─────────────────────
 
   const renderPersonDayView = (rep: MappedFieldRep | null, forDate: string) => {
@@ -1503,12 +1637,36 @@ export function ServerFieldActivityScreen() {
       repPoints.length > 0
         ? Math.max(0, Math.min(repPoints.length - 1, Math.round((repPoints.length - 1) * replay)))
         : -1;
+    const firstClock =
+      repPoints.length > 0
+        ? formatClockIst(repPoints[0].capturedAt || repPoints[0].timestamp)
+        : rep?.checkin || 'Start';
     const replayClock =
       replay >= 0.99
         ? 'Now'
         : replaySampleIdx >= 0
           ? formatClockIst(repPoints[replaySampleIdx].capturedAt || repPoints[replaySampleIdx].timestamp)
           : `${Math.round(replay * 100)}%`;
+    const validGpsPts = repPoints.filter(
+      p => Number.isFinite(Number(p.latitude)) && Number.isFinite(Number(p.longitude)),
+    );
+    const validStopCoords = [
+      ...(rep?.visitRecords || []).filter(
+        v =>
+          v.latitude != null &&
+          v.longitude != null &&
+          Number.isFinite(Number(v.latitude)) &&
+          Number.isFinite(Number(v.longitude)),
+      ),
+      ...(rep?.unplannedStops || []).filter(
+        s =>
+          s.latitude != null &&
+          s.longitude != null &&
+          Number.isFinite(Number(s.latitude)) &&
+          Number.isFinite(Number(s.longitude)),
+      ),
+    ];
+    const hasReplayableRoute = validGpsPts.length >= 2 || validStopCoords.length >= 2;
 
     if (!rep) {
       return (
@@ -1535,8 +1693,20 @@ export function ServerFieldActivityScreen() {
       openExternalWhatsApp(rep.phone, `Hi ${rep.name}, checking in regarding your field route (${forDate}).`);
     };
 
+    const isMyDayView = !personDayId && !isManager;
+    const seekFractionFromX = (x: number) => {
+      if (replayTrackWidth <= 1) return;
+      const clamped = Math.max(0, Math.min(1, x / replayTrackWidth));
+      setPlayingReplay(false);
+      setReplay(clamped);
+    };
+
     return (
       <>
+        {isMyDayView && (
+          <BreadcrumbBar parts={['More', 'Field Activity', 'My day']} />
+        )}
+
         {isManager && personDayId && switcherPool.length > 1 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
             {switcherPool.map(member => (
@@ -1554,36 +1724,43 @@ export function ServerFieldActivityScreen() {
           </ScrollView>
         )}
 
-        <V101Card>
-          <View style={styles.rowBetween}>
-            <View style={styles.rowGap}>
-              <AvatarCircle name={rep.name} color={Colors.primary} size={36} />
-              <View>
-                <Text style={styles.cardTitle}>{rep.name}</Text>
-                <Text style={styles.cardSub}>
-                  {rep.role} · {forDate} · In {rep.checkin}
-                </Text>
-              </View>
+        {isMyDayView ? (
+          <Text style={[styles.cardSub, { marginBottom: 2 }]}>
+            {forDate} · {rep.name} · {rep.attendance.checkOutAt ? 'full day' : 'so far'}
+          </Text>
+        ) : (
+          <V101Card style={styles.personHeroCard}>
+            <Text style={styles.eyebrow}>
+              {rep.role.toUpperCase()} · ON DUTY SINCE {rep.checkin}
+            </Text>
+            <Text style={styles.personHeroTitle}>{rep.where}</Text>
+            <View style={styles.heroPillRow}>
+              <TagPill
+                label={rep.minutesAtCustomers > 0 ? `${rep.minutesAtCustomers} min on site` : rep.attendanceBadge}
+                tone="grn"
+              />
+              <TagPill label={`Visits ${rep.completedVisits} of ${rep.totalVisits}`} tone="gry" />
             </View>
-            <TagPill label={rep.attendanceBadge} tone={attendanceTone(rep.attendance.status)} />
-          </View>
+          </V101Card>
+        )}
 
-          <View style={{ marginTop: 10 }}>
-            <TeamFieldMap
-              reps={[rep]}
-              selectedId={rep.id}
-              offices={lookups?.offices || []}
-              onSelectRep={() => {}}
-              replayProgress={replay}
-              radiusMetres={lookups?.policy.siteRadiusMetres ?? 200}
-              legendText={
-                rep.hasLocationPoints
-                  ? `Visits · Route · Office (${rep.points.length} pts · ${rep.dist})`
-                  : 'Office / site pin preview (no GPS track logged yet)'
-              }
-              height={240}
-            />
-          </View>
+        <V101Card style={styles.mapWrapCard}>
+          <TeamFieldMap
+            reps={personDayId ? activePersonDayList : myRepList}
+            selectedId={rep.id}
+            offices={officesList}
+            onSelectRep={noopSelect}
+            replayProgress={replay}
+            isReplaying={playingReplay}
+            replayHudText={playingReplay || replay < 1 ? `Replay ${firstClock} → ${replayClock}` : undefined}
+            radiusMetres={lookups?.policy.siteRadiusMetres ?? 200}
+            legendText={
+              rep.hasLocationPoints
+                ? `Visits · Route · Office (${rep.points.length} pts · ${rep.dist})`
+                : 'Office / site pin preview (no GPS track logged yet)'
+            }
+            height={isMyDayView ? 210 : 230}
+          />
 
           {(() => {
             const continuity = analyzeRouteContinuity({
@@ -1621,63 +1798,67 @@ export function ServerFieldActivityScreen() {
             <Pressable
               style={styles.replayPlayBtn}
               onPress={() => {
-                if (replay >= 1 && !playingReplay) setReplay(0);
+                if (!playingReplay && !hasReplayableRoute) {
+                  Alert.alert('No route points', 'No GPS route points recorded for this employee yet.');
+                  return;
+                }
+                if (replay >= 0.99 && !playingReplay) setReplay(0);
                 setPlayingReplay(p => !p);
               }}
             >
               <Feather name={playingReplay ? 'pause' : 'play'} size={13} color="#FFF" />
               <Text style={styles.replayPlayText}>{playingReplay ? 'Pause' : 'Replay route'}</Text>
             </Pressable>
-            <View style={styles.replaySteps}>
-              {[
-                { val: 0, label: 'Start' },
-                { val: 0.25, label: '25%' },
-                { val: 0.5, label: '50%' },
-                { val: 0.75, label: '75%' },
-                { val: 1, label: 'Now' },
-              ].map(s => {
-                const active = Math.abs(replay - s.val) < 0.13;
-                return (
-                  <Pressable
-                    key={s.label}
-                    style={[styles.replayStepChip, active && styles.replayStepChipActive]}
-                    onPress={() => {
-                      setPlayingReplay(false);
-                      setReplay(s.val);
-                    }}
-                  >
-                    <Text style={[styles.replayStepText, active && { color: '#FFF' }]}>{s.label}</Text>
-                  </Pressable>
-                );
-              })}
+            <View
+              style={styles.replayTrackOuter}
+              onLayout={e => setReplayTrackWidth(Math.max(1, e.nativeEvent.layout.width))}
+              onStartShouldSetResponder={() => true}
+              onResponderGrant={e => seekFractionFromX(e.nativeEvent.locationX)}
+              onResponderMove={e => seekFractionFromX(e.nativeEvent.locationX)}
+            >
+              <View style={styles.replayTrackBg}>
+                <View style={[styles.replayTrackFill, { width: `${Math.round(replay * 100)}%` }]} />
+                <View style={[styles.replayThumb, { left: `${Math.round(replay * 100)}%` }]} />
+              </View>
             </View>
-            <TagPill label={replayClock} tone="gry" />
+            <Text style={styles.replayNowText}>{replay >= 0.99 ? 'now' : replayClock}</Text>
           </View>
         </V101Card>
 
-        <View style={styles.kpiRow4}>
-          <KpiTile value={rep.dist} label="Distance" tone="green" />
-          <KpiTile value={rep.travel} label="Travel time" tone="blue" />
-          <KpiTile value={rep.onsite} label="At customers" tone="default" />
-          <KpiTile
-            value={`${rep.unplannedStops.length}`}
-            label="Unplanned stops"
-            sub={rep.idle !== '0m' ? rep.idle : undefined}
-            tone={rep.unplannedStops.length > 0 ? 'amber' : 'default'}
-          />
-        </View>
+        {isMyDayView ? (
+          <View style={styles.kpiRow3}>
+            <KpiTile value={rep.dist} label="travelled" tone="default" style={{ flex: 1, backgroundColor: Colors.cream }} />
+            <KpiTile value={rep.travel} label="on the road" tone="default" style={{ flex: 1, backgroundColor: Colors.cream }} />
+            <KpiTile value={rep.onsite} label="at customers" tone="default" style={{ flex: 1, backgroundColor: Colors.cream }} />
+          </View>
+        ) : (
+          <View style={styles.kpiRow4}>
+            <KpiTile value={rep.dist} label="Distance" tone="default" style={[styles.kpiTileHalf, { backgroundColor: '#F2F5F3' }]} />
+            <KpiTile value={rep.travel} label="Travel time" tone="blue" style={styles.kpiTileHalf} />
+            <KpiTile value={rep.onsite} label="At customers" tone="default" style={[styles.kpiTileHalf, { backgroundColor: '#F2F5F3' }]} />
+            <KpiTile
+              value={rep.unplannedStops.length > 0 ? `${rep.unplannedStops.length}` : 'none'}
+              label="Unplanned stops"
+              sub={rep.idle !== '0m' ? rep.idle : undefined}
+              tone={rep.unplannedStops.length > 0 ? 'amber' : 'default'}
+              style={[styles.kpiTileHalf, rep.unplannedStops.length === 0 ? { backgroundColor: '#F2F5F3' } : undefined]}
+            />
+          </View>
+        )}
 
         {isManager && personDayId && (
           <View style={styles.actionBarRow}>
             <PrimaryButton label="Call" icon="phone" variant="outline" small style={{ flex: 1 }} onPress={handleCallRep} />
-            <Pressable style={styles.waBtn} onPress={handleWhatsAppRep}>
-              <WhatsAppIcon size={14} color="#FFF" />
-              <Text style={styles.waBtnText}>WhatsApp</Text>
-            </Pressable>
+            <PrimaryButton
+              label="WhatsApp"
+              variant="outline"
+              small
+              style={{ flex: 1 }}
+              onPress={handleWhatsAppRep}
+            />
             <PrimaryButton
               label="Team map"
-              icon="map"
-              variant="outline"
+              variant="primary"
               small
               style={{ flex: 1 }}
               onPress={() => {
@@ -1689,9 +1870,9 @@ export function ServerFieldActivityScreen() {
         )}
 
         {rep.needsAttention && (
-          <V101Card accentLeft={Colors.red} style={{ backgroundColor: '#FFF9F8' }}>
+          <V101Card style={{ backgroundColor: Colors.goldSoft }}>
             <View style={styles.rowBetween}>
-              <Text style={[styles.cardTitle, { color: Colors.red }]}>Flags to review</Text>
+              <Text style={[styles.cardTitle, { color: Colors.amber }]}>Flags to review</Text>
               {isManager && (
                 <PrimaryButton
                   label="Remind"
@@ -1709,10 +1890,21 @@ export function ServerFieldActivityScreen() {
               )}
             </View>
             {rep.attentionReasons.map((reason, idx) => (
-              <Text key={idx} style={styles.flagBullet}>• {reason}</Text>
+              <Text key={idx} style={[styles.flagBullet, { color: Colors.text }]}>• {reason}</Text>
             ))}
           </V101Card>
         )}
+
+        <SectionLabel
+          right={
+            activeRoute?.distanceMethod
+              ? `${rep.tl.length} events · ${rep.dist}`
+              : `${rep.tl.length} events`
+          }
+        >
+          Today&apos;s timeline
+        </SectionLabel>
+        {renderTimelineList(rep)}
 
         <SectionLabel right={`${rep.visitRecords.length} logged`}>Visit log & attachments</SectionLabel>
         {rep.visitRecords.length === 0 ? (
@@ -1746,47 +1938,6 @@ export function ServerFieldActivityScreen() {
             );
           })
         )}
-
-        <SectionLabel
-          right={
-            activeRoute?.distanceMethod
-              ? `${rep.tl.length} events · ${rep.dist} (${rep.travel})`
-              : `${rep.tl.length} events`
-          }
-        >
-          Today&apos;s timeline
-        </SectionLabel>
-        <V101Card>
-          {rep.tl.length === 0 ? (
-            <Text style={styles.cardSub}>No timeline events logged yet.</Text>
-          ) : (
-            rep.tl.map((item, idx) => {
-              const isFlag = /stop|Flag/i.test(item[1]);
-              const isDrive = /^Drive\b/i.test(item[1]);
-              return (
-                <View key={idx} style={[styles.tlRow, idx === rep.tl.length - 1 && { borderBottomWidth: 0 }]}>
-                  <View style={styles.tlDotCol}>
-                    <View
-                      style={[
-                        styles.tlDot,
-                        isFlag && { backgroundColor: Colors.red },
-                        isDrive && { backgroundColor: Colors.blue },
-                      ]}
-                    />
-                    {idx < rep.tl.length - 1 && <View style={styles.tlLine} />}
-                  </View>
-                  <View style={{ flex: 1 }}>
-                    <View style={styles.rowBetween}>
-                      <Text style={styles.tlTitle}>{item[1]}</Text>
-                      <Text style={styles.tlTime}>{item[0]}</Text>
-                    </View>
-                    {item[2] ? <Text style={styles.cardSub}>{item[2]}</Text> : null}
-                  </View>
-                </View>
-              );
-            })
-          )}
-        </V101Card>
       </>
     );
   };
@@ -1836,7 +1987,7 @@ export function ServerFieldActivityScreen() {
       return renderPersonDayView(activePersonDayRep, mgrTab === 'report' ? reportDate : today);
     }
 
-    const filteredLive = todayReps.filter(r => (liveFilter === 'all' ? true : r.st === liveFilter));
+    const filteredLive = filteredLiveReps;
     const countVisit = todayReps.filter(r => r.st === 'visit').length;
     const countTravel = todayReps.filter(r => r.st === 'travel').length;
     const countIdle = todayReps.filter(r => r.st === 'idle' || r.needsAttention).length;
@@ -1907,7 +2058,7 @@ export function ServerFieldActivityScreen() {
             <TeamFieldMap
               reps={filteredLive}
               selectedId={selectedRep?.id || ''}
-              offices={lookups?.offices || []}
+              offices={officesList}
               onSelectRep={id => setSelectedRepId(id)}
               replayProgress={1}
               radiusMetres={lookups?.policy.siteRadiusMetres ?? 200}
@@ -1921,43 +2072,48 @@ export function ServerFieldActivityScreen() {
           </V101Card>
 
           {selectedRep && (
-            <V101Card highlight>
+            <V101Card highlight style={styles.liveSelectedCard}>
               <View style={styles.rowBetween}>
                 <View style={[styles.rowGap, { flex: 1 }]}>
                   <AvatarCircle name={selectedRep.name} color={Colors.primary} size={36} />
                   <View style={{ flex: 1 }}>
                     <Text style={styles.cardTitle}>{selectedRep.name}</Text>
                     <Text style={styles.cardSub} numberOfLines={1}>
-                      {selectedRep.where} · {selectedRep.since}
+                      {selectedRep.where}
                     </Text>
                   </View>
                 </View>
-                <TagPill label={statusLabel(selectedRep.st)} tone={statusTone(selectedRep.st)} />
+                <TagPill
+                  label={activityBadgeForRep(selectedRep, Boolean(absentOverrideIds[selectedRep.employeeId])).label}
+                  tone={activityBadgeForRep(selectedRep, Boolean(absentOverrideIds[selectedRep.employeeId])).tone}
+                />
               </View>
 
-              <View style={styles.miniMetricRow}>
-                <View style={styles.miniMetric}>
-                  <Text style={styles.miniMetricVal}>{selectedRep.dist}</Text>
-                  <Text style={styles.miniMetricLbl}>Distance</Text>
+              <View style={styles.liveMiniStrip}>
+                <View style={styles.liveMiniCell}>
+                  <Text style={styles.liveMiniVal}>{selectedRep.dist}</Text>
+                  <Text style={styles.liveMiniLbl}>distance</Text>
                 </View>
-                <View style={styles.miniMetric}>
-                  <Text style={styles.miniMetricVal}>{selectedRep.travel}</Text>
-                  <Text style={styles.miniMetricLbl}>Travel</Text>
+                <View style={styles.liveMiniCell}>
+                  <Text style={styles.liveMiniVal}>{selectedRep.travel}</Text>
+                  <Text style={styles.liveMiniLbl}>travel</Text>
                 </View>
-                <View style={styles.miniMetric}>
-                  <Text style={styles.miniMetricVal}>{selectedRep.totalVisits}</Text>
-                  <Text style={styles.miniMetricLbl}>Visits</Text>
-                </View>
-                <View style={styles.miniMetric}>
-                  <Text style={styles.miniMetricVal}>{formatSignalAge(selectedRep.signalAgeMinutes)}</Text>
-                  <Text style={styles.miniMetricLbl}>GPS</Text>
+                <View style={styles.liveMiniCell}>
+                  <Text style={styles.liveMiniVal}>
+                    {selectedRep.completedVisits} of {selectedRep.totalVisits}
+                  </Text>
+                  <Text style={styles.liveMiniLbl}>visits</Text>
                 </View>
               </View>
+
+              <Text style={[styles.cardSub, { marginTop: 8 }]}>
+                {selectedRep.since} · GPS {formatSignalAge(selectedRep.signalAgeMinutes)}
+              </Text>
 
               <View style={styles.btnRow}>
                 <PrimaryButton
                   label={`Open ${selectedFirstName}'s day`}
-                  icon="map"
+                  style={{ flex: 1 }}
                   small
                   onPress={() => {
                     setReplay(1);
@@ -2007,7 +2163,7 @@ export function ServerFieldActivityScreen() {
             </V101Card>
           )}
 
-          <SectionLabel right={`${filteredLive.length} of ${todayReps.length} · Tap to pick`}>Field team</SectionLabel>
+          <SectionLabel>{`Field team · ${filteredLive.length} of ${todayReps.length} · Tap to pick`}</SectionLabel>
           {filteredLive.length === 0 ? (
             <V101Card>
               <Text style={styles.cardSub}>No field team members match this filter.</Text>
@@ -2015,6 +2171,7 @@ export function ServerFieldActivityScreen() {
           ) : (
             filteredLive.map(rep => {
               const active = rep.id === selectedRep?.id;
+              const badge = activityBadgeForRep(rep, Boolean(absentOverrideIds[rep.employeeId]));
               return (
                 <Pressable key={rep.id} onPress={() => setSelectedRepId(rep.id)}>
                   <V101Card highlight={active}>
@@ -2029,7 +2186,7 @@ export function ServerFieldActivityScreen() {
                         </View>
                       </View>
                       <View style={{ alignItems: 'flex-end', gap: 4 }}>
-                        <TagPill label={statusLabel(rep.st)} tone={statusTone(rep.st)} />
+                        <TagPill label={badge.label} tone={badge.tone} />
                         <Pressable
                           onPress={() => {
                             setReplay(1);
@@ -2068,78 +2225,107 @@ export function ServerFieldActivityScreen() {
     }
 
     if (mgrTab === 'checkins') {
-      const renderCheckinRow = (rep: MappedFieldRep) => (
-        <V101Card key={rep.id} accentLeft={rep.needsAttention ? Colors.red : undefined}>
-          <View style={styles.rowBetween}>
-            <View style={[styles.rowGap, { flex: 1 }]}>
-              <AvatarCircle name={rep.name} color={rep.needsAttention ? Colors.red : Colors.primary} size={34} />
-              <View style={{ flex: 1 }}>
-                <Text style={styles.cardTitle}>{rep.name}</Text>
-                <Text style={styles.cardSub} numberOfLines={1}>
-                  {rep.officeName || rep.role} · Check-in {rep.checkin}
-                </Text>
+      const renderCheckinRow = (rep: MappedFieldRep) => {
+        const isMarkedAbsent = Boolean(absentOverrideIds[rep.employeeId]);
+        const badge = activityBadgeForRep(rep, isMarkedAbsent);
+        const isNotCheckedIn = !rep.attendance.checkInAt && rep.attendance.status !== 'leave';
+        const isServerAbsent =
+          rep.attendance.status === 'absent' ||
+          (attendanceListQuery.data?.data || []).some(a => a.employeeId === rep.employeeId && a.status === 'absent');
+
+        return (
+          <V101Card key={rep.id}>
+            <View style={styles.rowBetween}>
+              <View style={[styles.rowGap, { flex: 1 }]}>
+                <AvatarCircle
+                  name={rep.name}
+                  color={isNotCheckedIn ? Colors.red : rep.missingSignal ? Colors.textLight : Colors.primary}
+                  size={34}
+                />
+                <View style={{ flex: 1 }}>
+                  <Text style={styles.cardTitle}>{rep.name}</Text>
+                  <Text style={styles.cardSub} numberOfLines={2}>
+                    {isMarkedAbsent
+                      ? 'Marked absent today'
+                      : `${rep.where}${rep.attendance.checkInAt ? ` · in ${rep.checkin}` : ''}`}
+                    {rep.attentionReasons.length > 0 && !isMarkedAbsent
+                      ? ` · ${rep.attentionReasons.join(', ')}`
+                      : ''}
+                  </Text>
+                </View>
               </View>
+              <TagPill label={badge.label} tone={badge.tone} />
             </View>
-            <TagPill label={rep.attendanceBadge} tone={attendanceTone(rep.attendance.status)} />
-          </View>
 
-          <Text style={[styles.cardSub, { marginTop: 6 }]} numberOfLines={2}>
-            {rep.where}
-            {rep.attentionReasons.length > 0 ? ` · Flag: ${rep.attentionReasons.join(', ')}` : ''}
-          </Text>
-
-          <View style={[styles.btnRow, { marginTop: 8 }]}>
-            <PrimaryButton
-              label="Map"
-              icon="map-pin"
-              variant="outline"
-              small
-              onPress={() => {
-                setSelectedRepId(rep.id);
-                setMgrTab('live');
-              }}
-            />
-            <PrimaryButton
-              label="Day"
-              icon="navigation"
-              variant="outline"
-              small
-              onPress={() => {
-                setReplay(1);
-                setPersonDayId(rep.id);
-              }}
-            />
-            {rep.needsAttention && (
-              <PrimaryButton
-                label="Remind"
-                variant="outline"
-                small
-                onPress={() =>
-                  setReminderTarget({
-                    employeeId: rep.employeeId,
-                    name: rep.name,
-                    defaultMsg: `Hi ${rep.name}, please share a check-in / status update for today (${today}).`,
-                  })
-                }
-              />
-            )}
-            {(rep.attendance.status === 'absent' || (attendanceListQuery.data?.data || []).some(a => a.employeeId === rep.employeeId && a.status === 'absent')) && (
-              <PrimaryButton
-                label="Regularise"
-                variant="ghost"
-                small
-                onPress={() =>
-                  setRegModalTarget({
-                    employeeId: rep.employeeId,
-                    name: rep.name,
-                    date: today,
-                  })
-                }
-              />
-            )}
-          </View>
-        </V101Card>
-      );
+            <View style={[styles.btnRow, { marginTop: 8, flexWrap: 'wrap' }]}>
+              {!isNotCheckedIn && (
+                <>
+                  <PrimaryButton
+                    label="Map"
+                    variant="outline"
+                    small
+                    onPress={() => {
+                      setSelectedRepId(rep.id);
+                      setMgrTab('live');
+                    }}
+                  />
+                  <PrimaryButton
+                    label="Day"
+                    variant="outline"
+                    small
+                    onPress={() => {
+                      setReplay(1);
+                      setPersonDayId(rep.id);
+                    }}
+                  />
+                </>
+              )}
+              {(rep.needsAttention || isNotCheckedIn) && !isMarkedAbsent && (
+                <PrimaryButton
+                  label="Remind"
+                  small
+                  onPress={() =>
+                    setReminderTarget({
+                      employeeId: rep.employeeId,
+                      name: rep.name,
+                      defaultMsg: `Hi ${rep.name}, please share a check-in / status update for today (${today}).`,
+                    })
+                  }
+                />
+              )}
+              {isNotCheckedIn && (
+                <Pressable
+                  style={[styles.outlineDangerBtn, isMarkedAbsent && styles.outlineNeutralBtn]}
+                  onPress={() =>
+                    setAbsentOverrideIds(cur => ({
+                      ...cur,
+                      [rep.employeeId]: !cur[rep.employeeId],
+                    }))
+                  }
+                >
+                  <Text style={[styles.outlineDangerText, isMarkedAbsent && { color: Colors.text }]}>
+                    {isMarkedAbsent ? 'Undo' : 'Absent'}
+                  </Text>
+                </Pressable>
+              )}
+              {(isServerAbsent || isMarkedAbsent) && (
+                <PrimaryButton
+                  label="Regularise"
+                  variant="ghost"
+                  small
+                  onPress={() =>
+                    setRegModalTarget({
+                      employeeId: rep.employeeId,
+                      name: rep.name,
+                      date: today,
+                    })
+                  }
+                />
+              )}
+            </View>
+          </V101Card>
+        );
+      };
 
       return (
         <>
@@ -2341,10 +2527,10 @@ export function ServerFieldActivityScreen() {
           {renderOrgFilterBar()}
 
           <View style={styles.kpiRow4}>
-            <KpiTile value={formatDistanceKm(totalKm)} label="Distance" tone="green" />
-            <KpiTile value={formatMinutesLabel(totalSiteMins)} label="At sites" tone="blue" />
-            <KpiTile value={`${totalVisits}`} label="Visits" sub={`${completedVisits} done`} tone="default" />
-            <KpiTile value={`${flaggedReps.length}`} label="Flags" tone={flaggedReps.length > 0 ? 'amber' : 'default'} />
+            <KpiTile value={formatDistanceKm(totalKm)} label="Distance" tone="green" style={styles.kpiTileHalf} />
+            <KpiTile value={formatMinutesLabel(totalSiteMins)} label="At sites" tone="blue" style={styles.kpiTileHalf} />
+            <KpiTile value={`${totalVisits}`} label="Visits" sub={`${completedVisits} done`} tone="default" style={styles.kpiTileHalf} />
+            <KpiTile value={`${flaggedReps.length}`} label="Flags" tone={flaggedReps.length > 0 ? 'amber' : 'default'} style={styles.kpiTileHalf} />
           </View>
 
           <SectionLabel right={`${filteredReportReps.length} people`}>Summary by person</SectionLabel>
@@ -2379,72 +2565,103 @@ export function ServerFieldActivityScreen() {
               <Text style={styles.cardSub}>No customer visits recorded on {reportDate}.</Text>
             </V101Card>
           ) : (
-            allVisits.map(({ repName, visit }) => {
-              const lead = leadsById.get(visit.leadId);
-              const mins = durationBetweenMinutes(visit.checkInAt, visit.checkOutAt);
-              const outside = visit.insideRadius === false;
-              return (
-                <Pressable key={visit.id} onPress={() => setDetailVisitId(visit.id)}>
-                  <V101Card accentLeft={outside ? Colors.red : Colors.primary}>
-                    <View style={styles.rowBetween}>
-                      <View style={{ flex: 1 }}>
-                        <Text style={styles.cardTitle}>{lead?.companyName || visit.leadId}</Text>
-                        <Text style={styles.cardSub}>
-                          {repName} · {formatClockIst(visit.checkInAt)}
-                          {visit.checkOutAt ? ` -> ${formatClockIst(visit.checkOutAt)}` : ' (Active)'} · {formatMinutesLabel(mins)}
-                          {visit.distanceMetres != null ? ` · ${Math.round(visit.distanceMetres)} m` : ''}
-                        </Text>
+            <>
+              {(showAllReportVisits ? allVisits : allVisits.slice(0, 4)).map(({ repName, visit }) => {
+                const lead = leadsById.get(visit.leadId);
+                const mins = durationBetweenMinutes(visit.checkInAt, visit.checkOutAt);
+                const outside = visit.insideRadius === false;
+                return (
+                  <Pressable key={visit.id} onPress={() => setDetailVisitId(visit.id)}>
+                    <V101Card accentLeft={outside ? Colors.red : Colors.primary}>
+                      <View style={styles.rowBetween}>
+                        <View style={{ flex: 1 }}>
+                          <Text style={styles.cardTitle}>{lead?.companyName || visit.leadId}</Text>
+                          <Text style={styles.cardSub}>
+                            {repName} · {formatClockIst(visit.checkInAt)}
+                            {visit.checkOutAt ? ` -> ${formatClockIst(visit.checkOutAt)}` : ' (Active)'} · {formatMinutesLabel(mins)}
+                            {visit.distanceMetres != null ? ` · ${Math.round(visit.distanceMetres)} m` : ''}
+                          </Text>
+                        </View>
+                        <TagPill
+                          label={outside ? 'Outside pin' : 'Inside 200m'}
+                          tone={outside ? 'ter' : 'grn'}
+                        />
                       </View>
-                      <TagPill
-                        label={outside ? 'Outside pin' : 'Inside 200m'}
-                        tone={outside ? 'ter' : 'grn'}
-                      />
-                    </View>
-                    {visit.outcomeId ? (
-                      <Text style={[styles.cardSub, { marginTop: 4 }]}>
-                        Outcome: {outcomesById.get(visit.outcomeId) || visit.objectiveResult || 'Recorded'}
-                      </Text>
-                    ) : null}
-                    <Text style={[styles.linkText, { marginTop: 4 }]}>View notes, photos & voice ›</Text>
-                  </V101Card>
+                      {visit.outcomeId ? (
+                        <Text style={[styles.cardSub, { marginTop: 4 }]}>
+                          Outcome: {outcomesById.get(visit.outcomeId) || visit.objectiveResult || 'Recorded'}
+                        </Text>
+                      ) : null}
+                      <Text style={[styles.linkText, { marginTop: 4 }]}>View notes, photos & voice ›</Text>
+                    </V101Card>
+                  </Pressable>
+                );
+              })}
+              {allVisits.length > 4 && (
+                <Pressable
+                  style={styles.showMoreVisitsBtn}
+                  onPress={() => setShowAllReportVisits(cur => !cur)}
+                >
+                  <Text style={styles.linkText}>
+                    {showAllReportVisits ? 'Show fewer visits' : `Show all ${allVisits.length} visits`}
+                  </Text>
                 </Pressable>
-              );
-            })
+              )}
+            </>
           )}
 
           {flaggedReps.length > 0 && (
             <>
-              <SectionLabel right={`${flaggedReps.length} alerts`}>Flags to check</SectionLabel>
-              {flaggedReps.map(rep => (
-                <V101Card key={rep.id} accentLeft={Colors.red}>
-                  <View style={styles.rowBetween}>
-                    <View style={{ flex: 1 }}>
-                      <Text style={styles.cardTitle}>{rep.name}</Text>
-                      <Text style={styles.cardSub}>{rep.attentionReasons.join(' · ')}</Text>
+              <SectionLabel>{`Flags to check · ${flaggedReps.length}`}</SectionLabel>
+              {flaggedReps.map(rep => {
+                const isNotIn = !rep.attendance.checkInAt && rep.attendance.status !== 'leave';
+                return (
+                  <V101Card key={rep.id} style={styles.reportFlagCard}>
+                    <View style={styles.rowBetween}>
+                      <Text style={[styles.cardTitle, { flex: 1 }]}>
+                        {rep.name} · {rep.attentionReasons[0] || 'Flagged'}
+                      </Text>
+                      <Pressable
+                        onPress={() =>
+                          setReminderTarget({
+                            employeeId: rep.employeeId,
+                            name: rep.name,
+                            defaultMsg: `Flag review for ${reportDate}: ${rep.attentionReasons.join(', ')}.`,
+                          })
+                        }
+                      >
+                        <Text style={styles.linkText}>Remind</Text>
+                      </Pressable>
                     </View>
-                    <PrimaryButton
-                      label="Remind"
-                      variant="outline"
-                      small
-                      onPress={() =>
-                        setReminderTarget({
-                          employeeId: rep.employeeId,
-                          name: rep.name,
-                          defaultMsg: `Flag review for ${reportDate}: ${rep.attentionReasons.join(', ')}.`,
-                        })
-                      }
-                    />
-                  </View>
-                </V101Card>
-              ))}
+                    <Text style={[styles.cardSub, { marginTop: 3, color: Colors.text }]}>
+                      {rep.attentionReasons.join(' · ')}
+                      {rep.where ? ` — ${rep.where}` : ''}
+                    </Text>
+                    <Pressable
+                      style={{ marginTop: 7 }}
+                      onPress={() => {
+                        if (isNotIn) {
+                          setCheckinFilter('attention');
+                          setMgrTab('checkins');
+                        } else {
+                          setSelectedRepId(rep.id);
+                          setPersonDayId(rep.id);
+                        }
+                      }}
+                    >
+                      <Text style={[styles.linkText, { fontFamily: FontFamily.bold }]}>
+                        {isNotIn ? 'Open check-ins ›' : 'See on map ›'}
+                      </Text>
+                    </Pressable>
+                  </V101Card>
+                );
+              })}
             </>
           )}
 
           <View style={styles.exportRow}>
             <PrimaryButton
               label={exportingBusy ? 'Exporting…' : 'Download Excel'}
-              icon="download"
-              variant="outline"
               style={{ flex: 1 }}
               disabled={exportingBusy}
               onPress={() =>
@@ -2463,8 +2680,8 @@ export function ServerFieldActivityScreen() {
               }
             />
             <PrimaryButton
-              label={exportingBusy ? 'Exporting…' : 'PDF Summary'}
-              icon="file-text"
+              label={exportingBusy ? 'Exporting…' : 'PDF'}
+              variant="outline"
               style={{ flex: 1 }}
               disabled={exportingBusy}
               onPress={() =>
@@ -2483,6 +2700,9 @@ export function ServerFieldActivityScreen() {
               }
             />
           </View>
+          <Text style={styles.exportHintText}>
+            Excel saves a CSV of this day · PDF opens the print window
+          </Text>
         </>
       );
     }
@@ -2566,10 +2786,10 @@ export function ServerFieldActivityScreen() {
         {renderOrgFilterBar()}
 
         <View style={styles.kpiRow4}>
-          <KpiTile value={formatDistanceKm(perfTotalKm)} label="Distance" tone="green" />
-          <KpiTile value={perfTotalVisits} label="Visits" tone="blue" />
-          <KpiTile value={perfInside} label="Inside 200m" tone="default" />
-          <KpiTile value={formatMinutesLabel(perfOnSite)} label="At sites" tone="default" />
+          <KpiTile value={formatDistanceKm(perfTotalKm)} label="Distance" tone="green" style={styles.kpiTileHalf} />
+          <KpiTile value={perfTotalVisits} label="Visits" tone="blue" style={styles.kpiTileHalf} />
+          <KpiTile value={perfInside} label="Inside 200m" tone="default" style={styles.kpiTileHalf} />
+          <KpiTile value={formatMinutesLabel(perfOnSite)} label="At sites" tone="default" style={styles.kpiTileHalf} />
         </View>
 
         <SectionLabel right={perfRange.label}>Team performance</SectionLabel>
@@ -2582,22 +2802,89 @@ export function ServerFieldActivityScreen() {
             const open = Boolean(expandedPerfIds[rep.id]);
             const uniqueLeads = new Set(rep.visitRecords.map(v => v.leadId).filter(Boolean)).size;
             const followUpsCount = rep.visitRecords.filter(v => Boolean(v.followUpDate)).length;
+            const badge = activityBadgeForRep(rep, Boolean(absentOverrideIds[rep.employeeId]));
+            const checkedIn = Boolean(rep.attendance.checkInAt);
+            const dutyMins = checkedIn
+              ? durationBetweenMinutes(rep.attendance.checkInAt, rep.attendance.checkOutAt, nowTickMs)
+              : 0;
+            const cont = analyzeRouteContinuity({
+              points: rep.points,
+              windowStartIso: rep.attendance.checkInAt,
+              windowEndIso: rep.attendance.checkOutAt || new Date().toISOString(),
+              maxGapMinutes: 15,
+            });
+            const gpsPct = cont.pointCount === 0 ? 0 : cont.passesContinuity ? 100 : Math.max(20, 100 - cont.maxGapMinutes);
+
             return (
-              <V101Card key={rep.id}>
+              <V101Card key={rep.id} highlight={open}>
                 <Pressable
-                  style={styles.rowBetween}
                   onPress={() => setExpandedPerfIds(cur => ({ ...cur, [rep.id]: !cur[rep.id] }))}
                 >
-                  <View style={[styles.rowGap, { flex: 1 }]}>
-                    <AvatarCircle name={rep.name} color={Colors.primary} size={34} />
-                    <View style={{ flex: 1 }}>
-                      <Text style={styles.cardTitle}>{rep.name}</Text>
-                      <Text style={styles.cardSub}>
-                        {rep.dist} · {rep.insideRadiusCount}/{rep.totalVisits} in 200m · {uniqueLeads} leads · {followUpsCount} follow-ups
+                  <View style={styles.rowBetween}>
+                    <Text style={styles.cardTitle}>{rep.name}</Text>
+                    <TagPill label={badge.label} tone={badge.tone} />
+                  </View>
+
+                  {!checkedIn ? (
+                    <Text style={[styles.cardSub, { marginTop: 4 }]}>
+                      {rep.attendance.status === 'leave'
+                        ? 'On approved leave'
+                        : rep.attendance.schedule?.startTime
+                          ? `Was due by ${rep.attendance.schedule.startTime}`
+                          : 'Not checked in yet'}
+                    </Text>
+                  ) : (
+                    <View style={styles.perfDenseGrid}>
+                      <View style={styles.perfDenseRow}>
+                        <Text style={styles.perfStatLeft}>
+                          In{' '}
+                          <Text style={{ color: rep.lateMinutes > 0 ? Colors.red : Colors.primary, fontFamily: FontFamily.bold }}>
+                            {rep.checkin} {rep.lateMinutes > 0 ? `${rep.lateMinutes}m late` : 'on time'}
+                          </Text>
+                        </Text>
+                        <Text style={styles.perfStatRight}>
+                          on duty · <Text style={styles.perfStatBold}>{formatMinutesLabel(dutyMins)}</Text>
+                        </Text>
+                      </View>
+                      <View style={styles.perfDenseRow}>
+                        <Text style={styles.perfStatLeft}>
+                          Visits <Text style={styles.perfStatBold}>{rep.completedVisits}/{rep.totalVisits}</Text> · {rep.insideRadiusCount}/{rep.totalVisits} in 200 m
+                        </Text>
+                        <Text style={[styles.perfStatRight, styles.perfStatBold]}>{rep.dist}</Text>
+                      </View>
+                      <View style={styles.perfDenseRow}>
+                        <Text style={styles.perfStatLeft}>
+                          Leads <Text style={styles.perfStatBold}>{uniqueLeads} touched</Text>
+                        </Text>
+                        <Text style={styles.perfStatRight}>
+                          F-ups <Text style={styles.perfStatBold}>{followUpsCount} scheduled</Text>
+                        </Text>
+                      </View>
+                      <View style={styles.perfDenseRow}>
+                        <Text style={styles.perfStatLeft}>
+                          Outcomes <Text style={styles.perfStatBold}>{rep.visitRecords.filter(v => Boolean(v.outcomeId)).length} logged</Text>
+                        </Text>
+                        <Text
+                          style={[
+                            styles.perfStatRight,
+                            { color: rep.missingSignal ? Colors.red : Colors.primary, fontFamily: FontFamily.semibold },
+                          ]}
+                        >
+                          {rep.missingSignal
+                            ? `GPS gap ${formatSignalAge(rep.signalAgeMinutes)}`
+                            : `GPS ok · ${gpsPct}%`}
+                        </Text>
+                      </View>
+                    </View>
+                  )}
+
+                  {rep.attentionReasons.length > 0 && (
+                    <View style={styles.perfFlagStrip}>
+                      <Text style={styles.perfFlagText}>
+                        {rep.attentionReasons.length} {rep.attentionReasons.length === 1 ? 'flag' : 'flags'} · {rep.attentionReasons.join(' · ')}
                       </Text>
                     </View>
-                  </View>
-                  <Feather name={open ? 'chevron-up' : 'chevron-down'} size={18} color={Colors.textMuted} />
+                  )}
                 </Pressable>
 
                 {open && (
@@ -2621,8 +2908,7 @@ export function ServerFieldActivityScreen() {
                       </View>
                     </View>
                     <PrimaryButton
-                      label="Route & timeline"
-                      icon="map"
+                      label="Route & timeline ›"
                       variant="outline"
                       small
                       style={{ marginTop: 10 }}
@@ -2640,9 +2926,7 @@ export function ServerFieldActivityScreen() {
 
         <View style={styles.exportRow}>
           <PrimaryButton
-            label={exportingBusy ? 'Exporting…' : 'Export Excel'}
-            icon="download"
-            variant="outline"
+            label={exportingBusy ? 'Exporting…' : 'Download Excel'}
             style={{ flex: 1 }}
             disabled={exportingBusy}
             onPress={() =>
@@ -2656,8 +2940,8 @@ export function ServerFieldActivityScreen() {
             }
           />
           <PrimaryButton
-            label={exportingBusy ? 'Exporting…' : 'Export PDF'}
-            icon="file-text"
+            label={exportingBusy ? 'Exporting…' : 'PDF'}
+            variant="outline"
             style={{ flex: 1 }}
             disabled={exportingBusy}
             onPress={() =>
@@ -2693,24 +2977,21 @@ export function ServerFieldActivityScreen() {
 
       return (
         <>
-          <V101Card>
-            <View style={styles.rowBetween}>
-              <View style={{ flex: 1, marginRight: 8 }}>
-                <Text style={styles.cardTitle}>Location & duty setup</Text>
-                <Text style={[styles.cardSub, { marginTop: 3 }]}>
-                  One-time setup for office check-in, customer 200m verify, and uninterrupted route capture.
-                </Text>
-              </View>
-              <TagPill
-                label={remainingCount === 0 ? 'All ready ✓' : `${remainingCount} settings left`}
-                tone={remainingCount === 0 ? 'grn' : 'gld'}
-              />
-            </View>
+          <BreadcrumbBar parts={['More', 'Field Activity', 'Location setup']} />
 
-            <View style={styles.setupRow}>
+          <V101Card highlight style={styles.setupHeroCard}>
+            <Text style={styles.eyebrow}>ONE TIME · BEFORE YOUR FIRST DAY</Text>
+            <Text style={styles.setupHeroTitle}>Let Grid log your visits</Text>
+            <Text style={styles.cardSub}>
+              Grid records your route and customer visits only while you are on duty — from Start my day to End my day.
+            </Text>
+          </V101Card>
+
+          <V101Card>
+            <View style={[styles.setupRow, { paddingTop: 4 }]}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.setupTitle}>Location · Allow all the time</Text>
-                <Text style={styles.cardSub}>Keeps route recording live when phone is locked in your pocket</Text>
+                <Text style={styles.cardSub}>So visits are logged with the screen off</Text>
               </View>
               <Switch
                 value={permState.bg}
@@ -2736,7 +3017,7 @@ export function ServerFieldActivityScreen() {
                 <Text style={styles.setupTitle}>Precise location</Text>
                 <Text style={styles.cardSub}>
                   {permState.services
-                    ? 'Accurate GPS coordinates within 200 m customer & office radius'
+                    ? 'Needed for the 200 m customer radius'
                     : 'Enable GPS Location Services on your device'}
                 </Text>
               </View>
@@ -2756,7 +3037,7 @@ export function ServerFieldActivityScreen() {
                 <Text style={styles.setupTitle}>Battery saver off for Grid</Text>
                 <Text style={styles.cardSub}>
                   {Platform.OS === 'android'
-                    ? 'Set Grid battery usage to Unrestricted to avoid >15m pocket gaps'
+                    ? 'Xiaomi, Vivo, Oppo and Realme stop apps in the background otherwise'
                     : 'Background refresh enabled on iOS'}
                 </Text>
               </View>
@@ -2772,10 +3053,10 @@ export function ServerFieldActivityScreen() {
               />
             </View>
 
-            <View style={[styles.setupRow, { borderBottomWidth: 0 }]}>
+            <View style={[styles.setupRow, { borderBottomWidth: 0, paddingBottom: 4 }]}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.setupTitle}>Notifications</Text>
-                <Text style={styles.cardSub}>Foreground duty bar, check-in reminders & follow-up alerts</Text>
+                <Text style={styles.cardSub}>Shows &quot;Grid · on duty&quot; while sharing</Text>
               </View>
               <Switch
                 value={permState.notif}
@@ -2791,14 +3072,25 @@ export function ServerFieldActivityScreen() {
                 }}
               />
             </View>
-
-            <PrimaryButton
-              label="Save & continue"
-              icon="check"
-              style={{ marginTop: 12 }}
-              onPress={() => setMemberTab('duty')}
-            />
           </V101Card>
+
+          <View style={remainingCount === 0 ? styles.setupAlertReady : styles.setupAlertAmber}>
+            <Text style={styles.setupAlertTitle}>
+              {remainingCount === 0
+                ? 'All 4 settings enabled'
+                : `${remainingCount} ${remainingCount === 1 ? 'setting' : 'settings'} left`}
+            </Text>
+            <Text style={styles.setupAlertSub}>
+              {remainingCount === 0
+                ? 'Location, battery saver and notifications are configured for full-day route capture.'
+                : 'Tracking may stop when the screen is off.'}
+            </Text>
+          </View>
+
+          <PrimaryButton
+            label="Save & continue"
+            onPress={() => setMemberTab('duty')}
+          />
 
           <V101Card>
             <Text style={styles.cardTitle}>Active field policy & offline queue</Text>
@@ -2898,111 +3190,142 @@ export function ServerFieldActivityScreen() {
         {isCheckedOut ? (
           /* 089 End-of-day summary */
           <>
-            <V101Card style={styles.heroOffCard}>
-              <View style={styles.rowBetween}>
-                <TagPill label="Off duty · location sharing stopped" tone="blue" />
-                <TagPill label={formatMinutesLabel(dutyElapsedMins)} tone="gry" />
-              </View>
-              <Text style={[styles.cardTitle, { marginTop: 10, fontSize: 16 }]}>
-                {myRep?.totalVisits ?? 0} visits · {myRep?.onsite || '0m'} at customers · {myRep?.dist || '0.0 km'} travelled
+            <Pressable onPress={() => setEodExpanded(v => !v)}>
+              <V101Card style={styles.eodBannerCard}>
+                <View style={styles.rowBetween}>
+                  <Text style={styles.cardTitle}>Off duty · location sharing stopped</Text>
+                  <Feather name={eodExpanded ? 'chevron-up' : 'chevron-down'} size={16} color={Colors.textMuted} />
+                </View>
+                <Text style={[styles.cardSub, { marginTop: 2 }]}>
+                  {offlineOverlay?.queuedCheckOut
+                    ? `Day ended offline at ${formatClockIst(offlineOverlay.queuedCheckOut.createdAt)} · waiting to sync`
+                    : `Day ended ${formatClockIst(att?.checkOutAt)} · report sent to your manager`}
+                </Text>
+              </V101Card>
+            </Pressable>
+
+            <V101Card highlight style={styles.eodMintSummary}>
+              <Text style={styles.eodBigHeadline}>
+                {myRep?.totalVisits ?? 0} visits · {myRep?.onsite || '0m'}
               </Text>
-              <Text style={[styles.cardSub, { marginTop: 4 }]}>
-                {offlineOverlay?.queuedCheckOut
-                  ? `Day ended offline at ${formatClockIst(offlineOverlay.queuedCheckOut.createdAt)} · waiting to sync`
-                  : `Day ended at ${formatClockIst(att?.checkOutAt)} · daily report synced with manager`}
+              <Text style={styles.eodSubHeadline}>
+                at customers today · {myRep?.dist || '0.0 km'} travelled
               </Text>
-              <View style={styles.miniMetricRow}>
-                <View style={styles.miniMetric}>
-                  <Text style={styles.miniMetricVal}>
-                    {formatClockIst(att?.checkInAt)} {'\u2192'} {formatClockIst(att?.checkOutAt)}
-                  </Text>
-                  <Text style={styles.miniMetricLbl}>Duty window</Text>
-                </View>
-                <View style={styles.miniMetric}>
-                  <Text style={styles.miniMetricVal}>{myRep?.travel || '0m'}</Text>
-                  <Text style={styles.miniMetricLbl}>On road</Text>
-                </View>
-                <View style={styles.miniMetric}>
-                  <Text style={styles.miniMetricVal}>{myRep?.onsite || '0m'}</Text>
-                  <Text style={styles.miniMetricLbl}>At sites</Text>
-                </View>
-              </View>
-              <View style={[styles.btnRow, { marginTop: 12 }]}>
-                <PrimaryButton
-                  label="Inspect full route"
-                  icon="map"
-                  variant="outline"
-                  small
-                  style={{ flex: 1 }}
-                  onPress={() => setMemberTab('myday')}
-                />
-                <PrimaryButton
-                  label="Regularise"
-                  icon="clock"
-                  variant="outline"
-                  small
-                  style={{ flex: 1 }}
-                  onPress={() =>
-                    setRegModalTarget({
-                      employeeId: myEmployeeId || myRep?.employeeId || '',
-                      name: user?.displayName || 'Me',
-                      date: today,
-                    })
-                  }
-                />
-              </View>
             </V101Card>
 
-            <SectionLabel right={`${myRep?.visitRecords.length ?? 0} visits`}>Visits completed today</SectionLabel>
-            {(myRep?.visitRecords || []).length === 0 ? (
-              <V101Card>
+            {(() => {
+              const eodCont = myRep
+                ? analyzeRouteContinuity({
+                    points: myRep.points,
+                    windowStartIso: att?.checkInAt,
+                    windowEndIso: att?.checkOutAt || new Date().toISOString(),
+                    maxGapMinutes: 15,
+                  })
+                : null;
+              const breaksMins = Math.max(
+                0,
+                dutyElapsedMins - (myRep?.travelMinutes || 0) - (myRep?.minutesAtCustomers || 0),
+              );
+              const stopCount = myRep?.unplannedStops?.length || 0;
+              return (
+                <V101Card>
+                  <KvRow
+                    label="Checked in → out"
+                    value={`${formatClockIst(att?.checkInAt)} — ${formatClockIst(att?.checkOutAt || offlineOverlay?.queuedCheckOut?.createdAt)}`}
+                    mono
+                  />
+                  <KvRow label="On the road" value={myRep?.travel || '0m'} mono />
+                  <KvRow label="At customers" value={myRep?.onsite || '0m'} mono />
+                  <KvRow label="Office & breaks" value={formatMinutesLabel(breaksMins)} mono />
+                  <KvRow
+                    label="Unplanned stops"
+                    value={stopCount > 0 ? `${stopCount} (${myRep?.idle})` : 'none'}
+                    mono
+                  />
+                  <KvRow
+                    label="No-signal gaps"
+                    value={
+                      eodCont && !eodCont.passesContinuity && eodCont.pointCount > 0
+                        ? `max ${eodCont.maxGapMinutes}m`
+                        : 'none'
+                    }
+                    mono
+                    last
+                  />
+                </V101Card>
+              );
+            })()}
+
+            <V101Card>
+              <Text style={[styles.eyebrow, { marginBottom: 6 }]}>VISITS</Text>
+              {(myRep?.visitRecords || []).length === 0 ? (
                 <Text style={styles.cardSub}>No site visits recorded today.</Text>
-              </V101Card>
-            ) : (
-              myRep!.visitRecords.map((v, i) => {
-                const lead = leadsById.get(v.leadId);
-                return (
-                  <Pressable key={v.id} onPress={() => setDetailVisitId(v.id)}>
-                    <V101Card>
-                      <View style={styles.rowBetween}>
-                        <View style={{ flex: 1 }}>
-                          <Text style={styles.cardTitle}>
-                            {i + 1}. {lead?.companyName || v.leadId}
-                          </Text>
-                          <Text style={styles.cardSub}>
-                            {formatClockIst(v.checkInAt)} {'\u2192'} {v.checkOutAt ? formatClockIst(v.checkOutAt) : 'Active'} ·{' '}
-                            {formatMinutesLabel(durationBetweenMinutes(v.checkInAt, v.checkOutAt))}
-                          </Text>
-                        </View>
-                        <TagPill label={v.insideRadius === false ? 'Outside 200m' : 'Inside 200m'} tone={v.insideRadius === false ? 'ter' : 'grn'} />
-                      </View>
-                    </V101Card>
-                  </Pressable>
-                );
-              })
-            )}
+              ) : (
+                myRep!.visitRecords.map((v, i) => {
+                  const lead = leadsById.get(v.leadId);
+                  const mins = durationBetweenMinutes(v.checkInAt, v.checkOutAt);
+                  const last = i === myRep!.visitRecords.length - 1;
+                  return (
+                    <Pressable key={v.id} onPress={() => setDetailVisitId(v.id)}>
+                      <KvRow
+                        label={`${formatClockIst(v.checkInAt)} · ${lead?.companyName || v.leadId}`}
+                        value={formatMinutesLabel(mins)}
+                        mono
+                        last={last}
+                      />
+                    </Pressable>
+                  );
+                })
+              )}
+            </V101Card>
+
+            <View style={styles.btnRow}>
+              <PrimaryButton
+                label="Inspect full route"
+                icon="map"
+                variant="outline"
+                small
+                style={{ flex: 1 }}
+                onPress={() => setMemberTab('myday')}
+              />
+              <PrimaryButton
+                label="Regularise"
+                icon="clock"
+                variant="outline"
+                small
+                style={{ flex: 1 }}
+                onPress={() =>
+                  setRegModalTarget({
+                    employeeId: myEmployeeId || myRep?.employeeId || '',
+                    name: user?.displayName || 'Me',
+                    date: today,
+                  })
+                }
+              />
+            </View>
           </>
         ) : (
           /* 088 Today on duty / Off duty start */
-          <V101Card style={isCheckedIn ? styles.heroDutyCard : undefined}>
+          <V101Card style={isCheckedIn ? styles.dutyLightCard : undefined}>
             <View style={styles.rowBetween}>
-              <View style={{ flex: 1 }}>
-                <Text style={[styles.eyebrow, isCheckedIn && { color: '#D6F5E3' }]}>
-                  {isCheckedIn ? 'ON DUTY · SHARING LOCATION' : 'WORKING DAY'}
-                </Text>
-                <Text style={[styles.cardTitle, isCheckedIn && { color: '#FFF', fontSize: 16 }]}>
-                  {isCheckedIn
-                    ? offlineOverlay?.queuedCheckIn && !att?.checkInAt
-                      ? `On duty (queued offline · ${formatClockIst(offlineOverlay.queuedCheckIn.createdAt)})`
-                      : `Checked in ${formatClockIst(att?.checkInAt)}${myRep?.officeName ? ` · ${myRep.officeName}` : ''}`
-                    : 'Not checked in yet'}
+              <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 7 }}>
+                {isCheckedIn && <View style={styles.dutyLiveDot} />}
+                <Text style={styles.cardTitle}>
+                  {isCheckedIn ? 'On duty · sharing location' : 'WORKING DAY · NOT STARTED'}
                 </Text>
               </View>
-              <TagPill
-                label={isCheckedIn ? formatMinutesLabel(dutyElapsedMins) || 'On duty' : 'Off duty'}
-                tone={isCheckedIn ? 'grn' : 'gry'}
-              />
+              <Text style={styles.dutyElapsedClock}>
+                {isCheckedIn ? formatMinutesLabel(dutyElapsedMins) || '0m' : 'Off duty'}
+              </Text>
             </View>
+
+            <Text style={[styles.cardSub, { marginTop: 4 }]}>
+              {isCheckedIn
+                ? offlineOverlay?.queuedCheckIn && !att?.checkInAt
+                  ? `Checked in offline · ${formatClockIst(offlineOverlay.queuedCheckIn.createdAt)} · synced when online.`
+                  : `Checked in ${formatClockIst(att?.checkInAt)}${myRep?.officeName ? ` · ${myRep.officeName}` : ''}. Your manager sees your location only while you are on duty.`
+                : 'Select your starting office and tap Start my day to check in.'}
+            </Text>
 
             {!isCheckedIn && (
               <>
@@ -3042,25 +3365,6 @@ export function ServerFieldActivityScreen() {
 
             {isCheckedIn && (
               <>
-                <View style={[styles.miniMetricRow, { borderTopColor: 'rgba(255,255,255,0.2)' }]}>
-                  <View style={styles.miniMetric}>
-                    <Text style={[styles.miniMetricVal, { color: '#FFF' }]}>{myRep?.dist || '0.0 km'}</Text>
-                    <Text style={[styles.miniMetricLbl, { color: 'rgba(255,255,255,0.8)' }]}>Distance</Text>
-                  </View>
-                  <View style={styles.miniMetric}>
-                    <Text style={[styles.miniMetricVal, { color: '#FFF' }]}>{myRep?.travel || '0m'}</Text>
-                    <Text style={[styles.miniMetricLbl, { color: 'rgba(255,255,255,0.8)' }]}>Drive</Text>
-                  </View>
-                  <View style={styles.miniMetric}>
-                    <Text style={[styles.miniMetricVal, { color: '#FFF' }]}>{myRep?.totalVisits ?? 0}</Text>
-                    <Text style={[styles.miniMetricLbl, { color: 'rgba(255,255,255,0.8)' }]}>Visits</Text>
-                  </View>
-                  <View style={styles.miniMetric}>
-                    <Text style={[styles.miniMetricVal, { color: '#FFF' }]}>{myRep?.onsite || '0m'}</Text>
-                    <Text style={[styles.miniMetricLbl, { color: 'rgba(255,255,255,0.8)' }]}>At sites</Text>
-                  </View>
-                </View>
-
                 <View style={{ marginTop: 8, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 }}>
                   <TagPill
                     label={
@@ -3072,7 +3376,7 @@ export function ServerFieldActivityScreen() {
                     }
                     tone={trackingState?.isTaskRunning ? 'grn' : 'gld'}
                   />
-                  {!trackingState?.isTaskRunning && (
+                  {!trackingState?.isTaskRunning ? (
                     <Pressable
                       onPress={() =>
                         runAction('Starting route tracking…', async () => {
@@ -3082,41 +3386,34 @@ export function ServerFieldActivityScreen() {
                         })
                       }
                     >
-                      <Text style={[styles.linkText, { color: '#FFF' }]}>Resume ›</Text>
+                      <Text style={styles.linkText}>Resume tracking ›</Text>
+                    </Pressable>
+                  ) : (
+                    <Pressable onPress={handlePingLocation}>
+                      <Text style={styles.linkText}>Sync GPS</Text>
                     </Pressable>
                   )}
                 </View>
 
                 {trackingNotice ? (
-                  <Text style={[styles.cardSub, { color: '#FDE68A', marginTop: 6 }]}>{trackingNotice}</Text>
+                  <Text style={[styles.cardSub, { color: Colors.amber, marginTop: 6 }]}>{trackingNotice}</Text>
                 ) : null}
 
                 {!confirmEndDay ? (
-                  <View style={[styles.btnRow, { marginTop: 10 }]}>
-                    <PrimaryButton
-                      label="Sync GPS"
-                      icon="navigation"
-                      variant="outline"
-                      small
-                      style={{ flex: 1, backgroundColor: '#FFF' }}
-                      onPress={handlePingLocation}
-                    />
-                    <PrimaryButton
-                      label="End my day"
-                      icon="square"
-                      variant="danger"
-                      small
-                      style={{ flex: 1 }}
-                      onPress={() => setConfirmEndDay(true)}
-                    />
-                  </View>
+                  <PrimaryButton
+                    label="End my day"
+                    variant="outline"
+                    small
+                    style={{ marginTop: 10, backgroundColor: '#FFF' }}
+                    onPress={() => setConfirmEndDay(true)}
+                  />
                 ) : (
                   <View style={styles.confirmBox}>
                     <Text style={styles.cardTitle}>End working day now?</Text>
                     <Text style={styles.cardSub}>Records your server check-out time and stops location sharing.</Text>
                     <View style={[styles.btnRow, { marginTop: 8 }]}>
-                      <PrimaryButton label="Cancel" variant="outline" small style={{ flex: 1 }} onPress={() => setConfirmEndDay(false)} />
-                      <PrimaryButton label="Confirm end day" variant="danger" small style={{ flex: 1 }} onPress={handleMemberDayEnd} />
+                      <PrimaryButton label="Not yet" variant="outline" small style={{ flex: 1, backgroundColor: '#FFF' }} onPress={() => setConfirmEndDay(false)} />
+                      <PrimaryButton label="End my day" variant="danger" small style={{ flex: 1 }} onPress={handleMemberDayEnd} />
                     </View>
                   </View>
                 )}
@@ -3133,7 +3430,7 @@ export function ServerFieldActivityScreen() {
                 })
               }
             >
-              <Text style={[styles.linkText, isCheckedIn && { color: '#D6F5E3' }]}>
+              <Text style={styles.linkText}>
                 Need to correct a punch? Request regularisation ›
               </Text>
             </Pressable>
@@ -3141,45 +3438,39 @@ export function ServerFieldActivityScreen() {
         )}
 
         {!isCheckedOut && (activeVisit || queuedActiveVisit) && (
-          <V101Card accentLeft={Colors.primary} style={{ backgroundColor: '#F6FAF7' }}>
+          <V101Card highlight accentLeft={Colors.primary} style={{ backgroundColor: Colors.primarySoft }}>
             {(() => {
               const targetLeadId = activeVisit?.leadId || queuedActiveVisit!.leadId;
               const targetLead = leadsById.get(targetLeadId);
               const checkInIso = activeVisit?.checkInAt || queuedActiveVisit!.checkInAt;
+              const activeMins = durationBetweenMinutes(checkInIso, null, nowTickMs);
               const inside = activeVisit ? activeVisit.insideRadius !== false : true;
               return (
                 <>
                   <View style={styles.rowBetween}>
                     <View style={{ flex: 1 }}>
-                      <Text style={styles.eyebrow}>
-                        {activeVisit ? 'ON SITE · ACTIVE VISIT' : 'ON SITE (QUEUED OFFLINE)'}
-                      </Text>
                       <Text style={styles.cardTitle}>{targetLead?.companyName || 'Customer site'}</Text>
                       <Text style={styles.cardSub}>
-                        Started {formatClockIst(checkInIso)} ·{' '}
-                        {formatMinutesLabel(durationBetweenMinutes(checkInIso, null, nowTickMs))} on site
-                        {activeVisit?.distanceMetres != null ? ` · ${Math.round(activeVisit.distanceMetres)} m from pin` : ''}
+                        Checked in {formatClockIst(checkInIso)} ·{' '}
+                        {inside ? `inside ${siteRadiusMetres} m` : `outside ${siteRadiusMetres} m`}
+                        {activeVisit?.distanceMetres != null ? ` (${Math.round(activeVisit.distanceMetres)} m)` : ''}
                       </Text>
                     </View>
-                    <TagPill
-                      label={inside ? `Inside ${siteRadiusMetres}m` : `Outside ${siteRadiusMetres}m`}
-                      tone={inside ? 'grn' : 'ter'}
-                    />
+                    <TagPill label="ON SITE" tone={inside ? 'grn' : 'ter'} />
                   </View>
-                  <View style={[styles.btnRow, { marginTop: 10 }]}>
+                  <Text style={styles.liveVisitTimer}>{formatHmsTimer(activeMins)}</Text>
+                  <View style={[styles.btnRow, { marginTop: 8 }]}>
                     <PrimaryButton
-                      label="Log visit / Note"
-                      icon="mic"
-                      variant="outline"
+                      label="Log visit"
                       small
                       style={{ flex: 1 }}
                       onPress={() => setMediaNoteModalOpen(true)}
                     />
                     <PrimaryButton
                       label="Check out"
-                      icon="check-circle"
+                      variant="outline"
                       small
-                      style={{ flex: 1 }}
+                      style={{ flex: 1, backgroundColor: '#FFF' }}
                       onPress={() => setCheckoutModalOpen(true)}
                     />
                   </View>
@@ -3209,7 +3500,7 @@ export function ServerFieldActivityScreen() {
                 radiusMetres: siteRadiusMetres,
               });
               return (
-                <V101Card key={`planned-${lead.id}`} accentLeft={Colors.blue}>
+                <V101Card key={`planned-${lead.id}`} style={styles.plannedStopCard}>
                   <View style={styles.rowBetween}>
                     <View style={{ flex: 1, marginRight: 8 }}>
                       <Text style={styles.cardTitle} numberOfLines={1}>{lead.companyName}</Text>
@@ -3296,34 +3587,10 @@ export function ServerFieldActivityScreen() {
 
         {!isCheckedOut && myRep && myRep.tl.length > 0 && (
           <>
-            <SectionLabel right={`${myRep.tl.length} events`}>Today&apos;s drive & timeline</SectionLabel>
-            <V101Card>
-              {myRep.tl.map((item, idx) => {
-                const isDrive = /^Drive\b/i.test(item[1]);
-                const isFlag = /stop|Flag/i.test(item[1]);
-                return (
-                  <View key={idx} style={[styles.tlRow, idx === myRep.tl.length - 1 && { borderBottomWidth: 0 }]}>
-                    <View style={styles.tlDotCol}>
-                      <View
-                        style={[
-                          styles.tlDot,
-                          isDrive && { backgroundColor: Colors.blue },
-                          isFlag && { backgroundColor: Colors.red },
-                        ]}
-                      />
-                      {idx < myRep.tl.length - 1 && <View style={styles.tlLine} />}
-                    </View>
-                    <View style={{ flex: 1 }}>
-                      <View style={styles.rowBetween}>
-                        <Text style={styles.tlTitle}>{item[1]}</Text>
-                        <Text style={styles.tlTime}>{item[0]}</Text>
-                      </View>
-                      {item[2] ? <Text style={styles.cardSub}>{item[2]}</Text> : null}
-                    </View>
-                  </View>
-                );
-              })}
-            </V101Card>
+            <SectionLabel right={`${myRep.completedVisits} of ${myRep.totalVisits} visits`}>
+              Today&apos;s drive &amp; timeline
+            </SectionLabel>
+            {renderTimelineList(myRep)}
           </>
         )}
       </>
@@ -3341,11 +3608,16 @@ export function ServerFieldActivityScreen() {
           personDayId && activePersonDayRep
             ? activePersonDayRep.name
             : isManager
-              ? 'Field activity'
-              : 'On duty & visits'
+              ? 'Field Activity'
+              : memberTab === 'setup'
+                ? 'Location setup'
+                : memberTab === 'myday'
+                  ? 'My day'
+                  : 'Today · on duty'
         }
-        showBack={Boolean(personDayId)}
-        onBack={personDayId ? () => setPersonDayId(null) : undefined}
+        showBack
+        showBell={false}
+        onBack={() => (personDayId ? setPersonDayId(null) : router.back())}
         rightText={busyMsg ? 'Saving…' : 'Refresh'}
         onRightText={handleRefresh}
       />
@@ -3358,7 +3630,7 @@ export function ServerFieldActivityScreen() {
                 { key: 'live', label: 'Live map' },
                 { key: 'checkins', label: 'Check-ins' },
                 { key: 'report', label: 'Report' },
-                { key: 'perf', label: 'Perf' },
+                { key: 'perf', label: 'Performance' },
               ]}
               value={mgrTab}
               onChange={setMgrTab}
@@ -3369,13 +3641,28 @@ export function ServerFieldActivityScreen() {
               options={[
                 { key: 'duty', label: 'On duty' },
                 { key: 'myday', label: 'My day' },
-                { key: 'setup', label: 'Setup' },
+                { key: 'setup', label: 'Location setup' },
               ]}
               value={memberTab}
               onChange={setMemberTab}
               small
             />
           )}
+          <Text style={styles.tabExplainer}>
+            {isManager
+              ? mgrTab === 'live'
+                ? 'Live positions, active customer visits & route replay while staff are on duty.'
+                : mgrTab === 'checkins'
+                ? 'Office check-ins within 120 m radius & field staff live status.'
+                : mgrTab === 'report'
+                ? 'Daily travel distance, visits, time on site & exceptions · export Excel or PDF.'
+                : 'Daily or weekly team scorecard with 200 m radius compliance, leads & tasks.'
+              : memberTab === 'duty'
+              ? 'Start my day to begin route logging; check in at customer sites inside 200 m.'
+              : memberTab === 'myday'
+              ? 'Your chronological route stops, travel times & site visits today.'
+              : 'Required background permissions so GPS tracking stays reliable when locked.'}
+          </Text>
         </View>
       )}
 
@@ -3734,8 +4021,9 @@ export function ServerFieldActivityScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Colors.cream },
+  screen: { flex: 1, backgroundColor: '#FFFFFF' },
   tabWrap: { paddingHorizontal: 14, paddingVertical: 8, backgroundColor: '#FFF', borderBottomWidth: 1, borderBottomColor: Colors.border },
+  tabExplainer: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textMuted, marginTop: 6, lineHeight: 15 },
   scroll: { padding: 14, paddingBottom: 90, gap: 10 },
   loadingBox: { padding: 40, alignItems: 'center', gap: 10 },
   emptyBox: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 8 },
@@ -3758,20 +4046,6 @@ const styles = StyleSheet.create({
   liveDotPoll: { backgroundColor: Colors.amber },
   liveBannerTxt: { fontFamily: FontFamily.semibold, fontSize: 11.5, color: Colors.text },
   actionBarRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  waBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 6,
-    height: 36,
-    borderRadius: Radius.md,
-    backgroundColor: '#1E8E5A',
-    paddingHorizontal: 10,
-  },
-  waBtnText: { fontFamily: FontFamily.semibold, fontSize: 12.5, color: '#FFF' },
-  heroDutyCard: { backgroundColor: Colors.primary, borderColor: Colors.primaryDark },
-  heroOffCard: { backgroundColor: '#F3F7FB', borderColor: '#C9D8EB' },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   rowGap: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   eyebrow: { fontFamily: FontFamily.semibold, fontSize: 10, color: Colors.primary, letterSpacing: 0.7 },
@@ -3790,6 +4064,113 @@ const styles = StyleSheet.create({
   btnRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
   kpiRow3: { flexDirection: 'row', gap: 8 },
   kpiRow4: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
+  kpiTileHalf: { width: '48.7%' },
+  personHeroCard: { backgroundColor: Colors.primarySoft, marginBottom: 2 },
+  personHeroTitle: { fontFamily: FontFamily.extraBold, fontSize: 18, color: Colors.text, marginTop: 3 },
+  heroPillRow: { flexDirection: 'row', gap: 8, marginTop: 8, flexWrap: 'wrap' },
+  mapWrapCard: { padding: 10 },
+  replayBar: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 10 },
+  replayPlayBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 6,
+    backgroundColor: Colors.primary,
+    paddingHorizontal: 13,
+    paddingVertical: 7,
+    borderRadius: Radius.pill,
+  },
+  replayPlayText: { fontFamily: FontFamily.semibold, fontSize: 12, color: '#FFF' },
+  replayTrackOuter: { flex: 1, paddingVertical: 10, justifyContent: 'center' },
+  replayTrackBg: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: Colors.border,
+    justifyContent: 'center',
+    position: 'relative',
+  },
+  replayTrackFill: {
+    height: 6,
+    borderRadius: 3,
+    backgroundColor: Colors.primary,
+  },
+  replayThumb: {
+    position: 'absolute',
+    width: 14,
+    height: 14,
+    borderRadius: 7,
+    backgroundColor: Colors.primaryDark,
+    marginLeft: -7,
+    top: -4,
+    borderWidth: 2,
+    borderColor: '#FFFFFF',
+  },
+  replayNowText: { fontFamily: FontFamily.monoMedium, fontSize: 11, color: Colors.text },
+  tlCardRow: { flexDirection: 'row', gap: 8, marginBottom: 8, alignItems: 'stretch' },
+  tlSideTime: { fontFamily: FontFamily.mono, fontSize: 11, color: Colors.textMuted, width: 38, paddingTop: 10 },
+  tlColorCard: { flex: 1, borderRadius: Radius.md, paddingHorizontal: 12, paddingVertical: 9 },
+  tlDurBadge: { fontFamily: FontFamily.bold, fontSize: 10.5, letterSpacing: 0.3 },
+  liveSelectedCard: { borderWidth: 1, borderColor: '#CBE3D3' },
+  liveMiniStrip: { flexDirection: 'row', gap: 8, marginTop: 10 },
+  liveMiniCell: {
+    flex: 1,
+    backgroundColor: '#FFFFFF',
+    borderRadius: Radius.md,
+    paddingHorizontal: 9,
+    paddingVertical: 8,
+  },
+  liveMiniVal: { fontFamily: FontFamily.extraBold, fontSize: 14.5, color: Colors.text },
+  liveMiniLbl: { fontFamily: FontFamily.regular, fontSize: 10.5, color: Colors.textMuted, marginTop: 1 },
+  outlineDangerBtn: {
+    borderWidth: 1,
+    borderColor: Colors.red,
+    backgroundColor: '#FFF',
+    borderRadius: Radius.pill,
+    paddingHorizontal: 12,
+    paddingVertical: 6,
+  },
+  outlineNeutralBtn: { borderColor: Colors.border, backgroundColor: Colors.cream },
+  outlineDangerText: { fontFamily: FontFamily.semibold, fontSize: 12, color: Colors.red },
+  showMoreVisitsBtn: { alignItems: 'center', paddingVertical: 8 },
+  reportFlagCard: { backgroundColor: Colors.goldSoft, borderWidth: 0 },
+  exportHintText: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textMuted, textAlign: 'center', marginTop: 4 },
+  perfDenseGrid: { marginTop: 8, gap: 4 },
+  perfDenseRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8 },
+  perfStatLeft: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, flex: 1 },
+  perfStatRight: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, textAlign: 'right' },
+  perfStatBold: { fontFamily: FontFamily.bold, color: Colors.text },
+  perfFlagStrip: {
+    marginTop: 8,
+    backgroundColor: Colors.goldSoft,
+    borderRadius: Radius.sm,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+  },
+  perfFlagText: { fontFamily: FontFamily.medium, fontSize: 11, color: Colors.amber },
+  setupHeroCard: { backgroundColor: Colors.primarySoft },
+  setupHeroTitle: { fontFamily: FontFamily.extraBold, fontSize: 18, color: Colors.text, marginTop: 4, marginBottom: 4 },
+  setupAlertAmber: {
+    backgroundColor: Colors.goldSoft,
+    borderRadius: Radius.md,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  setupAlertReady: {
+    backgroundColor: Colors.primarySoft,
+    borderRadius: Radius.md,
+    paddingHorizontal: 14,
+    paddingVertical: 11,
+  },
+  setupAlertTitle: { fontFamily: FontFamily.extraBold, fontSize: 15, color: Colors.text },
+  setupAlertSub: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 2 },
+  eodBannerCard: { backgroundColor: Colors.cream },
+  eodMintSummary: { backgroundColor: Colors.primarySoft },
+  eodBigHeadline: { fontFamily: FontFamily.extraBold, fontSize: 22, color: Colors.primary, letterSpacing: -0.3 },
+  eodSubHeadline: { fontFamily: FontFamily.regular, fontSize: 12.5, color: Colors.text, marginTop: 2 },
+  dutyLightCard: { backgroundColor: '#F7F6F2', borderWidth: 1, borderColor: '#DCE5DD' },
+  dutyLiveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: Colors.primary },
+  dutyElapsedClock: { fontFamily: FontFamily.monoMedium, fontSize: 13.5, color: Colors.text },
+  liveVisitTimer: { fontFamily: FontFamily.monoMedium, fontSize: 20, color: Colors.text, marginTop: 8 },
+  plannedStopCard: { backgroundColor: '#FFFFFF', borderWidth: 1, borderStyle: 'dashed', borderColor: Colors.border },
   dateStrip: { flexDirection: 'row', gap: 6, paddingVertical: 2 },
   datePill: {
     width: 44,
@@ -3805,33 +4186,11 @@ const styles = StyleSheet.create({
   datePillNum: { fontFamily: FontFamily.bold, fontSize: 14, color: Colors.text, marginTop: 2 },
   exportRow: { flexDirection: 'row', gap: 10, marginTop: 6 },
   linkText: { fontFamily: FontFamily.semibold, fontSize: 12, color: Colors.primary },
-  replayBar: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 10 },
-  replayPlayBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: Colors.primary,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    borderRadius: Radius.pill,
-  },
-  replayPlayText: { fontFamily: FontFamily.semibold, fontSize: 11, color: '#FFF' },
-  replaySteps: { flex: 1, flexDirection: 'row', justifyContent: 'space-between', gap: 4 },
-  replayStepChip: {
-    paddingHorizontal: 8,
-    paddingVertical: 5,
-    borderRadius: Radius.pill,
-    backgroundColor: Colors.soft,
-  },
-  replayStepChipActive: { backgroundColor: Colors.primaryDark },
-  replayStepText: { fontFamily: FontFamily.medium, fontSize: 10.5, color: Colors.text },
   flagBullet: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.red, marginTop: 4 },
-  tlRow: { flexDirection: 'row', gap: 10, paddingVertical: 7, borderBottomWidth: 1, borderBottomColor: Colors.soft },
   tlDotCol: { alignItems: 'center', width: 12, paddingTop: 4 },
   tlDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: Colors.primary },
   tlLine: { width: 1.5, flex: 1, backgroundColor: Colors.border, marginTop: 3 },
   tlTitle: { fontFamily: FontFamily.semibold, fontSize: 13, color: Colors.text },
-  tlTime: { fontFamily: FontFamily.mono, fontSize: 11, color: Colors.textMuted },
   perfExpand: { marginTop: 10, borderTopWidth: 1, borderTopColor: Colors.border },
   setupRow: {
     flexDirection: 'row',

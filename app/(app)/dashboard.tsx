@@ -143,8 +143,10 @@ function ServerDashboardScreen() {
         </ScrollView>
 
         {periodDesc ? (
-          <Text style={styles.rangeSub}>{`${periodDesc.title} · ${periodDesc.vs}`}</Text>
-        ) : null}
+          <Text style={styles.rangeSub}>{`${periodDesc.title} · ${periodDesc.vs} — sales figures, pipeline conversion & team activity`}</Text>
+        ) : (
+          <Text style={styles.rangeSub}>Role-based figures for leads, pipeline, overdue tasks &amp; field attendance.</Text>
+        )}
 
         {query.isPending ? (
           <View style={styles.stateCard}>
@@ -366,7 +368,7 @@ function PreviewDashboardScreen() {
           ))}
         </ScrollView>
 
-        <Text style={styles.rangeSub}>{`${snap.desc.title} · ${snap.desc.vs}`}</Text>
+        <Text style={styles.rangeSub}>{`${snap.desc.title} · ${snap.desc.vs} — sales figures, pipeline conversion & team activity`}</Text>
 
         {/* Sales KPI 2x2 Grid */}
         <View style={styles.kpiGrid}>
@@ -470,26 +472,25 @@ const styles = StyleSheet.create({
   kpiGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
   kpiCard: {
     width: '48.5%',
-    backgroundColor: Colors.cream,
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.border,
-    padding: 12,
+    backgroundColor: Colors.creamWarm,
+    borderRadius: 14,
+    borderWidth: 0,
+    paddingVertical: 9,
+    paddingHorizontal: 10,
   },
-  kpiLabel: { fontFamily: FontFamily.semibold, fontSize: 11, color: Colors.textMuted },
+  kpiLabel: { fontFamily: FontFamily.semibold, fontSize: 10.5, color: Colors.textMuted },
   kpiLabelUpper: {
     fontFamily: FontFamily.bold,
-    fontSize: 9.5,
-    letterSpacing: 0.6,
+    fontSize: 9,
+    letterSpacing: 0.45,
     textTransform: 'uppercase',
     color: Colors.textMuted,
   },
-  kpiVal: { fontFamily: FontFamily.bold, fontSize: 22, color: Colors.text, marginTop: 4 },
+  kpiVal: { fontFamily: FontFamily.extraBold, fontSize: 19, letterSpacing: -0.3, color: Colors.text, marginTop: 2 },
   stateCard: {
     backgroundColor: Colors.cream,
-    borderRadius: Radius.lg,
-    borderWidth: 1,
-    borderColor: Colors.border,
+    borderRadius: 16,
+    borderWidth: 0,
     padding: 18,
     alignItems: 'center',
     marginTop: 8,

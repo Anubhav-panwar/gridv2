@@ -8,6 +8,7 @@ import React, { useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Linking,
   Modal,
   Pressable,
   RefreshControl,
@@ -27,7 +28,6 @@ import { V101Header } from '../../src/components/v101/V101Header';
 import {
   AvatarCircle,
   BreadcrumbBar,
-  CommunicationBar,
   KpiTile,
   KvRow,
   PrimaryButton,
@@ -35,6 +35,7 @@ import {
   SegmentedTabs,
   TagPill,
   V101Card,
+  WhatsAppIcon,
   type TagTone,
 } from '../../src/components/v101/V101UI';
 import { usePreviewStore } from '../../src/mocks/preview-store';
@@ -65,6 +66,55 @@ function formatSessionTimestamp(iso: string): string {
   const dt = new Date(iso);
   if (Number.isNaN(dt.getTime())) return iso;
   return dt.toLocaleString();
+}
+
+function monthShortFromIso(isoDate?: string | null, timezone = 'Asia/Kolkata'): string {
+  try {
+    const dt = isoDate ? new Date(`${isoDate.slice(0, 10)}T12:00:00Z`) : new Date();
+    if (!Number.isNaN(dt.getTime())) {
+      return new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: timezone }).format(dt);
+    }
+  } catch {
+    // fallback below
+  }
+  return 'Month';
+}
+
+function ProfileCommButtons({ phone, email }: { phone?: string | null; email?: string | null }) {
+  const digits = String(phone || '').replace(/\D/g, '');
+  const waDigits = digits.length === 10 ? `91${digits}` : digits;
+  const openUrl = (url: string, label: string) => {
+    Linking.openURL(url).catch(() => Alert.alert('Unavailable', `${label} is not available on this device.`));
+  };
+
+  return (
+    <View style={styles.commRow}>
+      <Pressable
+        style={[styles.commBtn, !digits && styles.commBtnDisabled]}
+        disabled={!digits}
+        onPress={() => openUrl(`tel:${digits}`, 'Phone call')}
+      >
+        <Feather name="phone" size={13} color={digits ? Colors.primary : Colors.textLight} />
+        <Text style={[styles.commBtnTxt, !digits && styles.commBtnTxtDisabled]}>Call</Text>
+      </Pressable>
+      <Pressable
+        style={[styles.commBtn, !waDigits && styles.commBtnDisabled]}
+        disabled={!waDigits}
+        onPress={() => openUrl(`https://wa.me/${waDigits}`, 'WhatsApp')}
+      >
+        <WhatsAppIcon size={13} color={waDigits ? Colors.primary : Colors.textLight} />
+        <Text style={[styles.commBtnTxt, !waDigits && styles.commBtnTxtDisabled]}>WhatsApp</Text>
+      </Pressable>
+      <Pressable
+        style={[styles.commBtn, !email && styles.commBtnDisabled]}
+        disabled={!email}
+        onPress={() => openUrl(`mailto:${email}`, 'Email')}
+      >
+        <Feather name="mail" size={13} color={email ? Colors.primary : Colors.textLight} />
+        <Text style={[styles.commBtnTxt, !email && styles.commBtnTxtDisabled]}>Email</Text>
+      </Pressable>
+    </View>
+  );
 }
 
 function bandTone(band?: string | null): TagTone {
@@ -209,6 +259,8 @@ function ServerProfileScreen() {
       ? params.tab
       : 'over';
   const [tab, setTab] = useState<ProfileTab>(initialTab);
+  const [todayOpen, setTodayOpen] = useState(true);
+  const [contactOpen, setContactOpen] = useState(true);
   const [editOpen, setEditOpen] = useState(false);
   const [editPhone, setEditPhone] = useState('');
   const [editBaseLocation, setEditBaseLocation] = useState('');
@@ -308,10 +360,24 @@ function ServerProfileScreen() {
   const todayAtt = entry?.attendance ?? resolveAttendanceDisplay(emp, bundle?.todayAttendance, timezone);
 
   const sessionRows = sessions.data?.data ?? [];
+  const monthLabel = monthShortFromIso(bundle?.todayDate, timezone);
+  const heroRoleLine =
+    entry?.designation && entry.designation !== displayRole
+      ? `${entry.designation} · ${displayRole}`
+      : displayRole;
+  const heroLocationLine = [entry?.officeName, entry?.baseLocation]
+    .filter(v => v && v !== '—')
+    .join(' · ');
 
   return (
     <View style={styles.screen}>
-      <V101Header title={isMe ? 'My profile' : 'Profile'} showBack showBell={false} showAvatar={false} />
+      <V101Header
+        title={isMe ? 'My profile' : 'Profile'}
+        showBack
+        showBell={hasModuleAccess(permissions, roleKey, 'notifications')}
+        showAvatar
+        onBack={() => router.back()}
+      />
       <ScrollView
         contentContainerStyle={styles.scrollContent}
         refreshControl={
@@ -321,21 +387,13 @@ function ServerProfileScreen() {
           />
         }
       >
-        <BreadcrumbBar parts={isMe ? ['More', 'My profile'] : ['More', 'People', displayName]} />
+        <BreadcrumbBar parts={isMe ? ['More', 'My profile'] : ['people', 'Profile']} />
 
         <V101Card style={styles.heroCard}>
           <AvatarCircle name={displayName} size={58} color={entry?.avatarColor || Colors.primary} />
           <Text style={styles.name}>{displayName}</Text>
-          <Text style={styles.sub}>
-            {[entry?.designation, displayRole].filter(Boolean).join(' · ') || displayRole}
-          </Text>
-          {entry?.officeName && entry.officeName !== '—' ? (
-            <Text style={styles.sub}>
-              {[entry.officeName, entry.baseLocation].filter(Boolean).join(' · ')}
-            </Text>
-          ) : (
-            <Text style={styles.sub}>{displayEmail}</Text>
-          )}
+          <Text style={styles.sub}>{heroRoleLine}</Text>
+          {heroLocationLine ? <Text style={styles.sub}>{heroLocationLine}</Text> : null}
           {entry?.managerName && entry.managerName !== '—' ? (
             <Pressable
               onPress={() => {
@@ -348,17 +406,13 @@ function ServerProfileScreen() {
               }}
             >
               <Text style={[styles.sub, entry.managerId ? { color: Colors.primary, fontFamily: FontFamily.semibold } : null]}>
-                {`Reports to ${entry.managerName}${emp?.joiningDate ? ` · joined ${formatDMY(emp.joiningDate)}` : ''}`}
+                {`Reports to ${entry.managerName}`}
               </Text>
             </Pressable>
-          ) : emp?.joiningDate ? (
-            <Text style={styles.sub}>{`Joined ${formatDMY(emp.joiningDate)}`}</Text>
           ) : null}
 
           <View style={styles.heroTags}>
-            <TagPill label={displayRole} tone={entry?.role.tone || 'grn'} />
-            <TagPill label={todayAtt.label} tone={todayAtt.tone} />
-            {isMe && permissions.length > 0 ? <TagPill label={`${permissions.length} modules`} tone="blue" /> : null}
+            <TagPill label={todayAtt.label.toUpperCase()} tone={todayAtt.tone} />
           </View>
 
           {canEditPerson && emp && !emp.isUserOnly ? (
@@ -377,8 +431,8 @@ function ServerProfileScreen() {
         </V101Card>
 
         {!isMe ? (
-          <View style={{ marginBottom: 12 }}>
-            <CommunicationBar phone={emp?.phone} email={emp?.workEmail || emp?.email} />
+          <View style={{ marginBottom: 4 }}>
+            <ProfileCommButtons phone={emp?.phone} email={emp?.workEmail || emp?.email} />
           </View>
         ) : null}
 
@@ -389,7 +443,7 @@ function ServerProfileScreen() {
         ) : bundleQuery.isPending ? (
           <View style={styles.centerBox}>
             <ActivityIndicator color={Colors.primary} />
-            <Text style={styles.sub}>Calculating Grid Score, LQI & loading records…</Text>
+            <Text style={styles.sub}>Loading profile details…</Text>
           </View>
         ) : bundleQuery.isError ? (
           <V101Card>
@@ -399,6 +453,154 @@ function ServerProfileScreen() {
           </V101Card>
         ) : bundle && assess ? (
           <>
+            {/* 1. TODAY */}
+            <Pressable style={styles.foldHdrRow} onPress={() => setTodayOpen(v => !v)}>
+              <Text style={styles.foldHdrTxt}>TODAY</Text>
+              <Feather name={todayOpen ? 'chevron-down' : 'chevron-right'} size={15} color={Colors.textMuted} />
+            </Pressable>
+            {todayOpen ? (
+              <V101Card>
+                <KvRow
+                  label="Check-in"
+                  value={todayAtt.checkInAt ? formatClockInTimezone(todayAtt.checkInAt, timezone) : '—'}
+                  mono
+                />
+                <KvRow
+                  label="Check-out"
+                  value={
+                    todayAtt.checkOutAt
+                      ? formatClockInTimezone(todayAtt.checkOutAt, timezone)
+                      : todayAtt.checkInAt
+                      ? 'on duty'
+                      : '—'
+                  }
+                  mono
+                />
+                <KvRow
+                  label="Reporting time"
+                  value={
+                    bundle.timing
+                      ? `${formatClockInTimezone(bundle.timing.startTime, timezone)} · ${bundle.timing.graceMinutes} min grace`
+                      : '—'
+                  }
+                />
+                <KvRow
+                  label={`Attendance in ${monthLabel}`}
+                  value={
+                    assess.attendance.status === 'restricted'
+                      ? 'Restricted'
+                      : assess.attendance.attendancePct != null
+                      ? `${assess.attendance.attendancePct} % · ${assess.attendance.lateDays} late`
+                      : 'No scheduled days yet'
+                  }
+                  last
+                />
+              </V101Card>
+            ) : null}
+
+            {/* 2. LEAVE LEFT (clickable -> opens Leaves) */}
+            <Pressable style={styles.foldHdrRow} onPress={() => router.push('/(app)/leaves')}>
+              <Text style={styles.foldHdrTxt}>LEAVE LEFT</Text>
+              <Text style={styles.foldActionTxt}>Leaves ›</Text>
+            </Pressable>
+            {bundle.leaveBalancesStatus === 'restricted' ? (
+              <Pressable onPress={() => router.push('/(app)/leaves')}>
+                <V101Card>
+                  <Text style={styles.sub}>Leave balance details are restricted · tap to open Leaves</Text>
+                </V101Card>
+              </Pressable>
+            ) : bundle.leaveBalances.length === 0 ? (
+              <Pressable onPress={() => router.push('/(app)/leaves')}>
+                <V101Card>
+                  <Text style={styles.sub}>No leave balance policies configured · tap to open Leaves</Text>
+                </V101Card>
+              </Pressable>
+            ) : (
+              <View style={styles.balRow}>
+                {bundle.leaveBalances.slice(0, 4).map(b => {
+                  const t = bundle.leaveTypes.find(lt => lt.id === b.leaveTypeId);
+                  const label = String(t?.name || b.leaveTypeId || 'Leave').replace(/ leave$/i, '');
+                  return (
+                    <Pressable
+                      key={b.leaveTypeId}
+                      style={styles.balTile}
+                      onPress={() => router.push('/(app)/leaves')}
+                    >
+                      <Text style={styles.balNum}>{b.remaining}</Text>
+                      <Text style={styles.balLab} numberOfLines={1}>
+                        {label}
+                      </Text>
+                    </Pressable>
+                  );
+                })}
+              </View>
+            )}
+
+            {/* 3. CONTACT */}
+            <Pressable style={styles.foldHdrRow} onPress={() => setContactOpen(v => !v)}>
+              <Text style={styles.foldHdrTxt}>CONTACT</Text>
+              <Feather name={contactOpen ? 'chevron-down' : 'chevron-right'} size={15} color={Colors.textMuted} />
+            </Pressable>
+            {contactOpen ? (
+              <V101Card>
+                <KvRow label="Mobile" value={emp?.phone || '—'} mono />
+                <KvRow label="Email" value={displayEmail} last={!emp?.joiningDate} />
+                {emp?.joiningDate ? <KvRow label="Joined" value={formatDMY(emp.joiningDate)} last /> : null}
+              </V101Card>
+            ) : null}
+
+            {/* 4. Open tasks · N (and My reporting time / Apply leave when isMe) */}
+            <Pressable style={styles.shortcutCard} onPress={() => router.push('/(app)/tasks')}>
+              <Feather name="check-square" size={16} color={Colors.primary} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.linkTitle}>
+                  {`${isMe ? 'My open tasks' : 'Open tasks'} · ${
+                    assess.tasks.status === 'restricted' ? '—' : assess.tasks.open
+                  }`}
+                </Text>
+                <Text style={styles.sub}>
+                  {assess.tasks.status === 'restricted'
+                    ? 'Restricted for your role'
+                    : `${assess.tasks.overdue} overdue`}
+                </Text>
+              </View>
+              <Feather name="chevron-right" size={16} color={Colors.textLight} />
+            </Pressable>
+
+            {isMe ? (
+              <>
+                <Pressable style={styles.shortcutCard} onPress={() => router.push('/(app)/timings')}>
+                  <Feather name="clock" size={16} color={Colors.primary} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.linkTitle}>My reporting time</Text>
+                    <Text style={styles.sub}>
+                      {bundle.timing
+                        ? `${formatClockInTimezone(bundle.timing.startTime, timezone)} – ${formatClockInTimezone(bundle.timing.endTime, timezone)}`
+                        : 'View schedule'}
+                    </Text>
+                  </View>
+                  <Feather name="chevron-right" size={16} color={Colors.textLight} />
+                </Pressable>
+
+                <Pressable
+                  style={styles.shortcutCard}
+                  onPress={() => router.push({ pathname: '/(app)/leaves', params: { apply: '1' } })}
+                >
+                  <Feather name="calendar" size={16} color={Colors.primary} />
+                  <View style={{ flex: 1 }}>
+                    <Text style={styles.linkTitle}>Apply leave</Text>
+                    <Text style={styles.sub}>
+                      {entry?.managerName && entry.managerName !== '—'
+                        ? `Goes to ${entry.managerName}`
+                        : 'Apply leave or view balance'}
+                    </Text>
+                  </View>
+                  <Feather name="chevron-right" size={16} color={Colors.textLight} />
+                </Pressable>
+              </>
+            ) : null}
+
+            {/* 5. Grid Score & LQI Assessment + Reconciled Activity Drilldown */}
             <SectionLabel right={bundle.todayDate}>Grid Score & LQI assessment</SectionLabel>
             <GridScoreAndLqiCard assessment={assess} onPressTab={setTab} />
 
@@ -479,75 +681,6 @@ function ServerProfileScreen() {
                     />
                   </View>
 
-                  <SectionLabel right={bundle.todayDate}>Today & shift</SectionLabel>
-                  <V101Card>
-                    <KvRow
-                      label="Check-in"
-                      value={
-                        todayAtt.checkInAt
-                          ? formatClockInTimezone(todayAtt.checkInAt, timezone)
-                          : '—'
-                      }
-                      mono
-                    />
-                    <KvRow
-                      label="Check-out"
-                      value={
-                        todayAtt.checkOutAt
-                          ? formatClockInTimezone(todayAtt.checkOutAt, timezone)
-                          : todayAtt.checkInAt
-                          ? 'on duty'
-                          : '—'
-                      }
-                      mono
-                    />
-                    <KvRow
-                      label="Reporting time"
-                      value={
-                        bundle.timing
-                          ? `${formatClockInTimezone(bundle.timing.startTime, timezone)} · ${bundle.timing.graceMinutes}m grace`
-                          : '—'
-                      }
-                    />
-                    <KvRow
-                      label="Recent attendance"
-                      value={
-                        assess.attendance.status === 'restricted'
-                          ? 'Restricted'
-                          : assess.attendance.attendancePct != null
-                          ? `${assess.attendance.attendancePct}% (${assess.attendance.presentDays}/${assess.attendance.scheduledDays} days · ${assess.attendance.lateDays} late)`
-                          : 'No scheduled days yet'
-                      }
-                      last
-                    />
-                  </V101Card>
-
-                  <SectionLabel>Leave left</SectionLabel>
-                  {bundle.leaveBalancesStatus === 'restricted' ? (
-                    <V101Card>
-                      <Text style={styles.sub}>Leave balance details are restricted for your role.</Text>
-                    </V101Card>
-                  ) : bundle.leaveBalances.length === 0 ? (
-                    <V101Card>
-                      <Text style={styles.sub}>No leave balance policies configured.</Text>
-                    </V101Card>
-                  ) : (
-                    <View style={styles.balRow}>
-                      {bundle.leaveBalances.slice(0, 4).map(b => {
-                        const t = bundle.leaveTypes.find(lt => lt.id === b.leaveTypeId);
-                        const label = String(t?.name || b.leaveTypeId || 'Leave').replace(/ leave$/i, '');
-                        return (
-                          <View key={b.leaveTypeId} style={styles.balTile}>
-                            <Text style={styles.balNum}>{b.remaining}</Text>
-                            <Text style={styles.balLab} numberOfLines={1}>
-                              {label}
-                            </Text>
-                          </View>
-                        );
-                      })}
-                    </View>
-                  )}
-
                   {bundle.directReports.length > 0 ? (
                     <>
                       <SectionLabel right={`${bundle.directReports.length} direct`}>Team reporting here</SectionLabel>
@@ -579,58 +712,26 @@ function ServerProfileScreen() {
                     </>
                   ) : null}
 
-                  <SectionLabel>Contact & organization</SectionLabel>
+                  <SectionLabel>Organization</SectionLabel>
                   <V101Card>
-                    <KvRow label="Email" value={displayEmail} />
-                    <KvRow label="Mobile" value={emp?.phone || '—'} mono />
                     <KvRow label="Office" value={entry?.officeName || '—'} />
                     <KvRow label="Department" value={entry?.departmentName || '—'} />
-                    <KvRow label="Role" value={displayRole} last={!emp?.joiningDate} />
-                    {emp?.joiningDate ? <KvRow label="Joined" value={formatDMY(emp.joiningDate)} last /> : null}
+                    <KvRow label="Role" value={displayRole} last />
                   </V101Card>
 
                   {isMe ? (
                     <>
-                      <SectionLabel>Quick shortcuts</SectionLabel>
-                      <V101Card style={{ paddingVertical: 4 }}>
-                        <Pressable style={styles.linkRow} onPress={() => router.push('/(app)/timings')}>
-                          <Feather name="clock" size={16} color={Colors.primary} />
-                          <View style={{ flex: 1 }}>
-                            <Text style={styles.linkTitle}>My reporting time</Text>
-                            <Text style={styles.sub}>
-                              {bundle.timing
-                                ? `${formatClockInTimezone(bundle.timing.startTime, timezone)} – ${formatClockInTimezone(bundle.timing.endTime, timezone)}`
-                                : 'View schedule'}
-                            </Text>
-                          </View>
-                          <Feather name="chevron-right" size={16} color={Colors.textLight} />
-                        </Pressable>
-
-                        <Pressable style={styles.linkRow} onPress={() => router.push('/(app)/leaves')}>
-                          <Feather name="calendar" size={16} color={Colors.primary} />
-                          <View style={{ flex: 1 }}>
-                            <Text style={styles.linkTitle}>My leaves & appeals</Text>
-                            <Text style={styles.sub}>
-                              {entry?.managerName && entry.managerName !== '—'
-                                ? `Approver: ${entry.managerName}`
-                                : 'Apply leave or view balance'}
-                            </Text>
-                          </View>
-                          <Feather name="chevron-right" size={16} color={Colors.textLight} />
-                        </Pressable>
-
-                        <Pressable
-                          style={[styles.linkRow, { borderBottomWidth: 0 }]}
-                          onPress={() => router.push('/(app)/permissions')}
-                        >
-                          <Feather name="lock" size={16} color={Colors.primary} />
-                          <View style={{ flex: 1 }}>
-                            <Text style={styles.linkTitle}>Role permissions</Text>
-                            <Text style={styles.sub}>{`Signed in as ${user?.role.name ?? 'Member'}`}</Text>
-                          </View>
-                          <Feather name="chevron-right" size={16} color={Colors.textLight} />
-                        </Pressable>
-                      </V101Card>
+                      <Pressable
+                        style={styles.shortcutCard}
+                        onPress={() => router.push('/(app)/permissions')}
+                      >
+                        <Feather name="lock" size={16} color={Colors.primary} />
+                        <View style={{ flex: 1 }}>
+                          <Text style={styles.linkTitle}>Role permissions</Text>
+                          <Text style={styles.sub}>{`Signed in as ${user?.role.name ?? 'Member'}`}</Text>
+                        </View>
+                        <Feather name="chevron-right" size={16} color={Colors.textLight} />
+                      </Pressable>
 
                       <SectionLabel right={`${sessionRows.length} active`}>Active sessions</SectionLabel>
                       <V101Card>
@@ -1061,6 +1162,8 @@ function PreviewProfileScreen() {
   };
 
   const { leads, tasks, visits, leaves, timings, absentUsers, markAbsent } = useV101Store();
+  const [todayOpen, setTodayOpen] = useState(true);
+  const [contactOpen, setContactOpen] = useState(true);
   const att = getTodayAtt(targetName, timings, absentUsers);
   const timing = timings[targetName] || { s: '09:30', e: '18:30', g: 15, d: [1, 1, 1, 1, 1, 1, 0] };
 
@@ -1148,10 +1251,16 @@ function PreviewProfileScreen() {
 
   return (
     <View style={styles.screen}>
-      <V101Header title={isMe ? 'My profile' : 'Profile'} showBack onBack={() => router.back()} />
+      <V101Header
+        title={isMe ? 'My profile' : 'Profile'}
+        showBack
+        showBell
+        showAvatar
+        onBack={() => router.back()}
+      />
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
-        <BreadcrumbBar parts={['More', 'People', isMe ? 'My profile' : person.n]} />
+        <BreadcrumbBar parts={isMe ? ['More', 'My profile'] : ['people', 'Profile']} />
 
         <V101Card style={styles.heroCard}>
           <AvatarCircle name={person.n} size={58} color={person.c} />
@@ -1160,7 +1269,7 @@ function PreviewProfileScreen() {
           <Text style={styles.sub}>{`${person.o} · ${meta.base}`}</Text>
           <Text style={styles.sub}>{`Reports to ${person.to || (person.r === 'Admin' ? '—' : 'Rajender Reddy')}`}</Text>
           <View style={{ marginTop: 8 }}>
-            <TagPill label={att.label} tone={att.tone} />
+            <TagPill label={att.label.toUpperCase()} tone={att.tone} />
           </View>
 
           {att.st === 'absent' && isManager && !isMe ? (
@@ -1180,71 +1289,89 @@ function PreviewProfileScreen() {
         </V101Card>
 
         {!isMe ? (
-          <View style={{ marginBottom: 12 }}>
-            <CommunicationBar phone={meta.ph} email={meta.em} />
+          <View style={{ marginBottom: 4 }}>
+            <ProfileCommButtons phone={meta.ph} email={meta.em} />
           </View>
+        ) : null}
+
+        <Pressable style={styles.foldHdrRow} onPress={() => setTodayOpen(v => !v)}>
+          <Text style={styles.foldHdrTxt}>TODAY</Text>
+          <Feather name={todayOpen ? 'chevron-down' : 'chevron-right'} size={15} color={Colors.textMuted} />
+        </Pressable>
+        {todayOpen ? (
+          <V101Card>
+            <KvRow label="Check-in" value={att.inT ? formatTime12(att.inT) : '—'} mono />
+            <KvRow label="Check-out" value={att.outT ? formatTime12(att.outT) : att.inT ? 'on duty' : '—'} mono />
+            <KvRow label="Reporting time" value={`${formatTime12(timing.s)} · ${timing.g} min grace`} />
+            <KvRow label="Attendance in Dec" value={att.st === 'late' ? '92 % · 1 late' : '100 % · 0 late'} last />
+          </V101Card>
+        ) : null}
+
+        <Pressable style={styles.foldHdrRow} onPress={() => router.push('/(app)/leaves')}>
+          <Text style={styles.foldHdrTxt}>LEAVE LEFT</Text>
+          <Text style={styles.foldActionTxt}>Leaves ›</Text>
+        </Pressable>
+        <View style={styles.balRow}>
+          {leaveBalances.map(b => (
+            <Pressable
+              key={b.key}
+              style={styles.balTile}
+              onPress={() => router.push('/(app)/leaves')}
+            >
+              <Text style={styles.balNum}>{b.left}</Text>
+              <Text style={styles.balLab}>{b.key}</Text>
+            </Pressable>
+          ))}
+        </View>
+
+        <Pressable style={styles.foldHdrRow} onPress={() => setContactOpen(v => !v)}>
+          <Text style={styles.foldHdrTxt}>CONTACT</Text>
+          <Feather name={contactOpen ? 'chevron-down' : 'chevron-right'} size={15} color={Colors.textMuted} />
+        </Pressable>
+        {contactOpen ? (
+          <V101Card>
+            <KvRow label="Mobile" value={meta.ph} mono />
+            <KvRow label="Email" value={meta.em} />
+            <KvRow label="Joined" value={formatDMY(meta.join)} last />
+          </V101Card>
+        ) : null}
+
+        <Pressable style={styles.shortcutCard} onPress={() => router.push('/(app)/tasks')}>
+          <Feather name="check-square" size={16} color={Colors.primary} />
+          <View style={{ flex: 1 }}>
+            <Text style={styles.linkTitle}>{`${isMe ? 'My open tasks' : 'Open tasks'} · ${openTasks.length}`}</Text>
+            <Text style={styles.sub}>{`${overdueTasks} overdue`}</Text>
+          </View>
+          <Feather name="chevron-right" size={16} color={Colors.textLight} />
+        </Pressable>
+
+        {isMe ? (
+          <>
+            <Pressable style={styles.shortcutCard} onPress={() => router.push('/(app)/timings')}>
+              <Feather name="clock" size={16} color={Colors.primary} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.linkTitle}>My reporting time</Text>
+                <Text style={styles.sub}>{`${formatTime12(timing.s)} – ${formatTime12(timing.e)}`}</Text>
+              </View>
+              <Feather name="chevron-right" size={16} color={Colors.textLight} />
+            </Pressable>
+
+            <Pressable
+              style={styles.shortcutCard}
+              onPress={() => router.push({ pathname: '/(app)/leaves', params: { apply: '1' } })}
+            >
+              <Feather name="calendar" size={16} color={Colors.primary} />
+              <View style={{ flex: 1 }}>
+                <Text style={styles.linkTitle}>Apply leave</Text>
+                <Text style={styles.sub}>{`Goes to ${person.to || 'Rajender Reddy'}`}</Text>
+              </View>
+              <Feather name="chevron-right" size={16} color={Colors.textLight} />
+            </Pressable>
+          </>
         ) : null}
 
         <SectionLabel>Grid Score & LQI assessment</SectionLabel>
         <GridScoreAndLqiCard assessment={previewAssessment} />
-
-        <SectionLabel>Today</SectionLabel>
-        <V101Card>
-          <KvRow label="Check-in" value={att.inT ? formatTime12(att.inT) : '—'} mono />
-          <KvRow label="Check-out" value={att.outT ? formatTime12(att.outT) : att.inT ? 'on duty' : '—'} mono />
-          <KvRow label="Reporting time" value={`${formatTime12(timing.s)} · ${timing.g} min grace`} />
-          <KvRow label="Attendance in Dec" value={att.st === 'late' ? '92 % · 1 late' : '100 % · 0 late'} last />
-        </V101Card>
-
-        <SectionLabel>Leave left</SectionLabel>
-        <View style={styles.balRow}>
-          {leaveBalances.map(b => (
-            <View key={b.key} style={styles.balTile}>
-              <Text style={styles.balNum}>{b.left}</Text>
-              <Text style={styles.balLab}>{b.key}</Text>
-            </View>
-          ))}
-        </View>
-
-        <SectionLabel>Contact</SectionLabel>
-        <V101Card>
-          <KvRow label="Mobile" value={meta.ph} mono />
-          <KvRow label="Email" value={meta.em} />
-          <KvRow label="Joined" value={formatDMY(meta.join)} last />
-        </V101Card>
-
-        <V101Card style={{ paddingVertical: 4 }}>
-          <Pressable style={styles.linkRow} onPress={() => router.push('/(app)/tasks')}>
-            <Feather name="check-square" size={16} color={Colors.primary} />
-            <View style={{ flex: 1 }}>
-              <Text style={styles.linkTitle}>{`${isMe ? 'My open tasks' : 'Open tasks'} · ${openTasks.length}`}</Text>
-              <Text style={styles.sub}>{`${overdueTasks} overdue`}</Text>
-            </View>
-            <Feather name="chevron-right" size={16} color={Colors.textLight} />
-          </Pressable>
-
-          {isMe ? (
-            <>
-              <Pressable style={styles.linkRow} onPress={() => router.push('/(app)/timings')}>
-                <Feather name="clock" size={16} color={Colors.primary} />
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.linkTitle}>My reporting time</Text>
-                  <Text style={styles.sub}>{`${formatTime12(timing.s)} – ${formatTime12(timing.e)}`}</Text>
-                </View>
-                <Feather name="chevron-right" size={16} color={Colors.textLight} />
-              </Pressable>
-
-              <Pressable style={[styles.linkRow, { borderBottomWidth: 0 }]} onPress={() => router.push('/(app)/leaves')}>
-                <Feather name="calendar" size={16} color={Colors.primary} />
-                <View style={{ flex: 1 }}>
-                  <Text style={styles.linkTitle}>Apply leave</Text>
-                  <Text style={styles.sub}>{`Goes to ${person.to || 'Rajender Reddy'}`}</Text>
-                </View>
-                <Feather name="chevron-right" size={16} color={Colors.textLight} />
-              </Pressable>
-            </>
-          ) : null}
-        </V101Card>
 
         {isMe ? (
           <PrimaryButton
@@ -1261,13 +1388,69 @@ function PreviewProfileScreen() {
 }
 
 const styles = StyleSheet.create({
-  screen: { flex: 1, backgroundColor: Colors.surface },
+  screen: { flex: 1, backgroundColor: '#FFFFFF' },
   scrollContent: { padding: 14, paddingBottom: 36 },
   centerBox: { paddingVertical: 28, alignItems: 'center', gap: 10 },
   heroCard: { alignItems: 'center', paddingVertical: 18 },
   heroTags: { marginTop: 8, flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'center' },
   name: { fontFamily: FontFamily.bold, fontSize: 18, color: Colors.text, marginTop: 8 },
   sub: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 2 },
+  commRow: {
+    flexDirection: 'row',
+    gap: 8,
+    marginVertical: 8,
+  },
+  commBtn: {
+    flex: 1,
+    height: 40,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 6,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D9E2DC',
+    borderRadius: 14,
+  },
+  commBtnDisabled: {
+    opacity: 0.48,
+  },
+  commBtnTxt: {
+    fontFamily: FontFamily.semibold,
+    fontSize: 12,
+    color: Colors.primaryDark,
+  },
+  commBtnTxtDisabled: {
+    color: Colors.textLight,
+  },
+  foldHdrRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginTop: 12,
+    marginBottom: 6,
+  },
+  foldHdrTxt: {
+    fontFamily: FontFamily.bold,
+    fontSize: 10,
+    letterSpacing: 0.7,
+    color: Colors.textMuted,
+  },
+  foldActionTxt: {
+    fontFamily: FontFamily.semibold,
+    fontSize: 11,
+    color: Colors.primary,
+  },
+  shortcutCard: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+    backgroundColor: Colors.cream,
+    borderRadius: 16,
+    paddingHorizontal: 13,
+    paddingVertical: 12,
+    marginBottom: 8,
+  },
   editInlineBtn: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -1292,10 +1475,11 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
   },
   scoreBig: {
-    fontFamily: FontFamily.serifBold,
-    fontSize: 28,
+    fontFamily: FontFamily.extraBold,
+    fontSize: 26,
+    letterSpacing: -0.4,
     color: Colors.primaryDark,
-    lineHeight: 32,
+    lineHeight: 30,
   },
   scoreOut: { fontFamily: FontFamily.medium, fontSize: 12, color: Colors.textMuted },
   reportRefStrip: {

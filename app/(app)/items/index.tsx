@@ -63,8 +63,20 @@ function PreviewItemsMasterScreen() {
             active={pendingReq > 0}
             onPress={() => router.push('/(app)/items/new-request')}
           />
+          {cat !== 'All categories' || sub !== 'All sub-categories' || query.trim() ? (
+            <FilterChip
+              label="Clear filters"
+              onPress={() => {
+                setCat('All categories');
+                setSub('All sub-categories');
+                setQuery('');
+              }}
+            />
+          ) : null}
         </ScrollView>
-        <Text style={styles.count}>Showing {Math.min(filtered.length, 60)} of {filtered.length} matching items (927 master)</Text>
+        <Text style={styles.count}>
+          Showing {Math.min(filtered.length, 60)} of {filtered.length} matching items (927 master) · Zoho rates stay as reference; PO prices come from vendor quotes.
+        </Text>
       </View>
 
       <ScrollView contentContainerStyle={styles.content}>
@@ -110,12 +122,12 @@ function PreviewItemsMasterScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   top: { padding: 14, paddingBottom: 8, backgroundColor: '#FFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   chips: { gap: 6, paddingVertical: 8 },
-  count: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted },
+  count: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, lineHeight: 16 },
   content: { padding: 14, paddingBottom: 92 },
-  card: { backgroundColor: '#FFF', borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border, padding: 12, marginBottom: 8 },
+  card: { backgroundColor: '#FFFFFF', borderRadius: 16, borderWidth: 1, borderColor: Colors.borderWarm, padding: 13, marginBottom: 9 },
   title: { flex: 1, fontFamily: FontFamily.bold, fontSize: 13.5, color: Colors.text },
   rate: { fontFamily: FontFamily.monoMedium, fontSize: 13, color: Colors.primary },
   sub: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginTop: 3 },

@@ -22,6 +22,10 @@ import {
   syncAllLocationQueues,
 } from '../../src/field-activity/tracking';
 import { syncOfflineFieldQueue } from '../../src/field-activity/offlineQueue';
+import {
+  readCachedMastersSnapshot,
+  syncMastersSnapshot,
+} from '../../src/services/masterSync';
 
 function makeTabLabel(label: string) {
   return ({ color, focused }: { color: ColorValue; focused: boolean }) => (
@@ -57,6 +61,28 @@ export default function AppLayout() {
   useEffect(() => {
     if (!user || isPreview || Platform.OS === 'web') return;
 
+    const DELTA_INTERVAL_MS = 15 * 60 * 1000;
+
+    const syncMastersDelta = async (force = false) => {
+      try {
+        const cached = await readCachedMastersSnapshot();
+        const lastMs = cached?.syncedAt ? Date.parse(cached.syncedAt) : 0;
+        if (!force && lastMs > 0 && Date.now() - lastMs < DELTA_INTERVAL_MS) return;
+        const permissions = useAuthStore.getState().permissions;
+        const roleKey = user?.role?.key || 'MEMBER';
+        const res = await syncMastersSnapshot({ permissions, roleKey });
+        if (res.changed) {
+          await Promise.all([
+            queryClient.invalidateQueries({ queryKey: ['masters-sync'] }),
+            queryClient.invalidateQueries({ queryKey: ['lead-lookups'] }),
+            queryClient.invalidateQueries({ queryKey: ['lead-options'] }),
+          ]);
+        }
+      } catch {
+        // Non-fatal offline master sync skip
+      }
+    };
+
     const syncAndReconcile = async () => {
       try {
         await reconcileTrackingOnResume().catch(() => undefined);
@@ -75,14 +101,17 @@ export default function AppLayout() {
     };
 
     void syncAndReconcile();
+    void syncMastersDelta(true);
     const sub = AppState.addEventListener('change', next => {
       if (next === 'active') {
         void syncAndReconcile();
+        void syncMastersDelta(false);
       }
     });
     const timer = setInterval(() => {
       if (AppState.currentState === 'active') {
         void syncAndReconcile();
+        void syncMastersDelta(false);
       }
     }, 120_000);
 

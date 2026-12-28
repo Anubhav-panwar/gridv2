@@ -376,6 +376,7 @@ function ServerPriorityScreen() {
           effectiveFrom: istTodayString(),
           highThreshold: hi,
           mediumThreshold: med,
+          rules: activeRule?.rules || [],
           ...(seg === 'retail' && Number.isFinite(rz) ? { retailMarginZeroPoint: rz } : {}),
           ...(seg === 'retail' && Number.isFinite(rf) ? { retailMarginFullPoint: rf } : {}),
         });
@@ -1021,7 +1022,7 @@ const styles = StyleSheet.create({
   },
   label: { fontFamily: FontFamily.semibold, fontSize: 11.5, color: Colors.textMuted, marginTop: 10, marginBottom: 4 },
   input: {
-    backgroundColor: Colors.cream,
+    backgroundColor: '#FFFFFF',
     borderWidth: 1,
     borderColor: Colors.border,
     borderRadius: Radius.md,

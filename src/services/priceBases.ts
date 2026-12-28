@@ -292,16 +292,22 @@ export async function listPriorityRules(signal?: AbortSignal): Promise<ServerPri
 export async function createPriorityRule(body: {
   leadTypeId: string;
   effectiveFrom: string;
-  highThreshold: number;
-  mediumThreshold: number;
+  highThreshold: number | string;
+  mediumThreshold: number | string;
   rules?: ServerPriorityRuleItem[];
   retailMarginZeroPoint?: number;
   retailMarginFullPoint?: number;
   notes?: string;
 }): Promise<ServerPriorityRule> {
+  const payload = {
+    ...body,
+    highThreshold: String(body.highThreshold),
+    mediumThreshold: String(body.mediumThreshold),
+    rules: body.rules || [],
+  };
   const res = await request<{ data: ServerPriorityRule }>('/priority-rules', {
     method: 'POST',
-    body: JSON.stringify(body),
+    body: JSON.stringify(payload),
   });
   return res.data;
 }
@@ -311,11 +317,14 @@ export async function updatePriorityRule(
   version: number,
   body: Record<string, unknown>,
 ): Promise<ServerPriorityRule> {
+  const sanitized = { ...body };
+  if (sanitized.highThreshold !== undefined) sanitized.highThreshold = String(sanitized.highThreshold);
+  if (sanitized.mediumThreshold !== undefined) sanitized.mediumThreshold = String(sanitized.mediumThreshold);
   const res = await request<{ data: ServerPriorityRule }>(
     `/priority-rules/${encodeURIComponent(id)}`,
     {
       method: 'PATCH',
-      body: JSON.stringify({ ...body, version }),
+      body: JSON.stringify({ ...sanitized, version }),
     },
   );
   return res.data;

@@ -11,6 +11,10 @@ jest.mock('../assets/fonts/CormorantGaramond-600.ttf', () => 1, { virtual: true 
 jest.mock('../assets/fonts/CormorantGaramond-700.ttf', () => 1, { virtual: true });
 jest.mock('../assets/fonts/JetBrainsMono-400.ttf', () => 1, { virtual: true });
 jest.mock('../assets/fonts/JetBrainsMono-500.ttf', () => 1, { virtual: true });
+jest.mock('../assets/icon.png', () => 1, { virtual: true });
+jest.mock('../assets/adaptive-icon.png', () => 1, { virtual: true });
+jest.mock('../assets/adaptive-icon-monochrome.png', () => 1, { virtual: true });
+jest.mock('../assets/notification-icon.png', () => 1, { virtual: true });
 jest.mock('../assets/images/ce-logo.png', () => 1, { virtual: true });
 jest.mock('../assets/images/brand-logo.png', () => 1, { virtual: true });
 jest.mock('../assets/images/brand-mark.png', () => 1, { virtual: true });
@@ -60,7 +64,7 @@ import {
   resolveAnalyticsPeriod,
   runServerReport,
 } from '../src/services/reports';
-import { ALL_REPORTS, periodRange } from '../src/v101/reportsEngine';
+import { ALL_REPORTS, fmtReportValue, periodRange } from '../src/v101/reportsEngine';
 
 const jsonRes = (body: unknown, status = 200) =>
   ({ ok: status >= 200 && status < 300, status, json: async () => body } as Response);
@@ -403,5 +407,127 @@ describe('Reports API, filters, CSV/XLSX exports, and screen totals parity', () 
     expect(snap.ownersList).toEqual([{ id: 'e-ts', name: 'Sneha Verma', stateName: 'Telangana' }]);
     expect(snap.vendorsByCat).toEqual([['Burners', 1]]);
     expect(snap.boqCoverage).toEqual({ covered: 1, total: 2, missingCategories: ['Vaporisers'] });
+  });
+
+  test('normalizes Report 04 periods safely for backend month index and forwards stateId/ownerId to /dashboard', async () => {
+    const rpt4Body = buildServerReportBody({
+      reportNo: 4,
+      period: 'today',
+      referenceDate: '2026-12-27',
+    });
+    expect(rpt4Body).toEqual({
+      period: 'all',
+      fromDate: '2026-12-27',
+      asOfDate: '2026-12-27',
+    });
+
+    expect(fmtReportValue(Number.NaN, 'inr')).toBe('—');
+    expect(fmtReportValue(Number.NaN, 'pct')).toBe('—');
+
+    setBearerToken('tok-dash-filters');
+    const seenUrls: string[] = [];
+    global.fetch = jest.fn(async (url: string | URL | Request) => {
+      const s = String(url);
+      seenUrls.push(s);
+      if (s.includes('/dashboard')) {
+        return jsonRes({
+          data: {
+            date: '2026-12-27',
+            period: { range: '6', from: '2026-06-01', to: '2026-11-30', previousFrom: '2025-12-01', previousTo: '2026-05-31' },
+            sales: {
+              leadsCreated: { value: 4, previous: 2, percent: 100 },
+              proposalsSent: { value: 2, previous: 1, percent: 100 },
+              won: { value: 1, previous: 0, percent: null },
+              annualSaving: { value: 500000, previous: 250000, percent: 100 },
+            },
+            leadSeries: [],
+            pipelineByStage: [],
+            operations: { tasksOverdue: { count: 0, owners: [] }, followUpsOverdue: { count: 0, owners: [] }, attendance: { checkedIn: 0, total: 0, late: 0, onLeave: 0, absent: 0 }, approvals: { total: 0, leave: 0, appeals: 0, compOff: 0, items: 0, inventory: 0 } },
+            taskStatuses: [],
+            upcomingLeaves: [],
+            team: [],
+            openLeadCount: 3,
+            taskCount: 0,
+          },
+        });
+      }
+      if (s.includes('/masters/states')) return jsonRes({ data: [{ id: 'st-od', name: 'Odisha' }, { id: 'st-ts', name: 'Telangana' }] });
+      if (s.includes('/employees')) {
+        return jsonRes({
+          data: [
+            { id: 'e-od', fullName: 'Bijay Nayak', stateId: 'st-od', active: true },
+            { id: 'e-ts', fullName: 'Sneha Verma', stateId: 'st-ts', active: true },
+          ],
+        });
+      }
+      if (s.includes('/proposals?')) {
+        return jsonRes({
+          data: [
+            { id: 'p-ts', companyName: 'Standalone Telangana Co', ownerId: 'e-ts', status: 'Sent', sentAt: '2026-09-12' },
+            { id: 'p-od', companyName: 'Standalone Odisha Co', ownerId: 'e-od', status: 'Sent', sentAt: '2026-09-12' },
+          ],
+        });
+      }
+      return jsonRes({ data: [] });
+    }) as unknown as typeof fetch;
+
+    const filtered = await fetchLiveAnalyticsSnapshot({
+      range: '6',
+      stateFilter: 'Odisha',
+      stateId: 'st-od',
+      ownerFilter: 'Bijay Nayak',
+      ownerId: 'e-od',
+      roleKey: 'ADMIN',
+    });
+
+    const dashUrl = seenUrls.find(u => u.includes('/dashboard')) || '';
+    expect(dashUrl).toContain('stateId=st-od');
+    expect(dashUrl).toContain('ownerId=e-od');
+    expect(filtered.cur.openSavingInr).toBe(500000);
+    expect(filtered.cur.openSavingChangePct).toBe(100);
+    expect(filtered.reconciliation.dashboardMatched).toBe(true);
+    // Only Odisha standalone proposal passes state scope
+    expect(filtered.curProp.map(p => p.companyName)).toEqual(['Standalone Odisha Co']);
+  });
+
+  it('fetchLiveAnalyticsSnapshot loads quotes via /vendors/:id/quotes across vendors (never /quotes)', async () => {
+    const requestedUrls: string[] = [];
+    global.fetch = jest.fn(async (url: string) => {
+      const s = String(url);
+      requestedUrls.push(s);
+      if (s.includes('/dashboard')) {
+        return jsonRes({ data: { kpis: { totalLeads: 0, openLeads: 0, wonLeads: 0 }, sales: {}, leadSeries: [], stages: [] } });
+      }
+      if (s.includes('/vendors?')) {
+        return jsonRes({
+          data: [
+            { id: 'ven-1', name: 'Madas India', categoryIds: ['cat-1'], status: 'Active', version: 1 },
+            { id: 'ven-2', name: 'Kabsons Gas', categoryIds: ['cat-1'], status: 'Active', version: 1 },
+          ],
+        });
+      }
+      if (s.includes('/vendors/ven-1/quotes?')) {
+        return jsonRes({ data: [{ id: 'q-a', itemId: 'it-1', unitPrice: 1000, version: 1 }] });
+      }
+      if (s.includes('/vendors/ven-2/quotes?')) {
+        return jsonRes({ data: [{ id: 'q-b', itemId: 'it-1', unitPrice: 1300, version: 1 }] });
+      }
+      if (s.includes('/items?')) {
+        return jsonRes({ data: [{ id: 'it-1', name: 'Burner DN25', version: 1 }] });
+      }
+      return jsonRes({ data: [] });
+    }) as unknown as typeof fetch;
+
+    const snap = await fetchLiveAnalyticsSnapshot({
+      range: '6',
+      stateFilter: 'all',
+      ownerFilter: 'all',
+      roleKey: 'ADMIN',
+    });
+
+    expect(requestedUrls.some(u => u.includes('/vendors/ven-1/quotes'))).toBe(true);
+    expect(requestedUrls.some(u => u.includes('/vendors/ven-2/quotes'))).toBe(true);
+    expect(requestedUrls.some(u => /\/api\/v1\/quotes(\?|$)/.test(u))).toBe(false);
+    expect(snap.quoteSpread[0]).toMatchObject({ item: 'Burner DN25', spreadPct: 30, l1Price: 1000, maxPrice: 1300 });
   });
 });

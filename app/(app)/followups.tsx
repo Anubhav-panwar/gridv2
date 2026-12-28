@@ -33,6 +33,7 @@ import {
   BreadcrumbBar,
   FilterChip,
   PrimaryButton,
+  SearchBar,
   TagPill,
   toneForStage,
 } from '../../src/components/v101/V101UI';
@@ -131,6 +132,7 @@ function ServerFollowUpsScreen() {
   const [statusFilter, setStatusFilter] = useState<FuStatusFilter>('all');
   const [segFilter, setSegFilter] = useState<FuSegFilter>('all');
   const [sortBy, setSortBy] = useState<FuSortKey>('fu');
+  const [query, setQuery] = useState('');
   const [remTarget, setRemTarget] = useState<FollowUpRow | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
 
@@ -201,8 +203,20 @@ function ServerFollowUpsScreen() {
   }, [leadsQuery.data, options, isMgr, user, maps]);
 
   const baseList = useMemo(() => {
-    return rows.filter(r => segFilter === 'all' || r.seg === segFilter);
-  }, [rows, segFilter]);
+    const q = query.trim().toLowerCase();
+    return rows.filter(r => {
+      if (segFilter !== 'all' && r.seg !== segFilter) return false;
+      if (
+        q &&
+        !`${r.code} ${r.name} ${r.city} ${r.state} ${r.contact} ${r.fuelOrEquip} ${r.owner} ${r.stage}`
+          .toLowerCase()
+          .includes(q)
+      ) {
+        return false;
+      }
+      return true;
+    });
+  }, [rows, segFilter, query]);
 
   const counts = useMemo(() => {
     const overdue = baseList.filter(l => l.followUpDate < todayIso).length;
@@ -304,6 +318,14 @@ function ServerFollowUpsScreen() {
 
       <View style={styles.top}>
         <BreadcrumbBar parts={['More', 'Follow-ups']} />
+        <Text style={styles.explainer}>
+          {isMgr
+            ? 'Follow-ups by date. Tap the bell to remind a teammate.'
+            : 'Follow-ups by date. Reminders from your manager show here.'}
+        </Text>
+        <View style={{ marginTop: 6, marginBottom: 2 }}>
+          <SearchBar value={query} onChangeText={setQuery} placeholder="Search company, city, contact, fuel…" />
+        </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipsRow}>
           <FilterChip label={`All (${counts.all})`} active={statusFilter === 'all'} onPress={() => setStatusFilter('all')} />
           <FilterChip label={`Overdue (${counts.overdue})`} active={statusFilter === 'overdue'} onPress={() => setStatusFilter('overdue')} />
@@ -500,6 +522,7 @@ function PreviewFollowUpsScreen() {
 
   const [statusFilter, setStatusFilter] = useState<FuStatusFilter>('all');
   const [segFilter, setSegFilter] = useState<FuSegFilter>('all');
+  const [query, setQuery] = useState('');
   const [remLead, setRemLead] = useState<V101Lead | null>(null);
 
   const openTaskByLead = useMemo(() => {
@@ -511,15 +534,24 @@ function PreviewFollowUpsScreen() {
   }, [tasks]);
 
   const baseList = useMemo(() => {
+    const q = query.trim().toLowerCase();
     return leads
       .filter(l => {
         if (!l.fu || l.st === 'Won' || l.st === 'Lost') return false;
         if (!isMgr && l.owner !== me.n) return false;
         if (segFilter !== 'all' && l.seg !== segFilter) return false;
+        if (
+          q &&
+          !`${l.id} ${l.n} ${l.city} ${l.state} ${l.contact} ${l.fuel} ${l.equip} ${l.owner}`
+            .toLowerCase()
+            .includes(q)
+        ) {
+          return false;
+        }
         return true;
       })
       .sort((a, b) => (a.fu || '').localeCompare(b.fu || ''));
-  }, [leads, isMgr, me.n, segFilter]);
+  }, [leads, isMgr, me.n, segFilter, query]);
 
   const counts = useMemo(() => {
     const overdue = baseList.filter(l => (l.fu || '') < V101_TODAY).length;
@@ -563,6 +595,14 @@ function PreviewFollowUpsScreen() {
 
       <View style={styles.top}>
         <BreadcrumbBar parts={['More', 'Follow-ups']} />
+        <Text style={styles.explainer}>
+          {isMgr
+            ? 'Follow-ups by date. Tap the bell to remind a teammate.'
+            : 'Follow-ups by date. Reminders from your manager show here.'}
+        </Text>
+        <View style={{ marginTop: 6, marginBottom: 2 }}>
+          <SearchBar value={query} onChangeText={setQuery} placeholder="Search company, city, contact, fuel…" />
+        </View>
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipsRow}>
           <FilterChip label={`All (${counts.all})`} active={statusFilter === 'all'} onPress={() => setStatusFilter('all')} />
           <FilterChip label={`Overdue (${counts.overdue})`} active={statusFilter === 'overdue'} onPress={() => setStatusFilter('overdue')} />
@@ -688,13 +728,14 @@ function PreviewFollowUpsScreen() {
 const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: '#FFFFFF' },
   top: { paddingHorizontal: 14, paddingBottom: 8, backgroundColor: '#FFFFFF' },
+  explainer: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, lineHeight: 16 },
   chipsRow: { flexDirection: 'row', gap: 6, paddingTop: 6 },
   content: { padding: 14, paddingBottom: 40 },
   card: {
-    backgroundColor: Colors.cream,
-    borderRadius: Radius.lg,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 16,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: Colors.borderWarm,
     padding: 13,
     marginBottom: 10,
   },
@@ -725,7 +766,7 @@ const styles = StyleSheet.create({
     borderColor: Colors.border,
     backgroundColor: '#FFFFFF',
   },
-  remindBtn: { borderColor: '#CFE0D6', backgroundColor: Colors.primarySoft },
+  remindBtn: { borderColor: Colors.border, backgroundColor: Colors.primarySoft },
   actionTxt: { fontFamily: FontFamily.semibold, fontSize: 11.5, color: Colors.primary },
   emptyBox: { alignItems: 'center', paddingVertical: 48, gap: 6 },
   emptyTitle: { fontFamily: FontFamily.bold, fontSize: 15, color: Colors.text },

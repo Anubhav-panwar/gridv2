@@ -18,6 +18,7 @@ import {
   View,
 } from 'react-native';
 import { useRouter } from 'expo-router';
+import { Feather } from '@expo/vector-icons';
 import Constants from 'expo-constants';
 import * as WebBrowser from 'expo-web-browser';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -348,414 +349,496 @@ export default function LoginScreen() {
   }
 
   return (
-    <KeyboardAvoidingView
-      style={styles.flex}
-      behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
-    >
-      {/* Green accent bar */}
-      <View style={styles.accentBar} />
-
-      <ScrollView
-        style={styles.page}
-        contentContainerStyle={styles.content}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
+    <SafeAreaView style={styles.flex} edges={['top', 'bottom']}>
+      <KeyboardAvoidingView
+        style={styles.flex}
+        behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
       >
-        {/* ── Animated logo ───────────────────────────────────────────────── */}
-        <Animated.View
-          style={[
-            styles.brandWrap,
-            { opacity: logoOpacity, transform: [{ translateY: logoTranslateY }, { scale: logoScale }] },
-          ]}
+        <ScrollView
+          style={styles.page}
+          contentContainerStyle={styles.content}
+          keyboardShouldPersistTaps="handled"
+          showsVerticalScrollIndicator={false}
         >
-          <View style={styles.logoCard}>
-            <Image source={V101Images.ceLogo} style={styles.brandLogo} resizeMode="contain" />
-          </View>
-          <Text style={styles.eyebrow}>CLEAR ENERGY · GRID V101</Text>
-        </Animated.View>
-
-        {/* ── Animated form ───────────────────────────────────────────────── */}
-        <Animated.View
-          style={{ opacity: formOpacity, transform: [{ translateY: formTranslateY }] }}
-        >
-          <Text style={styles.heading}>Welcome back</Text>
-          <Text style={styles.sub}>
-            {passwordLoginEnabled
-              ? `Sign in with your @${allowedDomain} Zoho account or email and password.`
-              : `Sign in with your @${allowedDomain} Zoho account. Authorized organization members are provisioned automatically.`}
-          </Text>
-
-          {/* ── Zoho Sign-in button ─────────────────────────────────────── */}
-          <Pressable
-            style={[styles.zohoBtn, anyLoading && { opacity: 0.65 }]}
-            onPress={() => void handleZohoSignIn()}
-            disabled={anyLoading}
-            accessibilityRole="button"
-            accessibilityLabel="Sign in with Zoho"
+          {/* ── Animated brand hero banner (mirrors Grid Workspace) ────────── */}
+          <Animated.View
+            style={[
+              styles.heroCard,
+              { opacity: logoOpacity, transform: [{ translateY: logoTranslateY }, { scale: logoScale }] },
+            ]}
           >
-            {showZohoSpinner ? (
-              <ActivityIndicator color="#E05A2B" size="small" />
-            ) : (
-              <>
-                <View style={styles.zohoIconBox}>
-                  <Text style={styles.zohoIconZ}>Z</Text>
+            <View style={styles.heroTopRow}>
+              <View style={styles.logoBadge}>
+                <Image source={V101Images.gridAppIcon} style={styles.brandLogo} resizeMode="cover" />
+              </View>
+              <View style={{ flex: 1 }}>
+                <Text style={styles.heroEyebrow}>CLEAR ENERGY · INTERNAL WORKSPACE</Text>
+                <View style={styles.versionPill}>
+                  <Text style={styles.versionPillTxt}>GRID V101</Text>
                 </View>
-                <Text style={styles.zohoBtnText}>Sign in with Zoho</Text>
-              </>
-            )}
-          </Pressable>
-
-          {!!zohoBannerError && (
-            <View style={[styles.errorBox, { marginTop: 12 }]} accessibilityRole="alert">
-              <Text style={styles.errorIcon}>!</Text>
-              <View style={{ flex: 1, gap: 6 }}>
-                <Text style={styles.errorText}>{zohoBannerError}</Text>
-                {Platform.OS !== 'web' && (
-                  <Pressable
-                    onPress={() => {
-                      clearError();
-                      setZohoError('');
-                      openZohoWebView();
-                    }}
-                    hitSlop={6}
-                  >
-                    <Text style={styles.fallbackLinkText}>Try in-app Zoho browser instead</Text>
-                  </Pressable>
-                )}
               </View>
             </View>
-          )}
+            <Text style={styles.heroTitle}>
+              Every lead, task and site visit, in one place.
+            </Text>
+            <Text style={styles.heroSub}>
+              Plan the day, follow up with customers, and get approvals — synced across Grid Web and Mobile.
+            </Text>
+          </Animated.View>
 
-          {/* ── Opt-in Email + Password form (when server flag enables it) ── */}
-          {passwordLoginEnabled && (
-            <View style={styles.passwordForm}>
-              <View style={styles.passwordDividerRow}>
-                <View style={styles.dividerLine} />
-                <Text style={styles.passwordDividerText}>or sign in with email</Text>
-                <View style={styles.dividerLine} />
-              </View>
+          {/* ── Animated Sign-in Card ──────────────────────────────────────── */}
+          <Animated.View
+            style={[
+              styles.loginCard,
+              { opacity: formOpacity, transform: [{ translateY: formTranslateY }] },
+            ]}
+          >
+            <Text style={styles.heading}>Sign in</Text>
+            <Text style={styles.sub}>
+              {passwordLoginEnabled
+                ? `Use your @${allowedDomain} Zoho account or email and password to continue.`
+                : `Use your @${allowedDomain} Zoho account. Authorized organization members are provisioned automatically.`}
+            </Text>
 
-              <Text style={styles.label}>Email</Text>
-              <View style={[styles.inputWrap, focusedField === 'email' && styles.inputWrapFocused]}>
-                <TextInput
-                  style={styles.inputField}
-                  value={email}
-                  onChangeText={text => {
-                    setEmail(text);
-                    if (passwordError) setPasswordError('');
-                    if (lastAuthMethod === 'password' && error) clearError();
-                  }}
-                  onFocus={() => setFocusedField('email')}
-                  onBlur={() => setFocusedField(curr => (curr === 'email' ? null : curr))}
-                  placeholder={`name@${allowedDomain}`}
-                  placeholderTextColor="#9B9488"
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  autoComplete="email"
-                  keyboardType="email-address"
-                  textContentType="emailAddress"
-                  returnKeyType="next"
-                  editable={!anyLoading}
-                  onSubmitEditing={() => passwordInputRef.current?.focus()}
-                  accessibilityLabel="Email address"
-                  testID="login-email-input"
-                />
-              </View>
-
-              <Text style={[styles.label, styles.passwordLabelSpacing]}>Password</Text>
-              <View style={[styles.inputWrap, focusedField === 'password' && styles.inputWrapFocused]}>
-                <TextInput
-                  ref={passwordInputRef}
-                  style={[styles.inputField, styles.passwordField]}
-                  value={password}
-                  onChangeText={text => {
-                    setPassword(text);
-                    if (passwordError) setPasswordError('');
-                    if (lastAuthMethod === 'password' && error) clearError();
-                  }}
-                  onFocus={() => setFocusedField('password')}
-                  onBlur={() => setFocusedField(curr => (curr === 'password' ? null : curr))}
-                  placeholder="Enter your password"
-                  placeholderTextColor="#9B9488"
-                  secureTextEntry={!showPassword}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  autoComplete="password"
-                  textContentType="password"
-                  returnKeyType="done"
-                  editable={!anyLoading}
-                  onSubmitEditing={() => void handlePasswordSignIn()}
-                  accessibilityLabel="Password"
-                  testID="login-password-input"
-                />
-                <Pressable
-                  onPress={() => setShowPassword(prev => !prev)}
-                  style={styles.eyeButton}
-                  hitSlop={8}
-                  disabled={anyLoading}
-                  accessibilityRole="button"
-                  accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
-                  testID="login-password-toggle"
-                >
-                  <Text style={styles.eyeText}>{showPassword ? 'Hide' : 'Show'}</Text>
-                </Pressable>
-              </View>
-
-              {!!passwordBannerError && (
-                <View style={styles.errorBox} accessibilityRole="alert" testID="login-password-error">
-                  <Text style={styles.errorIcon}>!</Text>
-                  <View style={{ flex: 1 }}>
-                    <Text style={styles.errorText}>{passwordBannerError}</Text>
-                  </View>
-                </View>
-              )}
-
-              <Pressable
-                style={[styles.button, anyLoading && styles.buttonDisabled]}
-                onPress={() => void handlePasswordSignIn()}
-                disabled={anyLoading}
-                accessibilityRole="button"
-                accessibilityLabel="Sign in with email and password"
-                testID="login-password-submit"
-              >
-                {showPasswordSpinner ? (
-                  <ActivityIndicator color="#fff" size="small" />
-                ) : (
-                  <Text style={styles.buttonText}>Sign in</Text>
-                )}
-              </Pressable>
-            </View>
-          )}
-        </Animated.View>
-
-        {/* Push bottom section down */}
-        <View style={styles.spacer} />
-
-        {/* ── Bottom section: Explore + Dev preview ───────────────────────── */}
-        <View style={styles.bottomSection}>
-          <View style={styles.dividerRow}>
-            <View style={styles.dividerLine} />
-            <Text style={styles.dividerText}>or</Text>
-            <View style={styles.dividerLine} />
-          </View>
-
-          <Pressable style={styles.exploreBtn} onPress={() => router.push('/v101/all')}>
-            <Text style={styles.exploreBtnText}>Explore V101 screens</Text>
-          </Pressable>
-
-          {__DEV__ && (
-            <View style={styles.previewSection}>
-              <View style={styles.previewDivider}>
-                <View style={styles.previewLine} />
-                <Text style={styles.previewDividerText}>DEV ONLY</Text>
-                <View style={styles.previewLine} />
-              </View>
-
-              {!showPreviewRoles ? (
-                <Pressable
-                  onPress={() => setShowPreviewRoles(true)}
-                  style={styles.previewBtn}
-                  accessibilityLabel="Open UI in preview mode"
-                >
-                  <Text style={styles.previewBtnText}>⚡ UI Preview Mode</Text>
-                </Pressable>
+            {/* ── Zoho Sign-in button (solid Forest Green + 4-tile Zoho mark) ── */}
+            <Pressable
+              style={({ pressed }) => [
+                styles.zohoBtn,
+                anyLoading && { opacity: 0.65 },
+                pressed && { opacity: 0.9 },
+              ]}
+              onPress={() => void handleZohoSignIn()}
+              disabled={anyLoading}
+              accessibilityRole="button"
+              accessibilityLabel="Sign in with Zoho"
+            >
+              {showZohoSpinner ? (
+                <ActivityIndicator color="#FFFFFF" size="small" />
               ) : (
-                <View>
-                  <Text style={styles.previewRoleLabel}>Select role to preview as:</Text>
-                  <View style={styles.previewRoleRow}>
-                    {PREVIEW_ROLES.map(({ label, role }) => (
-                      <Pressable
-                        key={role}
-                        onPress={() => handleEnterPreview(role)}
-                        style={styles.previewRoleBtn}
-                        accessibilityLabel={`Preview as ${label}`}
-                      >
-                        <Text style={styles.previewRoleBtnText}>{label}</Text>
-                      </Pressable>
+                <>
+                  <View style={styles.zohoMarkRow}>
+                    {[
+                      { ch: 'Z', color: '#D62E38' },
+                      { ch: 'O', color: '#309443' },
+                      { ch: 'H', color: '#2874C8' },
+                      { ch: 'O', color: '#BD9200' },
+                    ].map((tile, idx) => (
+                      <View key={`${tile.ch}-${idx}`} style={[styles.zohoTile, { borderColor: tile.color }]}>
+                        <Text style={[styles.zohoTileTxt, { color: tile.color }]}>{tile.ch}</Text>
+                      </View>
                     ))}
                   </View>
-                  <Pressable onPress={() => setShowPreviewRoles(false)} style={styles.previewCancelBtn}>
-                    <Text style={styles.previewCancelText}>Cancel</Text>
-                  </Pressable>
-                </View>
+                  <Text style={styles.zohoBtnText}>Sign in with Zoho</Text>
+                </>
               )}
-            </View>
-          )}
-        </View>
-      </ScrollView>
+            </Pressable>
 
-      {/* In-app Zoho OAuth modal (intercepts gridv2://auth/callback directly inside Expo Go / Android) */}
-      <Modal visible={webViewOpen} animationType="slide" onRequestClose={closeZohoWebView}>
-        <SafeAreaView style={styles.webModalRoot} edges={['top', 'bottom']}>
-          <View style={styles.webModalHeader}>
-            <Text style={styles.webModalTitle}>Sign in with Zoho</Text>
-            <View style={styles.webModalActions}>
-              <Pressable onPress={() => setWebViewSessionKey(k => k + 1)} hitSlop={10}>
-                <Text style={styles.webModalReload}>Reload</Text>
-              </Pressable>
-              <Pressable onPress={closeZohoWebView} hitSlop={10}>
-                <Text style={styles.webModalClose}>Cancel</Text>
-              </Pressable>
-            </View>
-          </View>
-          {webViewOpen && (
-            <NativeWebView
-              key={webViewSessionKey}
-              source={webViewSource}
-              originWhitelist={['*']}
-              userAgent={Platform.OS === 'android' ? ANDROID_CHROME_USER_AGENT : undefined}
-              sharedCookiesEnabled
-              thirdPartyCookiesEnabled
-              incognito={false}
-              javaScriptEnabled
-              domStorageEnabled
-              cacheEnabled
-              mixedContentMode="compatibility"
-              startInLoadingState
-              setSupportMultipleWindows={false}
-              renderLoading={() => (
-                <View style={styles.webModalLoading}>
-                  <ActivityIndicator size="large" color={Colors.primary} />
+            {!!zohoBannerError && (
+              <View style={[styles.errorBox, { marginTop: 12 }]} accessibilityRole="alert">
+                <Text style={styles.errorIcon}>!</Text>
+                <View style={{ flex: 1, gap: 6 }}>
+                  <Text style={styles.errorText}>{zohoBannerError}</Text>
+                  {Platform.OS !== 'web' && (
+                    <Pressable
+                      onPress={() => {
+                        clearError();
+                        setZohoError('');
+                        openZohoWebView();
+                      }}
+                      hitSlop={6}
+                    >
+                      <Text style={styles.fallbackLinkText}>Try in-app Zoho browser instead</Text>
+                    </Pressable>
+                  )}
                 </View>
-              )}
-              renderError={() => (
-                <View style={styles.webModalError}>
-                  <Text style={styles.webModalErrorTitle}>Unable to load Zoho sign-in</Text>
-                  <Text style={styles.webModalErrorSub}>
-                    Check your network connection and tap Retry to reload Zoho login.
-                  </Text>
+              </View>
+            )}
+
+            {/* ── Opt-in Email + Password form (when server flag enables it) ── */}
+            {passwordLoginEnabled && (
+              <View style={styles.passwordForm}>
+                <View style={styles.passwordDividerRow}>
+                  <View style={styles.dividerLine} />
+                  <Text style={styles.passwordDividerText}>or sign in with email</Text>
+                  <View style={styles.dividerLine} />
+                </View>
+
+                <Text style={styles.label}>Email</Text>
+                <View style={[styles.inputWrap, focusedField === 'email' && styles.inputWrapFocused]}>
+                  <Feather
+                    name="mail"
+                    size={16}
+                    color={focusedField === 'email' ? Colors.primary : Colors.textMuted}
+                    style={{ marginRight: 10 }}
+                  />
+                  <TextInput
+                    style={styles.inputField}
+                    value={email}
+                    onChangeText={text => {
+                      setEmail(text);
+                      if (passwordError) setPasswordError('');
+                      if (lastAuthMethod === 'password' && error) clearError();
+                    }}
+                    onFocus={() => setFocusedField('email')}
+                    onBlur={() => setFocusedField(curr => (curr === 'email' ? null : curr))}
+                    placeholder={`name@${allowedDomain}`}
+                    placeholderTextColor={Colors.textLight}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    autoComplete="email"
+                    keyboardType="email-address"
+                    textContentType="emailAddress"
+                    returnKeyType="next"
+                    editable={!anyLoading}
+                    onSubmitEditing={() => passwordInputRef.current?.focus()}
+                    accessibilityLabel="Email address"
+                    testID="login-email-input"
+                  />
+                </View>
+
+                <Text style={[styles.label, styles.passwordLabelSpacing]}>Password</Text>
+                <View style={[styles.inputWrap, focusedField === 'password' && styles.inputWrapFocused]}>
+                  <Feather
+                    name="lock"
+                    size={16}
+                    color={focusedField === 'password' ? Colors.primary : Colors.textMuted}
+                    style={{ marginRight: 10 }}
+                  />
+                  <TextInput
+                    ref={passwordInputRef}
+                    style={[styles.inputField, styles.passwordField]}
+                    value={password}
+                    onChangeText={text => {
+                      setPassword(text);
+                      if (passwordError) setPasswordError('');
+                      if (lastAuthMethod === 'password' && error) clearError();
+                    }}
+                    onFocus={() => setFocusedField('password')}
+                    onBlur={() => setFocusedField(curr => (curr === 'password' ? null : curr))}
+                    placeholder="Enter your password"
+                    placeholderTextColor={Colors.textLight}
+                    secureTextEntry={!showPassword}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                    autoComplete="password"
+                    textContentType="password"
+                    returnKeyType="done"
+                    editable={!anyLoading}
+                    onSubmitEditing={() => void handlePasswordSignIn()}
+                    accessibilityLabel="Password"
+                    testID="login-password-input"
+                  />
                   <Pressable
-                    style={styles.webModalRetryBtn}
-                    onPress={() => setWebViewSessionKey(k => k + 1)}
+                    onPress={() => setShowPassword(prev => !prev)}
+                    style={styles.eyeButton}
+                    hitSlop={8}
+                    disabled={anyLoading}
+                    accessibilityRole="button"
+                    accessibilityLabel={showPassword ? 'Hide password' : 'Show password'}
+                    testID="login-password-toggle"
                   >
-                    <Text style={styles.webModalRetryText}>Retry</Text>
+                    <Feather
+                      name={showPassword ? 'eye-off' : 'eye'}
+                      size={16}
+                      color={Colors.primary}
+                    />
                   </Pressable>
                 </View>
-              )}
-              onShouldStartLoadWithRequest={(req: { url?: string }) => {
-                if (handleWebViewCallbackUrl(req?.url)) {
-                  return false;
-                }
-                return true;
-              }}
-              onLoadStart={(e: { nativeEvent?: { url?: string } }) => {
-                handleWebViewCallbackUrl(e?.nativeEvent?.url);
-              }}
-              onNavigationStateChange={(navState: { url?: string }) => {
-                handleWebViewCallbackUrl(navState?.url);
-              }}
-              onError={(e: { nativeEvent?: { url?: string }; preventDefault?: () => void }) => {
-                if (handleWebViewCallbackUrl(e?.nativeEvent?.url)) {
-                  e?.preventDefault?.();
-                }
-              }}
-            />
-          )}
-        </SafeAreaView>
-      </Modal>
-    </KeyboardAvoidingView>
+
+                {!!passwordBannerError && (
+                  <View style={styles.errorBox} accessibilityRole="alert" testID="login-password-error">
+                    <Text style={styles.errorIcon}>!</Text>
+                    <View style={{ flex: 1 }}>
+                      <Text style={styles.errorText}>{passwordBannerError}</Text>
+                    </View>
+                  </View>
+                )}
+
+                <Pressable
+                  style={({ pressed }) => [
+                    styles.button,
+                    anyLoading && styles.buttonDisabled,
+                    pressed && { opacity: 0.9 },
+                  ]}
+                  onPress={() => void handlePasswordSignIn()}
+                  disabled={anyLoading}
+                  accessibilityRole="button"
+                  accessibilityLabel="Sign in with email and password"
+                  testID="login-password-submit"
+                >
+                  {showPasswordSpinner ? (
+                    <ActivityIndicator color="#FFFFFF" size="small" />
+                  ) : (
+                    <Text style={styles.buttonText}>Sign in</Text>
+                  )}
+                </Pressable>
+              </View>
+            )}
+
+            <Text style={styles.domainFoot}>
+              {`Only @${allowedDomain} accounts added by an Admin can access Grid.`}
+            </Text>
+          </Animated.View>
+
+          <View style={styles.spacer} />
+
+          {/* ── Bottom section: Dev-only preview ──────────────────────────── */}
+          <View style={styles.bottomSection}>
+            {__DEV__ && (
+              <Pressable style={styles.exploreBtn} onPress={() => router.push('/v101/all')}>
+                <Feather name="grid" size={15} color={Colors.primary} />
+                <Text style={styles.exploreBtnText}>Explore V101 screens</Text>
+                <Feather name="chevron-right" size={15} color={Colors.textMuted} />
+              </Pressable>
+            )}
+
+            {__DEV__ && (
+              <View style={styles.previewSection}>
+                <View style={styles.previewDivider}>
+                  <View style={styles.previewLine} />
+                  <Text style={styles.previewDividerText}>DEV PREVIEW</Text>
+                  <View style={styles.previewLine} />
+                </View>
+
+                {!showPreviewRoles ? (
+                  <Pressable
+                    onPress={() => setShowPreviewRoles(true)}
+                    style={styles.previewBtn}
+                    accessibilityLabel="Open UI in preview mode"
+                  >
+                    <Feather name="zap" size={14} color={Colors.primary} />
+                    <Text style={styles.previewBtnText}>UI Preview Mode</Text>
+                  </Pressable>
+                ) : (
+                  <View>
+                    <Text style={styles.previewRoleLabel}>Select role to preview as:</Text>
+                    <View style={styles.previewRoleRow}>
+                      {PREVIEW_ROLES.map(({ label, role }) => (
+                        <Pressable
+                          key={role}
+                          onPress={() => handleEnterPreview(role)}
+                          style={styles.previewRoleBtn}
+                          accessibilityLabel={`Preview as ${label}`}
+                        >
+                          <Text style={styles.previewRoleBtnText}>{label}</Text>
+                        </Pressable>
+                      ))}
+                    </View>
+                    <Pressable onPress={() => setShowPreviewRoles(false)} style={styles.previewCancelBtn}>
+                      <Text style={styles.previewCancelText}>Cancel</Text>
+                    </Pressable>
+                  </View>
+                )}
+              </View>
+            )}
+          </View>
+        </ScrollView>
+
+        {/* In-app Zoho OAuth modal (intercepts gridv2://auth/callback directly inside Expo Go / Android) */}
+        <Modal visible={webViewOpen} animationType="slide" onRequestClose={closeZohoWebView}>
+          <SafeAreaView style={styles.webModalRoot} edges={['top', 'bottom']}>
+            <View style={styles.webModalHeader}>
+              <Text style={styles.webModalTitle}>Sign in with Zoho</Text>
+              <View style={styles.webModalActions}>
+                <Pressable onPress={() => setWebViewSessionKey(k => k + 1)} hitSlop={10}>
+                  <Text style={styles.webModalReload}>Reload</Text>
+                </Pressable>
+                <Pressable onPress={closeZohoWebView} hitSlop={10}>
+                  <Text style={styles.webModalClose}>Cancel</Text>
+                </Pressable>
+              </View>
+            </View>
+            {webViewOpen && (
+              <NativeWebView
+                key={webViewSessionKey}
+                source={webViewSource}
+                originWhitelist={['*']}
+                userAgent={Platform.OS === 'android' ? ANDROID_CHROME_USER_AGENT : undefined}
+                sharedCookiesEnabled
+                thirdPartyCookiesEnabled
+                incognito={false}
+                javaScriptEnabled
+                domStorageEnabled
+                cacheEnabled
+                mixedContentMode="compatibility"
+                startInLoadingState
+                setSupportMultipleWindows={false}
+                renderLoading={() => (
+                  <View style={styles.webModalLoading}>
+                    <ActivityIndicator size="large" color={Colors.primary} />
+                  </View>
+                )}
+                renderError={() => (
+                  <View style={styles.webModalError}>
+                    <Text style={styles.webModalErrorTitle}>Unable to load Zoho sign-in</Text>
+                    <Text style={styles.webModalErrorSub}>
+                      Check your network connection and tap Retry to reload Zoho login.
+                    </Text>
+                    <Pressable
+                      style={styles.webModalRetryBtn}
+                      onPress={() => setWebViewSessionKey(k => k + 1)}
+                    >
+                      <Text style={styles.webModalRetryText}>Retry</Text>
+                    </Pressable>
+                  </View>
+                )}
+                onShouldStartLoadWithRequest={(req: { url?: string }) => {
+                  if (handleWebViewCallbackUrl(req?.url)) {
+                    return false;
+                  }
+                  return true;
+                }}
+                onLoadStart={(e: { nativeEvent?: { url?: string } }) => {
+                  handleWebViewCallbackUrl(e?.nativeEvent?.url);
+                }}
+                onNavigationStateChange={(navState: { url?: string }) => {
+                  handleWebViewCallbackUrl(navState?.url);
+                }}
+                onError={(e: { nativeEvent?: { url?: string }; preventDefault?: () => void }) => {
+                  if (handleWebViewCallbackUrl(e?.nativeEvent?.url)) {
+                    e?.preventDefault?.();
+                  }
+                }}
+              />
+            )}
+          </SafeAreaView>
+        </Modal>
+      </KeyboardAvoidingView>
+    </SafeAreaView>
   );
 }
 
 const styles = StyleSheet.create({
-  flex: { flex: 1, backgroundColor: '#F7F3EA' },
-
-  accentBar: { height: 4, backgroundColor: '#1B5E3F' },
-
-  page: { flex: 1, backgroundColor: '#F7F3EA' },
+  flex: { flex: 1, backgroundColor: '#FFFFFF' },
+  page: { flex: 1, backgroundColor: '#FFFFFF' },
   content: {
     flexGrow: 1,
-    paddingHorizontal: 28,
-    paddingTop: 40,
-    paddingBottom: 32,
+    paddingHorizontal: 18,
+    paddingTop: 14,
+    paddingBottom: 24,
   },
 
-  // Logo
-  brandWrap: { alignItems: 'center', marginBottom: 32 },
-  logoCard: {
-    backgroundColor: '#fff',
+  // Hero Banner
+  heroCard: {
+    backgroundColor: Colors.primary,
     borderRadius: 20,
-    paddingHorizontal: 24,
-    paddingVertical: 16,
-    shadowColor: '#1B5E3F',
-    shadowOffset: { width: 0, height: 4 },
-    shadowOpacity: 0.1,
-    shadowRadius: 14,
-    elevation: 4,
+    padding: 18,
     marginBottom: 14,
   },
-  brandLogo: { width: 156, height: 50 },
-  eyebrow: {
-    color: Colors.primary,
+  heroTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+    marginBottom: 14,
+  },
+  logoBadge: {
+    width: 60,
+    height: 60,
+    backgroundColor: '#FFFFFF',
+    borderRadius: 14,
+    overflow: 'hidden',
+    borderWidth: 1,
+    borderColor: 'rgba(255,255,255,0.22)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  brandLogo: { width: '100%', height: '100%' },
+  heroEyebrow: {
+    color: 'rgba(255,255,255,0.78)',
     fontFamily: FontFamily.bold,
     fontSize: 10,
-    letterSpacing: 1.6,
+    letterSpacing: 1.1,
   },
-
-  // Headings
-  heading: {
-    color: Colors.primaryDark,
-    fontFamily: FontFamily.serifBold,
-    fontSize: 30,
+  versionPill: {
+    alignSelf: 'flex-start',
+    marginTop: 5,
+    backgroundColor: 'rgba(255,255,255,0.16)',
+    borderRadius: 99,
+    paddingHorizontal: 9,
+    paddingVertical: 2,
+  },
+  versionPillTxt: {
+    color: '#FFFFFF',
+    fontFamily: FontFamily.bold,
+    fontSize: 10,
+    letterSpacing: 0.6,
+  },
+  heroTitle: {
+    color: '#FFFFFF',
+    fontFamily: FontFamily.extraBold,
+    fontSize: 20,
+    lineHeight: 26,
+    letterSpacing: -0.3,
     marginBottom: 6,
   },
+  heroSub: {
+    color: 'rgba(255,255,255,0.84)',
+    fontFamily: FontFamily.regular,
+    fontSize: 12.5,
+    lineHeight: 18,
+  },
+
+  // Main Sign-in Card
+  loginCard: {
+    backgroundColor: Colors.cream,
+    borderRadius: 20,
+    padding: 18,
+  },
+  heading: {
+    color: Colors.text,
+    fontFamily: FontFamily.extraBold,
+    fontSize: 22,
+    letterSpacing: -0.3,
+    marginBottom: 5,
+  },
   sub: {
-    color: '#6B746F',
-    fontSize: 14,
-    lineHeight: 20,
-    marginBottom: 28,
+    color: Colors.textMuted,
+    fontFamily: FontFamily.regular,
+    fontSize: 12.5,
+    lineHeight: 18,
+    marginBottom: 16,
   },
 
   // Form
   label: {
-    color: '#1F2421',
-    fontSize: 12,
+    color: Colors.text,
+    fontSize: 11.5,
     fontFamily: FontFamily.semibold,
-    marginBottom: 7,
-    letterSpacing: 0.3,
+    marginBottom: 6,
+    letterSpacing: 0.2,
   },
   inputWrap: {
     flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#fff',
-    borderColor: '#EBE2CD',
-    borderWidth: 1.5,
+    backgroundColor: '#FFFFFF',
+    borderColor: Colors.border,
+    borderWidth: 1,
     borderRadius: 12,
-    paddingHorizontal: 14,
-    shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.04,
-    shadowRadius: 3,
-    elevation: 1,
+    paddingHorizontal: 12,
   },
   inputWrapFocused: {
-    borderColor: '#1B5E3F',
-    shadowColor: '#1B5E3F',
-    shadowOpacity: 0.14,
-    shadowRadius: 8,
-    elevation: 3,
+    borderColor: Colors.primary,
+    borderWidth: 1.4,
   },
   inputField: {
     flex: 1,
-    paddingVertical: 14,
-    fontSize: 15,
-    color: '#1F2421',
+    paddingVertical: 12,
+    fontFamily: FontFamily.regular,
+    fontSize: 14.5,
+    color: Colors.text,
   },
   passwordField: { paddingRight: 8 },
-  eyeButton: { paddingVertical: 14, paddingLeft: 8 },
-  eyeText: { color: '#1B5E3F', fontSize: 13, fontFamily: FontFamily.semibold },
-
-  hint: { color: '#6B746F', fontSize: 12, marginTop: 6 },
+  eyeButton: { paddingVertical: 12, paddingLeft: 8 },
 
   // Error
   errorBox: {
     flexDirection: 'row',
     alignItems: 'flex-start',
-    backgroundColor: '#FFF1F3',
-    borderColor: '#F5C2CB',
+    backgroundColor: Colors.terracottaSoft,
+    borderColor: '#F2B8C2',
     borderWidth: 1,
-    borderRadius: 10,
-    padding: 12,
+    borderRadius: 12,
+    padding: 11,
     marginTop: 12,
     gap: 10,
   },
@@ -763,17 +846,18 @@ const styles = StyleSheet.create({
     width: 18,
     height: 18,
     borderRadius: 9,
-    backgroundColor: '#C8183A',
-    color: '#fff',
+    backgroundColor: Colors.red,
+    color: '#FFFFFF',
     textAlign: 'center',
     fontSize: 12,
     fontFamily: FontFamily.bold,
     lineHeight: 18,
     overflow: 'hidden',
   },
-  errorText: { color: '#C8183A', fontSize: 13, lineHeight: 18 },
-  fallbackLinkText: { color: '#1B5E3F', fontSize: 12.5, fontFamily: FontFamily.semibold, textDecorationLine: 'underline' },
-  webModalRoot: { flex: 1, backgroundColor: '#F7F3EA' },
+  errorText: { color: Colors.red, fontSize: 12.5, lineHeight: 17, fontFamily: FontFamily.medium },
+  fallbackLinkText: { color: Colors.primary, fontSize: 12, fontFamily: FontFamily.semibold, textDecorationLine: 'underline' },
+
+  webModalRoot: { flex: 1, backgroundColor: '#FFFFFF' },
   webModalHeader: {
     flexDirection: 'row',
     alignItems: 'center',
@@ -782,11 +866,11 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
     backgroundColor: '#FFFFFF',
     borderBottomWidth: StyleSheet.hairlineWidth,
-    borderBottomColor: '#D4CFC4',
+    borderBottomColor: Colors.border,
   },
-  webModalTitle: { color: Colors.primaryDark, fontSize: 15, fontFamily: FontFamily.bold },
+  webModalTitle: { color: Colors.text, fontSize: 15, fontFamily: FontFamily.bold },
   webModalActions: { flexDirection: 'row', alignItems: 'center', gap: 16 },
-  webModalReload: { color: '#6B746F', fontSize: 14, fontFamily: FontFamily.semibold },
+  webModalReload: { color: Colors.textMuted, fontSize: 14, fontFamily: FontFamily.semibold },
   webModalClose: { color: Colors.primary, fontSize: 14, fontFamily: FontFamily.semibold },
   webModalLoading: {
     position: 'absolute',
@@ -796,24 +880,24 @@ const styles = StyleSheet.create({
     bottom: 0,
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#F7F3EA',
+    backgroundColor: '#FFFFFF',
   },
   webModalError: {
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
     padding: 24,
-    backgroundColor: '#F7F3EA',
+    backgroundColor: '#FFFFFF',
     gap: 10,
   },
   webModalErrorTitle: {
-    color: Colors.primaryDark,
+    color: Colors.text,
     fontSize: 16,
     fontFamily: FontFamily.bold,
     textAlign: 'center',
   },
   webModalErrorSub: {
-    color: '#6B746F',
+    color: Colors.textMuted,
     fontSize: 13.5,
     textAlign: 'center',
     lineHeight: 20,
@@ -821,102 +905,112 @@ const styles = StyleSheet.create({
   webModalRetryBtn: {
     marginTop: 6,
     backgroundColor: Colors.primary,
-    borderRadius: 10,
+    borderRadius: 12,
     paddingHorizontal: 20,
     paddingVertical: 10,
   },
-  webModalRetryText: { color: '#fff', fontSize: 14, fontFamily: FontFamily.bold },
+  webModalRetryText: { color: '#FFFFFF', fontSize: 14, fontFamily: FontFamily.bold },
 
-  // Forgot link
-  forgotLinkWrap: { alignSelf: 'flex-end', marginTop: 12, paddingVertical: 4 },
-  forgotLinkText: { color: '#1B5E3F', fontSize: 13, fontFamily: FontFamily.semibold },
-
-  // Zoho button
+  // Zoho button (matching newfe solid forest green + 4-tile ZOHO mark)
   zohoBtn: {
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 10,
-    backgroundColor: '#fff',
-    borderWidth: 1.5,
-    borderColor: '#E05A2B',
-    borderRadius: 12,
-    paddingVertical: 14,
-    marginBottom: 4,
-    shadowColor: '#E05A2B',
-    shadowOffset: { width: 0, height: 2 },
-    shadowOpacity: 0.1,
-    shadowRadius: 6,
-    elevation: 2,
+    gap: 12,
+    backgroundColor: Colors.primary,
+    borderRadius: 14,
+    minHeight: 50,
+    paddingVertical: 13,
+    paddingHorizontal: 16,
   },
-  zohoIconBox: {
-    width: 24,
-    height: 24,
-    borderRadius: 6,
-    backgroundColor: '#E05A2B',
+  zohoMarkRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 2,
+  },
+  zohoTile: {
+    width: 16,
+    height: 18,
+    borderRadius: 3,
+    borderWidth: 1,
+    backgroundColor: '#FFFFFF',
     alignItems: 'center',
     justifyContent: 'center',
   },
-  zohoIconZ: { color: '#fff', fontFamily: FontFamily.bold, fontSize: 14 },
-  zohoBtnText: { color: '#E05A2B', fontFamily: FontFamily.bold, fontSize: 15 },
+  zohoTileTxt: {
+    fontFamily: FontFamily.bold,
+    fontSize: 9.5,
+    lineHeight: 11,
+  },
+  zohoBtnText: { color: '#FFFFFF', fontFamily: FontFamily.bold, fontSize: 15 },
 
   // Password login form (opt-in via /auth/config passwordLoginEnabled)
   passwordForm: { marginTop: 16 },
-  passwordDividerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 16 },
-  passwordDividerText: { color: '#9B9488', fontSize: 12, fontFamily: FontFamily.semibold },
-  passwordLabelSpacing: { marginTop: 14 },
+  passwordDividerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 },
+  dividerLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: Colors.border },
+  passwordDividerText: { color: Colors.textMuted, fontSize: 11.5, fontFamily: FontFamily.semibold },
+  passwordLabelSpacing: { marginTop: 12 },
 
   // Sign-in button
   button: {
-    backgroundColor: '#1B5E3F',
-    borderRadius: 12,
-    paddingVertical: 16,
+    backgroundColor: Colors.text,
+    borderRadius: 14,
+    minHeight: 48,
+    paddingVertical: 13,
     alignItems: 'center',
     justifyContent: 'center',
-    marginTop: 20,
-    shadowColor: '#1B5E3F',
-    shadowOffset: { width: 0, height: 5 },
-    shadowOpacity: 0.28,
-    shadowRadius: 12,
-    elevation: 6,
+    marginTop: 16,
   },
-  buttonDisabled: { opacity: 0.45, shadowOpacity: 0, elevation: 0 },
-  buttonText: { color: '#fff', fontSize: 16, fontFamily: FontFamily.bold, letterSpacing: 0.3 },
+  buttonDisabled: { opacity: 0.45 },
+  buttonText: { color: '#FFFFFF', fontSize: 14.5, fontFamily: FontFamily.bold, letterSpacing: 0.2 },
+
+  domainFoot: {
+    color: Colors.textMuted,
+    fontFamily: FontFamily.regular,
+    fontSize: 11,
+    textAlign: 'center',
+    marginTop: 14,
+    lineHeight: 16,
+  },
 
   // Spacer
-  spacer: { flex: 1, minHeight: 36 },
+  spacer: { flex: 1, minHeight: 18 },
 
   // Bottom section
-  bottomSection: {},
-  dividerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 14 },
-  dividerLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: '#D4CFC4' },
-  dividerText: { color: '#9B9488', fontSize: 12, fontFamily: FontFamily.semibold },
-
+  bottomSection: { gap: 10 },
   exploreBtn: {
-    borderWidth: 1.5,
-    borderColor: '#C5BBAA',
-    borderRadius: 12,
-    paddingVertical: 13,
+    flexDirection: 'row',
     alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: Colors.border,
+    borderRadius: 14,
+    paddingVertical: 12,
+    paddingHorizontal: 14,
   },
-  exploreBtnText: { color: '#5A5248', fontSize: 14, fontFamily: FontFamily.semibold },
+  exploreBtnText: { flex: 1, color: Colors.text, fontSize: 13.5, fontFamily: FontFamily.semibold },
 
   // Dev preview section
-  previewSection: { marginTop: 20 },
-  previewDivider: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
-  previewLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: '#D4CFC4' },
-  previewDividerText: { color: '#B6AFA3', fontSize: 10, fontFamily: FontFamily.bold, letterSpacing: 1 },
+  previewSection: { marginTop: 4 },
+  previewDivider: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
+  previewLine: { flex: 1, height: StyleSheet.hairlineWidth, backgroundColor: Colors.border },
+  previewDividerText: { color: Colors.textLight, fontSize: 10, fontFamily: FontFamily.bold, letterSpacing: 1 },
   previewBtn: {
-    borderWidth: 1.5,
-    borderColor: '#E8C94B',
-    borderRadius: 10,
-    paddingVertical: 13,
+    flexDirection: 'row',
     alignItems: 'center',
-    backgroundColor: '#FFFDF0',
+    justifyContent: 'center',
+    gap: 7,
+    borderWidth: 1,
+    borderColor: Colors.primary,
+    borderRadius: 14,
+    paddingVertical: 11,
+    backgroundColor: Colors.primarySoft,
   },
-  previewBtnText: { color: '#7C4D00', fontSize: 14, fontFamily: FontFamily.bold },
+  previewBtnText: { color: Colors.primary, fontSize: 13.5, fontFamily: FontFamily.bold },
   previewRoleLabel: {
-    color: '#6B746F',
+    color: Colors.textMuted,
     fontSize: 12,
     fontFamily: FontFamily.semibold,
     marginBottom: 8,
@@ -925,12 +1019,12 @@ const styles = StyleSheet.create({
   previewRoleRow: { flexDirection: 'row', gap: 8 },
   previewRoleBtn: {
     flex: 1,
-    backgroundColor: '#7C4D00',
-    borderRadius: 8,
+    backgroundColor: Colors.primary,
+    borderRadius: 12,
     paddingVertical: 11,
     alignItems: 'center',
   },
-  previewRoleBtnText: { color: '#fff', fontSize: 13, fontFamily: FontFamily.bold },
+  previewRoleBtnText: { color: '#FFFFFF', fontSize: 13, fontFamily: FontFamily.bold },
   previewCancelBtn: { paddingVertical: 10, alignItems: 'center', marginTop: 4 },
-  previewCancelText: { color: '#6B746F', fontSize: 13 },
+  previewCancelText: { color: Colors.textMuted, fontSize: 13, fontFamily: FontFamily.medium },
 });

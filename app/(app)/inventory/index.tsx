@@ -155,7 +155,7 @@ function PreviewStockScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   top: { padding: 14, paddingBottom: 10, backgroundColor: '#FFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   content: { padding: 14, paddingBottom: 40 },
   secHdr: { fontFamily: FontFamily.bold, fontSize: 13, color: Colors.text, marginBottom: 8 },

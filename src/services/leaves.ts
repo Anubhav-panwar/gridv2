@@ -494,10 +494,10 @@ export async function updateLeaveRequest(
     halfDay?: boolean;
     halfDaySession?: string;
     reason?: string;
-    version: number;
+    version?: number;
   },
 ): Promise<ServerLeaveRequest> {
-  const body: Record<string, unknown> = { version: input.version };
+  const body: Record<string, unknown> = {};
   if (input.leaveTypeId) body.leaveTypeId = input.leaveTypeId;
   if (input.fromDate) body.fromDate = input.fromDate.slice(0, 10);
   if (input.toDate) body.toDate = input.toDate.slice(0, 10);

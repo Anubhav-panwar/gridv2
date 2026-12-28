@@ -134,7 +134,7 @@ export default function SettingsScreen() {
       const row = (d.numbering?.[dt] || {}) as Record<string, unknown>;
       numInit[dt] = {
         prefix: String(row.prefix || (dt === 'lead' ? 'L-' : dt === 'proposal' ? 'CE-' : `${dt.slice(0, 2).toUpperCase()}-`)),
-        nextNumber: String(row.nextNumber ?? 1),
+        nextNumber: String(row.nextSequence ?? row.nextNumber ?? 1),
       };
     }
     setNumPrefix(numInit);
@@ -151,8 +151,10 @@ export default function SettingsScreen() {
 
     const qMap: Record<string, string> = {};
     for (const lt of d.leaveTypes) {
-      const pol = d.leavePolicies.find(p => p.leaveTypeId === lt.id);
-      qMap[lt.id] = String(pol?.annualQuotaDays ?? 12);
+      const pol = d.leavePolicies.find(p => p.leaveTypeId === lt.id) as
+        | (typeof d.leavePolicies[number] & { annualEntitlement?: number })
+        | undefined;
+      qMap[lt.id] = String(pol?.annualEntitlement ?? pol?.annualQuotaDays ?? 12);
     }
     setQuotas(qMap);
   }, [query.data]);
@@ -213,11 +215,12 @@ export default function SettingsScreen() {
     }
     setSaving(true);
     try {
-      const existing = query.data?.numbering?.[docType] as { version?: number } | undefined;
+      const existing = query.data?.numbering?.[docType] as { padding?: number; version?: number } | undefined;
       await updateNumberingSetting(docType, {
         prefix: entry.prefix.trim(),
-        nextNumber: nextNum,
-        ...(existing?.version != null ? { version: existing.version } : {}),
+        padding: Number(existing?.padding) || 4,
+        nextSequence: nextNum,
+        version: Number(existing?.version ?? 1),
       });
       await queryClient.invalidateQueries({ queryKey: ['admin-settings'] });
       Alert.alert('Saved', `${docType} numbering updated.`);
@@ -238,6 +241,10 @@ export default function SettingsScreen() {
       Alert.alert('Invalid values', 'All field policy values must be positive numbers.');
       return;
     }
+    if (![1, 2, 5].includes(li)) {
+      Alert.alert('Unsupported GPS interval', 'Location interval minutes must be 1, 2, or 5.');
+      return;
+    }
     setSaving(true);
     try {
       await updateFieldPolicySettings({
@@ -246,7 +253,7 @@ export default function SettingsScreen() {
         stopNotificationMinutes: s2,
         missingSignalMinutes: ms,
         locationIntervalMinutes: li,
-        ...(query.data?.fieldPolicy?.version != null ? { version: query.data.fieldPolicy.version } : {}),
+        version: Number(query.data?.fieldPolicy?.version ?? 1),
       });
       await Promise.all([
         queryClient.invalidateQueries({ queryKey: ['admin-settings'] }),
@@ -264,19 +271,11 @@ export default function SettingsScreen() {
     setSaving(true);
     try {
       await patchChannelsSettings({
-        emailEnabled,
         whatsappEnabled: waEnabled,
-        pushEnabled,
-        ...(query.data?.channels?.version != null ? { version: query.data.channels.version } : {}),
+        version: Number(query.data?.channels?.version ?? 1),
       });
-      await updateNotificationSettings({
-        emailEnabled,
-        whatsappEnabled: waEnabled,
-        pushEnabled,
-        ...(query.data?.notifSettings?.version != null ? { version: query.data.notifSettings.version } : {}),
-      }).catch(() => undefined);
       await queryClient.invalidateQueries({ queryKey: ['admin-settings'] });
-      Alert.alert('Saved', 'Notification channels updated.');
+      Alert.alert('Saved', 'Channel preferences updated.');
     } catch (e) {
       Alert.alert('Save failed', e instanceof Error ? e.message : 'Unable to update channels.');
     } finally {
@@ -305,11 +304,13 @@ export default function SettingsScreen() {
     }
     setSaving(true);
     try {
-      const existing = query.data?.leavePolicies.find(p => p.leaveTypeId === leaveTypeId);
+      const existing = query.data?.leavePolicies.find(p => p.leaveTypeId === leaveTypeId) as
+        | { leaveTypeId: string; annualEntitlement?: number; annualQuotaDays?: number; accrualMethod?: string; version?: number }
+        | undefined;
       await updateLeavePolicy(leaveTypeId, {
-        annualQuotaDays: days,
+        annualEntitlement: days,
+        accrualMethod: existing?.accrualMethod || 'yearly',
         effectiveFrom: istTodayString(),
-        active: true,
         ...(existing?.version != null ? { version: existing.version } : {}),
       });
       await Promise.all([

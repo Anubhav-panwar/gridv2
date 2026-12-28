@@ -3,12 +3,11 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
+import { ActivityIndicator, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { Feather } from '@expo/vector-icons';
 import { Colors, FontFamily } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
-import { BreadcrumbBar } from '../../src/components/v101/V101UI';
+import { BreadcrumbBar, SearchBar } from '../../src/components/v101/V101UI';
 import { useV101Store, V101_MASTER_ITEMS, V101_PEOPLE } from '../../src/v101/store';
 import { usePreviewStore } from '../../src/mocks/preview-store';
 import { useAuthStore } from '../../src/auth/store';
@@ -76,7 +75,11 @@ function ServerGlobalSearchScreen() {
   const result = useQuery({ queryKey: ['search', user?.id, query, page], queryFn: ({ signal }) => searchRecords(query, page, signal), enabled: query.length > 0 });
   return <View style={styles.root}><V101Header title="Search" showBack showBell={false} showAvatar={false} />
     <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-      <View style={styles.searchBox}><Feather name="search" size={14} color={Colors.text} /><TextInput style={styles.searchInput} value={input} onChangeText={setInput} placeholder="Search items, vendors, leads…" placeholderTextColor={Colors.textLight} returnKeyType="search" />{input ? <Pressable onPress={() => setInput('')} accessibilityLabel="Clear search"><Feather name="x" size={14} color={Colors.textMuted} /></Pressable> : null}</View>
+      <BreadcrumbBar parts={['Leads', 'Search']} />
+      <Text style={styles.subTxt}>Search across items, vendor quotes, leads, tasks, and team members.</Text>
+      <View style={{ marginBottom: 8 }}>
+        <SearchBar value={input} onChangeText={setInput} placeholder="Search items, vendors, leads…" />
+      </View>
       {!query ? <Text style={styles.emptyTxt}>Enter a search term.</Text> : result.isPending ? <ActivityIndicator color={Colors.primary} /> : result.isError ? <View style={styles.emptyBox}><Text style={styles.emptyTxt}>{result.error.message}</Text><Text onPress={() => void result.refetch()} style={styles.secHdr}>Try again</Text></View> : <>
         <Text style={styles.secHdr}>{result.data.meta.total} RESULTS</Text>
         {result.data.data.length ? <View style={styles.groupCard}>{result.data.data.map((record, index) => {
@@ -88,9 +91,13 @@ function ServerGlobalSearchScreen() {
               router.push({ pathname: '/(app)/task-detail', params: { id: record.id } });
             } else if (record.kind === 'leads') {
               router.push({ pathname: '/(app)/leads/industrial/[id]', params: { id: record.id } });
+            } else if (record.kind === 'vendors') {
+              router.push({ pathname: '/(app)/vendors/[id]', params: { id: record.id } });
+            } else if (record.kind === 'items') {
+              router.push({ pathname: '/(app)/items/[id]', params: { id: record.id } });
             }
           };
-          const navigable = ['employees', 'users', 'tasks', 'leads'].includes(record.kind);
+          const navigable = ['employees', 'users', 'tasks', 'leads', 'vendors', 'items'].includes(record.kind);
           return navigable ? (
             <Pressable key={record.id} style={[styles.optRow, index === result.data.data.length - 1 && styles.optRowLast]} onPress={onPressRecord}>
               <Text style={styles.optTitle}>{title}</Text>
@@ -212,21 +219,9 @@ function PreviewGlobalSearchScreen() {
           <BreadcrumbBar parts={['Leads', 'Search']} />
         </Pressable>
 
-        <View style={styles.searchBox}>
-          <Feather name="search" size={14} color={Colors.text} />
-          <TextInput
-            style={styles.searchInput}
-            value={query}
-            onChangeText={setQuery}
-            placeholder="Search items, vendors, leads…"
-            placeholderTextColor={Colors.textLight}
-            returnKeyType="search"
-          />
-          {query.length > 0 ? (
-            <Pressable onPress={() => setQuery('')} hitSlop={8} accessibilityLabel="Clear search">
-              <Feather name="x" size={14} color={Colors.textMuted} />
-            </Pressable>
-          ) : null}
+        <Text style={styles.subTxt}>Search across items, vendor quotes, leads, tasks, and team members.</Text>
+        <View style={{ marginBottom: 8 }}>
+          <SearchBar value={query} onChangeText={setQuery} placeholder="Search items, vendors, leads…" />
         </View>
 
         {/* ITEMS */}
@@ -340,24 +335,12 @@ function PreviewGlobalSearchScreen() {
 const styles = StyleSheet.create({
   root: { flex: 1, backgroundColor: '#FFFFFF' },
   content: { paddingHorizontal: 14, paddingTop: 6, paddingBottom: 32 },
-  searchBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    backgroundColor: '#FFFFFF',
-    borderRadius: 11,
-    borderWidth: 1.4,
-    borderColor: Colors.primary,
-    paddingHorizontal: 10,
-    paddingVertical: 8,
-    marginBottom: 4,
-  },
-  searchInput: {
-    flex: 1,
-    fontFamily: FontFamily.medium,
-    fontSize: 12.5,
-    color: Colors.text,
-    padding: 0,
+  subTxt: {
+    fontFamily: FontFamily.regular,
+    fontSize: 11.5,
+    color: Colors.textMuted,
+    marginBottom: 8,
+    lineHeight: 16,
   },
   secHdr: {
     fontFamily: FontFamily.bold,

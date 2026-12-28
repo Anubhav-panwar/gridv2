@@ -4,7 +4,12 @@ import type { Table } from '../v101/documents';
 import type { LeadSegment } from '../v101/types';
 import { listEmployees } from './tasks';
 import { getToday } from './dashboard';
-import { getMasterRecords } from './masters';
+import { getMasterRecord, getMasterRecords } from './masters';
+import {
+  readCachedLeadOptions,
+  readCachedMastersSnapshot,
+  writeCachedLeadOptions,
+} from './masterSync';
 import { hasModuleAccess, type ModulePermission } from '../auth/roles';
 
 export type LeadOption = {
@@ -491,8 +496,25 @@ export function buildLeadsQueryString(
   return params.toString();
 }
 
-export const getLeadOptions = (signal?: AbortSignal) =>
-  request<{ data: LeadOptions }>('/leads/form-options', { signal });
+export async function getLeadOptions(signal?: AbortSignal): Promise<{ data: LeadOptions }> {
+  try {
+    const res = await request<{ data: LeadOptions }>('/leads/form-options', { signal });
+    if (res?.data) {
+      void writeCachedLeadOptions(res.data);
+    }
+    return res;
+  } catch (err) {
+    const isNetwork =
+      !(err instanceof ApiError) ||
+      err.status === 0 ||
+      /network|offline|timed out|failed to fetch/i.test(err.message);
+    if (isNetwork) {
+      const cached = await readCachedLeadOptions<LeadOptions>();
+      if (cached) return { data: cached };
+    }
+    throw err;
+  }
+}
 
 export const listLeads = (
   leadTypeId: string,
@@ -792,15 +814,67 @@ export async function getLeadReferenceLookups(
       ? taskPriorities
       : ((todayRes?.data?.priorities || []) as LeadOption[]);
 
+  const cachedSnap = await readCachedMastersSnapshot();
+  const effectiveStates = states.length > 0 ? states : ((cachedSnap?.states || []) as LeadOption[]);
+
   return {
     options: optionsRes.data,
-    states,
+    states: effectiveStates,
     employees,
     visitOutcomes,
     nextStepTypes,
     taskPriorities: mergedPriorities,
     todayDate: todayRes?.data?.date || new Date().toISOString().slice(0, 10),
   };
+}
+
+/** Resolves any deactivated plant types, fuels, or equipment already saved on an existing lead so it keeps its recorded values. */
+export async function resolveArchivedLeadMasterOptions(
+  lead: ServerLead | undefined,
+  options: LeadOptions | undefined,
+  signal?: AbortSignal,
+): Promise<{
+  extraPlants: LeadOption[];
+  extraEquipment: LeadOption[];
+  extraFuels: LeadOption[];
+}> {
+  if (!lead || !options) return { extraPlants: [], extraEquipment: [], extraFuels: [] };
+  const cached = await readCachedMastersSnapshot();
+  const extraPlants: LeadOption[] = [];
+  const extraEquipment: LeadOption[] = [];
+  const extraFuels: LeadOption[] = [];
+
+  if (lead.plantTypeId && !(options['plant-types'] || []).some(p => p.id === lead.plantTypeId)) {
+    const fromCache = cached?.plantTypes.find(p => p.id === lead.plantTypeId);
+    const fetched = fromCache || (await getMasterRecord('plant-types', lead.plantTypeId, signal).catch(() => null));
+    if (fetched) extraPlants.push(fetched as LeadOption);
+  }
+
+  if (lead.fuelId && !(options.fuels || []).some(f => f.id === lead.fuelId)) {
+    const fromCache = cached?.fuels.find(f => f.id === lead.fuelId);
+    const fetched = fromCache || (await getMasterRecord('fuels', lead.fuelId, signal).catch(() => null));
+    if (fetched) extraFuels.push(fetched as LeadOption);
+  }
+
+  const savedEqIds = [
+    ...(lead.equipment || []).map(e => e.equipmentTypeId),
+    ...(lead.thermalEquipment || []).map(e => e.equipmentTypeId),
+  ].filter((id): id is string => !!id);
+  const activeEqSet = new Set((options['equipment-types'] || []).map(e => e.id));
+  const missingEqIds = [...new Set(savedEqIds)].filter(id => !activeEqSet.has(id));
+  if (missingEqIds.length) {
+    const resolved = await Promise.all(
+      missingEqIds.map(async id => {
+        const fromCache = cached?.equipmentTypes.find(e => e.id === id);
+        return fromCache || (await getMasterRecord('equipment-types', id, signal).catch(() => null));
+      }),
+    );
+    for (const r of resolved) {
+      if (r) extraEquipment.push(r as LeadOption);
+    }
+  }
+
+  return { extraPlants, extraEquipment, extraFuels };
 }
 
 // ─── Option Resolution & Segment Classification ───────────────────────────────

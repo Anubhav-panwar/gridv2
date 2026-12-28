@@ -796,7 +796,7 @@ function TasksBoardView({
       if (selectedPris.length && !selectedPris.includes(t.priority)) return false;
       return true;
     });
-  }, [tasks, query, dateMode, dateFilter, customFrom, customTo, ageFilter, selectedMembers, selectedPris, todayIso, next7Iso, weekBounds]);
+  }, [tasks, query, givenByMeOnly, dateMode, dateFilter, customFrom, customTo, ageFilter, selectedMembers, selectedPris, todayIso, next7Iso, weekBounds]);
 
   const listForCol = useMemo(() => {
     const dir = sortAsc ? 1 : -1;
@@ -835,7 +835,10 @@ function TasksBoardView({
       <V101Header title={headerTitle} showBell showAvatar />
 
       <View style={styles.controlsWrap}>
-        <SearchBar value={query} onChangeText={setQuery} placeholder="Search tasks or customers" />
+        <Text style={styles.explainerTxt}>
+          All tasks &amp; auto-created lead follow-ups · filter by date, age, owner, or priority.
+        </Text>
+        <SearchBar value={query} onChangeText={setQuery} placeholder="Search tasks, customer, assignee, ID…" />
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipsRow}>
           <FilterChip
@@ -1128,13 +1131,9 @@ function TasksBoardView({
             {isMgr && memberOptions.length > 0 ? (
               <>
                 <Text style={styles.flHdr}>MEMBER NAME</Text>
-                <TextInput
-                  style={[styles.input, { marginBottom: 8 }]}
-                  value={memberSearch}
-                  onChangeText={setMemberSearch}
-                  placeholder="Search member…"
-                  placeholderTextColor={Colors.textLight}
-                />
+                <View style={{ marginBottom: 8 }}>
+                  <SearchBar value={memberSearch} onChangeText={setMemberSearch} placeholder="Search member…" />
+                </View>
                 <View style={styles.flWrap}>
                   {memberOptions
                     .filter(name => !memberSearch.trim() || name.toLowerCase().includes(memberSearch.trim().toLowerCase()))
@@ -1202,8 +1201,10 @@ const styles = StyleSheet.create({
   clearTxt: { fontFamily: FontFamily.semibold, fontSize: 12, color: Colors.primary },
   statusTrack: {
     flexDirection: 'row',
-    backgroundColor: '#F5F6F4',
+    backgroundColor: Colors.cream,
     borderRadius: Radius.md,
+    borderWidth: 1,
+    borderColor: Colors.border,
     padding: 3,
     gap: 3,
     marginBottom: 8,
@@ -1248,29 +1249,38 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
     marginRight: 2,
   },
+  explainerTxt: {
+    fontFamily: FontFamily.regular,
+    fontSize: 11.5,
+    color: Colors.textMuted,
+    lineHeight: 16,
+    marginBottom: 8,
+  },
   sortPill: {
-    paddingHorizontal: 12,
+    paddingHorizontal: 11,
     paddingVertical: 5,
     borderRadius: Radius.pill,
-    backgroundColor: Colors.primary,
-    opacity: 0.85,
+    borderWidth: 1,
+    borderColor: Colors.border,
+    backgroundColor: '#FFFFFF',
   },
   sortPillActive: {
-    backgroundColor: '#0A3328',
-    opacity: 1,
+    backgroundColor: Colors.primarySoft,
+    borderColor: Colors.primary,
   },
   sortPillTxt: {
     fontFamily: FontFamily.semibold,
     fontSize: 11,
-    color: '#FFFFFF',
+    color: Colors.text,
   },
   sortPillTxtActive: {
     fontFamily: FontFamily.bold,
+    color: Colors.primary,
   },
   listContent: { padding: 14, paddingTop: 4, paddingBottom: 92 },
   taskCard: {
-    backgroundColor: '#F5F6F4',
-    borderRadius: Radius.lg,
+    backgroundColor: Colors.cream,
+    borderRadius: 16,
     padding: 13,
     marginBottom: 10,
   },
@@ -1321,7 +1331,7 @@ const styles = StyleSheet.create({
   emptyBox: { padding: 40, alignItems: 'center' },
   emptyTxt: { fontFamily: FontFamily.regular, fontSize: 13.5, color: Colors.textMuted },
 
-  fullModalRoot: { flex: 1, backgroundColor: Colors.background },
+  fullModalRoot: { flex: 1, backgroundColor: '#FFFFFF' },
   fullFormContent: { paddingHorizontal: 16, paddingTop: 12, paddingBottom: 32 },
   breadcrumbTxt: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted, marginBottom: 4 },
   v101Lbl: { fontFamily: FontFamily.bold, fontSize: 10.5, letterSpacing: 0.6, color: Colors.textMuted, marginTop: 14, marginBottom: 6 },

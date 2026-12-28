@@ -518,6 +518,64 @@ export function computePeopleAttendanceKpis(
 
 export type PeopleAttFilter = '' | 'in' | 'late' | 'leave' | 'absent';
 export type PeopleRoleFilter = 'All' | 'Admin' | 'Manager' | 'Member';
+export type PeopleSortKey = 'name' | 'status' | 'checkin' | 'office';
+
+const STATUS_SORT_RANK: Record<AttendanceDisplayInfo['key'], number> = {
+  present: 0,
+  late: 1,
+  leave: 2,
+  active: 3,
+  off: 4,
+  holiday: 4,
+  future: 4,
+  absent: 5,
+  unknown: 6,
+  inactive: 7,
+};
+
+function parseCheckInTimestamp(iso?: string | null): number | null {
+  if (!iso) return null;
+  const trimmed = iso.trim();
+  if (/^\d{2}:\d{2}$/.test(trimmed)) {
+    const [h, m] = trimmed.split(':').map(Number);
+    return (h || 0) * 60 + (m || 0);
+  }
+  const ts = Date.parse(trimmed);
+  return Number.isFinite(ts) ? ts : null;
+}
+
+export function sortDirectoryEntries(
+  entries: DirectoryEmployeeEntry[],
+  sortBy: PeopleSortKey = 'name',
+  sortDir: 'asc' | 'desc' = 'asc',
+): DirectoryEmployeeEntry[] {
+  const mult = sortDir === 'desc' ? -1 : 1;
+  return [...entries].sort((a, b) => {
+    if (sortBy === 'status') {
+      const ra = STATUS_SORT_RANK[a.attendance.key] ?? 99;
+      const rb = STATUS_SORT_RANK[b.attendance.key] ?? 99;
+      if (ra !== rb) return (ra - rb) * mult;
+      return a.fullName.localeCompare(b.fullName, 'en', { sensitivity: 'base' });
+    }
+    if (sortBy === 'checkin') {
+      const ta = parseCheckInTimestamp(a.attendance.checkInAt);
+      const tb = parseCheckInTimestamp(b.attendance.checkInAt);
+      if (ta == null && tb == null) return a.fullName.localeCompare(b.fullName, 'en', { sensitivity: 'base' });
+      if (ta == null) return 1;
+      if (tb == null) return -1;
+      if (ta !== tb) return (ta - tb) * mult;
+      return a.fullName.localeCompare(b.fullName, 'en', { sensitivity: 'base' });
+    }
+    if (sortBy === 'office') {
+      const oa = a.officeName && a.officeName !== '—' ? a.officeName : a.whereText;
+      const ob = b.officeName && b.officeName !== '—' ? b.officeName : b.whereText;
+      const cmp = oa.localeCompare(ob, 'en', { sensitivity: 'base' });
+      if (cmp !== 0) return cmp * mult;
+      return a.fullName.localeCompare(b.fullName, 'en', { sensitivity: 'base' });
+    }
+    return a.fullName.localeCompare(b.fullName, 'en', { sensitivity: 'base' }) * mult;
+  });
+}
 
 export function filterDirectoryEntries(
   entries: DirectoryEmployeeEntry[],
@@ -527,6 +585,8 @@ export function filterDirectoryEntries(
     roleFilter?: PeopleRoleFilter;
     officeId?: string;
     attFilter?: PeopleAttFilter;
+    sortBy?: PeopleSortKey;
+    sortDir?: 'asc' | 'desc';
   },
 ): DirectoryEmployeeEntry[] {
   const q = String(opts.query || '').trim().toLowerCase();
@@ -534,7 +594,7 @@ export function filterDirectoryEntries(
   const officeId = opts.officeId || 'All';
   const attFilter = opts.attFilter || '';
 
-  return entries.filter(entry => {
+  const filtered = entries.filter(entry => {
     if (q && !entry.searchableText.includes(q)) return false;
     if (roleFilter !== 'All' && entry.role.bucket !== roleFilter) return false;
     if (officeId !== 'All' && entry.officeId !== officeId) return false;
@@ -544,6 +604,8 @@ export function filterDirectoryEntries(
     }
     return true;
   });
+
+  return opts.sortBy ? sortDirectoryEntries(filtered, opts.sortBy, opts.sortDir) : filtered;
 }
 
 export type PeopleDirectoryBundle = {

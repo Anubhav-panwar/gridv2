@@ -475,6 +475,7 @@ function ServerTodayScreen() {
       >
         <View style={{ marginBottom: 10 }}>
           <SegmentedTabs
+            variant="card"
             value={mode}
             onChange={setMode}
             options={[
@@ -521,9 +522,13 @@ function ServerTodayScreen() {
             <View style={styles.dayHeader}>
               <Text style={styles.dayTitle}>{dayInfo?.label || activeDay}</Text>
               <Text style={styles.dayLate}>
-                {myTasksDue.filter(t => !!t.dueDate && t.dueDate < serverDate).length +
-                  followupsDue.filter(l => !!l.followUpDate && l.followUpDate < serverDate).length}{' '}
-                overdue
+                {`${
+                  myTasksDue.filter(t => t.dueDate === activeDay).length +
+                  followupsDue.filter(l => l.followUpDate === activeDay).length
+                } due · ${
+                  myTasksDue.filter(t => !!t.dueDate && t.dueDate < serverDate).length +
+                  followupsDue.filter(l => !!l.followUpDate && l.followUpDate < serverDate).length
+                } overdue`}
               </Text>
             </View>
 
@@ -542,7 +547,7 @@ function ServerTodayScreen() {
                           styles.tlDot,
                           item.tone === 'red' && { backgroundColor: Colors.red },
                           item.tone === 'grn' && { backgroundColor: Colors.primary },
-                          item.tone === 'dash' && { backgroundColor: '#FFF', borderWidth: 2, borderColor: Colors.textMuted },
+                          item.tone === 'dash' && { backgroundColor: '#FFF', borderWidth: 2, borderColor: '#C9D2CC' },
                         ]}
                       />
                       {idx < dayTimeline.length - 1 ? <View style={styles.tlLine} /> : null}
@@ -1349,6 +1354,7 @@ function PreviewTodayScreen() {
         {/* Summary | By the hour Toggle */}
         <View style={{ marginBottom: 10 }}>
           <SegmentedTabs
+            variant="card"
             value={mode}
             onChange={setMode}
             options={[
@@ -1399,7 +1405,7 @@ function PreviewTodayScreen() {
                           styles.tlDot,
                           item.tone === 'red' && { backgroundColor: Colors.red },
                           item.tone === 'grn' && { backgroundColor: Colors.primary },
-                          item.tone === 'dash' && { backgroundColor: '#FFF', borderWidth: 2, borderColor: Colors.textMuted },
+                          item.tone === 'dash' && { backgroundColor: '#FFF', borderWidth: 2, borderColor: '#C9D2CC' },
                         ]}
                       />
                       {idx < dayTimeline.length - 1 ? <View style={styles.tlLine} /> : null}
@@ -1684,8 +1690,10 @@ const styles = StyleSheet.create({
   content: { padding: 14, paddingBottom: 32 },
 
   heroCard: {
-    backgroundColor: '#F5F6F4',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
+    borderWidth: 1,
+    borderColor: Colors.borderWarm,
     paddingHorizontal: 14,
     paddingVertical: 13,
     marginBottom: 10,
@@ -1697,7 +1705,8 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
   },
   heroGreeting: {
-    fontFamily: FontFamily.bold,
+    fontFamily: FontFamily.extraBold,
+    letterSpacing: -0.3,
     fontSize: 19,
     color: Colors.text,
     marginTop: 2,
@@ -1714,22 +1723,23 @@ const styles = StyleSheet.create({
   v9Row: { flexDirection: 'row', gap: 8 },
   v9Tile: {
     flex: 1,
-    backgroundColor: '#EEF5F1',
-    borderRadius: 14,
-    paddingHorizontal: 13,
-    paddingVertical: 12,
+    backgroundColor: Colors.primarySoft,
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
   },
   v9Num: {
-    fontFamily: FontFamily.bold,
-    fontSize: 22,
+    fontFamily: FontFamily.extraBold,
+    fontSize: 20,
+    letterSpacing: -0.3,
     color: Colors.text,
-    lineHeight: 26,
+    lineHeight: 24,
   },
   v9Lbl: {
     fontFamily: FontFamily.regular,
-    fontSize: 11.5,
+    fontSize: 10.5,
     color: Colors.textMuted,
-    marginTop: 3,
+    marginTop: 2,
   },
 
   secHdrRow: {
@@ -1757,8 +1767,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'flex-start',
     gap: 11,
-    backgroundColor: '#F5F6F4',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
+    borderWidth: 1,
+    borderColor: Colors.borderWarm,
     padding: 13,
     marginBottom: 8,
   },
@@ -1766,7 +1778,7 @@ const styles = StyleSheet.create({
     width: 34,
     height: 34,
     borderRadius: 17,
-    backgroundColor: '#E6EFEA',
+    backgroundColor: Colors.primarySoft,
     alignItems: 'center',
     justifyContent: 'center',
     marginTop: 1,
@@ -1778,8 +1790,10 @@ const styles = StyleSheet.create({
   feedOverdue: { color: Colors.red, fontFamily: FontFamily.semibold },
 
   teamCard: {
-    backgroundColor: '#F5F6F4',
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
+    borderWidth: 1,
+    borderColor: Colors.borderWarm,
     paddingHorizontal: 14,
     paddingVertical: 6,
     marginBottom: 12,
@@ -1811,7 +1825,7 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     borderRadius: 10,
     alignItems: 'center',
-    backgroundColor: '#F5F6F4',
+    backgroundColor: Colors.creamWarm,
   },
   dayBtnOn: {
     backgroundColor: Colors.primary,
@@ -1827,17 +1841,17 @@ const styles = StyleSheet.create({
   tlRow: { flexDirection: 'row', alignItems: 'stretch', gap: 6 },
   tlTime: { width: 42, fontFamily: FontFamily.monoMedium, fontSize: 10.5, color: Colors.textMuted, paddingTop: 10 },
   tlRailCol: { alignItems: 'center', width: 14 },
-  tlDot: { width: 9, height: 9, borderRadius: 4.5, backgroundColor: Colors.text, marginTop: 11 },
-  tlLine: { width: 1.5, flex: 1, backgroundColor: '#E1E5E2', marginTop: 2 },
+  tlDot: { width: 9, height: 9, borderRadius: 4.5, backgroundColor: '#9AA7A0', marginTop: 11 },
+  tlLine: { width: 1.5, flex: 1, backgroundColor: '#E7EAE9', marginTop: 2 },
   tlCard: {
     flex: 1,
-    backgroundColor: '#F5F6F4',
+    backgroundColor: Colors.cream,
     borderRadius: 12,
     padding: 10,
     marginBottom: 8,
   },
-  tlCardRed: { backgroundColor: '#FDF4F4' },
-  tlCardGrn: { backgroundColor: '#EFF5F1' },
+  tlCardRed: { backgroundColor: Colors.terracottaSoft },
+  tlCardGrn: { backgroundColor: Colors.primarySoft },
   tlCardHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start', gap: 8 },
   tlCardTitle: { flex: 1, fontFamily: FontFamily.bold, fontSize: 13, color: Colors.text },
   tlCardTag: { fontFamily: FontFamily.bold, fontSize: 9.5, color: Colors.textMuted, letterSpacing: 0.4 },
@@ -1856,7 +1870,7 @@ const styles = StyleSheet.create({
   },
   quickChipTxt: { fontFamily: FontFamily.semibold, fontSize: 11, color: Colors.primary },
   emptyBox: {
-    backgroundColor: '#F5F6F4',
+    backgroundColor: Colors.cream,
     borderRadius: 14,
     padding: 18,
     alignItems: 'center',

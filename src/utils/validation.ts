@@ -13,7 +13,8 @@ export function isValidPhone(val: string): boolean {
 }
 
 export function isValidGstin(val: string): boolean {
-  return /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/i.test(val.trim());
+  const clean = val.replace(/[\s\-_]/g, '').toUpperCase();
+  return /^[0-9]{2}[A-Z]{5}[0-9]{4}[A-Z][1-9A-Z]Z[0-9A-Z]$/.test(clean);
 }
 
 export function isValidPan(val: string): boolean {
@@ -141,6 +142,7 @@ export function validateProposalStepInput(
     hours: number | string;
     dailyL: number | string;
     monthlyL: number | string;
+    cylinders?: string | number;
   },
 ): string | null {
   if (stepIdx === 0) {
@@ -166,6 +168,12 @@ export function validateProposalStepInput(
       return `Monthly ÷ daily use gives ${days.toFixed(1)} days a month. Check the two figures.`;
     }
   }
+  if (stepIdx === 3 && inp.cylinders !== undefined && String(inp.cylinders).trim() !== '') {
+    const cyl = Number(inp.cylinders);
+    if (!Number.isInteger(cyl) || cyl < 0 || (cyl !== 0 && cyl % 2 !== 0)) {
+      return 'Cylinder count override must be 0 or an even whole number (paired manifold).';
+    }
+  }
   return null;
 }
 
@@ -175,11 +183,14 @@ export function validateProposalAllSteps(inp: {
   hours: number | string;
   dailyL: number | string;
   monthlyL: number | string;
+  cylinders?: string | number;
 }): { step: number; message: string } | null {
   const s0 = validateProposalStepInput(0, inp);
   if (s0) return { step: 0, message: s0 };
   const s2 = validateProposalStepInput(2, inp);
   if (s2) return { step: 2, message: s2 };
+  const s3 = validateProposalStepInput(3, inp);
+  if (s3) return { step: 3, message: s3 };
   return null;
 }
 

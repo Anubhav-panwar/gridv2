@@ -167,7 +167,7 @@ export default function LeadTypePickerScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   content: { padding: 16, paddingBottom: 40 },
   eyebrow: {
     fontFamily: FontFamily.bold,
@@ -181,14 +181,14 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 12,
-    backgroundColor: '#FFF',
-    borderRadius: Radius.lg,
-    borderWidth: 1.5,
-    borderColor: Colors.border,
+    backgroundColor: Colors.cream,
+    borderRadius: 16,
+    borderWidth: 0,
     padding: 14,
   },
   typeCardOn: {
     backgroundColor: Colors.primarySoft,
+    borderWidth: 1.5,
     borderColor: Colors.primary,
   },
   typeTitle: { fontFamily: FontFamily.bold, fontSize: 15.5, color: Colors.text },

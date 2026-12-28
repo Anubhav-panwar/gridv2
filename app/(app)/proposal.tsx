@@ -69,6 +69,7 @@ import {
   FilterChip,
   KvRow,
   PrimaryButton,
+  SearchBar,
   SegmentedTabs,
   SerifDisplay,
   TagPill,
@@ -171,6 +172,7 @@ function ServerProposalScreen() {
     paramView === 'saved' ? 'saved' : paramView === 'prices' ? 'prices' : 'form',
   );
   const [savedFilter, setSavedFilter] = useState<'all' | ProposalApprovalStatus>('all');
+  const [savedSearch, setSavedSearch] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
   const [indSheet, setIndSheet] = useState(false);
   const [eqSheetIdx, setEqSheetIdx] = useState<number | null>(null);
@@ -325,7 +327,9 @@ function ServerProposalScreen() {
   const applyServerProposalToForm = (prop: ServerProposal) => {
     const parsed = parseProposalMeta(prop.notes, prop);
     const matchedFuel = lookups?.leadOptions?.fuels?.find(f => f.id === prop.fuelId);
-    const pt = lookups?.leadOptions?.plantTypes?.find(p => p.id === prop.plantTypeId);
+    const pt = (lookups?.leadOptions?.['plant-types'] || lookups?.leadOptions?.plantTypes || []).find(
+      p => p.id === prop.plantTypeId,
+    );
     setActiveProposal(prop);
     setActiveLeadId(prop.leadId || null);
     setSelectedTemplateId(prop.templateId);
@@ -440,7 +444,7 @@ function ServerProposalScreen() {
       fuels.find(f => f.id === selectedFuelId) ||
       fuels.find(f => resolveFuelCodeFromOption(f) === inp.fuel) ||
       fuels[0];
-    const eqTypes = lookups?.leadOptions?.equipmentTypes || [];
+    const eqTypes = lookups?.leadOptions?.['equipment-types'] || lookups?.leadOptions?.equipmentTypes || [];
     const units = lookups?.leadOptions?.units || [];
     const litreUnit = units.find(u => String(u.code || '').toUpperCase() === 'L');
     const eqPayload: NonNullable<ProposalWritePayload['equipment']> = [];
@@ -451,9 +455,9 @@ function ServerProposalScreen() {
       const entry: NonNullable<ProposalWritePayload['equipment']>[number] = matchedEq
         ? { equipmentTypeId: matchedEq.id }
         : { otherName: label };
-      if (safeNum(it.cap) > 0) entry.capacity = Number(it.cap);
+      if (safeNum(it.cap) > 0) entry.capacity = String(Number(it.cap));
       if (capUnit) entry.capacityUnitId = capUnit.id;
-      if (it.make) entry.make = String(it.make);
+      if (it.make?.trim()) entry.make = String(it.make).trim();
       eqPayload.push(entry);
     }
 
@@ -496,11 +500,14 @@ function ServerProposalScreen() {
       workingDaysPerMonth: wDays,
       customerFuelPrice: inp.customerPrice !== '' && safeNum(inp.customerPrice) > 0 ? Number(inp.customerPrice) : undefined,
       priceBasisId: selectedPriceBasisId || undefined,
-      cylinderCountOverride: cylVal !== undefined && (cylVal === 0 || cylVal % 2 === 0) ? cylVal : undefined,
-      vaporiserCountOverride: vapVal,
-      installationDays: safeNum(inp.installDays) > 0 ? Math.round(safeNum(inp.installDays)) : 45,
+      cylinderCountOverride:
+        cylVal !== undefined && cylVal >= 0 && (cylVal === 0 || cylVal % 2 === 0)
+          ? String(Math.round(cylVal))
+          : undefined,
+      vaporiserCountOverride: vapVal !== undefined && vapVal >= 0 ? String(Math.round(vapVal)) : undefined,
+      installationDays: String(safeNum(inp.installDays) > 0 ? Math.round(safeNum(inp.installDays)) : 45),
       area: inp.area?.trim() || undefined,
-      discount: inp.discount !== '' && Number.isFinite(Number(inp.discount)) ? Number(inp.discount) : 12,
+      discount: String(inp.discount !== '' && Number.isFinite(Number(inp.discount)) ? Number(inp.discount) : 12),
       model: inp.model === 'epc' ? 'epc' : 'teaas',
       notes: encodeProposalNotesWithMeta(inp.siteNote || '', meta),
     };
@@ -621,7 +628,7 @@ function ServerProposalScreen() {
     const tplId = await ensureActiveTemplateId();
     const payload = buildWritePayload(overrideMeta, tplId);
     const saved = activeProposal
-      ? (await updateProposal(activeProposal.id, { ...payload, version: activeProposal.version })).data
+      ? (await updateProposal(activeProposal.id, { ...payload, version: Number(activeProposal.version) || 1 })).data
       : (await createProposal(payload)).data;
     setActiveProposal(saved);
     const nextMeta = parseProposalMeta(saved.notes, saved).meta;
@@ -817,11 +824,16 @@ function ServerProposalScreen() {
   }
 
   const filteredSaved = useMemo(() => {
+    const q = savedSearch.trim().toLowerCase();
     return savedProposals.filter(p => {
-      if (savedFilter === 'all') return true;
-      return parseProposalMeta(p.notes, p).status === savedFilter;
+      const parsed = parseProposalMeta(p.notes, p);
+      if (savedFilter !== 'all' && parsed.status !== savedFilter) return false;
+      if (q && !`${p.companyName} ${parsed.meta.ref || ''} ${p.code || ''} ${p.model || ''}`.toLowerCase().includes(q)) {
+        return false;
+      }
+      return true;
     });
-  }, [savedProposals, savedFilter]);
+  }, [savedProposals, savedFilter, savedSearch]);
 
   const pendingApprovalCount = useMemo(
     () => savedProposals.filter(p => parseProposalMeta(p.notes, p).status === 'pending_approval').length,
@@ -860,6 +872,12 @@ function ServerProposalScreen() {
       {view === 'saved' ? (
         <View style={{ flex: 1 }}>
           <View style={styles.savedFilterBar}>
+            <Text style={[styles.pSub, { marginBottom: 8 }]}>
+              Drafted from leads using active Price Basis · Manager or Admin approval is required before sending to customers.
+            </Text>
+            <View style={{ marginBottom: 8 }}>
+              <SearchBar value={savedSearch} onChangeText={setSavedSearch} placeholder="Search company or proposal ref…" />
+            </View>
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 6 }}>
               <FilterChip label={`All (${savedProposals.length})`} active={savedFilter === 'all'} onPress={() => setSavedFilter('all')} />
               <FilterChip label={`Pending approval (${pendingApprovalCount})`} active={savedFilter === 'pending_approval'} onPress={() => setSavedFilter('pending_approval')} />
@@ -971,8 +989,12 @@ function ServerProposalScreen() {
                               text: 'Delete',
                               style: 'destructive',
                               onPress: async () => {
-                                await deleteProposal(p.id, p.version);
-                                await invalidateAll();
+                                try {
+                                  await deleteProposal(p.id, p.version);
+                                  await invalidateAll();
+                                } catch (err) {
+                                  Alert.alert('Delete failed', formatProposalApiError(err));
+                                }
                               },
                             },
                           ])
@@ -1092,7 +1114,9 @@ function ServerProposalScreen() {
                 <Text style={styles.lbl}>Industry (plant type)</Text>
                 <Pressable style={styles.selectBox} onPress={() => setIndSheet(true)}>
                   <Text style={styles.selectTxt}>
-                    {(lookups?.leadOptions?.plantTypes || []).find(p => p.id === selectedPlantTypeId)?.name ||
+                    {(lookups?.leadOptions?.['plant-types'] || lookups?.leadOptions?.plantTypes || []).find(
+                      p => p.id === selectedPlantTypeId,
+                    )?.name ||
                       PROPOSAL_INDUSTRIES[inp.industry]?.label ||
                       inp.industry}
                   </Text>
@@ -1109,7 +1133,9 @@ function ServerProposalScreen() {
                 <Text style={styles.secHdr}>Equipment being converted</Text>
                 {inp.items.map((it, idx) => {
                   const eqLabel =
-                    (lookups?.leadOptions?.equipmentTypes || []).find(e => e.id === it.eq || e.code === it.eq)?.name ||
+                    (lookups?.leadOptions?.['equipment-types'] || lookups?.leadOptions?.equipmentTypes || []).find(
+                      e => e.id === it.eq || e.code === it.eq,
+                    )?.name ||
                     PROPOSAL_EQUIPMENT[it.eq]?.label ||
                     it.eq;
                   return (
@@ -1483,7 +1509,11 @@ function ServerProposalScreen() {
                       inp.items
                         .map(it => {
                           const name =
-                            (lookups?.leadOptions?.equipmentTypes || []).find(e => e.id === it.eq || e.code === it.eq)?.name ||
+                            (
+                              lookups?.leadOptions?.['equipment-types'] ||
+                              lookups?.leadOptions?.equipmentTypes ||
+                              []
+                            ).find(e => e.id === it.eq || e.code === it.eq)?.name ||
                             PROPOSAL_EQUIPMENT[it.eq]?.label ||
                             it.eq;
                           return [it.cap ? `${it.cap} ${it.unit || 'TPH'}` : '', it.make, name].filter(Boolean).join(' ');
@@ -1814,12 +1844,19 @@ function ServerProposalScreen() {
       <PickerSheet
         visible={indSheet}
         title="Industry / plant type"
-        options={(lookups?.leadOptions?.plantTypes?.length
-          ? lookups.leadOptions.plantTypes.map(pt => ({ value: pt.id, label: pt.name || pt.code || pt.id }))
-          : Object.entries(PROPOSAL_INDUSTRIES).map(([k, v]) => ({ value: k, label: v.label })))}
+        options={(
+          (lookups?.leadOptions?.['plant-types'] || lookups?.leadOptions?.plantTypes || []).length
+            ? (lookups?.leadOptions?.['plant-types'] || lookups?.leadOptions?.plantTypes || []).map(pt => ({
+                value: pt.id,
+                label: pt.name || pt.code || pt.id,
+              }))
+            : Object.entries(PROPOSAL_INDUSTRIES).map(([k, v]) => ({ value: k, label: v.label }))
+        )}
         selected={selectedPlantTypeId || inp.industry}
         onSelect={v => {
-          const pt = (lookups?.leadOptions?.plantTypes || []).find(p => p.id === v);
+          const pt = (lookups?.leadOptions?.['plant-types'] || lookups?.leadOptions?.plantTypes || []).find(
+            p => p.id === v,
+          );
           if (pt) {
             setSelectedPlantTypeId(pt.id);
             updateInp('industry', resolveIndustryKeyFromPlant(pt.name));
@@ -1834,15 +1871,22 @@ function ServerProposalScreen() {
         visible={eqSheetIdx !== null}
         title="Equipment being converted"
         options={
-          lookups?.leadOptions?.equipmentTypes?.length
-            ? lookups.leadOptions.equipmentTypes.map(e => ({ value: e.id, label: e.name || e.code || e.id }))
+          (lookups?.leadOptions?.['equipment-types'] || lookups?.leadOptions?.equipmentTypes || []).length
+            ? (lookups?.leadOptions?.['equipment-types'] || lookups?.leadOptions?.equipmentTypes || []).map(e => ({
+                value: e.id,
+                label: e.name || e.code || e.id,
+              }))
             : Object.entries(PROPOSAL_EQUIPMENT).map(([k, v]) => ({ value: k, label: v.label, group: v.g }))
         }
         selected={eqSheetIdx !== null ? inp.items[eqSheetIdx]?.eq || '' : ''}
         onSelect={v => {
           if (eqSheetIdx === null) return;
           const next = [...inp.items];
-          const matched = (lookups?.leadOptions?.equipmentTypes || []).find(e => e.id === v);
+          const matched = (
+            lookups?.leadOptions?.['equipment-types'] ||
+            lookups?.leadOptions?.equipmentTypes ||
+            []
+          ).find(e => e.id === v);
           next[eqSheetIdx] = {
             ...next[eqSheetIdx],
             eq: v,
@@ -2527,7 +2571,7 @@ const styles = StyleSheet.create({
   savedFilterBar: { padding: 12, backgroundColor: '#FFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.borderWarm },
   liveLine: { backgroundColor: '#FFF', borderTopColor: Colors.borderWarm, borderTopWidth: 1, paddingHorizontal: 14, paddingTop: 10, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 8 },
   liveLabel: { flex: 1, fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted },
-  liveVal: { fontFamily: FontFamily.serifSemibold, fontSize: 21, color: Colors.primary },
+  liveVal: { fontFamily: FontFamily.extraBold, fontSize: 20, color: Colors.primary },
   content: { padding: 14, paddingBottom: 32 },
   form: { marginTop: 12, gap: 4 },
   lbl: { fontFamily: FontFamily.semibold, fontSize: 12.5, color: Colors.text, marginTop: 10, marginBottom: 4 },
@@ -2564,7 +2608,7 @@ const styles = StyleSheet.create({
   boqItem: { paddingTop: 8, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: Colors.border },
   boqName: { fontFamily: FontFamily.medium, fontSize: 12, color: Colors.text, marginBottom: 4 },
   kpiRow2: { flexDirection: 'row', gap: 8, marginBottom: 8 },
-  kpiNum: { fontFamily: FontFamily.serifBold, fontSize: 22, color: Colors.primary },
+  kpiNum: { fontFamily: FontFamily.extraBold, fontSize: 20, color: Colors.primary },
   kpiSub: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textMuted },
   mono: { fontFamily: FontFamily.monoMedium, fontSize: 11, color: Colors.textMuted },
   footer: { flexDirection: 'row', gap: 10, padding: 12, backgroundColor: '#FFF', borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: Colors.borderWarm },

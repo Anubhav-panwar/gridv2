@@ -218,14 +218,14 @@ export function fmtReportValue(v: unknown, f?: string): string {
   if (v == null || v === '') return '—';
   const num = Number(v);
   switch (f) {
-    case 'inr': return formatLakhCrore(num);
-    case 'inr2': return `₹${inr(num, 2)}`;
-    case 'pct': return `${(num * 100).toFixed(1)}%`;
-    case 'int': return typeof v === 'number' ? inr(num) : String(v);
-    case 'kg': return `${inr(num)} kg`;
-    case 'km': return `${num.toFixed(1)} km`;
-    case 'min': return `${inr(num)} min`;
-    case 'dec1': return typeof v === 'number' ? num.toFixed(1) : String(v);
+    case 'inr': return Number.isFinite(num) ? formatLakhCrore(num) : '—';
+    case 'inr2': return Number.isFinite(num) ? `₹${inr(num, 2)}` : '—';
+    case 'pct': return Number.isFinite(num) ? `${(num * 100).toFixed(1)}%` : '—';
+    case 'int': return typeof v === 'number' ? (Number.isFinite(num) ? inr(num) : '—') : String(v);
+    case 'kg': return Number.isFinite(num) ? `${inr(num)} kg` : '—';
+    case 'km': return Number.isFinite(num) ? `${num.toFixed(1)} km` : '—';
+    case 'min': return Number.isFinite(num) ? `${inr(num)} min` : '—';
+    case 'dec1': return typeof v === 'number' ? (Number.isFinite(num) ? num.toFixed(1) : '—') : String(v);
     case 'date': return formatDMY(String(v));
     case 'dt': return `${formatDMY(String(v)).slice(0, 6)} ${String(v).slice(11, 16)}`;
     case 'time': return String(v).slice(0, 5);

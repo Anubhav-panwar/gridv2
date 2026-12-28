@@ -168,13 +168,13 @@ function PreviewDeliveriesScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   top: { padding: 14, paddingBottom: 10, backgroundColor: '#FFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   content: { padding: 14, paddingBottom: 40 },
   mono: { fontFamily: FontFamily.mono, fontSize: 11, color: Colors.textMuted },
   party: { fontFamily: FontFamily.bold, fontSize: 15, color: Colors.text, marginTop: 3 },
   sub: { fontFamily: FontFamily.regular, fontSize: 12, color: Colors.textMuted, marginTop: 1 },
-  linesBox: { marginTop: 8, backgroundColor: Colors.cream, borderRadius: Radius.sm, padding: 8, gap: 2 },
+  linesBox: { marginTop: 8, backgroundColor: '#FFFFFF', borderRadius: 10, borderWidth: 1, borderColor: Colors.border, padding: 8, gap: 2 },
   lineItem: { fontFamily: FontFamily.medium, fontSize: 12, color: Colors.textInk },
   podLine: { fontFamily: FontFamily.semibold, fontSize: 11.5, color: Colors.primary, marginTop: 8 },
   rejLine: { fontFamily: FontFamily.semibold, fontSize: 11.5, color: Colors.red, marginTop: 6 },

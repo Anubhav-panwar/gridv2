@@ -3,7 +3,6 @@ import { usePreviewStore } from '../../../src/mocks/preview-store';
 import { ServerVendorsIndexScreen } from '../../../src/components/v101/ServerVendorsScreens';
 import {
   Alert,
-  Modal,
   Pressable,
   ScrollView,
   StyleSheet,
@@ -11,7 +10,7 @@ import {
   View,
 } from 'react-native';
 import { router } from 'expo-router';
-import { Feather } from '@expo/vector-icons';
+import { exportTables } from '../../../src/lib/exportTables';
 import {
   Colors,
   FontFamily,
@@ -28,7 +27,7 @@ import {
   TagPill,
   V101Card,
 } from '../../../src/components/v101/V101UI';
-import { PickerSheet } from '../../../src/components/v101/V101Sheets';
+import { VendorFiltersSheet } from '../../../src/components/v101/V101Sheets';
 import { useV101Store, V101_OPTIONS } from '../../../src/v101/store';
 
 export default function VendorsIndexScreen() {
@@ -47,17 +46,29 @@ function PreviewVendorsIndexScreen() {
   const [statusFilter, setStatusFilter] = useState('All statuses');
   const [expanded, setExpanded] = useState<Record<string, boolean>>({});
   const [filterSheetOpen, setFilterSheetOpen] = useState(false);
-  const [pickerKind, setPickerKind] = useState<'cat' | 'status' | null>(null);
 
   const filteredItems = useMemo(() => {
     const q = query.trim().toLowerCase();
-    return vendorItems.filter(it => {
-      if (onlyMulti && it.q.length < 2) return false;
-      if (catFilter !== 'All categories (BOQ heads)' && !it.cat.toLowerCase().includes(catFilter.toLowerCase())) return false;
-      if (q && !`${it.item} ${it.cat} ${it.q.map(x => x.v).join(' ')}`.toLowerCase().includes(q)) return false;
-      return true;
-    });
-  }, [vendorItems, onlyMulti, catFilter, query]);
+    return vendorItems
+      .map(it => {
+        const matchedQ = it.q.filter(row => {
+          const v = vendorsDir.find(x => x.name === row.v || row.v.includes(x.shortName));
+          if (statusFilter !== 'All statuses' && row.st !== statusFilter) return false;
+          if (catFilter !== 'All categories (BOQ heads)') {
+            const hayCat = `${it.cat} ${v?.cat || ''}`.toLowerCase();
+            if (!hayCat.includes(catFilter.toLowerCase())) return false;
+          }
+          return true;
+        });
+        return { ...it, q: matchedQ };
+      })
+      .filter(it => {
+        if (it.q.length === 0) return false;
+        if (onlyMulti && it.q.length < 2) return false;
+        if (q && !`${it.item} ${it.cat} ${it.sub} ${it.q.map(x => x.v).join(' ')}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+  }, [vendorItems, vendorsDir, onlyMulti, catFilter, statusFilter, query]);
 
   const filteredVendors = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -80,7 +91,7 @@ function PreviewVendorsIndexScreen() {
         title="Vendors"
         showSearch
         showFilter
-        filterActive={catFilter !== 'All categories (BOQ heads)' || statusFilter !== 'All statuses'}
+        filterActive={catFilter !== 'All categories (BOQ heads)' || statusFilter !== 'All statuses' || onlyMulti}
         onFilter={() => setFilterSheetOpen(true)}
       />
 
@@ -130,6 +141,18 @@ function PreviewVendorsIndexScreen() {
 
             <View style={styles.filterRow}>
               <FilterChip
+                label={catFilter === 'All categories (BOQ heads)' ? 'All BOQ categories' : catFilter}
+                active={catFilter !== 'All categories (BOQ heads)'}
+                chevron
+                onPress={() => setFilterSheetOpen(true)}
+              />
+              <FilterChip
+                label={statusFilter}
+                active={statusFilter !== 'All statuses'}
+                chevron
+                onPress={() => setFilterSheetOpen(true)}
+              />
+              <FilterChip
                 label="Items with 2+ quotes"
                 active={onlyMulti}
                 onPress={() => setOnlyMulti(v => !v)}
@@ -138,9 +161,20 @@ function PreviewVendorsIndexScreen() {
                 label="927 Zoho items ›"
                 onPress={() => router.push('/(app)/items')}
               />
+              {catFilter !== 'All categories (BOQ heads)' || statusFilter !== 'All statuses' || onlyMulti || query.trim() ? (
+                <FilterChip
+                  label="Clear"
+                  onPress={() => {
+                    setCatFilter('All categories (BOQ heads)');
+                    setStatusFilter('All statuses');
+                    setOnlyMulti(false);
+                    setQuery('');
+                  }}
+                />
+              ) : null}
             </View>
 
-            <Text style={styles.countLine}>Showing {filteredItems.length} item quotes</Text>
+            <Text style={styles.countLine}>Showing {filteredItems.length} item quotes · ranked lowest first with L1 comparison</Text>
 
             {filteredItems.map(it => {
               const sortedQ = [...it.q].sort((a, b) => a.price - b.price);
@@ -214,7 +248,31 @@ function PreviewVendorsIndexScreen() {
           </>
         ) : (
           <>
-            <Text style={styles.countLine}>Showing {filteredVendors.length} of {vendorsDir.length} vendors</Text>
+            <View style={styles.filterRow}>
+              <FilterChip
+                label={catFilter === 'All categories (BOQ heads)' ? 'All BOQ categories' : catFilter}
+                active={catFilter !== 'All categories (BOQ heads)'}
+                chevron
+                onPress={() => setFilterSheetOpen(true)}
+              />
+              <FilterChip
+                label={statusFilter}
+                active={statusFilter !== 'All statuses'}
+                chevron
+                onPress={() => setFilterSheetOpen(true)}
+              />
+              {catFilter !== 'All categories (BOQ heads)' || statusFilter !== 'All statuses' || query.trim() ? (
+                <FilterChip
+                  label="Clear"
+                  onPress={() => {
+                    setCatFilter('All categories (BOQ heads)');
+                    setStatusFilter('All statuses');
+                    setQuery('');
+                  }}
+                />
+              ) : null}
+            </View>
+            <Text style={styles.countLine}>Showing {filteredVendors.length} of {vendorsDir.length} vendors · tap to view compliance, quotes &amp; POs</Text>
             {filteredVendors.map(v => (
               <Pressable
                 key={v.id}
@@ -242,84 +300,73 @@ function PreviewVendorsIndexScreen() {
 
       <FloatingFab onPress={() => router.push('/(app)/vendors/new')} />
 
-      {/* Filters & Actions Bottom Sheet */}
-      <Modal visible={filterSheetOpen} transparent animationType="slide" onRequestClose={() => setFilterSheetOpen(false)}>
-        <Pressable style={styles.backdrop} onPress={() => setFilterSheetOpen(false)} />
-        <View style={styles.sheet}>
-          <View style={styles.grabber} />
-          <Text style={styles.sheetTitle}>Vendors · filters & actions</Text>
-          <Pressable style={styles.mRow} onPress={() => { setFilterSheetOpen(false); setPickerKind('cat'); }}>
-            <Text style={styles.mLbl}>Category (BOQ head)</Text>
-            <Text style={styles.mVal}>{catFilter} ›</Text>
-          </Pressable>
-          <Pressable style={styles.mRow} onPress={() => { setFilterSheetOpen(false); setPickerKind('status'); }}>
-            <Text style={styles.mLbl}>Status</Text>
-            <Text style={styles.mVal}>{statusFilter} ›</Text>
-          </Pressable>
-          <Pressable
-            style={styles.mRow}
-            onPress={() => {
-              setFilterSheetOpen(false);
-              Alert.alert('Import Excel', 'Select an .xlsx vendor list on web or device — GSTIN & duplicates validated automatically.');
-            }}
-          >
-            <Text style={styles.mLbl}>Import vendor list (Excel)</Text>
-            <Feather name="upload" size={16} color={Colors.primary} />
-          </Pressable>
-          <Pressable
-            style={styles.mRow}
-            onPress={() => {
-              setFilterSheetOpen(false);
-              Alert.alert('CSV downloaded', 'vendors.csv exported cleanly.');
-            }}
-          >
-            <Text style={styles.mLbl}>Download CSV</Text>
-            <Feather name="download" size={16} color={Colors.primary} />
-          </Pressable>
-          <View style={{ flexDirection: 'row', gap: 10, marginTop: 14 }}>
-            <PrimaryButton
-              label="Reset"
-              variant="outline"
-              onPress={() => {
-                setCatFilter('All categories (BOQ heads)');
-                setStatusFilter('All statuses');
-                setOnlyMulti(false);
-              }}
-              style={{ flex: 1 }}
-            />
-            <PrimaryButton label="Apply" onPress={() => setFilterSheetOpen(false)} style={{ flex: 1 }} />
-          </View>
-        </View>
-      </Modal>
-
-      <PickerSheet
-        visible={pickerKind === 'cat'}
-        title="Category (BOQ head)"
-        options={V101_OPTIONS.lists.vcat.map(c => ({ value: c.t, label: c.t }))}
-        selected={catFilter}
-        onSelect={setCatFilter}
-        onClose={() => setPickerKind(null)}
-      />
-
-      <PickerSheet
-        visible={pickerKind === 'status'}
-        title="Vendor status"
-        options={V101_OPTIONS.lists.vstatusF.map(s => ({ value: s.t, label: s.t }))}
-        selected={statusFilter}
-        onSelect={setStatusFilter}
-        onClose={() => setPickerKind(null)}
+      <VendorFiltersSheet
+        visible={filterSheetOpen}
+        categories={V101_OPTIONS.lists.vcat
+          .filter(c => c.t !== 'All categories (BOQ heads)')
+          .map(c => ({ value: c.t, label: c.t }))}
+        allCategoryValue="All categories (BOQ heads)"
+        selectedCategory={catFilter}
+        onSelectCategory={setCatFilter}
+        allStatusValue="All statuses"
+        selectedStatus={statusFilter}
+        onSelectStatus={setStatusFilter}
+        onlyMulti={onlyMulti}
+        onToggleOnlyMulti={() => setOnlyMulti(v => !v)}
+        multiQuotesCount={vendorItems.filter(x => x.q.length >= 2).length}
+        resultCount={
+          tab === 'items'
+            ? filteredItems.reduce((sum, it) => sum + it.q.length, 0)
+            : filteredVendors.length
+        }
+        resultNoun={tab === 'items' ? 'quotation' : 'vendor'}
+        onImportExcel={() => {
+          setFilterSheetOpen(false);
+          Alert.alert(
+            'Import vendor list (Excel)',
+            'Select an .xlsx vendor list on web Admin — GSTIN and duplicates are validated automatically.',
+          );
+        }}
+        onDownloadCsv={() => {
+          setFilterSheetOpen(false);
+          void exportTables(
+            [
+              {
+                title: 'Vendors Directory',
+                columns: ['Code', 'Name', 'Category', 'City', 'GSTIN', 'Status', 'Lead Time', 'Payment Terms'],
+                rows: filteredVendors.map(v => [
+                  v.id,
+                  v.name,
+                  v.cat,
+                  v.city,
+                  v.gstin,
+                  v.st,
+                  v.leadTime,
+                  v.payTerms,
+                ]),
+              },
+            ],
+            'csv',
+          );
+        }}
+        onReset={() => {
+          setCatFilter('All categories (BOQ heads)');
+          setStatusFilter('All statuses');
+          setOnlyMulti(false);
+        }}
+        onClose={() => setFilterSheetOpen(false)}
       />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   topControls: { padding: 14, paddingBottom: 10, backgroundColor: '#FFF', borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: Colors.border },
   content: { padding: 14, paddingBottom: 92 },
   kpiRow: { flexDirection: 'row', gap: 6, marginBottom: 10 },
   kpiCell: { flex: 1, backgroundColor: Colors.cream, borderRadius: Radius.md, padding: 9, alignItems: 'center' },
-  kpiVal: { fontFamily: FontFamily.bold, fontSize: 16, color: Colors.primary },
+  kpiVal: { fontFamily: FontFamily.extraBold, fontSize: 16, color: Colors.primary },
   kpiLbl: { fontFamily: FontFamily.semibold, fontSize: 9.5, color: Colors.textMuted, marginTop: 1 },
   filterRow: { flexDirection: 'row', gap: 8, marginBottom: 10, flexWrap: 'wrap' },
   countLine: { fontFamily: FontFamily.regular, fontSize: 11.5, color: Colors.textMuted, marginBottom: 8 },
@@ -334,10 +381,10 @@ const styles = StyleSheet.create({
   vendorLink: { fontFamily: FontFamily.bold, fontSize: 12.5, color: Colors.primary },
   lineMeta: { fontFamily: FontFamily.regular, fontSize: 11, color: Colors.textMuted, marginTop: 2 },
   quoteList: { marginTop: 8, gap: 6 },
-  qRow: { backgroundColor: Colors.cream, borderRadius: Radius.md, padding: 9 },
-  qRowL1: { backgroundColor: Colors.primarySoft, borderWidth: 1, borderColor: Colors.borderSoft },
+  qRow: { backgroundColor: '#FFFFFF', borderRadius: 12, borderWidth: 1, borderColor: Colors.border, padding: 9 },
+  qRowL1: { backgroundColor: Colors.primarySoft, borderWidth: 1, borderColor: Colors.primary },
   qPriceLine: { fontFamily: FontFamily.medium, fontSize: 12, color: Colors.text, marginTop: 3 },
-  vendorCard: { backgroundColor: '#FFF', borderRadius: Radius.lg, borderWidth: 1, borderColor: Colors.border, padding: 13, marginBottom: 9 },
+  vendorCard: { backgroundColor: Colors.cream, borderRadius: 16, borderWidth: 0, padding: 13, marginBottom: 9 },
   vFoot: { flexDirection: 'row', justifyContent: 'space-between', marginTop: 6 },
   itemsCount: { fontFamily: FontFamily.bold, fontSize: 11.5, color: Colors.primary },
   gstLine: { fontFamily: FontFamily.mono, fontSize: 10.5, color: Colors.textMuted, marginTop: 4 },

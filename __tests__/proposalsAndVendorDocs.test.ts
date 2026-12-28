@@ -24,7 +24,16 @@ jest.mock('../src/lib/exportTables', () => ({
 }));
 
 jest.mock('../src/lib/api', () => ({
-  ApiError: class ApiError extends Error {},
+  ApiError: class ApiError extends Error {
+    constructor(
+      message: string,
+      public readonly status = 400,
+      public readonly code?: string,
+      public readonly fields?: unknown,
+    ) {
+      super(message);
+    }
+  },
   API_BASE: 'https://example.test/api/v1',
   getBearerTokenSync: jest.fn(() => 'test-token'),
   request: jest.fn(),
@@ -32,14 +41,19 @@ jest.mock('../src/lib/api', () => ({
 
 import {
   canSendProposalToCustomer,
+  createProposal,
   createProposalTemplate,
   encodeProposalNotesWithMeta,
+  formatProposalApiError,
   generateProposalRefCode,
   mapServerLeadToProposalPrefill,
   parseProposalMeta,
+  previewProposalCalculation,
+  sanitizeProposalWritePayload,
+  updateProposal,
   type ProposalLookups,
 } from '../src/services/proposals';
-import { request } from '../src/lib/api';
+import { ApiError, request } from '../src/lib/api';
 import {
   evaluateVendorDocumentExpiry,
   hasExpiredMandatoryVendorDoc,
@@ -167,6 +181,135 @@ describe('Proposal Builder reference codes, lead prefill, & Manager approval gat
       expect.stringContaining('/proposal-templates'),
       expect.objectContaining({ method: 'POST' }),
     );
+  });
+
+  test('coerces string-schema numeric inputs to strings on create, update, and calc preview', async () => {
+    const mockRequest = request as jest.Mock;
+    mockRequest.mockResolvedValue({ data: { id: 'prop-1', version: 1 } });
+
+    await createProposal({
+      templateId: 'tpl-1',
+      companyName: 'KNR Infra Pvt Ltd',
+      installationDays: 45,
+      discount: 12,
+      cylinderCountOverride: 16,
+      vaporiserCountOverride: 2,
+      equipment: [
+        {
+          equipmentTypeId: 'eq-dryer',
+          capacity: 160,
+          make: '  Ammann  ',
+        },
+        {
+          otherName: 'Backup burner',
+          capacity: '',
+        },
+      ],
+    });
+
+    const createCallBody = JSON.parse(mockRequest.mock.calls.at(-1)?.[1]?.body as string);
+    expect(createCallBody.installationDays).toBe('45');
+    expect(createCallBody.discount).toBe('12');
+    expect(createCallBody.cylinderCountOverride).toBe('16');
+    expect(createCallBody.vaporiserCountOverride).toBe('2');
+    expect(createCallBody.equipment[0]).toEqual({
+      equipmentTypeId: 'eq-dryer',
+      capacity: '160',
+      make: 'Ammann',
+    });
+    expect(createCallBody.equipment[1]).toEqual({ otherName: 'Backup burner' });
+
+    await updateProposal('prop-1', {
+      companyName: 'KNR Infra Pvt Ltd',
+      installationDays: 30,
+      discount: 0,
+      version: 1,
+    });
+    const updateCallBody = JSON.parse(mockRequest.mock.calls.at(-1)?.[1]?.body as string);
+    expect(updateCallBody.installationDays).toBe('30');
+    expect(updateCallBody.discount).toBe('0');
+    expect(updateCallBody.version).toBe(1);
+
+    await previewProposalCalculation({
+      templateId: 'tpl-1',
+      companyName: 'KNR Infra Pvt Ltd',
+      installationDays: 45,
+      discount: 12,
+      equipment: [{ equipmentTypeId: 'eq-dryer', capacity: 120 }],
+    });
+    const previewBody = JSON.parse(mockRequest.mock.calls.at(-1)?.[1]?.body as string);
+    expect(previewBody.installationDays).toBe('45');
+    expect(previewBody.discount).toBe('12');
+    expect(previewBody.equipment[0].capacity).toBe('120');
+
+    expect(
+      sanitizeProposalWritePayload({
+        companyName: 'Test Co',
+        installationDays: 45,
+        discount: '  ',
+        cylinderCountOverride: undefined,
+      }),
+    ).toEqual({
+      companyName: 'Test Co',
+      installationDays: '45',
+    });
+  });
+
+  test('resolves hyphenated plant-types and equipment-types keys from /leads/form-options', () => {
+    const lookups: ProposalLookups = {
+      templates: [{ id: 'tpl-1', name: 'Standard', version: 1 }],
+      leadOptions: {
+        'lead-types': [],
+        'lead-sources': [],
+        'lead-stages': [],
+        'plant-types': [{ id: 'pt-steel', code: 'STEEL', name: 'Steel Re-rolling Mill' }],
+        'equipment-types': [{ id: 'eq-reheat', code: 'REHEAT', name: 'Reheating Furnace' }],
+        fuels: [{ id: 'fuel-fo', code: 'FO', name: 'Furnace Oil' }],
+        units: [{ id: 'unit-tph', code: 'TPH', name: 'TPH' }],
+      },
+      states: [],
+      paymentTerms: [],
+      warrantyTerms: [],
+      contractTerms: [],
+      taxRates: [],
+      taskPriorities: [],
+      priceBases: [],
+      items: [],
+      employees: [],
+      leads: [],
+    };
+
+    const mapped = mapServerLeadToProposalPrefill(
+      {
+        id: 'lead-steel',
+        companyName: 'Sri Sai Rolling Mills',
+        plantTypeId: 'pt-steel',
+        fuelId: 'fuel-fo',
+        dailyConsumption: 2400,
+        equipment: [{ equipmentTypeId: 'eq-reheat', capacity: '20', capacityUnitId: 'unit-tph', make: 'Wesman' }],
+      } as unknown as ServerLead,
+      lookups,
+    );
+
+    expect(mapped.industry).toBe('steel');
+    expect(mapped.plantTypeId).toBe('pt-steel');
+    expect(mapped.equipment[0].eq).toBe('REHEAT');
+    expect(mapped.equipment[0].otherName).toBe('Reheating Furnace');
+  });
+
+  test('includes backend Zod field errors inside formatProposalApiError output', () => {
+    const apiErr = new ApiError('Invalid request fields', 400, 'VALIDATION_ERROR', {
+      formErrors: ['Check installation payload'],
+      fieldErrors: {
+        installationDays: ['Expected string, received number'],
+        discount: ['Expected string, received number'],
+      },
+    });
+    const formatted = formatProposalApiError(apiErr);
+    expect(formatted).toContain('Invalid request fields');
+    expect(formatted).toContain('installationDays: Expected string, received number');
+    expect(formatted).toContain('discount: Expected string, received number');
+    expect(formatted).toContain('Check installation payload');
   });
 });
 

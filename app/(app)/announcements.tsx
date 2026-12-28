@@ -36,6 +36,7 @@ import {
   FilterChip,
   FloatingFab,
   PrimaryButton,
+  SearchBar,
   SectionLabel,
   SegmentedTabs,
   TagPill,
@@ -119,7 +120,18 @@ function renderChannelPreviewBox(
         <Text style={styles.lockDate}>App & Push Notification</Text>
         <View style={styles.lockNotif}>
           <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 4 }}>
-            <Image source={V101Images.headerLogo} style={{ width: 14, height: 14 }} />
+            <View
+              style={{
+                width: 18,
+                height: 18,
+                borderRadius: 9,
+                backgroundColor: Colors.primary,
+                alignItems: 'center',
+                justifyContent: 'center',
+              }}
+            >
+              <Image source={V101Images.gridNotificationIcon} style={{ width: 11, height: 11 }} resizeMode="contain" />
+            </View>
             <Text style={styles.lockApp}>GRID · now</Text>
           </View>
           <Text style={styles.name}>{pTitle}</Text>
@@ -192,6 +204,7 @@ function ServerAnnouncementsScreen() {
   const isAdmin = canEditMasters(user?.role.key || 'MEMBER');
 
   const [statusFilter, setStatusFilter] = useState<ServerStatusFilter>('all');
+  const [annQuery, setAnnQuery] = useState('');
   const [openAnnId, setOpenAnnId] = useState<string | null>(null);
   const [handledDeepLink, setHandledDeepLink] = useState<string | null>(null);
   const [showCompose, setShowCompose] = useState(params.compose === '1' && isAdmin);
@@ -266,12 +279,15 @@ function ServerAnnouncementsScreen() {
   }, [params.announcementId, announcements, handledDeepLink]);
 
   const visibleAnnouncements = useMemo(() => {
-    if (!isAdmin) {
-      return announcements.filter(a => String(a.status || '').toLowerCase() === 'published');
-    }
-    if (statusFilter === 'all') return announcements;
-    return announcements.filter(a => String(a.status || '').toLowerCase() === statusFilter);
-  }, [announcements, isAdmin, statusFilter]);
+    const q = annQuery.trim().toLowerCase();
+    const scoped = !isAdmin
+      ? announcements.filter(a => String(a.status || '').toLowerCase() === 'published')
+      : statusFilter === 'all'
+      ? announcements
+      : announcements.filter(a => String(a.status || '').toLowerCase() === statusFilter);
+    if (!q) return scoped;
+    return scoped.filter(a => `${a.title} ${a.content || ''}`.toLowerCase().includes(q));
+  }, [announcements, isAdmin, statusFilter, annQuery]);
 
   const openAnn = useMemo(
     () => announcements.find(a => a.id === openAnnId) || null,
@@ -586,6 +602,9 @@ function ServerAnnouncementsScreen() {
         }
       >
         <BreadcrumbBar parts={['More', 'Announcements']} />
+        <View style={{ marginBottom: 8 }}>
+          <SearchBar value={annQuery} onChangeText={setAnnQuery} placeholder="Search announcements…" />
+        </View>
 
         {!isAdmin ? (
           <>
@@ -1357,6 +1376,7 @@ function PreviewAnnouncementsScreen() {
   const { anns, createAnnouncement, ackAnnouncement } = useV101Store();
 
   const [statusFilter, setStatusFilter] = useState<PreviewStatusFilter>('all');
+  const [annQuery, setAnnQuery] = useState('');
   const [openAnnId, setOpenAnnId] = useState<string | null>(null);
   const [showCompose, setShowCompose] = useState(false);
   const [showArrivalPrev, setShowArrivalPrev] = useState(false);
@@ -1373,18 +1393,19 @@ function PreviewAnnouncementsScreen() {
 
   const openAnn = useMemo(() => anns.find(a => a.id === openAnnId) || null, [anns, openAnnId]);
 
-  const memberAnns = useMemo(
-    () =>
-      anns
-        .filter(a => a.st === 'Sent' && getRecipients(a.aud).includes(me.n))
-        .sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0)),
-    [anns, me.n],
-  );
+  const memberAnns = useMemo(() => {
+    const q = annQuery.trim().toLowerCase();
+    return anns
+      .filter(a => a.st === 'Sent' && getRecipients(a.aud).includes(me.n))
+      .filter(a => !q || `${a.title} ${a.body || ''}`.toLowerCase().includes(q))
+      .sort((a, b) => (b.pin ? 1 : 0) - (a.pin ? 1 : 0));
+  }, [anns, me.n, annQuery]);
 
-  const adminAnns = useMemo(
-    () => (statusFilter === 'all' ? anns : anns.filter(a => a.st === statusFilter)),
-    [anns, statusFilter],
-  );
+  const adminAnns = useMemo(() => {
+    const q = annQuery.trim().toLowerCase();
+    return (statusFilter === 'all' ? anns : anns.filter(a => a.st === statusFilter))
+      .filter(a => !q || `${a.title} ${a.body || ''}`.toLowerCase().includes(q));
+  }, [anns, statusFilter, annQuery]);
 
   const isAcked = (a: V101Announcement, personName: string) =>
     Boolean(a.acks?.[personName] || (a.ack && !a.noack?.includes(personName) && a.st === 'Sent'));
@@ -1436,6 +1457,9 @@ function PreviewAnnouncementsScreen() {
 
       <ScrollView contentContainerStyle={styles.scrollContent}>
         <BreadcrumbBar parts={['More', 'Announcements']} />
+        <View style={{ marginBottom: 8 }}>
+          <SearchBar value={annQuery} onChangeText={setAnnQuery} placeholder="Search announcements…" />
+        </View>
 
         {!isAdmin ? (
           <>

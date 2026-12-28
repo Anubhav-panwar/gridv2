@@ -6,7 +6,7 @@
  * Preview mode uses `useV101Store` offline demo data.
  */
 
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
@@ -39,6 +39,7 @@ import {
   FloatingFab,
   KvRow,
   PrimaryButton,
+  SearchBar,
   SectionLabel,
   SegmentedTabs,
   TagPill,
@@ -142,7 +143,7 @@ async function pickPhotoAsset(source: 'camera' | 'library'): Promise<DraftPhoto 
 }
 
 function ServerLeavesScreen() {
-  const routeParams = useLocalSearchParams<{ leaveId?: string; tab?: string }>();
+  const routeParams = useLocalSearchParams<{ leaveId?: string; tab?: string; apply?: string }>();
   const queryClient = useQueryClient();
   const user = useAuthStore(s => s.user);
   const roleKey = user?.role?.key || 'MEMBER';
@@ -155,25 +156,31 @@ function ServerLeavesScreen() {
   );
   const [statusFilter, setStatusFilter] = useState<LeaveFilter>('All');
   const [onlyMine, setOnlyMine] = useState(false);
+  const [leaveQuery, setLeaveQuery] = useState('');
   const [openLeaveId, setOpenLeaveId] = useState<string | null>(
     typeof routeParams.leaveId === 'string' ? routeParams.leaveId : null,
   );
-  const [showNewModal, setShowNewModal] = useState(false);
+  const [showNewModal, setShowNewModal] = useState(routeParams.apply === '1');
   const [editingLeave, setEditingLeave] = useState<ServerLeaveRequest | null>(null);
   const [showAppealModal, setShowAppealModal] = useState(false);
   const [showCompModal, setShowCompModal] = useState(false);
   const [previewImageId, setPreviewImageId] = useState<string | null>(null);
   const [busyAction, setBusyAction] = useState(false);
+  const handledApplyRef = useRef(routeParams.apply === '1');
 
-  // Sync URL params when navigating from Today or Notifications
+  // Sync URL params when navigating from Today, My profile, or Notifications
   useEffect(() => {
     if (typeof routeParams.leaveId === 'string' && routeParams.leaveId) {
       setOpenLeaveId(routeParams.leaveId);
       setSectionTab('leaves');
     } else if (routeParams.tab === 'comp') {
       setSectionTab('comp');
+    } else if (routeParams.apply === '1' && !handledApplyRef.current) {
+      handledApplyRef.current = true;
+      setSectionTab('leaves');
+      setShowNewModal(true);
     }
-  }, [routeParams.leaveId, routeParams.tab]);
+  }, [routeParams.leaveId, routeParams.tab, routeParams.apply]);
 
   const lookupsQuery = useQuery({
     queryKey: ['leaves-lookups', user?.id, myEmpId],
@@ -292,9 +299,16 @@ function ServerLeavesScreen() {
   );
 
   const visibleLeaves = useMemo(() => {
+    const q = leaveQuery.trim().toLowerCase();
     const scoped = isManager && !onlyMine ? allLeaves : allLeaves.filter(l => !myEmpId || l.employeeId === myEmpId);
-    return statusFilter === 'All' ? scoped : scoped.filter(l => l.status === statusFilter);
-  }, [allLeaves, isManager, onlyMine, myEmpId, statusFilter]);
+    const byStatus = statusFilter === 'All' ? scoped : scoped.filter(l => l.status === statusFilter);
+    if (!q) return byStatus;
+    return byStatus.filter(l => {
+      const who = resolveEmployeeName(l.employeeId, employees, 'Team member');
+      const ty = getTypeName(l.leaveTypeId);
+      return `${who} ${ty} ${l.reason || ''} ${l.status}`.toLowerCase().includes(q);
+    });
+  }, [allLeaves, isManager, onlyMine, myEmpId, statusFilter, leaveQuery, employees, leaveTypes]);
 
   const targetEmpOffice = useMemo(() => {
     const emp = employees.find(e => e.id === (nlEmployeeId || myEmpId));
@@ -619,6 +633,13 @@ function ServerLeavesScreen() {
         }
       >
         <BreadcrumbBar parts={['More', isManager ? 'Leave requests' : 'My leaves']} />
+        <Text style={[styles.sub, { marginBottom: 8 }]}>
+          {sectionTab === 'comp'
+            ? 'Work a week-off or holiday and claim comp-off here · 4.5 h or more = 1 day, less = half a day.'
+            : isManager
+            ? 'Review team leave requests & appeals, or apply for leave.'
+            : 'Apply for leave, track manager decisions & appeal rejected requests.'}
+        </Text>
 
         <SegmentedTabs<'leaves' | 'comp'>
           value={sectionTab}
@@ -696,6 +717,10 @@ function ServerLeavesScreen() {
                 />
               ))}
             </ScrollView>
+
+            <View style={{ marginBottom: 6 }}>
+              <SearchBar value={leaveQuery} onChangeText={setLeaveQuery} placeholder="Search member, leave type or reason…" />
+            </View>
 
             <SectionLabel>{`${visibleLeaves.length} request${visibleLeaves.length === 1 ? '' : 's'}`}</SectionLabel>
 
@@ -1089,9 +1114,13 @@ function ServerLeavesScreen() {
           <V101Header
             title={editingLeave ? 'Edit leave request' : 'Apply leave'}
             showBack
+            showBell
+            showAvatar
             onBack={() => setShowNewModal(false)}
           />
           <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
+            <BreadcrumbBar parts={['leaves', editingLeave ? 'Edit leave' : 'Apply leave']} />
+
             {isManager && !editingLeave ? (
               <>
                 <Text style={styles.label}>Applicant</Text>
@@ -1102,7 +1131,6 @@ function ServerLeavesScreen() {
               </>
             ) : null}
 
-            <SectionLabel>Leave type *</SectionLabel>
             {lookupsQuery.isLoading && leaveTypes.length === 0 ? (
               <Text style={[styles.sub, { marginBottom: 10 }]}>Loading leave types…</Text>
             ) : leaveTypes.length === 0 ? (
@@ -1121,41 +1149,83 @@ function ServerLeavesScreen() {
                 <Feather name="refresh-cw" size={14} color={Colors.primary} />
               </Pressable>
             ) : (
-              <View style={[styles.chipRow, { flexWrap: 'wrap' }]}>
+              <ScrollView
+                horizontal
+                showsHorizontalScrollIndicator={false}
+                contentContainerStyle={[styles.chipRow, { marginTop: 2, marginBottom: 12 }]}
+              >
                 {leaveTypes.map(ty => {
-                  const bal = myBalances.find(b => b.leaveTypeId === ty.id);
-                  const balSuffix = ty.balanceTracked !== false && bal ? ` (${bal.remaining})` : '';
+                  const active = nlTypeId === ty.id;
                   return (
-                    <FilterChip
+                    <Pressable
                       key={ty.id}
-                      label={`${ty.name || ty.code || 'Leave'}${balSuffix}`}
-                      active={nlTypeId === ty.id}
+                      style={[styles.applyTypePill, active && styles.applyTypePillActive]}
                       onPress={() => setNlTypeId(ty.id)}
-                    />
+                    >
+                      <Text style={[styles.applyTypeTxt, active && styles.applyTypeTxtActive]}>
+                        {ty.name || ty.code || 'Leave'}
+                      </Text>
+                    </Pressable>
                   );
                 })}
-              </View>
+              </ScrollView>
             )}
 
-            <View style={{ flexDirection: 'row', gap: 8 }}>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.label}>From (YYYY-MM-DD) *</Text>
-                <TextInput
-                  style={styles.input}
-                  value={nlFrom}
-                  onChangeText={val => {
-                    setNlFrom(val);
-                    if (nlHalfDay) setNlTo(val);
-                  }}
-                />
+                <Text style={styles.applyFieldLbl}>FROM</Text>
+                <View style={styles.dateFieldBox}>
+                  <TextInput
+                    style={styles.dateFieldInput}
+                    value={nlFrom}
+                    onChangeText={val => {
+                      setNlFrom(val);
+                      if (nlHalfDay) setNlTo(val);
+                    }}
+                    placeholder="YYYY-MM-DD"
+                  />
+                  <Feather name="calendar" size={14} color={Colors.textMuted} />
+                </View>
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.label}>To (YYYY-MM-DD) *</Text>
-                <TextInput style={styles.input} value={nlTo} onChangeText={setNlTo} editable={!nlHalfDay} />
+                <Text style={styles.applyFieldLbl}>TO</Text>
+                <View style={styles.dateFieldBox}>
+                  <TextInput
+                    style={styles.dateFieldInput}
+                    value={nlTo}
+                    onChangeText={setNlTo}
+                    editable={!nlHalfDay}
+                    placeholder="YYYY-MM-DD"
+                  />
+                  <Feather name="calendar" size={14} color={Colors.textMuted} />
+                </View>
               </View>
             </View>
 
-            <View style={[styles.rowBetween, { marginTop: 12 }]}>
+            {(() => {
+              const selectedType = leaveTypes.find(t => t.id === nlTypeId);
+              const selectedBal = myBalances.find(b => b.leaveTypeId === nlTypeId);
+              const approverLabel =
+                resolveApproverRecipients(nlEmployeeId || myEmpId, employees)
+                  .slice(0, 2)
+                  .map(id => resolveEmployeeName(id, employees, 'Manager'))
+                  .join(', ') || 'Manager';
+              const balanceText =
+                selectedType?.balanceTracked === false
+                  ? 'Not tracked'
+                  : selectedBal
+                  ? `${selectedBal.remaining} left`
+                  : '—';
+              return (
+                <V101Card style={{ marginTop: 12 }}>
+                  <KvRow label="Working days" value={estimatedDays} mono />
+                  <KvRow label="Balance" value={balanceText} />
+                  <KvRow label="Approver" value={approverLabel} last />
+                </V101Card>
+              );
+            })()}
+
+            <View style={[styles.rowBetween, { marginTop: 4, marginBottom: 4 }]}>
               <Text style={styles.label}>Half day (0.5 d)</Text>
               <Switch
                 value={nlHalfDay}
@@ -1169,45 +1239,49 @@ function ServerLeavesScreen() {
             </View>
 
             {nlHalfDay ? (
-              <View style={{ flexDirection: 'row', gap: 8, marginTop: 6 }}>
+              <View style={{ flexDirection: 'row', gap: 8, marginTop: 4, marginBottom: 6 }}>
                 {(['Morning', 'Afternoon'] as const).map(ses => (
                   <FilterChip key={ses} label={ses} active={nlHalfSession === ses} onPress={() => setNlHalfSession(ses)} />
                 ))}
               </View>
             ) : null}
 
-            <V101Card highlight style={{ marginTop: 10 }}>
-              <KvRow label="Estimated working days" value={`${estimatedDays} day${estimatedDays === 1 ? '' : 's'}`} mono last />
-            </V101Card>
-
-            <Text style={styles.label}>Reason *</Text>
+            <Text style={styles.applyFieldLbl}>REASON</Text>
             <TextInput
-              style={[styles.input, { minHeight: 80, textAlignVertical: 'top' }]}
+              style={styles.applyReasonInput}
               value={nlWhy}
               onChangeText={setNlWhy}
               placeholder="Your approver sees this"
+              placeholderTextColor={Colors.textLight}
               multiline
             />
 
             {!editingLeave ? (
-              <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
-                <PrimaryButton
-                  small
-                  variant="outline"
-                  icon="camera"
-                  label={nlDraftFile ? `Attached: ${nlDraftFile.name}` : 'Take photo'}
-                  onPress={() => void pickPhotoAsset('camera').then(a => { if (a) setNlDraftFile(a); })}
-                  style={{ flex: 1 }}
-                />
-                <PrimaryButton
-                  small
-                  variant="outline"
-                  icon="image"
-                  label="Gallery"
-                  onPress={() => void pickPhotoAsset('library').then(a => { if (a) setNlDraftFile(a); })}
-                  style={{ flex: 0.7 }}
-                />
-              </View>
+              <>
+                <Text style={styles.applyFieldLbl}>DOCUMENT (OPTIONAL)</Text>
+                <Pressable
+                  style={styles.attachOutlineBtn}
+                  onPress={() =>
+                    Alert.alert('Attach supporting proof', 'Choose a source', [
+                      {
+                        text: 'Camera',
+                        onPress: () => void pickPhotoAsset('camera').then(a => { if (a) setNlDraftFile(a); }),
+                      },
+                      {
+                        text: 'Photo library',
+                        onPress: () => void pickPhotoAsset('library').then(a => { if (a) setNlDraftFile(a); }),
+                      },
+                      ...(nlDraftFile ? [{ text: 'Remove file', style: 'destructive' as const, onPress: () => setNlDraftFile(null) }] : []),
+                      { text: 'Cancel', style: 'cancel' },
+                    ])
+                  }
+                >
+                  <Feather name="paperclip" size={14} color={Colors.primaryDark} />
+                  <Text style={styles.attachOutlineTxt} numberOfLines={1}>
+                    {nlDraftFile ? `Attached: ${nlDraftFile.name}` : 'Attach a photo or PDF'}
+                  </Text>
+                </Pressable>
+              </>
             ) : null}
 
             <PrimaryButton
@@ -1215,7 +1289,7 @@ function ServerLeavesScreen() {
               label={busyAction ? 'Saving…' : editingLeave ? 'Save changes' : 'Send for approval'}
               disabled={busyAction}
               onPress={() => void handleSaveLeave()}
-              style={{ marginTop: 14 }}
+              style={{ marginTop: 12 }}
             />
           </ScrollView>
         </View>
@@ -1381,6 +1455,7 @@ function ServerLeavesScreen() {
 // ─── Preview Leaves Screen (`__DEV__ && isPreview`) ───────────────────────────
 
 function PreviewLeavesScreen() {
+  const routeParams = useLocalSearchParams<{ apply?: string }>();
   const user = useAuthStore(s => s.user);
   const isManager = canManageTeam(user?.role?.key || 'MEMBER');
   const me = personForRole(user?.role.key);
@@ -1401,7 +1476,7 @@ function PreviewLeavesScreen() {
   const [sectionTab, setSectionTab] = useState<'leaves' | 'comp'>('leaves');
   const [statusFilter, setStatusFilter] = useState<LeaveFilter>('All');
   const [openLeaveId, setOpenLeaveId] = useState<string | null>(null);
-  const [showNewModal, setShowNewModal] = useState(false);
+  const [showNewModal, setShowNewModal] = useState(routeParams.apply === '1');
   const [showAppealModal, setShowAppealModal] = useState(false);
   const [showCompModal, setShowCompModal] = useState(false);
 
@@ -1717,28 +1792,58 @@ function PreviewLeavesScreen() {
 
       <Modal visible={showNewModal} animationType="slide" onRequestClose={() => setShowNewModal(false)}>
         <View style={styles.screen}>
-          <V101Header title="Apply leave" showBack onBack={() => setShowNewModal(false)} />
+          <V101Header title="Apply leave" showBack showBell showAvatar onBack={() => setShowNewModal(false)} />
           <ScrollView contentContainerStyle={styles.scrollContent} keyboardShouldPersistTaps="handled">
-            <SectionLabel>Leave type</SectionLabel>
-            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chipRow}>
-              {PREVIEW_LEAVE_TYPES.map(ty => (
-                <FilterChip key={ty} label={ty} active={nlType === ty} onPress={() => setNlType(ty)} />
-              ))}
+            <BreadcrumbBar parts={['leaves', 'Apply leave']} />
+            <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={[styles.chipRow, { marginBottom: 12 }]}>
+              {PREVIEW_LEAVE_TYPES.map(ty => {
+                const active = nlType === ty;
+                return (
+                  <Pressable
+                    key={ty}
+                    style={[styles.applyTypePill, active && styles.applyTypePillActive]}
+                    onPress={() => setNlType(ty)}
+                  >
+                    <Text style={[styles.applyTypeTxt, active && styles.applyTypeTxtActive]}>
+                      {ty === 'WFH' ? 'Work From Home' : ty}
+                    </Text>
+                  </Pressable>
+                );
+              })}
             </ScrollView>
-            <View style={{ flexDirection: 'row', gap: 8 }}>
+            <View style={{ flexDirection: 'row', gap: 10 }}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.label}>From (YYYY-MM-DD)</Text>
-                <TextInput style={styles.input} value={nlFrom} onChangeText={setNlFrom} />
+                <Text style={styles.applyFieldLbl}>FROM</Text>
+                <View style={styles.dateFieldBox}>
+                  <TextInput style={styles.dateFieldInput} value={nlFrom} onChangeText={setNlFrom} />
+                  <Feather name="calendar" size={14} color={Colors.textMuted} />
+                </View>
               </View>
               <View style={{ flex: 1 }}>
-                <Text style={styles.label}>To (YYYY-MM-DD)</Text>
-                <TextInput style={styles.input} value={nlTo} onChangeText={setNlTo} />
+                <Text style={styles.applyFieldLbl}>TO</Text>
+                <View style={styles.dateFieldBox}>
+                  <TextInput style={styles.dateFieldInput} value={nlTo} onChangeText={setNlTo} />
+                  <Feather name="calendar" size={14} color={Colors.textMuted} />
+                </View>
               </View>
             </View>
-            <Text style={styles.label}>Working days</Text>
-            <TextInput style={styles.input} value={nlDays} onChangeText={setNlDays} keyboardType="numeric" />
-            <Text style={styles.label}>Reason *</Text>
-            <TextInput style={[styles.input, { minHeight: 80, textAlignVertical: 'top' }]} value={nlWhy} onChangeText={setNlWhy} placeholder="Your approver sees this" multiline />
+            <V101Card style={{ marginTop: 12 }}>
+              <KvRow label="Working days" value={nlDays} mono />
+              <KvRow
+                label="Balance"
+                value={`${myBalances.find(b => b.ty === nlType)?.left ?? 0} left`}
+              />
+              <KvRow label="Approver" value={me.to || 'Rajender Reddy'} last />
+            </V101Card>
+            <Text style={styles.applyFieldLbl}>REASON</Text>
+            <TextInput
+              style={styles.applyReasonInput}
+              value={nlWhy}
+              onChangeText={setNlWhy}
+              placeholder="Your approver sees this"
+              placeholderTextColor={Colors.textLight}
+              multiline
+            />
             <PrimaryButton icon="send" label="Send for approval" onPress={handleApplyLeave} style={{ marginTop: 12 }} />
           </ScrollView>
         </View>
@@ -1782,10 +1887,10 @@ const styles = StyleSheet.create({
   balRow: { flexDirection: 'row', gap: 6, marginBottom: 10 },
   balTile: {
     flex: 1,
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.creamWarm,
     borderRadius: Radius.md,
     borderWidth: 1,
-    borderColor: Colors.border,
+    borderColor: Colors.borderWarm,
     padding: 8,
     alignItems: 'center',
   },
@@ -1837,4 +1942,80 @@ const styles = StyleSheet.create({
   modalSheet: { backgroundColor: '#FFF', padding: 20, paddingBottom: 34, borderTopLeftRadius: 20, borderTopRightRadius: 20 },
   lightbox: { flex: 1, backgroundColor: '#000000DD', justifyContent: 'center', alignItems: 'center', padding: 16 },
   lightboxImg: { width: '100%', height: '80%' },
+  applyTypePill: {
+    paddingHorizontal: 13,
+    paddingVertical: 6,
+    borderRadius: 16,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D9E2DC',
+  },
+  applyTypePillActive: {
+    backgroundColor: '#E8F3ED',
+    borderColor: Colors.primaryDark,
+  },
+  applyTypeTxt: {
+    fontFamily: FontFamily.semibold,
+    fontSize: 12,
+    color: '#33413A',
+  },
+  applyTypeTxtActive: {
+    color: Colors.primaryDark,
+  },
+  applyFieldLbl: {
+    fontFamily: FontFamily.bold,
+    fontSize: 9.5,
+    letterSpacing: 0.7,
+    color: Colors.textMuted,
+    marginTop: 10,
+    marginBottom: 5,
+  },
+  dateFieldBox: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D9E2DC',
+    borderRadius: 12,
+    paddingHorizontal: 11,
+    paddingVertical: 8,
+  },
+  dateFieldInput: {
+    flex: 1,
+    fontFamily: FontFamily.regular,
+    fontSize: 12.5,
+    color: Colors.text,
+    padding: 0,
+  },
+  applyReasonInput: {
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D9E2DC',
+    borderRadius: 12,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+    minHeight: 74,
+    textAlignVertical: 'top',
+    fontFamily: FontFamily.regular,
+    fontSize: 13,
+    color: Colors.text,
+  },
+  attachOutlineBtn: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+    gap: 8,
+    height: 40,
+    backgroundColor: '#FFFFFF',
+    borderWidth: 1,
+    borderColor: '#D9E2DC',
+    borderRadius: 14,
+    paddingHorizontal: 14,
+  },
+  attachOutlineTxt: {
+    fontFamily: FontFamily.semibold,
+    fontSize: 12.5,
+    color: Colors.primaryDark,
+  },
 });

@@ -11,6 +11,7 @@ import {
   fetchPeopleDirectoryBundle,
   fetchPersonProfileBundle,
   filterDirectoryEntries,
+  sortDirectoryEntries,
   updateEmployeeProfile,
 } from '../src/services/directory';
 import { setBearerToken, setCsrfToken } from '../src/lib/api';
@@ -307,5 +308,30 @@ describe('People Directory & Profile Reconciliation', () => {
     expect(url).toContain('/employees/emp-1');
     expect(opts.method).toBe('PATCH');
     expect(JSON.parse(opts.body as string)).toEqual({ phone: '+91 99999 00000', version: 3 });
+  });
+
+  test('sortDirectoryEntries and filterDirectoryEntries sort by Name, Status, Check-in, and Office', () => {
+    const entries = enrichDirectoryEmployees({
+      employees,
+      roles,
+      offices,
+      departments,
+      designations,
+      attendance: [
+        { employeeId: 'emp-mgr', date: '2026-12-25', status: 'late', lateMinutes: 12, checkInAt: '2026-12-25T04:15:00Z' },
+        { employeeId: 'emp-1', date: '2026-12-25', status: 'present', checkInAt: '2026-12-25T03:30:00Z' },
+        { employeeId: 'emp-2', date: '2026-12-25', status: 'absent' },
+      ],
+      leaveRequests: [],
+      timezone: 'Asia/Kolkata',
+    });
+
+    expect(sortDirectoryEntries(entries, 'name', 'asc').map(e => e.id)).toEqual(['emp-2', 'emp-mgr', 'emp-1']);
+    expect(sortDirectoryEntries(entries, 'name', 'desc').map(e => e.id)).toEqual(['emp-1', 'emp-mgr', 'emp-2']);
+    expect(sortDirectoryEntries(entries, 'status', 'asc').map(e => e.id)).toEqual(['emp-1', 'emp-mgr', 'emp-2']);
+    expect(sortDirectoryEntries(entries, 'checkin', 'asc').map(e => e.id)).toEqual(['emp-1', 'emp-mgr', 'emp-2']);
+    expect(
+      filterDirectoryEntries(entries, { tab: 'dir', sortBy: 'office', sortDir: 'asc' }).map(e => e.id),
+    ).toEqual(['emp-mgr', 'emp-1', 'emp-2']);
   });
 });

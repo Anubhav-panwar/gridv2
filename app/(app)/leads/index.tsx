@@ -30,6 +30,7 @@ import { V101Header } from '../../../src/components/v101/V101Header';
 import {
   FloatingFab,
   PrimaryButton,
+  SearchBar,
   TagPill,
   toneForBand,
   toneForStage,
@@ -129,6 +130,8 @@ type BoardLead = {
   state: string;
   plant: string;
   contact: string;
+  phone: string;
+  notes: string;
   desig: string;
   fuel: string;
   stage: string;
@@ -322,6 +325,8 @@ function ServerLeadsIndexScreen() {
         state: stateName,
         plant: plantName,
         contact: l.contactName || '',
+        phone: l.phone || '',
+        notes: [l.notes, l.consumptionNotes].filter(Boolean).join(' '),
         desig: l.designation || '',
         fuel: fuelName,
         stage: stageName,
@@ -759,6 +764,8 @@ function PreviewLeadsIndexScreen() {
           state: l.state,
           plant: l.plant,
           contact: l.contact,
+          phone: l.phone || '',
+          notes: l.note || '',
           desig: l.desig || '',
           fuel: l.cur?.fuel || l.fuel,
           stage: l.st,
@@ -948,7 +955,7 @@ function LeadsBoard({
       const isOpen = !l.isClosed;
       if (
         q &&
-        !`${l.code} ${l.name} ${l.city} ${l.state} ${l.fuel} ${l.plant} ${l.equip} ${l.contact} ${l.owner}`
+        !`${l.code} ${l.name} ${l.city} ${l.state} ${l.fuel} ${l.plant} ${l.equip} ${l.contact} ${l.phone} ${l.notes} ${l.owner}`
           .toLowerCase()
           .includes(q)
       ) {
@@ -963,8 +970,8 @@ function LeadsBoard({
       if (priorityFilter !== 'All' && priorityFilter !== 'Won' && l.band !== priorityFilter) return false;
 
       if (stageFilter !== 'All stages' && l.stage !== stageFilter) return false;
-      if (fuelFilter !== 'All fuels' && !l.fuel.toLowerCase().includes(fuelFilter.toLowerCase().slice(0, 8))) return false;
-      if (plantFilter !== 'All plant types' && !l.plant.toLowerCase().includes(plantFilter.toLowerCase().slice(0, 8))) return false;
+      if (fuelFilter !== 'All fuels' && !l.fuel.toLowerCase().includes(fuelFilter.toLowerCase())) return false;
+      if (plantFilter !== 'All plant types' && !l.plant.toLowerCase().includes(plantFilter.toLowerCase())) return false;
       return true;
     });
 
@@ -1131,6 +1138,14 @@ function LeadsBoard({
           })}
         </View>
 
+        <Text style={styles.segExplainer}>
+          {seg === 'ind'
+            ? 'Industrial LPG conversion · furnace oil, LDO, HSD & solid-fuel plants.'
+            : seg === 'retail'
+            ? 'Commercial cylinders · hotels, restaurants, canteens, hostels & hospitals.'
+            : 'SAAS / TEaaS · turnkey steam & heat billed by tariff with zero client capex.'}
+        </Text>
+
         {showFilterBanner ? (
           <View style={styles.bannerBar}>
             <Text style={styles.bannerText} numberOfLines={1}>
@@ -1255,23 +1270,13 @@ function LeadsBoard({
           </Pressable>
         </View>
 
-        {!showFilterBanner || query.length > 0 ? (
-          <View style={styles.searchBox}>
-            <Feather name="search" size={14} color={Colors.textLight} />
-            <TextInput
-              style={styles.searchInput}
-              value={query}
-              onChangeText={setQuery}
-              placeholder="Search company, city, state, contact, phone, notes…"
-              placeholderTextColor={Colors.textLight}
-            />
-            {query.length > 0 ? (
-              <Pressable onPress={() => setQuery('')} hitSlop={8}>
-                <Feather name="x-circle" size={14} color={Colors.textLight} />
-              </Pressable>
-            ) : null}
-          </View>
-        ) : null}
+        <View style={{ marginBottom: 8 }}>
+          <SearchBar
+            value={query}
+            onChangeText={setQuery}
+            placeholder="Search company, city, state, contact, phone, notes…"
+          />
+        </View>
 
         {!showFilterBanner ? (
           <View style={styles.ddRow}>
@@ -1895,12 +1900,12 @@ const styles = StyleSheet.create({
   kpiTile: {
     width: '32%',
     flexGrow: 1,
-    backgroundColor: Colors.cream,
+    backgroundColor: Colors.creamWarm,
     borderRadius: 14,
     paddingHorizontal: 9,
     paddingVertical: 9,
   },
-  kpiNum: { fontFamily: FontFamily.bold, fontSize: 18, color: Colors.text },
+  kpiNum: { fontFamily: FontFamily.extraBold, fontSize: 15, color: Colors.text },
   kpiHead: {
     fontFamily: FontFamily.bold,
     fontSize: 9,
@@ -1908,7 +1913,7 @@ const styles = StyleSheet.create({
     color: Colors.textMuted,
     marginTop: 2,
   },
-  kpiSub: { fontFamily: FontFamily.regular, fontSize: 9.5, color: Colors.textMuted, marginTop: 2, lineHeight: 12 },
+  kpiSub: { fontFamily: FontFamily.regular, fontSize: 8.5, color: Colors.textMuted, marginTop: 2, lineHeight: 11 },
 
   searchBox: {
     flexDirection: 'row',
@@ -1923,6 +1928,13 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   searchInput: { flex: 1, fontFamily: FontFamily.regular, fontSize: 12.5, color: Colors.text, padding: 0 },
+  segExplainer: {
+    fontFamily: FontFamily.regular,
+    fontSize: 11.5,
+    color: Colors.textMuted,
+    marginBottom: 8,
+    lineHeight: 16,
+  },
 
   ddRow: { flexDirection: 'row', gap: 8, marginBottom: 8 },
   ddGrid2: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
@@ -2003,8 +2015,10 @@ const styles = StyleSheet.create({
   },
 
   leadCard: {
-    backgroundColor: Colors.cream,
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
+    borderWidth: 1,
+    borderColor: Colors.borderWarm,
     padding: 13,
     marginBottom: 10,
   },

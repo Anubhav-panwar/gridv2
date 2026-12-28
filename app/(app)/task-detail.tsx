@@ -832,7 +832,7 @@ function PreviewTaskDetailScreen() {
 }
 
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: Colors.background },
+  root: { flex: 1, backgroundColor: '#FFFFFF' },
   content: { padding: 14, paddingBottom: 40 },
   title: { fontFamily: FontFamily.bold, fontSize: 18, color: Colors.text, lineHeight: 24 },
   metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8, marginBottom: 12 },

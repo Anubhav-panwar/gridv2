@@ -179,7 +179,7 @@ function ServerMoreScreen() {
         ) : null}
         {canRead('inventory') ? (
           <MoreCardRow
-            icon="menu"
+            icon="package"
             title="Stock & deliveries"
             sub="Stock by warehouse, serial numbers, material requests, proof of delivery"
             badgeCount={stockBadge}
@@ -188,9 +188,9 @@ function ServerMoreScreen() {
         ) : null}
         {canRead('items') ? (
           <MoreCardRow
-            icon="plus"
+            icon="file-plus"
             title="New item requests"
-            sub={isAdmin ? 'Review, edit, approve or reject new items' : 'Create an item · track Admin’s approval'}
+            sub={isAdmin ? "Review, edit, approve or reject new items" : "Create an item \u00B7 track Admin’s approval"}
             badgeCount={itemReqBadge}
             onPress={() => router.push('/(app)/items/new-request')}
           />
@@ -252,7 +252,7 @@ function ServerMoreScreen() {
         <Text style={styles.sectionLbl}>RULES AND ACCESS</Text>
         {canRead('priority-rules') ? (
           <MoreCardRow
-            icon="check"
+            icon="sliders"
             title="Priority parameters"
             sub="Lead score, bands, prices and cadence"
             rightText={isAdmin ? 'edit' : 'read-only'}
@@ -261,7 +261,7 @@ function ServerMoreScreen() {
         ) : null}
         {canRead('masters') ? (
           <MoreCardRow
-            icon="file-text"
+            icon="database"
             title="Masters"
             sub="Plant types, equipment and fuels"
             rightText={isAdmin ? 'edit' : 'read-only'}
@@ -294,7 +294,7 @@ function ServerMoreScreen() {
         ) : null}
         {canViewSystemActivity(permissions, roleKey) ? (
           <MoreCardRow
-            icon="list"
+            icon="monitor"
             title="System activity"
             sub="Audit log of creates, edits and approvals"
             onPress={() => router.push('/(app)/activity')}
@@ -328,7 +328,7 @@ function ServerMoreScreen() {
         ) : null}
         {canRead('proposals') ? (
           <MoreCardRow
-            icon="file-text"
+            icon="edit-2"
             title="Proposal Builder"
             sub="Customer proposals and calculations"
             onPress={() => router.push('/(app)/proposal')}
@@ -344,7 +344,7 @@ function ServerMoreScreen() {
         ) : null}
         {canRead('leads') || canRead('tasks') ? (
           <MoreCardRow
-            icon="repeat"
+            icon="arrow-right-circle"
             title="Follow-ups"
             sub="Overdue and upcoming lead follow-ups"
             onPress={() => router.push('/(app)/followups')}
@@ -353,7 +353,7 @@ function ServerMoreScreen() {
 
         <Text style={styles.sectionLbl}>HELP</Text>
         <MoreCardRow
-          icon="search"
+          icon="help-circle"
           title="Help & shortcuts"
           sub="How-tos and support"
           onPress={() => router.push('/(app)/help')}
@@ -475,7 +475,7 @@ function PreviewMoreScreen() {
           <Feather name="chevron-right" size={15} color={Colors.textMuted} />
         </Pressable>
 
-        <MoreCardRow icon="layers" title="V101 screens" sub="Browse all sample screens and flows" onPress={() => router.push('/v101/all')} />
+        {__DEV__ && <MoreCardRow icon="layers" title="V101 screens" sub="Browse all sample screens and flows" onPress={() => router.push('/v101/all')} />}
         {/* Primary V101 Menu Cards matching exact order & badges of Phone #9 */}
         <MoreCardRow
           icon="calendar"
@@ -499,16 +499,16 @@ function PreviewMoreScreen() {
           onPress={() => router.push('/(app)/timings')}
         />
         <MoreCardRow
-          icon="menu"
+          icon="package"
           title="Stock & deliveries"
           sub="Stock by warehouse, serial numbers, material requests, proof of delivery"
           badgeCount={stockBadge}
           onPress={() => router.push('/(app)/inventory')}
         />
         <MoreCardRow
-          icon="plus"
+          icon="file-plus"
           title="New item requests"
-          sub={isAdmin ? 'Review, edit, approve or reject new items' : 'Create an item · track Admin’s approval'}
+          sub={isAdmin ? "Review, edit, approve or reject new items" : "Create an item \u00B7 track Admin’s approval"}
           badgeCount={itemReqBadge}
           onPress={() => router.push('/(app)/items/new-request')}
         />
@@ -563,7 +563,7 @@ function PreviewMoreScreen() {
         <Text style={styles.sectionLbl}>RULES AND ACCESS</Text>
         {isManager ? (
           <MoreCardRow
-            icon="check"
+            icon="sliders"
             title="Priority parameters"
             sub="Lead score, bands, prices and cadence"
             rightText={isAdmin ? 'edit' : 'read-only'}
@@ -571,7 +571,7 @@ function PreviewMoreScreen() {
           />
         ) : null}
         <MoreCardRow
-          icon="file-text"
+          icon="database"
           title="Masters"
           sub="Plant types, equipment and fuels"
           rightText={isAdmin ? 'edit' : 'read-only'}
@@ -606,7 +606,7 @@ function PreviewMoreScreen() {
           onPress={() => router.push('/(app)/reports')}
         />
         <MoreCardRow
-          icon="file-text"
+          icon="edit-2"
           title="Proposal Builder"
           sub="HPCL prices, LPG savings, payback & BOQ"
           onPress={() => router.push('/(app)/proposal')}
@@ -619,7 +619,7 @@ function PreviewMoreScreen() {
           onPress={() => router.push('/(app)/items')}
         />
         <MoreCardRow
-          icon="repeat"
+          icon="arrow-right-circle"
           title="Follow-ups"
           sub="Overdue and upcoming lead follow-ups"
           onPress={() => router.push('/(app)/followups')}
@@ -627,7 +627,7 @@ function PreviewMoreScreen() {
 
         <Text style={styles.sectionLbl}>HELP</Text>
         <MoreCardRow
-          icon="search"
+          icon="help-circle"
           title="Help & shortcuts"
           sub="How-tos, shortcuts and support"
           onPress={() => router.push('/(app)/help')}
@@ -710,8 +710,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 11,
-    backgroundColor: Colors.cream,
+    backgroundColor: '#FFFFFF',
     borderRadius: Radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.borderWarm,
     padding: 12,
     marginBottom: 8,
   },
@@ -730,8 +732,10 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,
-    backgroundColor: Colors.cream,
+    backgroundColor: '#FFFFFF',
     borderRadius: Radius.lg,
+    borderWidth: 1,
+    borderColor: Colors.borderWarm,
     paddingHorizontal: 11,
     paddingVertical: 10,
     marginBottom: 8,

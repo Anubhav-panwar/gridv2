@@ -9,6 +9,7 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  Image,
   Modal,
   Pressable,
   RefreshControl,
@@ -24,7 +25,7 @@ import { Feather } from '@expo/vector-icons';
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useAuthStore } from '../../src/auth/store';
 import { canEditMasters, canManageTeam } from '../../src/auth/roles';
-import { Colors, FontFamily, Radius, formatDM } from '../../src/components/theme';
+import { Colors, FontFamily, Radius, V101Images, formatDM } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import { FilterChip, PrimaryButton, SectionLabel, TagPill, V101Card } from '../../src/components/v101/V101UI';
 import { personForRole, useV101Store, V101_TODAY } from '../../src/v101/store';
@@ -477,7 +478,25 @@ function NotificationRulesModal(props: {
           <SectionLabel>This device push status</SectionLabel>
           <V101Card>
             <View style={styles.rowBetween}>
-              <Text style={styles.title}>{`Platform: ${pushSummary.platform.toUpperCase()}`}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 10 }}>
+                <View
+                  style={{
+                    width: 28,
+                    height: 28,
+                    borderRadius: 14,
+                    backgroundColor: Colors.primary,
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                  }}
+                >
+                  <Image
+                    source={V101Images.gridNotificationIcon}
+                    style={{ width: 17, height: 17 }}
+                    resizeMode="contain"
+                  />
+                </View>
+                <Text style={styles.title}>{`Platform: ${pushSummary.platform.toUpperCase()}`}</Text>
+              </View>
               <TagPill
                 label={pushSummary.granted ? 'Push enabled' : 'Push off'}
                 tone={pushSummary.granted ? 'grn' : 'ter'}
@@ -856,16 +875,17 @@ const styles = StyleSheet.create({
   card: {
     flexDirection: 'row',
     gap: 10,
-    backgroundColor: Colors.cream,
+    backgroundColor: '#FFFFFF',
     borderRadius: 16,
+    borderWidth: 1,
+    borderColor: Colors.borderWarm,
     paddingHorizontal: 12,
     paddingVertical: 10,
     marginBottom: 8,
     alignItems: 'flex-start',
   },
   cardUnread: {
-    borderWidth: 1,
-    borderColor: '#CFE0D6',
+    borderColor: Colors.primary,
   },
   unreadDot: {
     width: 7,
