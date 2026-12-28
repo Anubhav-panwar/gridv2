@@ -3,6 +3,7 @@ import * as Notifications from 'expo-notifications';
 import Constants from 'expo-constants';
 import * as SecureStore from 'expo-secure-store';
 import { request } from './api';
+import { getDeviceIdentity } from './deviceIdentity';
 
 const PUSH_TOKEN_KEY = 'grid.push.registered_token.v1';
 
@@ -199,14 +200,26 @@ export async function registerExpoPushToken(): Promise<string | null> {
     const tokenRes = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined);
     const token = tokenRes?.data?.trim();
     if (!token) return null;
+    const device = await getDeviceIdentity();
     await request('/notifications/push-token', {
       method: 'POST',
-      body: JSON.stringify({ token, platform: Platform.OS }),
+      body: JSON.stringify({
+        token,
+        platform: device.platform,
+        deviceId: device.deviceId,
+        deviceName: device.deviceName,
+        model: device.model,
+        manufacturer: device.manufacturer,
+        osVersion: device.osVersion,
+        appVersion: device.appVersion,
+        appBuild: device.appBuild,
+      }),
     });
     lastRegisteredToken = token;
     await SecureStore.setItemAsync(PUSH_TOKEN_KEY, token).catch(() => undefined);
     return token;
-  } catch {
+  } catch (err) {
+    console.warn('[push] token registration failed:', err instanceof Error ? err.message : String(err));
     return null;
   }
 }

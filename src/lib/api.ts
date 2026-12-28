@@ -1,4 +1,5 @@
 import * as SecureStore from 'expo-secure-store';
+import { getCachedDeviceHeaders } from './deviceHeadersCache';
 
 const DEFAULT_API_BASE = 'https://gridv2api.clearenergy.ai/api/v1';
 
@@ -120,6 +121,10 @@ export async function requestWithMeta<T>(
     }
   }
   const headers = new Headers(options.headers);
+  const devHeaders = getCachedDeviceHeaders();
+  for (const [hk, hv] of Object.entries(devHeaders)) {
+    if (!headers.has(hk)) headers.set(hk, hv);
+  }
   const sessionAtStart = csrfToken;
   const bearerAtStart = bearerToken;
   if (options.body && !(typeof FormData !== 'undefined' && options.body instanceof FormData) && !headers.has('Content-Type')) headers.set('Content-Type', 'application/json');

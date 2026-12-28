@@ -22,6 +22,7 @@ import { useAuthStore } from '../../auth/store';
 import { canManageTeam, hasModuleAccess } from '../../auth/roles';
 import { isValidIsoDate } from '../../utils/validation';
 import { Colors, FontFamily, Radius } from '../theme';
+import { getDeviceId } from '../../lib/deviceIdentity';
 import { V101Header } from './V101Header';
 import { TeamFieldMap } from './TeamLiveMapWebView';
 import { VisitMediaComposer, VisitMediaViewer } from './VisitMediaSection';
@@ -833,7 +834,7 @@ export function ServerFieldActivityScreen() {
             longitude: gps.longitude,
             accuracyMetres: gps.accuracyMetres,
             speedMetresPerSecond: gps.speedMetresPerSecond,
-            deviceId: Platform.OS,
+            deviceId: await getDeviceId().catch(() => Platform.OS),
           }).catch(() => undefined);
         }
         try {
@@ -889,7 +890,7 @@ export function ServerFieldActivityScreen() {
               longitude: gps?.longitude,
               accuracyMetres: gps?.accuracyMetres,
               locationUnavailableReason: gps ? undefined : 'GPS unavailable offline',
-              deviceId: Platform.OS,
+              deviceId: await getDeviceId().catch(() => Platform.OS),
             },
           });
           if (gps) {
@@ -897,7 +898,7 @@ export function ServerFieldActivityScreen() {
               latitude: gps.latitude,
               longitude: gps.longitude,
               accuracyMetres: gps.accuracyMetres,
-              deviceId: Platform.OS,
+              deviceId: await getDeviceId().catch(() => Platform.OS),
             }).catch(() => undefined);
           }
           await refreshTrackingState();
@@ -919,7 +920,7 @@ export function ServerFieldActivityScreen() {
           longitude: gps.longitude,
           accuracyMetres: gps.accuracyMetres,
           speedMetresPerSecond: gps.speedMetresPerSecond,
-          deviceId: Platform.OS,
+          deviceId: await getDeviceId().catch(() => Platform.OS),
         }).catch(() => undefined);
       }
       try {
@@ -966,7 +967,7 @@ export function ServerFieldActivityScreen() {
           accuracyMetres: gps.accuracyMetres,
           speedMetresPerSecond: gps.speedMetresPerSecond,
           visitId: myRep?.activeVisit?.id,
-          deviceId: Platform.OS,
+          deviceId: await getDeviceId().catch(() => Platform.OS),
         });
       }
       const [locRes, qRes] = await Promise.all([
@@ -1058,7 +1059,7 @@ export function ServerFieldActivityScreen() {
           longitude: gps.longitude,
           accuracyMetres: gps.accuracyMetres,
           visitId: res.data?.id,
-          deviceId: Platform.OS,
+          deviceId: await getDeviceId().catch(() => Platform.OS),
         }).catch(() => undefined);
         void syncAllLocationQueues().catch(() => undefined);
         await invalidateField();
@@ -1087,7 +1088,7 @@ export function ServerFieldActivityScreen() {
             latitude: gps.latitude,
             longitude: gps.longitude,
             accuracyMetres: gps.accuracyMetres,
-            deviceId: Platform.OS,
+            deviceId: await getDeviceId().catch(() => Platform.OS),
           }).catch(() => undefined);
           await refreshTrackingState();
           Alert.alert('Saved offline', `Check-in at ${lead.companyName} queued locally for sync.`);
@@ -1137,7 +1138,7 @@ export function ServerFieldActivityScreen() {
             longitude: pending.coords.longitude,
             accuracyMetres: pending.coords.accuracyMetres,
             visitId: res.data?.id,
-            deviceId: Platform.OS,
+            deviceId: await getDeviceId().catch(() => Platform.OS),
           }).catch(() => undefined);
         }
         await syncAllLocationQueues().catch(() => undefined);
@@ -1179,7 +1180,7 @@ export function ServerFieldActivityScreen() {
                 longitude: pending.coords.longitude,
                 accuracyMetres: pending.coords.accuracyMetres,
                 outsideRadiusReason: reason,
-                deviceId: Platform.OS,
+                deviceId: await getDeviceId().catch(() => Platform.OS),
               },
             });
           } else if (pending.lead) {
@@ -1334,7 +1335,7 @@ export function ServerFieldActivityScreen() {
             longitude: gps.longitude,
             accuracyMetres: gps.accuracyMetres,
             visitId: active.id,
-            deviceId: Platform.OS,
+            deviceId: await getDeviceId().catch(() => Platform.OS),
           }).catch(() => undefined);
           void syncAllLocationQueues().catch(() => undefined);
         }

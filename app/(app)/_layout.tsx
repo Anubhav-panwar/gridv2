@@ -11,6 +11,7 @@ import { usePreviewStore } from '../../src/mocks/preview-store';
 import { Colors, FontFamily } from '../../src/components/theme';
 import { PreviewBanner } from '../../src/components/PreviewBanner';
 import { UnavailableScreen } from '../../src/components/UnavailableScreen';
+import { getDeviceIdentity } from '../../src/lib/deviceIdentity';
 import {
   registerExpoPushToken,
   subscribeNotificationReceived,
@@ -47,6 +48,7 @@ export default function AppLayout() {
 
   useEffect(() => {
     if (!user || isPreview) return;
+    void getDeviceIdentity().catch(() => undefined);
     void registerExpoPushToken();
     const unsubReceived = subscribeNotificationReceived();
     const unsubTap = subscribeNotificationTap(data => {

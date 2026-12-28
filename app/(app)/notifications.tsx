@@ -309,15 +309,15 @@ function ServerNotificationsScreen() {
   const handleRefreshPush = async () => {
     setRegisteringPush(true);
     try {
-      await registerExpoPushToken();
+      const registeredToken = await registerExpoPushToken();
       const next = await getNotificationPermissionSummary();
       setPushSummary(next);
       Alert.alert(
-        next.granted ? 'Push active' : 'Permission needed',
+        next.granted ? (registeredToken || next.token ? 'Push active' : 'Registration pending') : 'Permission needed',
         next.granted
-          ? next.token
+          ? registeredToken || next.token
             ? `Device registered for ${next.platform} push alerts.`
-            : 'Notification permission granted cleanly.'
+            : 'Notification permission is granted, but push token registration failed. Check internet connection or build credentials and try again.'
           : 'Enable notification permissions in your device Settings to receive push banners.',
       );
     } finally {
