@@ -9,7 +9,9 @@ import React, { useEffect, useMemo, useState } from 'react';
 import {
   ActivityIndicator,
   Alert,
+  AppState,
   Image,
+  Linking,
   Modal,
   Pressable,
   RefreshControl,
@@ -38,6 +40,7 @@ import {
 import {
   getNotificationPermissionSummary,
   registerExpoPushToken,
+  type NotificationPermissionSummary,
 } from '../../src/lib/notificationsBridge';
 import { openNotificationDestination } from '../../src/lib/notificationNavigation';
 import { clearNotificationEventsCache } from '../../src/services/notificationEvents';
@@ -166,10 +169,14 @@ function ServerNotificationsScreen() {
 
   const [catFilter, setCatFilter] = useState<CategoryFilter>('all');
   const [rulesOpen, setRulesOpen] = useState(false);
-  const [pushSummary, setPushSummary] = useState<{ granted: boolean; token: string | null; platform: string }>({
+  const [pushSummary, setPushSummary] = useState<NotificationPermissionSummary>({
     granted: false,
+    canAskAgain: true,
     token: null,
     platform: 'unknown',
+    lastError: null,
+    isExpoGoAndroid: false,
+    backgroundTaskRegistered: false,
   });
   const [registeringPush, setRegisteringPush] = useState(false);
   const [draftRules, setDraftRules] = useState<NormalizedNotificationSettings>(() =>
@@ -178,6 +185,14 @@ function ServerNotificationsScreen() {
 
   useEffect(() => {
     void getNotificationPermissionSummary().then(setPushSummary);
+    const sub = AppState.addEventListener('change', next => {
+      if (next === 'active') {
+        void registerExpoPushToken().finally(() => {
+          void getNotificationPermissionSummary().then(setPushSummary);
+        });
+      }
+    });
+    return () => sub.remove();
   }, []);
 
   useEffect(() => {
@@ -312,13 +327,22 @@ function ServerNotificationsScreen() {
       await registerExpoPushToken();
       const next = await getNotificationPermissionSummary();
       setPushSummary(next);
+      if (!next.granted) {
+        Alert.alert(
+          'Permission needed',
+          next.lastError || 'Enable notification permissions in your device Settings to receive push banners.',
+          [
+            { text: 'Cancel', style: 'cancel' },
+            { text: 'Open Settings', onPress: () => void Linking.openSettings() },
+          ],
+        );
+        return;
+      }
       Alert.alert(
-        next.granted ? 'Push active' : 'Permission needed',
-        next.granted
-          ? next.token
-            ? `Device registered for ${next.platform} push alerts.`
-            : 'Notification permission granted cleanly.'
-          : 'Enable notification permissions in your device Settings to receive push banners.',
+        next.token ? 'Push active' : 'Push registration incomplete',
+        next.token
+          ? `Device registered for ${next.platform} background & foreground push alerts.`
+          : next.lastError || 'Permission granted, but remote push token could not be fetched.',
       );
     } finally {
       setRegisteringPush(false);
@@ -447,7 +471,7 @@ function NotificationRulesModal(props: {
   saving: boolean;
   onChange: (next: NormalizedNotificationSettings) => void;
   onSave: () => void;
-  pushSummary: { granted: boolean; token: string | null; platform: string };
+  pushSummary: NotificationPermissionSummary;
   registeringPush: boolean;
   onRefreshPush: () => void;
 }) {
@@ -462,11 +486,21 @@ function NotificationRulesModal(props: {
     'Announcements',
   ];
 
+  const allAppPushEnabled = rules.events.every(ev => ev.App);
+
   const toggleEventChannel = (key: NotificationEventKey, ch: NotificationChannelKey) => {
     if (!isAdmin) return;
     onChange({
       ...rules,
       events: rules.events.map(ev => (ev.key === key ? { ...ev, [ch]: !ev[ch] } : ev)),
+    });
+  };
+
+  const enableAllAppPush = () => {
+    if (!isAdmin) return;
+    onChange({
+      ...rules,
+      events: rules.events.map(ev => ({ ...ev, App: true })),
     });
   };
 
@@ -504,18 +538,40 @@ function NotificationRulesModal(props: {
             </View>
             <Text style={styles.meta}>
               {pushSummary.token
-                ? `Expo token registered (${pushSummary.token.slice(0, 26)}…)`
-                : 'Tap Refresh push to register this phone for Android/iOS banners.'}
+                ? `Expo token registered (${pushSummary.token.slice(0, 26)}…) · Background task ${pushSummary.backgroundTaskRegistered ? 'ready' : 'active on build'}`
+                : 'Tap Enable / refresh push to register this phone for Android/iOS banners when app is open or closed.'}
             </Text>
-            <PrimaryButton
-              small
-              variant="outline"
-              icon="bell"
-              label={registeringPush ? 'Registering…' : 'Enable / refresh push'}
-              disabled={registeringPush}
-              onPress={onRefreshPush}
-              style={{ marginTop: 10 }}
-            />
+            {pushSummary.lastError ? (
+              <Text style={[styles.meta, { color: Colors.red, marginTop: 4 }]}>
+                {pushSummary.lastError}
+              </Text>
+            ) : null}
+            {pushSummary.isExpoGoAndroid ? (
+              <Text style={[styles.meta, { color: Colors.terracotta, marginTop: 4 }]}>
+                Note: Expo Go on Android only shows in-app alerts while open. Closed-app push requires an EAS APK/AAB build with FCM configured.
+              </Text>
+            ) : null}
+            <View style={{ flexDirection: 'row', gap: 8, marginTop: 10 }}>
+              <PrimaryButton
+                small
+                variant="outline"
+                icon="bell"
+                label={registeringPush ? 'Registering…' : 'Enable / refresh push'}
+                disabled={registeringPush}
+                onPress={onRefreshPush}
+                style={{ flex: 1 }}
+              />
+              {!pushSummary.granted ? (
+                <PrimaryButton
+                  small
+                  variant="outline"
+                  icon="settings"
+                  label="OS Settings"
+                  onPress={() => void Linking.openSettings()}
+                  style={{ flex: 1 }}
+                />
+              ) : null}
+            </View>
           </V101Card>
 
           <SectionLabel right={quietNow ? 'Active now' : 'Standard hours'}>
@@ -583,6 +639,16 @@ function NotificationRulesModal(props: {
           <SectionLabel right={`${rules.events.length} events`}>
             {isAdmin ? 'Who gets what (tap to toggle)' : 'Org notification rules (Admin controlled)'}
           </SectionLabel>
+          {isAdmin && !allAppPushEnabled ? (
+            <PrimaryButton
+              small
+              variant="outline"
+              icon="check-circle"
+              label="Enable App push for all 16 events"
+              onPress={enableAllAppPush}
+              style={{ marginBottom: 8 }}
+            />
+          ) : null}
           {categories.map(cat => (
             <V101Card key={cat}>
               <Text style={[styles.title, { color: Colors.primary, marginBottom: 6 }]}>{cat}</Text>
@@ -842,7 +908,15 @@ function PreviewNotificationsScreen() {
         saving={false}
         onChange={() => undefined}
         onSave={() => undefined}
-        pushSummary={{ granted: true, token: 'Preview Mode', platform: 'preview' }}
+        pushSummary={{
+          granted: true,
+          canAskAgain: true,
+          token: 'Preview Mode',
+          platform: 'preview',
+          lastError: null,
+          isExpoGoAndroid: false,
+          backgroundTaskRegistered: true,
+        }}
         registeringPush={false}
         onRefreshPush={() => Alert.alert('UI Preview Mode', 'Switch to live sign-in to register Android/iOS push tokens.')}
       />

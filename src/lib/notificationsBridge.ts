@@ -1,15 +1,62 @@
 import { Platform } from 'react-native';
 import * as Notifications from 'expo-notifications';
+import * as TaskManager from 'expo-task-manager';
 import Constants from 'expo-constants';
 import * as SecureStore from 'expo-secure-store';
 import { request } from './api';
 
 const PUSH_TOKEN_KEY = 'grid.push.registered_token.v1';
+const BACKGROUND_NOTIFICATION_TASK = 'BACKGROUND-NOTIFICATION-TASK';
 
 let handlerConfigured = false;
+let channelsConfigured = false;
 let lastRegisteredToken: string | null = null;
+let lastPushError: string | null = null;
+let backgroundTaskRegistered = false;
 const handledResponseIds = new Set<string>();
 const recentRemoteFingerprints = new Map<string, number>();
+
+export type NotificationPermissionSummary = {
+  granted: boolean;
+  canAskAgain: boolean;
+  token: string | null;
+  platform: string;
+  lastError: string | null;
+  isExpoGoAndroid: boolean;
+  backgroundTaskRegistered: boolean;
+};
+
+export function isExpoGoAndroidRuntime(): boolean {
+  if (Platform.OS !== 'android') return false;
+  const c = Constants as unknown as {
+    appOwnership?: string | null;
+    executionEnvironment?: string | null;
+  };
+  return c?.appOwnership === 'expo' || c?.executionEnvironment === 'storeClient';
+}
+
+// Must be defined at module level before any background notification can arrive.
+// Required by expo-notifications SDK 51+ to receive notifications when the app
+// is backgrounded or killed.
+if (Platform.OS !== 'web') {
+  try {
+    TaskManager.defineTask(BACKGROUND_NOTIFICATION_TASK, async ({ data, error }: TaskManager.TaskManagerTaskBody) => {
+      if (error) return;
+      try {
+        const notification = (data as { notification?: Notifications.Notification })?.notification;
+        const content = notification?.request?.content;
+        if (!content) return;
+        const d = (content.data || {}) as Record<string, unknown>;
+        recordReceivedPushFingerprint({
+          title: typeof content.title === 'string' ? content.title : undefined,
+          body: typeof content.body === 'string' ? content.body : undefined,
+          entityType: typeof d.entityType === 'string' ? d.entityType : undefined,
+          entityId: typeof d.entityId === 'string' ? d.entityId : undefined,
+        });
+      } catch {}
+    });
+  } catch {}
+}
 
 export type PushNotificationTapPayload = {
   entityType?: string;
@@ -60,12 +107,52 @@ export function wasPushRecentlyReceived(
 
 export function clearPushBridgeMemory() {
   lastRegisteredToken = null;
+  lastPushError = null;
+  backgroundTaskRegistered = false;
+  channelsConfigured = false;
   handledResponseIds.clear();
   recentRemoteFingerprints.clear();
 }
 
+export async function ensureAndroidNotificationChannels(): Promise<void> {
+  if (Platform.OS !== 'android') return;
+  try {
+    const publicVis = Notifications.AndroidNotificationVisibility?.PUBLIC;
+    await Notifications.setNotificationChannelAsync('default', {
+      name: 'Grid Notifications',
+      importance: Notifications.AndroidImportance.HIGH,
+      sound: 'default',
+      vibrationPattern: [0, 200, 120, 200],
+      enableVibrate: true,
+      enableLights: true,
+      lightColor: '#0F4A3A',
+      showBadge: true,
+      ...(publicVis !== undefined ? { lockscreenVisibility: publicVis } : {}),
+    });
+    await Notifications.setNotificationChannelAsync('urgent', {
+      name: 'Urgent Alerts',
+      importance: Notifications.AndroidImportance.MAX,
+      sound: 'default',
+      vibrationPattern: [0, 250, 150, 250],
+      enableVibrate: true,
+      enableLights: true,
+      lightColor: '#B8332A',
+      showBadge: true,
+      bypassDnd: true,
+      ...(publicVis !== undefined ? { lockscreenVisibility: publicVis } : {}),
+    });
+    channelsConfigured = true;
+  } catch {
+    // Non-fatal in test/web environments
+  }
+}
+
 export function configureNotificationHandler() {
-  if (handlerConfigured || Platform.OS === 'web') return;
+  if (Platform.OS === 'web') return;
+  if (Platform.OS === 'android' && !channelsConfigured) {
+    void ensureAndroidNotificationChannels();
+  }
+  if (handlerConfigured) return;
   handlerConfigured = true;
   try {
     Notifications.setNotificationHandler({
@@ -84,23 +171,17 @@ export function configureNotificationHandler() {
 export async function ensureNotificationPermissions(): Promise<boolean> {
   if (Platform.OS === 'web') return false;
   configureNotificationHandler();
+  await ensureAndroidNotificationChannels();
   try {
-    if (Platform.OS === 'android') {
-      await Notifications.setNotificationChannelAsync('default', {
-        name: 'Grid Notifications',
-        importance: Notifications.AndroidImportance.HIGH,
-        sound: 'default',
-        vibrationPattern: [0, 200, 120, 200],
-      });
-      await Notifications.setNotificationChannelAsync('urgent', {
-        name: 'Urgent Alerts',
-        importance: Notifications.AndroidImportance.MAX,
-        sound: 'default',
-        vibrationPattern: [0, 250, 150, 250],
-      });
-    }
     const existing = await Notifications.getPermissionsAsync();
-    if (existing.status === 'granted') return true;
+    const iosProv = Notifications.IosAuthorizationStatus?.PROVISIONAL;
+    const isExistingGranted =
+      existing.status === 'granted' ||
+      (Platform.OS === 'ios' && iosProv !== undefined && existing.ios?.status === iosProv);
+    if (isExistingGranted) {
+      lastPushError = null;
+      return true;
+    }
     const requested = await Notifications.requestPermissionsAsync({
       ios: {
         allowAlert: true,
@@ -108,24 +189,43 @@ export async function ensureNotificationPermissions(): Promise<boolean> {
         allowSound: true,
       },
     });
-    return requested.status === 'granted';
-  } catch {
+    const isReqGranted =
+      requested.status === 'granted' ||
+      (Platform.OS === 'ios' && iosProv !== undefined && requested.ios?.status === iosProv);
+    if (!isReqGranted) {
+      lastPushError = 'Notification permission is off. Enable notifications in phone Settings.';
+    } else {
+      lastPushError = null;
+    }
+    return isReqGranted;
+  } catch (err) {
+    lastPushError = err instanceof Error ? err.message : 'Unable to request notification permission.';
     return false;
   }
 }
 
-export async function getNotificationPermissionSummary(): Promise<{
-  granted: boolean;
-  token: string | null;
-  platform: string;
-}> {
+export async function getNotificationPermissionSummary(): Promise<NotificationPermissionSummary> {
+  const isExpoGoAndroid = isExpoGoAndroidRuntime();
   if (Platform.OS === 'web') {
-    return { granted: false, token: null, platform: 'web' };
+    return {
+      granted: false,
+      canAskAgain: false,
+      token: null,
+      platform: 'web',
+      lastError: null,
+      isExpoGoAndroid: false,
+      backgroundTaskRegistered: false,
+    };
   }
   let granted = false;
+  let canAskAgain = true;
   try {
     const perm = await Notifications.getPermissionsAsync();
-    granted = perm.status === 'granted';
+    const iosProv = Notifications.IosAuthorizationStatus?.PROVISIONAL;
+    granted =
+      perm.status === 'granted' ||
+      (Platform.OS === 'ios' && iosProv !== undefined && perm.ios?.status === iosProv);
+    if (typeof perm.canAskAgain === 'boolean') canAskAgain = perm.canAskAgain;
   } catch {
     granted = false;
   }
@@ -137,7 +237,15 @@ export async function getNotificationPermissionSummary(): Promise<{
       token = null;
     }
   }
-  return { granted, token, platform: Platform.OS };
+  return {
+    granted,
+    canAskAgain,
+    token,
+    platform: Platform.OS,
+    lastError: lastPushError,
+    isExpoGoAndroid,
+    backgroundTaskRegistered,
+  };
 }
 
 export async function showLocalNotification(params: {
@@ -188,8 +296,40 @@ export async function syncBadgeCount(count: number) {
   }
 }
 
+async function ensureBackgroundNotificationTaskRegistered(): Promise<void> {
+  if (Platform.OS === 'web') return;
+  try {
+    if (typeof Notifications.registerTaskAsync === 'function') {
+      await Notifications.registerTaskAsync(BACKGROUND_NOTIFICATION_TASK);
+      backgroundTaskRegistered = true;
+    }
+  } catch {
+    backgroundTaskRegistered = false;
+  }
+}
+
+async function postPushTokenWithRetry(token: string): Promise<void> {
+  let lastErr: unknown;
+  for (let attempt = 0; attempt < 2; attempt++) {
+    try {
+      await request('/notifications/push-token', {
+        method: 'POST',
+        body: JSON.stringify({ token, platform: Platform.OS }),
+      });
+      return;
+    } catch (err) {
+      lastErr = err;
+      if (attempt === 0) {
+        await new Promise(resolve => setTimeout(resolve, 400));
+      }
+    }
+  }
+  throw lastErr;
+}
+
 export async function registerExpoPushToken(): Promise<string | null> {
   if (Platform.OS === 'web') return null;
+  await ensureBackgroundNotificationTaskRegistered();
   const granted = await ensureNotificationPermissions();
   if (!granted) return null;
   try {
@@ -198,15 +338,26 @@ export async function registerExpoPushToken(): Promise<string | null> {
       (Constants as unknown as { easConfig?: { projectId?: string } }).easConfig?.projectId;
     const tokenRes = await Notifications.getExpoPushTokenAsync(projectId ? { projectId } : undefined);
     const token = tokenRes?.data?.trim();
-    if (!token) return null;
-    await request('/notifications/push-token', {
-      method: 'POST',
-      body: JSON.stringify({ token, platform: Platform.OS }),
-    });
+    if (!token) {
+      lastPushError = 'Device did not return an Expo push token.';
+      return null;
+    }
+    await postPushTokenWithRetry(token);
     lastRegisteredToken = token;
+    lastPushError = null;
     await SecureStore.setItemAsync(PUSH_TOKEN_KEY, token).catch(() => undefined);
+    await ensureBackgroundNotificationTaskRegistered();
     return token;
-  } catch {
+  } catch (err) {
+    const rawMsg = err instanceof Error ? err.message : String(err || '');
+    if (isExpoGoAndroidRuntime()) {
+      lastPushError =
+        'Android remote push is disabled inside Expo Go (SDK 53+). Install a preview/development APK build to receive notifications when the app is closed.';
+    } else if (rawMsg) {
+      lastPushError = rawMsg;
+    } else {
+      lastPushError = 'Unable to register device push token.';
+    }
     return null;
   }
 }
@@ -222,7 +373,12 @@ export async function unregisterExpoPushToken(): Promise<void> {
     }
   }
   lastRegisteredToken = null;
+  lastPushError = null;
+  backgroundTaskRegistered = false;
   await SecureStore.deleteItemAsync(PUSH_TOKEN_KEY).catch(() => undefined);
+  if (typeof Notifications.unregisterTaskAsync === 'function') {
+    await Notifications.unregisterTaskAsync(BACKGROUND_NOTIFICATION_TASK).catch(() => undefined);
+  }
   if (!token) return;
   try {
     await request(`/notifications/push-token?token=${encodeURIComponent(token)}`, {

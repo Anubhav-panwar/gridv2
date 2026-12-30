@@ -52,11 +52,19 @@ export default function AppLayout() {
     const unsubTap = subscribeNotificationTap(data => {
       void openNotificationDestination(data);
     });
+    const appStateSub = AppState.addEventListener('change', next => {
+      if (next === 'active') {
+        void registerExpoPushToken();
+        void queryClient.invalidateQueries({ queryKey: ['notifications', user.id] });
+        void queryClient.invalidateQueries({ queryKey: ['notifications-sources', user.id] });
+      }
+    });
     return () => {
       unsubReceived();
       unsubTap();
+      appStateSub.remove();
     };
-  }, [user, isPreview]);
+  }, [user, isPreview, queryClient]);
 
   useEffect(() => {
     if (!user || isPreview || Platform.OS === 'web') return;

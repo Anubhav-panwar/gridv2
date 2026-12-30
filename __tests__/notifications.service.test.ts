@@ -14,15 +14,28 @@ jest.mock('expo-secure-store', () => ({
   }),
 }));
 
+const mockConstants = {
+  appOwnership: null as string | null,
+  executionEnvironment: 'bare',
+  expoConfig: { extra: { eas: { projectId: '778677f5-ac0e-4178-8330-f4efce2d9f98' } } },
+};
+
 jest.mock('expo-constants', () => ({
   __esModule: true,
-  default: { expoConfig: { extra: { eas: { projectId: '778677f5-ac0e-4178-8330-f4efce2d9f98' } } } },
+  default: mockConstants,
+}));
+
+const mockRegisterTaskAsync = jest.fn(async () => undefined);
+const mockUnregisterTaskAsync = jest.fn(async () => undefined);
+
+jest.mock('expo-task-manager', () => ({
+  defineTask: jest.fn(),
 }));
 
 const mockScheduleNotificationAsync = jest.fn(async () => 'local-id-1');
 const mockSetNotificationChannelAsync = jest.fn(async () => undefined);
-const mockGetPermissionsAsync = jest.fn(async () => ({ status: 'granted' }));
-const mockRequestPermissionsAsync = jest.fn(async () => ({ status: 'granted' }));
+const mockGetPermissionsAsync = jest.fn(async () => ({ status: 'granted', canAskAgain: true }));
+const mockRequestPermissionsAsync = jest.fn(async () => ({ status: 'granted', canAskAgain: true }));
 const mockGetExpoPushTokenAsync = jest.fn(async () => ({ data: 'ExponentPushToken[test-token-123]' }));
 const mockSetBadgeCountAsync = jest.fn(async () => undefined);
 const mockAddReceivedListener = jest.fn(() => ({ remove: jest.fn() }));
@@ -31,6 +44,8 @@ const mockGetLastResponseAsync = jest.fn(async () => null);
 
 jest.mock('expo-notifications', () => ({
   AndroidImportance: { HIGH: 4, MAX: 5 },
+  AndroidNotificationVisibility: { PUBLIC: 1 },
+  IosAuthorizationStatus: { PROVISIONAL: 3 },
   setNotificationHandler: jest.fn(),
   setNotificationChannelAsync: mockSetNotificationChannelAsync,
   getPermissionsAsync: mockGetPermissionsAsync,
@@ -41,6 +56,8 @@ jest.mock('expo-notifications', () => ({
   addNotificationReceivedListener: mockAddReceivedListener,
   addNotificationResponseReceivedListener: mockAddResponseListener,
   getLastNotificationResponseAsync: mockGetLastResponseAsync,
+  registerTaskAsync: mockRegisterTaskAsync,
+  unregisterTaskAsync: mockUnregisterTaskAsync,
 }));
 
 jest.mock('../src/lib/api', () => ({ request: jest.fn() }));
@@ -49,6 +66,7 @@ import { Platform } from 'react-native';
 import { request } from '../src/lib/api';
 import {
   clearPushBridgeMemory,
+  getNotificationPermissionSummary,
   recordReceivedPushFingerprint,
   registerExpoPushToken,
   showLocalNotification,
@@ -93,6 +111,8 @@ beforeEach(() => {
   clearPushBridgeMemory();
   clearNotificationEventsCache();
   (Platform as { OS: string }).OS = 'android';
+  mockConstants.appOwnership = null;
+  mockConstants.executionEnvironment = 'bare';
   mockRequest.mockReset();
 });
 
@@ -485,4 +505,46 @@ test('deriveMockupInboxEvents and fireOnceForDerivedEvents deliver one notificat
   // Derived read marks persist per user
   const readMap = await markDerivedNotificationRead('u-mgr', mgrDeduped[0].dedupKey);
   expect(readMap[mgrDeduped[0].dedupKey]).toBeTruthy();
+});
+
+test('background notification task, Android lockscreen channels, POST retry, and Expo Go diagnostics work cleanly', async () => {
+  // Retry once on transient network failure during /notifications/push-token POST
+  mockRequest
+    .mockRejectedValueOnce(new Error('Network timeout'))
+    .mockResolvedValueOnce({ data: { registered: true } });
+
+  const token = await registerExpoPushToken();
+  expect(token).toBe('ExponentPushToken[test-token-123]');
+  expect(mockRegisterTaskAsync).toHaveBeenCalledWith('BACKGROUND-NOTIFICATION-TASK');
+  expect(mockSetNotificationChannelAsync).toHaveBeenCalledWith(
+    'default',
+    expect.objectContaining({ lockscreenVisibility: 1, showBadge: true }),
+  );
+  expect(mockSetNotificationChannelAsync).toHaveBeenCalledWith(
+    'urgent',
+    expect.objectContaining({ lockscreenVisibility: 1, bypassDnd: true }),
+  );
+  expect(
+    mockRequest.mock.calls.filter(c => c[0] === '/notifications/push-token'),
+  ).toHaveLength(2);
+
+  const okSummary = await getNotificationPermissionSummary();
+  expect(okSummary.backgroundTaskRegistered).toBe(true);
+  expect(okSummary.lastError).toBeNull();
+  expect(okSummary.isExpoGoAndroid).toBe(false);
+
+  // Expo Go on Android surfaces actionable error instead of swallowing failure silently
+  clearPushBridgeMemory();
+  mockConstants.appOwnership = 'expo';
+  mockConstants.executionEnvironment = 'storeClient';
+  mockGetExpoPushTokenAsync.mockRejectedValueOnce(new Error('Removed from Expo Go'));
+  const expoGoToken = await registerExpoPushToken();
+  expect(expoGoToken).toBeNull();
+  const expoGoSummary = await getNotificationPermissionSummary();
+  expect(expoGoSummary.isExpoGoAndroid).toBe(true);
+  expect(expoGoSummary.lastError).toContain('preview/development APK build');
+
+  // All 16 mockup events default App push enabled
+  expect(NOTIFICATION_EVENT_CATALOG).toHaveLength(16);
+  expect(NOTIFICATION_EVENT_CATALOG.every(ev => ev.defaultChannels.App)).toBe(true);
 });
