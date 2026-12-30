@@ -25,6 +25,7 @@ import {
 } from '../../src/auth/roles';
 import { usePreviewStore } from '../../src/mocks/preview-store';
 import { getToday } from '../../src/services/dashboard';
+import { listWhatsappConversations } from '../../src/services/whatsapp';
 import { Colors, FontFamily, Radius, formatTime12 } from '../../src/components/theme';
 import { V101Header } from '../../src/components/v101/V101Header';
 import {
@@ -128,6 +129,12 @@ function ServerMoreScreen() {
     queryFn: ({ signal }) => getToday(signal),
     enabled: !!user?.id && canReadToday,
   });
+  const waSummaryQuery = useQuery({
+    queryKey: ['more-whatsapp-summary', user?.id],
+    queryFn: () => listWhatsappConversations({ limit: 1 }),
+    enabled: !!user?.id && canRead('whatsapp'),
+  });
+  const waSummary = waSummaryQuery.data;
   const todayData = todayQuery.data?.data;
 
   const leavesWaiting = isManager && todayData
@@ -151,6 +158,15 @@ function ServerMoreScreen() {
           <Feather name="chevron-right" size={15} color={Colors.textMuted} />
         </Pressable>
 
+        {canRead('whatsapp') && waSummary?.showInSidebar !== false ? (
+          <MoreCardRow
+            icon="message-circle"
+            title="WhatsApp"
+            sub="Inbox, contacts, templates and message history"
+            badgeCount={waSummary?.totalUnread || 0}
+            onPress={() => router.push('/(app)/whatsapp')}
+          />
+        ) : null}
         {canRead('leave') ? (
           <MoreCardRow
             icon="calendar"

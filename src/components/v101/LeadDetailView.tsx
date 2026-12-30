@@ -27,6 +27,7 @@ import {
   inr,
 } from '../theme';
 import { V101Header } from './V101Header';
+import { WhatsappSendSheet } from '../WhatsappSendSheet';
 import {
   BreadcrumbBar,
   CommunicationBar,
@@ -193,6 +194,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
   const [remindOpen, setRemindOpen] = useState(false);
   const [activityOpen, setActivityOpen] = useState(false);
   const [visitModalOpen, setVisitModalOpen] = useState(false);
+  const [waSheetOpen, setWaSheetOpen] = useState(false);
   const [busyAction, setBusyAction] = useState(false);
 
   const [actChannel, setActChannel] = useState<'Call' | 'Meeting' | 'Email' | 'Visit' | 'WhatsApp'>('Call');
@@ -918,12 +920,7 @@ function ServerLeadDetailView({ id }: { id?: string }) {
           fourthLabel={activeVisit ? 'Check out' : 'Check in'}
           fourthIcon="map-pin"
           onCall={() => openExternalPhone(lead.phone || undefined)}
-          onWhatsApp={() =>
-            openExternalWhatsApp(
-              lead.phone || undefined,
-              `Namaste ${lead.contactName || ''}, sharing Clear Energy LPG savings summary for ${lead.companyName}.`,
-            )
-          }
+          onWhatsApp={() => setWaSheetOpen(true)}
           onThird={() =>
             openExternalEmail(lead.email || 'contact@customer.in', `LPG Conversion Proposal · ${lead.companyName}`)
           }
@@ -1476,6 +1473,17 @@ function ServerLeadDetailView({ id }: { id?: string }) {
           </ScrollView>
         </View>
       </Modal>
+
+      <WhatsappSendSheet
+        visible={waSheetOpen}
+        onClose={() => setWaSheetOpen(false)}
+        recipientName={lead.contactName || lead.companyName || ''}
+        recipientPhone={lead.phone || ''}
+        defaultText={`Namaste ${lead.contactName || ''}, sharing Clear Energy LPG savings summary for ${lead.companyName}.`}
+        sourceModule="mobile_leads"
+        relatedEntityId={lead.id}
+        relatedEntityType="leads"
+      />
 
       <Modal
         visible={visitModalOpen}

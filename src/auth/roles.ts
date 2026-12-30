@@ -39,6 +39,7 @@ export function hasModuleAccess(
 ): boolean {
   if (roleKey.toUpperCase() === Role.ADMIN) return true;
   const grant = permissions.find(p => p.moduleCode === moduleCode);
+  if (!grant && moduleCode === 'whatsapp' && roleKey.toUpperCase() === Role.MANAGER && action === 'read') return true;
   if (!grant || grant.scope === 'none') return false;
   return grant.actions.includes(action);
 }
@@ -78,6 +79,7 @@ export const ROUTE_MODULE_MAP: Record<string, string> = {
   settings: 'settings',
   activity: 'activity',
   trash: 'trash',
+  whatsapp: 'whatsapp',
 };
 
 const ALWAYS_OPEN_ROUTES = new Set([

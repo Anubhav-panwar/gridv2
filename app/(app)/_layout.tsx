@@ -158,7 +158,7 @@ export default function AppLayout() {
               'followups', 'checkins', 'vendors', 'items', 'inventory',
               'reports', 'people', 'leaves', 'announcements', 'timings',
               'proposal', 'drafts', 'sync', 'priority', 'trash', 'help',
-              'offices', 'settings', 'activity',
+              'offices', 'settings', 'activity', 'whatsapp',
             ];
             if (!allowedRoutes.includes(route.name)) {
               return <UnavailableScreen route={route.name} />;
@@ -252,6 +252,7 @@ export default function AppLayout() {
         <Tabs.Screen name="activity" />
         <Tabs.Screen name="trash" />
         <Tabs.Screen name="help" />
+        <Tabs.Screen name="whatsapp" />
         </Tabs>
       </SafeAreaInsetsContext.Provider>
     </View>
