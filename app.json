@@ -43,7 +43,7 @@
       "typedRoutes": true
     },
     "android": {
-      "package": "com.clearenergy.gridv2",
+      "package": "com.clearenergy.grid",
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
         "monochromeImage": "./assets/adaptive-icon-monochrome.png",

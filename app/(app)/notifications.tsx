@@ -1,10 +1,5 @@
-      Alert.alert(
-        next.granted ? (registeredToken || next.token ? 'Push active' : 'Registration pending') : 'Permission needed',
-        next.granted
-          ? registeredToken || next.token
-            ?             : next.lastError || 'Notification permission is granted, but push token registration failed. Check internet connection or build credentials and try again.'
-          : 'Enable notification permissions in your device Settings to receive push banners.',
-      );Screen (`app/(app)/notifications.tsx`).
+/**
+ * Notifications Screen (`app/(app)/notifications.tsx`).
  * Unified Push + In-App Inbox covering all 16 mockup events across Tasks, Leads,
  * Leave, Attendance & field, and Announcements, plus Admin-editable rules (`settings/notifications`)
  * and Android/iOS Expo Push registration status.
