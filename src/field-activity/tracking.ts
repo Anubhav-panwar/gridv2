@@ -96,10 +96,19 @@ let startInFlight: Promise<TrackingSessionRecord> | null = null;
 
 // ─── Backend Live Tracking API Calls (via shared authenticated client) ───────
 
-export function startTrackingSession(deviceId?: string) {
+export async function startTrackingSession(deviceId?: string) {
+  let raw = deviceId && !['android', 'ios', 'web'].includes(deviceId.toLowerCase()) ? deviceId : undefined;
+  if (!raw) {
+    try {
+      const mod = await import('../lib/deviceIdentity');
+      raw = await mod.getDeviceId().catch(() => deviceId || undefined);
+    } catch {
+      raw = deviceId || undefined;
+    }
+  }
   return request<{ data: TrackingSessionRecord }>('/tracking/start', {
     method: 'POST',
-    body: JSON.stringify(deviceId ? { deviceId: deviceId.slice(0, 191) } : {}),
+    body: JSON.stringify(raw ? { deviceId: raw.slice(0, 191) } : {}),
   });
 }
 

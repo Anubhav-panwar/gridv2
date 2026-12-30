@@ -200,9 +200,16 @@ export function mapZohoErrorMessage(error?: string, allowedDomain = 'clearenergy
 }
 
 /** Exchanges a one-time Zoho ticket (from deep link callback) for a session token. */
-export function exchangeAppTicket(ticket: string) {
+export async function exchangeAppTicket(ticket: string) {
+  let device = null;
+  try {
+    const mod = await import('../lib/deviceIdentity');
+    device = await mod.getDeviceIdentity().catch(() => null);
+  } catch {
+    device = null;
+  }
   return request<{ data: { token: string; csrfToken: string } }>('/auth/app/exchange', {
     method: 'POST',
-    body: JSON.stringify({ ticket }),
+    body: JSON.stringify({ ticket, ...(device ? { device } : {}) }),
   });
 }

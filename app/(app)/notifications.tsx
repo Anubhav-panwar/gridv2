@@ -1,5 +1,10 @@
-/**
- * V101 Notifications Screen (`app/(app)/notifications.tsx`).
+      Alert.alert(
+        next.granted ? (registeredToken || next.token ? 'Push active' : 'Registration pending') : 'Permission needed',
+        next.granted
+          ? registeredToken || next.token
+            ?             : next.lastError || 'Notification permission is granted, but push token registration failed. Check internet connection or build credentials and try again.'
+          : 'Enable notification permissions in your device Settings to receive push banners.',
+      );Screen (`app/(app)/notifications.tsx`).
  * Unified Push + In-App Inbox covering all 16 mockup events across Tasks, Leads,
  * Leave, Attendance & field, and Announcements, plus Admin-editable rules (`settings/notifications`)
  * and Android/iOS Expo Push registration status.
@@ -324,7 +329,7 @@ function ServerNotificationsScreen() {
   const handleRefreshPush = async () => {
     setRegisteringPush(true);
     try {
-      await registerExpoPushToken();
+      const registeredToken = await registerExpoPushToken();
       const next = await getNotificationPermissionSummary();
       setPushSummary(next);
       if (!next.granted) {
@@ -339,10 +344,12 @@ function ServerNotificationsScreen() {
         return;
       }
       Alert.alert(
-        next.token ? 'Push active' : 'Push registration incomplete',
-        next.token
-          ? `Device registered for ${next.platform} background & foreground push alerts.`
-          : next.lastError || 'Permission granted, but remote push token could not be fetched.',
+        next.granted ? (registeredToken || next.token ? 'Push active' : 'Registration pending') : 'Permission needed',
+        next.granted
+          ? registeredToken || next.token
+            ? `Device registered for ${next.platform} background & foreground push alerts.`
+            : next.lastError || 'Notification permission is granted, but push token registration failed. Check internet connection or build credentials and try again.'
+          : 'Enable notification permissions in your device Settings to receive push banners.',
       );
     } finally {
       setRegisteringPush(false);

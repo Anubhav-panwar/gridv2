@@ -4,6 +4,7 @@ import * as TaskManager from 'expo-task-manager';
 import Constants from 'expo-constants';
 import * as SecureStore from 'expo-secure-store';
 import { request } from './api';
+import { getDeviceIdentity } from './deviceIdentity';
 
 const PUSH_TOKEN_KEY = 'grid.push.registered_token.v1';
 const BACKGROUND_NOTIFICATION_TASK = 'BACKGROUND-NOTIFICATION-TASK';
@@ -308,13 +309,25 @@ async function ensureBackgroundNotificationTaskRegistered(): Promise<void> {
   }
 }
 
-async function postPushTokenWithRetry(token: string): Promise<void> {
+async function postPushTokenWithRetry(token: string, device?: Awaited<ReturnType<typeof getDeviceIdentity>> | null): Promise<void> {
   let lastErr: unknown;
   for (let attempt = 0; attempt < 2; attempt++) {
     try {
       await request('/notifications/push-token', {
         method: 'POST',
-        body: JSON.stringify({ token, platform: Platform.OS }),
+        body: JSON.stringify({
+          token,
+          platform: device?.platform ?? Platform.OS,
+          ...(device ? {
+            deviceId: device.deviceId,
+            deviceName: device.deviceName,
+            model: device.model,
+            manufacturer: device.manufacturer,
+            osVersion: device.osVersion,
+            appVersion: device.appVersion,
+            appBuild: device.appBuild,
+          } : {}),
+        }),
       });
       return;
     } catch (err) {
@@ -342,7 +355,8 @@ export async function registerExpoPushToken(): Promise<string | null> {
       lastPushError = 'Device did not return an Expo push token.';
       return null;
     }
-    await postPushTokenWithRetry(token);
+    const device = await getDeviceIdentity().catch(() => null);
+    await postPushTokenWithRetry(token, device);
     lastRegisteredToken = token;
     lastPushError = null;
     await SecureStore.setItemAsync(PUSH_TOKEN_KEY, token).catch(() => undefined);
@@ -350,6 +364,7 @@ export async function registerExpoPushToken(): Promise<string | null> {
     return token;
   } catch (err) {
     const rawMsg = err instanceof Error ? err.message : String(err || '');
+    if (__DEV__) console.warn('[push] token registration failed:', rawMsg);
     if (isExpoGoAndroidRuntime()) {
       lastPushError =
         'Android remote push is disabled inside Expo Go (SDK 53+). Install a preview/development APK build to receive notifications when the app is closed.';
